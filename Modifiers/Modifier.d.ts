@@ -330,6 +330,7 @@ declare class Modifier {
 	 * Whether a dispel of strength `dispel` cast on its parent takes it off: one an enemy of the
 	 * parent laid, as the game's purge does - a basic dispel a purgable one that is no stun, a
 	 * strong one a purgable one or an exception (`IsPurgable`, `IsStunDebuff`, `IsPurgeException`).
+	 * Not one an aura lays (`IsAura`: Immolation's burn, Radiance's): its aura lays it again at once.
 	 * @example
 	 * const freed = hero.Buffs.filter(buff => buff.DispelledBy(manta.DispelsCaster))
 	 */
