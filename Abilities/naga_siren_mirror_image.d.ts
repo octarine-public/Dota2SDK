@@ -1,0 +1,17 @@
+// AUTO-GENERATED - do not edit.
+/**
+ * Mirror Image: Naga Siren hides for `invuln_duration` and comes back with her images beside her -
+ * cast at nothing, a buff of the fight she starts.
+ */
+declare class naga_siren_mirror_image extends Ability implements IBuff {
+	/** Its cast dodges the projectiles flying at its caster. */
+	public get Disjoints(): boolean
+	public readonly BuffModifierName = "modifier_naga_siren_mirror_image"
+	public IsBuff(): this is IBuff
+	/** Seconds Naga Siren stays hidden before she and her images appear: `invuln_duration`. */
+	public get AppearanceDelay(): number
+	/** Its images are the damage of her fight: cast as it begins, they walk in beside her. */
+	public get IsCombatBuff(): boolean
+	/** Its split lays a basic dispel on Naga Siren as the images come. */
+	public get DispelsCaster(): SPELL_DISPELLABLE_TYPES
+}

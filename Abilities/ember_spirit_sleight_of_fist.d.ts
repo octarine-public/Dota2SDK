@@ -1,0 +1,27 @@
+// AUTO-GENERATED - do not edit.
+declare class ember_spirit_sleight_of_fist extends Ability implements INuke {
+	/**
+	 * Cast the way Ember Spirit stands while he bears `modifier_ember_spirit_fire_remnant`
+	 * (`Ability.RequiresFacing`).
+	 */
+	public get RequiresFacing(): boolean
+	public IsNuke(): this is INuke
+	public GetBaseAOERadiusForLevel(level: number): number
+	/** While he strikes Ember Spirit is invulnerable. */
+	public get AppliesUnitState(): bigint
+	/** The invulnerability is Ember Spirit's own. */
+	public get StatesOnCaster(): boolean
+	/**
+	 * For Ember Spirit himself: an `attack_interval` for each unit he strikes cast at his spot
+	 * (`StatesSpotOf`), none without one; for another unit as the base says.
+	 */
+	public GetAppliedDuration(target: Unit): number
+	/**
+	 * Where to cast it for Ember Spirit's invulnerability, which lasts only while he strikes:
+	 * toward the enemy within cast range and radius with the most units it strikes round it, no
+	 * farther than the cast range. `undefined` with none within reach.
+	 */
+	public StatesSpotOf(caster: Unit): Nullable<Vector3>
+	public GetRawDamage(target: Unit): number
+	public GetDamage(target: Unit): number
+}

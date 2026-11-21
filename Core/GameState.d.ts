@@ -1,0 +1,170 @@
+// AUTO-GENERATED - do not edit.
+/**
+ * The state of the game session: ticks and clocks, the map, and what the game's own UI is
+ * showing. Each game SDK extends it; use the game's `GameState` instance.
+ */
+declare class CGameState {
+	/**
+	 * The instance the SDK itself reads and updates. A game SDK puts its `GameState` here, so
+	 * the two are one object.
+	 */
+	public static Current: CGameState
+	/** Seconds per tick assumed until the server states its own. */
+	public readonly DefaultTickInterval: number
+	/**
+	 * Seconds per server tick: the `tick_interval` of the server's info message, or
+	 * {@link DefaultTickInterval} before one arrives or when it carries none.
+	 */
+	public TickInterval: number
+	/** The tick the server's last tick message carried. */
+	public CurrentServerTick: number
+	/**
+	 * Ticks of game time: {@link CurrentServerTick} less the ticks spent paused, standing at the
+	 * tick a pause began for as long as it lasts. Updated only while the game rules entity exists.
+	 */
+	public CurrentGameTick: number
+	/** Frames drawn so far: goes up by 1 as each frame's draw begins. */
+	public CurrentFrame: number
+	/** Whether the server's info message says it is a dedicated server; false until one arrives. */
+	public IsDedicatedServer: boolean
+	/** The map the server's last info message named, or `"<empty>"` when none has. */
+	public MapName: string
+	/** The `addon_name` of the server's last info message; empty when it carried none. */
+	public AddonName: string
+	/**
+	 * True while a frame's draw events run: `WorldDraw`, `Draw2D`, `PreDraw` and `Draw`. An
+	 * entity's `Position` and `Angles` are the frame's interpolated ones then, and the networked
+	 * ones otherwise.
+	 */
+	public IsInDraw: boolean
+	/** Whether the game's shop or buy menu is open. The game SDK keeps it. */
+	public IsShopOpen: boolean
+	/**
+	 * True while the in-game menu covers the HUD. The engine reports no such flag, so each game
+	 * fills it in from its own UI.
+	 */
+	public IsEscapeMenuOpen: boolean
+	/**
+	 * Game clock in seconds: {@link CurrentGameTick} times {@link TickInterval}, so it stands
+	 * still during a pause. 0 while there is no game rules entity.
+	 */
+	public RawGameTime: number
+	/** Server clock in seconds: {@link CurrentServerTick} times {@link TickInterval}. */
+	public RawServerTime: number
+	/** The local player's team, a value of the game's `Team` enum. */
+	public LocalTeam: number
+	/** Starts at `defaultTickInterval` seconds per tick: 1/64 unless a game SDK passes its own. */
+	constructor(defaultTickInterval?: number)
+	/**
+	 * Round-trip time to the server. A method rather than a property because a game whose net
+	 * channel reports the two directions apart passes which one it means.
+	 */
+	public GetLatency(): number
+	/**
+	 * The round trip to the server the game's network panel shows, in seconds; 0 without a
+	 * connection.
+	 */
+	public GetAvgLatency(): number
+	/**
+	 * The share of packets lost on the connection to the server, coming in when `incoming` is true
+	 * and going out otherwise, from 0 to 1, as the game's network panel shows it; 0 without a
+	 * connection.
+	 */
+	public GetPacketLoss(incoming: boolean): number
+	/** What {@link GetIOLag} answers for the latency of the moment. */
+	public get IOLag(): number
+	/** What {@link GetInputLag} answers for the latency of the moment. */
+	public get InputLag(): number
+	/** Whether a server has named a map: false while {@link MapName} is `"<empty>"`. */
+	public get IsConnected(): boolean
+	/**
+	 * Sends `command` to the server as a console command of this client. It does not run in the
+	 * local console: {@link ExecuteClientCommand} does.
+	 */
+	public ExecuteCommand(command: string): void
+	/**
+	 * Runs `command` the way the client runs its own input, through the engine's client command
+	 * path, so `+`/`-` input commands press and release like the bound key; `false` when the
+	 * engine refused it.
+	 *
+	 * @example
+	 * GameState.ExecuteClientCommand("+in_mantle; -in_mantle")
+	 */
+	public ExecuteClientCommand(command: string): boolean
+	/** `latency` seconds rounded up to whole ticks, and never less than one tick. */
+	public GetIOLag(latency: number): number
+	/**
+	 * Seconds from an input leaving the client to the server acting on it, for a `latency` in
+	 * seconds: {@link GetIOLag} plus one tick. One tick alone when `latency` is under 0.001 and
+	 * the server is not dedicated.
+	 */
+	public GetInputLag(latency: number): number
+}
+
+/**
+ * The shared game state with what only Dota reports: which panorama screen is up, whether the game
+ * is eating input, and the latency of its net channel.
+ */
+interface CDotaGameState extends CGameState {
+	/**
+	 * Seconds of game time the last tick that moved the clock moved it by; `TickInterval` when
+	 * within a tenth of it.
+	 * @deprecated use GameState.TickInterval
+	 */
+	LatestTickDelta: number
+	/** Whether one of the game's panels, such as the chat, holds the input right now. */
+	IsInputCaptured: boolean
+	/**
+	 * The screen of the game's UI that is up: the dashboard, the loading screen or the match. The
+	 * dashboard until the game reports one.
+	 */
+	UIState: DOTAGameUIState
+	LocalTeam: Team
+	/**
+	 * The round trip to the server (`GetLatency`), in milliseconds.
+	 * @deprecated
+	 */
+	get Ping(): number
+	/**
+	 * The round trip to the server the game's network panel shows (`GetAvgLatency`), in
+	 * milliseconds.
+	 * @deprecated
+	 */
+	get AvgPing(): number
+	/** {@link GetLatency} rounded up to whole ticks, one at least. */
+	get IOLag(): number
+	/** What {@link GetInputLag} answers for the ping of the moment ({@link GetAvgLatency}). */
+	get InputLag(): number
+	/**
+	 * Seconds between an order leaving the client and its result showing in the client's own state,
+	 * for a unit that does not have to turn first: the unit's position and heading move after
+	 * {@link InputLag}, and the state the server keeps of it, such as `Unit.IsMoving` or an invoked
+	 * spell in its slot, shows two ticks later.
+	 */
+	get AnswerLag(): number
+	/** Whether the game is the hero demo (the `hero_demo` addon), whatever map it runs on. */
+	get IsDemo(): boolean
+	/**
+	 * Whether a screen overlay would land on the game world right now: connected, with the match
+	 * UI up rather than the dashboard or another full-screen panorama page.
+	 */
+	get CanDrawOverlays(): boolean
+	/** Whether this client has the player with `steamID64` muted. */
+	IsPlayerMuted(steamID64: bigint): boolean
+	/**
+	 * Lets the account use voice chat while its communication score is too low for it: the voice
+	 * keys, the voice HUD and the party open mic stop treating it as restricted, and the party and
+	 * coach voice of restricted players is played. Off by default.
+	 */
+	SetVoiceBanBypass(enabled: boolean): void
+	GetLatency(flow?: Flow): number
+	GetAvgLatency(flow?: Flow): number
+	/**
+	 * Seconds between an order leaving the client and the server acting on it, on the client's
+	 * clock of the game, for a `latency` the way {@link GetAvgLatency} gives it: the round trip in
+	 * whole ticks, rounded up, and the tick the server takes; one tick on a listen server.
+	 */
+	GetInputLag(latency: number): number
+}
+/** The state of the game session: ticks and clocks, the map, the UI screen and the latency. */
+declare const GameState: CDotaGameState

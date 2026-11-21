@@ -1,0 +1,27 @@
+// AUTO-GENERATED - do not edit.
+declare class snapfire_mortimer_kisses extends Ability {
+	public GetBaseAOERadiusForLevel(level: number): number
+	/**
+	 * How near its caster a glob lands at least (`min_range`): a point nearer is lobbed this far
+	 * out the same way, over a target that stands close.
+	 */
+	public get MinRange(): number
+	public GetBaseSpeedForLevel(level: number): number
+	/**
+	 * A glob's flight: `min_lob_travel_time` at `min_range`, rising evenly to `max_lob_travel_time`
+	 * at the cast range.
+	 */
+	public GetTravelTime(from: Vector3, to: Vector3): number
+	/**
+	 * The globs as they land where Mortimer aims: `projectile_count` of them evenly over
+	 * `duration_tooltip`, `damage_per_impact` each within `impact_radius`; none after a unit walks
+	 * out. Their pools beside (`BesideOverTime`).
+	 */
+	public DamageOverTime(out: DamageTicks, level: number): boolean
+	/**
+	 * A circle, not a line: each glob is lobbed to the point it was aimed at and burns around it
+	 * there. The game keeps a lob between `min_lob_travel_time` and `max_lob_travel_time`, which a
+	 * flight at `projectile_speed` does not.
+	 */
+	public get SkillShotType(): ESkillShotType
+}

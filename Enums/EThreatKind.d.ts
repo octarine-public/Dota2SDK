@@ -1,0 +1,24 @@
+// AUTO-GENERATED - do not edit.
+/**
+ * What a threat was learned from (`Threat.Kind`): a cast, a projectile, a unit, a particle, a
+ * modifier or an attack's swing.
+ */
+declare enum EThreatKind {
+	/** A cast in progress, its shape laid along the caster's facing. */
+	Cast = 0,
+	/** A linear projectile in flight, its path known exactly. */
+	LinearProjectile = 1,
+	/** A projectile homing on one unit. */
+	TrackingProjectile = 2,
+	/** A unit the cast spawned where the effect lands, such as a thinker. */
+	Unit = 3,
+	/** A particle that marks where the effect lands. */
+	Particle = 4,
+	/** A modifier the cast put on a unit, the effect around it. */
+	Modifier = 5,
+	/**
+	 * A swing of an attack at a unit that carries an ability (`Ability.RidesSwing`): Walrus Punch,
+	 * an orb on autocast - landing as the swing lands, or as its projectile flies on from there.
+	 */
+	Attack = 6
+}

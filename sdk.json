@@ -1,0 +1,13 @@
+{
+	"schema": 1,
+	"game": "dota2",
+	"dir": "Dota2SDK",
+	"layers": {
+		"shared-sdk": "ab35235",
+		"source2-sdk": "4bd2d16",
+		"menu-sdk": "5435dfb",
+		"dota2-sdk": "b950712"
+	},
+	"files": 5646,
+	"treeHash": "sha256:e356bdd0f08739735a0a19ad50d0017bc4914649f85a8dfd01669b6e48f94d38"
+}

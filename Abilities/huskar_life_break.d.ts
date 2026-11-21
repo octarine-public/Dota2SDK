@@ -1,0 +1,21 @@
+// AUTO-GENERATED - do not edit.
+declare class huskar_life_break extends Ability implements INuke {
+	/**
+	 * Game time in seconds the latest Life Break charge began, as its
+	 * `modifier_huskar_life_break_charge` appeared; 0 before the first. It is not reset when the
+	 * charge ends.
+	 */
+	public StartedChargingTime: number
+	/**
+	 * The tracking projectile that carries Huskar through the running charge: the one launched from
+	 * where he stands the tick it began, with no particle and no source. `undefined` outside a
+	 * charge, and when no such projectile was found.
+	 */
+	public CurrentProjectile: Nullable<TrackingProjectile>
+	public IsNuke(): this is INuke
+	public GetBaseCastRangeForLevel(level: number): number
+	public GetBaseSpeedForLevel(level: number): number
+	/** `health_damage` of the target's health as it lands (`HealthOf`). */
+	public GetRawDamage(target: Unit, context?: IDamageContext): number
+	public get AppliesUnitState(): bigint
+}

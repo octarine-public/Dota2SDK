@@ -1,0 +1,18 @@
+// AUTO-GENERATED - do not edit.
+declare class item_blood_grenade extends Item {
+	public get DamageType(): DAMAGE_TYPES
+	public GetBaseAOERadiusForLevel(level: number): number
+	public GetBaseSpeedForLevel(level: number): number
+	/**
+	 * A circle, not a line: the grenade flies to the point it was cast at and bursts there. Read as
+	 * a line, its flight would end a radius and the target's hull short of the point, and the burst
+	 * would be expected before it comes.
+	 */
+	public get SkillShotType(): ESkillShotType
+	public GetBaseDamageForLevel(level: number): number
+	/**
+	 * The units the grenade hits bleed `damage_over_time` each `tick_rate` for `debuff_duration`,
+	 * the first a tick after it, the last as it ends.
+	 */
+	public DamageOverTime(out: DamageTicks, level: number): boolean
+}

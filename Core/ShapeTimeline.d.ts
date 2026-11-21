@@ -1,0 +1,136 @@
+// AUTO-GENERATED - do not edit.
+/**
+ * A shape as a function of time, in seconds from now: what an ability covers at each moment
+ * between the effect starting and ending. Coverage and collisions integrate `ShapeAt` over the
+ * window instead of special-casing hooks, waves and arcs.
+ */
+interface IShapeTimeline {
+	/** Seconds from now the effect starts to cover anything. */
+	readonly Start: number
+	/** Seconds from now the effect stops; `Infinity` for one that lingers. */
+	readonly End: number
+	/** Whether the effect harms each unit once as it sweeps past, so a unit it has hurt is out of its way. */
+	readonly Passes: boolean
+	/** The area covered at `time` seconds from now; `undefined` outside the window. */
+	ShapeAt(time: number): Nullable<IShape2D>
+	/**
+	 * The area that harms at `time` seconds from now: a projectile's head rather than the
+	 * stretch it left behind; `undefined` outside the window.
+	 */
+	ActiveAt(time: number): Nullable<IShape2D>
+	/**
+	 * Seconds from now the effect first reaches a unit of hull `hull` standing at `position`:
+	 * when a projectile's head gets there, or when a shape that appears whole appears;
+	 * `Infinity` when it never does.
+	 */
+	ReachTime(position: Vector3, hull: number): number
+}
+/** A shape that appears whole at `Start` and stays until `End`: a circle, an area around the caster, a cone that lands at once. */
+declare class StaticShapeTimeline implements IShapeTimeline {
+	/** The area covered, the same from `Start` to `End`. */
+	public readonly Shape: IShape2D
+	public readonly Start: number
+	public readonly End: number
+	public readonly Passes = false
+	/** `Shape` covered from `Start` to `End`; `End` is `Infinity` unless given. */
+	constructor(
+	/** The area covered, the same from `Start` to `End`. */
+	Shape: IShape2D, Start: number, End?: number)
+	public ShapeAt(time: number): Nullable<IShape2D>
+	public ActiveAt(time: number): Nullable<IShape2D>
+	public ReachTime(position: Vector3, hull: number): number
+}
+/**
+ * A capsule whose front runs along `Path` at `Speed`, setting out at `Start`: a hook, an arrow, a
+ * wave. `ShapeAt` returns the stretch already travelled, so a target is covered once the front
+ * has passed it, and `ActiveAt` the head alone. Without a `Speed` the whole path lands at
+ * `Start`: a fissure, an earth splitter. `Passes` is false for a head that keeps harming whatever
+ * is under it as it rolls, a meteor.
+ */
+declare class TravellingShapeTimeline implements IShapeTimeline {
+	/** The capsule the front runs along from its `Start` to its `End`, `Radius` either side. */
+	public readonly Path: Capsule2D
+	public readonly Start: number
+	/** Units per second the front runs at; zero or less for a path landing whole at `Start`. */
+	public readonly Speed: number
+	public readonly Passes: boolean
+	/**
+	 * Whether the front is as wide as the path and hits as it passes, a wave: the head is then
+	 * the line across the path at the front, one tick of travel thick, and the swept stretch
+	 * has no round ends, so nothing behind where the wave started counts as covered.
+	 */
+	public readonly Flat: boolean
+	/** A front along `Path` from `Start` at `Speed`; `Passes` is on, `Flat` off by default. */
+	constructor(
+	/** The capsule the front runs along from its `Start` to its `End`, `Radius` either side. */
+	Path: Capsule2D, Start: number, 
+	/** Units per second the front runs at; zero or less for a path landing whole at `Start`. */
+	Speed: number, Passes?: boolean, 
+	/**
+	 * Whether the front is as wide as the path and hits as it passes, a wave: the head is then
+	 * the line across the path at the front, one tick of travel thick, and the swept stretch
+	 * has no round ends, so nothing behind where the wave started counts as covered.
+	 */
+	Flat?: boolean)
+	public get End(): number
+	public ShapeAt(time: number): Nullable<IShape2D>
+	public ActiveAt(time: number): Nullable<IShape2D>
+	public ReachTime(position: Vector3, hull: number): number
+}
+/**
+ * A path given as points in time: the shape sweeps from point to point, covering what it has
+ * passed and harming at its head. A flight whose curve no formula describes is predicted into
+ * such a path and answered from it.
+ */
+declare class SampledShapeTimeline implements IShapeTimeline {
+	/** Where the shape's centre is at each of `Times`, in order of flight. */
+	public readonly Points: readonly Vector2[]
+	/** When the centre is at each of `Points`, ascending: the first `Start`, the last `End`. */
+	public readonly Times: readonly number[]
+	/** How far the shape reaches round its centre, in units. */
+	public readonly Radius: number
+	public readonly Passes = true
+	public readonly Start: number
+	public readonly End: number
+	/** A shape of `Radius` round a centre at `Points[i]` at the time `Times[i]`. */
+	constructor(
+	/** Where the shape's centre is at each of `Times`, in order of flight. */
+	Points: readonly Vector2[], 
+	/** When the centre is at each of `Points`, ascending: the first `Start`, the last `End`. */
+	Times: readonly number[], 
+	/** How far the shape reaches round its centre, in units. */
+	Radius: number)
+	public ShapeAt(time: number): Nullable<IShape2D>
+	public ActiveAt(time: number): Nullable<IShape2D>
+	public ReachTime(position: Vector3, hull: number): number
+}
+/**
+ * A trapezoid whose far edge runs from `Start` along its axis at `Speed`: a breath or a wave
+ * that widens as it goes. `ShapeAt` returns the stretch it has covered, so a target counts as
+ * hit once the front has passed it; `ActiveAt` returns the front alone, one tick of travel
+ * thick.
+ */
+declare class SpreadingShapeTimeline implements IShapeTimeline {
+	/**
+	 * The whole area the front sweeps: `StartRadius` to either side at its `Start`, `EndRadius`
+	 * at its `End`.
+	 */
+	public readonly Path: Trapezoid2D
+	public readonly Start: number
+	/** Units per second the far edge runs at along the trapezoid's axis. */
+	public readonly Speed: number
+	public readonly Passes = true
+	/** A far edge running along `Path` from `Start` at `Speed`, widening as the trapezoid does. */
+	constructor(
+	/**
+	 * The whole area the front sweeps: `StartRadius` to either side at its `Start`, `EndRadius`
+	 * at its `End`.
+	 */
+	Path: Trapezoid2D, Start: number, 
+	/** Units per second the far edge runs at along the trapezoid's axis. */
+	Speed: number)
+	public get End(): number
+	public ShapeAt(time: number): Nullable<IShape2D>
+	public ActiveAt(time: number): Nullable<IShape2D>
+	public ReachTime(position: Vector3, hull: number): number
+}

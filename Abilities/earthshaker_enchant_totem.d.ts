@@ -1,0 +1,22 @@
+// AUTO-GENERATED - do not edit.
+declare class earthshaker_enchant_totem extends Ability implements INuke {
+	/**
+	 * Whether `modifier_earthshaker_enchant_totem` is on its owner, the empowered strike ready: its
+	 * damage is then the owner's physical attack, otherwise Aftershock's magical blow.
+	 */
+	public HasModifier: boolean
+	/**
+	 * Length of the cleave the strike makes with Aghanim's Scepter, in units:
+	 * `scepter_cleave_distance`; 0 without the Scepter.
+	 */
+	public get ScepterRadius(): number
+	public get DamageType(): DAMAGE_TYPES.DAMAGE_TYPE_PHYSICAL | DAMAGE_TYPES.DAMAGE_TYPE_MAGICAL
+	public get AOERadius(): number
+	public IsNuke(): this is INuke
+	public GetBaseCastRangeForLevel(level: number): number
+	public GetBaseAOERadiusForLevel(level: number): number
+	public GetRawDamage(target: Unit): number
+	public GetDamage(target: Unit): number
+	public get AppliesUnitState(): bigint
+	public get AbilityBehaviorMask(): DOTA_ABILITY_BEHAVIOR
+}
