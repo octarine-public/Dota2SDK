@@ -22,11 +22,17 @@ declare class doom_bringer_scorched_earth extends Ability implements IBuff {
 	public SpeedsUp(caster: Unit): number
 	/** Whether the fire is on for good: its talent is learned. */
 	public get IsPermanent(): boolean
+	/**
+	 * Whether the fire burning now lasts for good: its talent learned (`IsPermanent`) and the effect
+	 * on Doom with no end - a cast under the talent trades it for one of `duration`.
+	 */
+	public get BurnsForGood(): boolean
 	public GetBaseAOERadiusForLevel(level: number): number
 	/**
-	 * The flames burn the enemies within `radius` of Doom while they last (`duration`):
-	 * `damage_per_second` each second, the first a second after the cast, the last as they end,
-	 * none after a unit walks out; the second is the server's own, not in the data.
+	 * The flames burn the enemies within `radius` of Doom while they last (`duration`, or for good:
+	 * `BurnsForGood`): `damage_per_second` each second, the first a second after they come on, the
+	 * last as they end, none after a unit walks out. The second between ticks is the server's own,
+	 * not in the data.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 }

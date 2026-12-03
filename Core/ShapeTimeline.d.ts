@@ -134,3 +134,26 @@ declare class SpreadingShapeTimeline implements IShapeTimeline {
 	public ActiveAt(time: number): Nullable<IShape2D>
 	public ReachTime(position: Vector3, hull: number): number
 }
+/**
+ * A circle that spreads out of `Center` from `Start` at `Speed` to `Radius`: a wave round its
+ * caster - Ravage's spikes, Poison Nova, Shiva's blast. Its edge sets out `Lead` units out and
+ * takes a unit as it gets to the unit's hull, once (`Passes`). `ShapeAt` returns the disc it has
+ * covered, `ActiveAt` its edge alone, one tick of travel thick, so a unit it has passed is out of
+ * its way.
+ */
+interface WaveShapeTimeline extends IShapeTimeline {
+	/** Where the wave spreads out of: its caster's spot as it went off. */
+	readonly Center: Vector2
+	/** How far out the edge stops. */
+	readonly Radius: number
+	readonly Start: number
+	/** Units per second the edge runs at. */
+	readonly Speed: number
+	/** How far out the edge is as the wave sets out. */
+	readonly Lead: number
+	readonly Passes: true
+	get End(): number
+	ShapeAt(time: number): Nullable<IShape2D>
+	ActiveAt(time: number): Nullable<IShape2D>
+	ReachTime(position: Vector3, hull: number): number
+}

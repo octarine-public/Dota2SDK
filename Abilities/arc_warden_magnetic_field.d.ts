@@ -2,6 +2,9 @@
 /**
  * Magnetic Field: a field at a point where our side evades every attack from outside it, and its
  * caster attacks faster - a shield and a buff for our side, not a control of the enemy's.
+ *
+ * Each field's evasion misses an attacker farther than the radius from its own centre, so a unit
+ * in two fields more than two radii apart is hit by no attack. Two fields give one attack speed.
  */
 declare class arc_warden_magnetic_field extends Ability implements IBuff, IShield {
 	public readonly BuffModifierName = "modifier_arc_warden_magnetic_field_evasion"
@@ -22,6 +25,19 @@ declare class arc_warden_magnetic_field extends Ability implements IBuff, IShiel
 	public IsDoubleTapAt(point: Vector3): boolean
 	/** An order at the point of its self-cast (`IsDoubleTapAt`): it needs no cursor. */
 	public IsDoubleTap(order: ExecuteOrder): boolean
+	/**
+	 * The owner's field standing now - its thinker's modifier: the centre is its parent's position,
+	 * down at its `DieTime`. The latest of them; none without.
+	 * @example
+	 * const centre = field.Field?.Parent?.Position
+	 */
+	public get Field(): Nullable<modifier_arc_warden_magnetic_field_thinker_evasion>
+	/**
+	 * How far from its centre the field takes `unit` in: its radius plus the unit's hull.
+	 * @example
+	 * const inside = hero.Distance2D(centre) <= field.TakesWithin(hero)
+	 */
+	public TakesWithin(unit: Unit): number
 	public GetBaseAOERadiusForLevel(level: number): number
 	public get AppliesUnitState(): bigint
 }

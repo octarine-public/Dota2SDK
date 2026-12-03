@@ -1,12 +1,14 @@
 // AUTO-GENERATED - do not edit.
 declare class lina_dragon_slave extends Ability implements INuke {
+	public GetShapeTimeline(input: PredictionInput, output: PredictionOutput): IShapeTimeline
+	public get ThreatReach(): number
 	public get EndRadius(): number
 	public IsNuke(): this is INuke
 	public GetBaseDamageForLevel(level: number): number
 	public GetBaseCastRangeForLevel(level: number): number
 	/**
-	 * The wave crosses `dragon_slave_distance` in its `AbilityDuration` cut to whole ticks: the game
-	 * sets its speed so, faster than `dragon_slave_speed`, which counts only without a duration.
+	 * Units per second the projectile's center travels. The server adjusts the base speed using
+	 * cast range and the starting radius, then truncates it to a whole number.
 	 */
 	public GetBaseSpeedForLevel(level: number): number
 	public GetBaseAOERadiusForLevel(level: number): number

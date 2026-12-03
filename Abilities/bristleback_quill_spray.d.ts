@@ -1,5 +1,7 @@
 // AUTO-GENERATED - do not edit.
 declare class bristleback_quill_spray extends Ability implements INuke {
+	/** Its spray of quills spreads out of the caster at its `Speed`. */
+	public get SpreadsFromCaster(): boolean
 	public IsNuke(): this is INuke
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number

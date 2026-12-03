@@ -1,6 +1,12 @@
 // AUTO-GENERATED - do not edit.
-declare class item_blood_grenade extends Item {
+declare class item_blood_grenade extends Item implements INuke {
 	public get DamageType(): DAMAGE_TYPES
+	/**
+	 * Its burst deals `impact_damage` of magic to the enemies around the point and bleeds them, the
+	 * debuff applied before the damage. The data names no damage type, so without this a role read
+	 * off the data alone took it for a debuff.
+	 */
+	public IsNuke(): this is INuke
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number
 	/**

@@ -62,6 +62,11 @@ declare namespace MenuSDK {
 	 */
 	type EntryDocument = "config" | "changer" | "theme"
 	/**
+	 * Who besides the user may change an entry: anyone the menu lets, only once the user agrees, or
+	 * no one. Set through the handle's `Guard`.
+	 */
+	type EntryGuard = "allow" | "confirm" | "deny"
+	/**
 	 * An icon button a script puts on a row's right, before the row's settings button and drawn as
 	 * it is: a lock, a pin. The row is drawn again whenever its list is handed over anew.
 	 */
@@ -90,6 +95,8 @@ declare namespace MenuSDK {
 		 * and the config stores the entry under it.
 		 */
 		readonly name: string
+		/** An alternative label shown for the entry, translated; the config still uses its name. */
+		displayName?: string
 		/** The node the entry was created in; `undefined` for the menu's root. */
 		readonly parent: Nullable<NodeEntry>
 		/**
@@ -198,6 +205,11 @@ declare namespace MenuSDK {
 		 */
 		revealTarget?: Entry
 		/**
+		 * Who besides the user may change the entry and everything under it; `undefined` leaves it
+		 * to the node above and to the entry's kind. Changed through the handle's `Guard`.
+		 */
+		guard?: EntryGuard
+		/**
 		 * Values a row draws but keeps in entries of their own: resetting the row resets them too,
 		 * and the row wears the changed mark while any of them is changed.
 		 */
@@ -210,6 +222,12 @@ declare namespace MenuSDK {
 	 * as editable as any other.
 	 */
 	function IsEntryInert(entry: Entry): boolean
+	/**
+	 * Whether an owner or Safe mode locks this entry, directly or through an ancestor, page gate
+	 * or header control. Locked rows stop taking clicks, hotkeys and rules; ordinary gate muting
+	 * leaves editing available. Only a Safe mode lock offers to disable Safe mode.
+	 */
+	function IsEntryLocked(entry: Entry): boolean
 	/**
 	 * A filter button under a node's list of pages: a click hides or shows the pages of its group.
 	 * A node lists its buttons in {@link NodeEntry.filterGroups}.
@@ -244,6 +262,16 @@ declare namespace MenuSDK {
 		readonly values: readonly string[]
 	}
 	/**
+	 * Why a step of a {@link SequenceSource} does not go where it is dragged: the step in its way, and
+	 * what to say about it.
+	 */
+	interface SequenceRefusal {
+		/** The step in the way, as an image value an image selector takes: pictured before the words. */
+		readonly value: string
+		/** What keeps the dragged step from going on; translated. */
+		readonly text: string
+	}
+	/**
 	 * The tabs of image sequences, such as a spell combo or a build order per tab, that a
 	 * {@link NodeEntry.sequences} row draws and edits, one tab in use. The row keeps none of it: it
 	 * reads the source every time it draws and hands every edit back, so the script stores the
@@ -264,6 +292,13 @@ declare namespace MenuSDK {
 		Add(tab: number, value: string): void
 		/** Moves step `from` of tab `tab` to where its step `to` stands, or leaves it if it may not. */
 		Move(tab: number, from: number, to: number): void
+		/**
+		 * Why step `from` of tab `tab` does not go where its step `to` stands; `undefined` when it
+		 * does. Asked while a step is dragged and stays short of where the hand has it, and shown in a
+		 * chip over the slot it stands in until it moves on or is let go. A source without it says
+		 * nothing.
+		 */
+		Refusal?(tab: number, from: number, to: number): Nullable<SequenceRefusal>
 		/** Takes step `step` of tab `tab` out. */
 		Remove(tab: number, step: number): void
 		/** Takes every step of tab `tab` out. */
@@ -796,6 +831,8 @@ declare namespace MenuSDK {
 		 * Set through {@link Dropdown.SetOptionIcons}.
 		 */
 		icons?: string[]
+		/** Whether the option images are theme-tinted glyphs. */
+		iconGlyphs?: boolean
 		/** How the options are offered; a list when unset. */
 		layout?: DropdownLayout
 		/**
@@ -1106,8 +1143,8 @@ declare namespace MenuSDK {
 		enabled: Map<string, boolean>
 		/**
 		 * Whether the config keeps the tiles' order, as a draggable row does, so a tile added later
-		 * takes the place the config kept for it. On when the selector was created with its defaults
-		 * as a non-empty list of pairs.
+		 * takes the place the config kept for it. On for a selector with dragging enabled or created
+		 * with its defaults as a non-empty list of pairs.
 		 */
 		ordered: boolean
 		/** Lets the user rearrange the grid by dragging tiles. */
@@ -1135,6 +1172,12 @@ declare namespace MenuSDK {
 		 * and their config; only their tiles are not drawn.
 		 */
 		hidden?: ReadonlySet<string>
+		/**
+		 * The image path a tile is drawn from, by value, in the row and in the browse modal, for the
+		 * values that should not show what the host resolves them to. Changed through
+		 * {@link ImageSelector.Pictures}, which redraws the menu.
+		 */
+		pictures?: ReadonlyMap<string, string>
 		/**
 		 * The switch standing at the end of the row's title line, which runs what the tiles choose
 		 * for. It is hosted by the row and has none of its own.

@@ -18,8 +18,9 @@ interface IParticleOwner {
 }
 /**
  * A particle effect a script draws in the game, made on an entity and held under a key by its
- * owner, such as a `ParticlesSDK`. The game makes the effect asynchronously: control points set
- * before then are kept and sent once it exists.
+ * owner, such as a `ParticlesSDK`. The game makes the effect asynchronously, with the control
+ * points held when it is asked to; ones set before the effect exists are kept and sent once it
+ * does.
  */
 declare class Particle {
 	/** The owner holding the particle under {@link Key}; a `ParticlesSDK` for what it draws. */

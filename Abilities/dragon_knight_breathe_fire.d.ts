@@ -1,5 +1,6 @@
 // AUTO-GENERATED - do not edit.
 declare class dragon_knight_breathe_fire extends Ability implements INuke {
+	public get ProjectileForwardOnly(): boolean
 	public get EndRadius(): number
 	public IsNuke(): this is INuke
 	public GetBaseAOERadiusForLevel(level: number): number

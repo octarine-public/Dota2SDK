@@ -1,5 +1,7 @@
 // AUTO-GENERATED - do not edit.
 declare class necrolyte_death_pulse extends Ability implements IHealthRestore<Unit>, INuke {
+	/** Its pulse spreads out of the caster at its `Speed`. */
+	public get SpreadsFromCaster(): boolean
 	public get RestoresAlly(): boolean
 	public get RestoresSelf(): boolean
 	public get InstantRestore(): boolean

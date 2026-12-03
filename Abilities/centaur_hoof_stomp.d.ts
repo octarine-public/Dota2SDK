@@ -2,7 +2,8 @@
 /**
  * Hoof Stomp: cast at once, it goes on cooldown and Centaur winds up `windup_time` before the
  * stomp lands. An order given in the windup cuts it short and gives the cooldown back
- * (`IsWindingUp`).
+ * (`IsWindingUp`). The windup is the only sign of the cast, which has no cast point: the stomp
+ * lands round Centaur as `modifier_centaur_hoof_stomp_windup` runs out.
  */
 declare class centaur_hoof_stomp extends Ability {
 	public GetBaseAOERadiusForLevel(level: number): number

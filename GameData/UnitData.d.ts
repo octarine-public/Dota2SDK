@@ -137,8 +137,8 @@ declare class UnitData {
 	public readonly ArmorType: ArmorType
 	/**
 	 * Radius of the unit's hull for the data's `BoundsHullName`: 24 for `DOTA_HULL_SIZE_HERO`,
-	 * which a missing key gives, 8 for `DOTA_HULL_SIZE_SMALL`, 144 for `DOTA_HULL_SIZE_TOWER`; 0
-	 * for a name the SDK does not know.
+	 * which a missing key gives, 8 for `DOTA_HULL_SIZE_SMALL`, 144 for `DOTA_HULL_SIZE_TOWER`, 298
+	 * for `DOTA_HULL_SIZE_BUILDING`, the Ancient's; 0 for a name the SDK does not know.
 	 */
 	public readonly HullRadius: number
 	/**

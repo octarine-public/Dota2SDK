@@ -37,10 +37,18 @@ interface IThreatAbility {
 	ReachesAt(target: IPredictionTarget, time: number): boolean
 	/** Whether the effect at the game time `time` may go at `target`, a spell block or not. */
 	TargetsAt(target: IPredictionTarget, time: number): boolean
+	/** Whether a cast of it at a unit meets a spell block: Linken's Sphere, Counterspell (`Ability.TriggersSpellBlock`). */
+	readonly TriggersSpellBlock: boolean
 	/** Whether a cast of it may be aimed at `target` by its side: an enemy of its caster, an ally, as its target team says. */
 	MayAimAt(target: IPredictionTarget): boolean
 	/** The radius of the area its effect lands on; none for one that lands on its unit alone. */
 	readonly Radius: number
+	/**
+	 * The radius round the unit it is cast at within which its effect lands on its caster's other
+	 * enemies too, as it lands on that unit - Storm Hammer's stun; none for one that lands on its
+	 * unit alone or jumps on from it.
+	 */
+	readonly SplashRadius: number
 	/**
 	 * The farthest `target`'s middle may get from the caster's while a cast at it is in its cast
 	 * point; farther, the cast breaks off.
@@ -60,6 +68,22 @@ interface IThreatAbility {
 	 * over time with its blow, at the roll `strength`, through `shields` when given.
 	 */
 	DamageUntil(target: IPredictionTarget, seconds: number, landsAt?: number, strength?: ATTACK_DAMAGE_STRENGTH, shields?: ShieldLedger): number
+	/**
+	 * The damage its field (`LingersFor`) standing since game time `since` deals `target` inside it
+	 * from now until game time `until`: the ticks due by then, at the roll `strength`, through
+	 * `shields` when given - of the damage type `type` alone, each into `hits`, when given.
+	 */
+	FieldDamageUntil(target: IPredictionTarget, since: number, until: number, strength?: ATTACK_DAMAGE_STRENGTH, shields?: ShieldLedger, type?: DAMAGE_TYPES, hits?: DamageHits): number
+	/**
+	 * Game time the last tick of its field standing since game time `since` is due at `target`
+	 * inside it, of those `FieldDamageUntil` counts at the roll `strength`; `-Infinity` for none.
+	 */
+	FieldDamageEndsAt(target: IPredictionTarget, since: number, strength?: ATTACK_DAMAGE_STRENGTH, shields?: ShieldLedger): number
+	/**
+	 * Game time the next tick of its field standing since game time `since` may land on `target`
+	 * inside it after game time `from`; `Infinity` for none.
+	 */
+	NextFieldTickAt(target: IPredictionTarget, since: number, from?: number): number
 }
 /**
  * How a threat still being aimed reaches units: a cast in progress can turn to anyone within
@@ -68,6 +92,11 @@ interface IThreatAbility {
 interface IThreatAim {
 	/** Whether the effect is aimed at a unit and lands on it wherever it goes, a cast at a unit: no spot on the ground escapes it. */
 	readonly Bound: boolean
+	/**
+	 * Whether it is `unit` the effect is aimed at (`Bound`) - not one it only reaches inside the area
+	 * it lays round another, which a spot out of that area escapes.
+	 */
+	BoundTo(unit: IPredictionTarget): boolean
 	/** Game time the cast goes off, its cast point over; `-Infinity` for an effect already on its way. */
 	readonly GoesOffAt: number
 	/**
@@ -133,6 +162,18 @@ declare class Threat {
 	/** The projectile homing on `Target` it comes as; none for the rest. */
 	public Homing?: IThreatHoming
 	/**
+	 * Whether it comes as a projectile the game launched from a point with no unit throwing it
+	 * (`TrackingProjectile.FromPoint`): Hairball's goo, a bounce of Paralyzing Cask, which no spell
+	 * block takes.
+	 */
+	public FromPoint: boolean
+	/**
+	 * Game time the effect first covered anything, kept while its shape is laid anew (`Relay`): the
+	 * moment a field (`Lingers`) came on, which its ticks count from - Scorched Earth's a second
+	 * apart from the cast, wherever Doom has walked since.
+	 */
+	public Since: number
+	/**
 	 * An effect of `Ability` from `Caster` covering `Shape` from the game time `Created`. The SDK
 	 * makes them as it sees effects coming (`Kind`); a script reads them from
 	 * `PredictionSDK.Threats`.
@@ -173,8 +214,73 @@ declare class Threat {
 	 * long as that stays and hurting the units that stand in it (`IThreatAbility.LingersFor`).
 	 */
 	public get Lingers(): boolean
+	/**
+	 * Whether the effect stands on the ground now and takes whoever comes into it for as long as
+	 * its sign stays, such as Chronosphere, Black Hole or a field (`Lingers`): laid by a unit, a
+	 * modifier or a particle that stays where it landed, already come on and not over. A landing
+	 * still to come does not, nor one that is gone as it lands.
+	 * @example
+	 * const zones = PredictionSDK.Threats.Threats.filter(threat => threat.Stands)
+	 */
+	public get Stands(): boolean
+	/**
+	 * Whether the effect is a field (`Lingers`) standing at the game time `now` that `unit`, one of
+	 * the other side's, stands in then and that gets to it (`ReachesAt`): its ticks land on the unit
+	 * while it stays (`FieldDamageUntil`).
+	 * @example
+	 * const burning = PredictionSDK.Threats.Fields.some(field => field.Holds(hero))
+	 */
+	public Holds(unit: IPredictionTarget, now?: number): boolean
+	/**
+	 * The damage the field deals `unit` standing in it (`Holds`) from now until the game time
+	 * `until`: the ticks of its ability's damage over time due by then, counted from the moment it
+	 * came on (`Since`), at the roll `strength` (at the lowest, the default, only those due while
+	 * the unit cannot walk out), through `shields` when given; of the damage type `type` alone,
+	 * each into `hits`, when given. `Unit.DamageOverTimeUntil` counts it among the damage over time
+	 * on a unit.
+	 * @example
+	 * const burnt = field.Holds(hero) ? field.FieldDamageUntil(hero, GameState.RawGameTime + 3) : 0
+	 */
+	public FieldDamageUntil(unit: IPredictionTarget, until: number, strength?: ATTACK_DAMAGE_STRENGTH, shields?: ShieldLedger, type?: DAMAGE_TYPES, hits?: DamageHits): number
+	/**
+	 * Game time the last tick of the field is due at `unit` standing in it, of those
+	 * `FieldDamageUntil` counts at the roll `strength`; `-Infinity` for none.
+	 */
+	public FieldDamageEndsAt(unit: IPredictionTarget, strength?: ATTACK_DAMAGE_STRENGTH, shields?: ShieldLedger): number
+	/**
+	 * Game time the next tick of the field may land on `unit` standing in it after the game time
+	 * `from`, now by default; `Infinity` for none.
+	 * @example
+	 * const quiet = field.NextFieldTickAt(hero) - GameState.RawGameTime
+	 */
+	public NextFieldTickAt(unit: IPredictionTarget, from?: number): number
 	/** Whether the effect is bound to a unit and lands on it wherever it goes: no spot on the ground escapes it. */
 	public get Bound(): boolean
+	/**
+	 * Whether the effect is bound to `unit` itself: homing on it or aimed at it, it lands on it
+	 * wherever it goes, and a spell block of its takes it. A unit the effect only reaches inside
+	 * the area it lays round another (`IThreatAbility.SplashRadius`), such as a hero beside the one
+	 * Storm Hammer flies at, is not: a spot out of that area escapes it, and no spell block takes
+	 * it.
+	 * @example
+	 * const walksOut = !threat.BoundTo(hero) && hero.Escape([threat]) !== undefined
+	 */
+	public BoundTo(unit: IPredictionTarget): boolean
+	/**
+	 * Whether the effect landing at the game time `time` gets to `unit` at all
+	 * (`IThreatAbility.ReachesAt`). A spell block takes only an effect bound to the unit that bears
+	 * it (`BoundTo`): the area one bound to another unit lays round it goes past a block
+	 * (`IThreatAbility.TargetsAt`).
+	 */
+	public ReachesAt(unit: IPredictionTarget, time: number): boolean
+	/**
+	 * Whether a spell block of the unit it is bound to takes it: a cast of an ability that meets
+	 * one (`IThreatAbility.TriggersSpellBlock`), not a projectile launched from a point with no
+	 * unit throwing it (`FromPoint`).
+	 * @example
+	 * const blocked = threat.BoundTo(hero) && threat.TriggersSpellBlock && hero.SpellBlockAt(lands)
+	 */
+	public get TriggersSpellBlock(): boolean
 	/**
 	 * Game time the cast goes off, its cast point over; `-Infinity` for an effect already on its
 	 * way. Before it a cast at a unit breaks off when the unit turns invulnerable or out of reach,
@@ -211,11 +317,29 @@ declare class Threat {
 	 */
 	public Covers(position: Vector3, hull?: number, unit?: IPredictionTarget): boolean
 	/**
+	 * How far along the straight walk from `from` to `to` a unit of hull `hull` first stands inside
+	 * what the effect covers over its whole life, as it is laid: 0 for a walk that begins inside,
+	 * `Infinity` for one clear of it all the way.
+	 * @example
+	 * const enters = hole.EntersAfter(hero.Position, spot, hero.HullRadius)
+	 * const stop = Number.isFinite(enters) ? hero.Position.Extend2D(spot, Math.max(enters - 50, 0)) : spot
+	 */
+	public EntersAfter(from: Vector3, to: Vector3, hull?: number): number
+	/**
 	 * Game time the effect first reaches `unit` walking its predicted path, looking at most
 	 * `horizon` seconds ahead; `Infinity` when it never does. A bound effect lands on its unit
-	 * when it arrives and on nobody else; a sweeping effect that already hurt the unit is past it.
+	 * when it arrives, then on the units inside the area it lays round it (`Splashes`), and on
+	 * nobody else; a sweeping effect that already hurt the unit is past it.
 	 */
 	public ImpactTime(unit: IPredictionTarget, horizon: number): number
+	/**
+	 * Whether the effect landing on `centre` at the game time `lands` lands on `unit` too, another
+	 * unit its caster may hurt: one inside the area it lays round `centre` then
+	 * (`IThreatAbility.SplashRadius`), each taken where it is expected to be - Storm Hammer stuns
+	 * the heroes beside the one it flies at. Not when a spell block of `centre` takes the effect
+	 * whole.
+	 */
+	public Splashes(centre: IPredictionTarget, unit: IPredictionTarget, lands: number): boolean
 	/**
 	 * Game time the effect lands on `unit` if the unit disjoints it at the game time `at`
 	 * (`Disjointable`): a projectile homing on it flies on to where the unit stood then and lays

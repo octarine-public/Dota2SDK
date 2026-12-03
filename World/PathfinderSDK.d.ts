@@ -13,6 +13,12 @@ interface IPathOptions {
 	 * do. The unit's `FliesForPathing`, else false.
 	 */
 	readonly flying?: boolean
+	/**
+	 * Whether the walker walks through trees: they do not block it and its hull needs no room,
+	 * though the sector portals its long routes hop through still open only between trees, as
+	 * on the server. The unit's `PathsThroughTrees`, else false.
+	 */
+	readonly throughTrees?: boolean
 	/** Whether cells other units stand in are impassable; off for flying and phased units. */
 	readonly avoidUnits?: boolean
 	/** Search radius around the start, in world units. */

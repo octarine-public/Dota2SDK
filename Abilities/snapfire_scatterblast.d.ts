@@ -1,5 +1,6 @@
 // AUTO-GENERATED - do not edit.
 declare class snapfire_scatterblast extends Ability implements INuke {
+	public get ProjectileForwardOnly(): boolean
 	public get EndRadius(): number
 	public IsNuke(): this is INuke
 	public GetBaseDamageForLevel(level: number): number

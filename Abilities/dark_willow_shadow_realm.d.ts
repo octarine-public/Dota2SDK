@@ -5,7 +5,10 @@ declare class dark_willow_shadow_realm extends Ability implements IBuff {
 	public GetBaseDamageForLevel(level: number): number
 	/** Its attacks reach `attack_range_bonus` farther: its fight starts that far out. */
 	public get AttackRangeBonus(): number
-	/** In the realm Dark Willow is immune to attacks and no enemy can target her. */
+	/**
+	 * In the realm Dark Willow is immune to attacks, and neither an enemy nor an ally can target
+	 * her: the game drops a cast ordered at her.
+	 */
 	public get AppliesUnitState(): bigint
 	/** The states are Dark Willow's own. */
 	public get StatesOnCaster(): boolean

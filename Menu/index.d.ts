@@ -132,6 +132,8 @@ declare namespace MenuSDK {
 		entry: DropdownEntry
 		divider: boolean
 		nested?: boolean
+		/** Shows the selected value and its swatches across the row, without the entry label. */
+		valueOnly?: boolean
 	}): React.ReactElement
 	/**
 	 * The preset selector's bare dropdown chip, for the window's top bar: no row and no label,
@@ -356,7 +358,8 @@ declare namespace MenuSDK {
 	/**
 	 * The image at `path`, `size` dp square (16 by default) unless `width` or `height` say otherwise,
 	 * coloured by `tint`, with `round` dp corners. A raster image is resampled to its on-screen pixel
-	 * size where the host can do it; an empty `path` renders nothing.
+	 * size where the host can do it, cut to `region` of the file first when one is given; an empty
+	 * `path` renders nothing.
 	 */
 	function Icon(props: {
 		path: string
@@ -365,6 +368,7 @@ declare namespace MenuSDK {
 		height?: number
 		tint?: StyleColor
 		round?: number
+		region?: ImageRegion
 		className?: string
 		style?: RmlStyle
 	}): React.ReactElement | null

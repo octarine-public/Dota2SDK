@@ -421,6 +421,13 @@ declare class Modifier {
 	 */
 	public get IsDamageOverTime(): boolean
 	/**
+	 * Whether the ticks it deals its parent are those of the field its parent stands in
+	 * (`DamageTicks.WhileInArea`): Rot's debuff, Radiance's burn. The field deals the unit none
+	 * beside them; a burn a field lays with ticks of its own beside the field's, as Firestorm's
+	 * beside its waves, is not one.
+	 */
+	public get TicksInArea(): boolean
+	/**
 	 * The damage its parent takes each time it launches an attack (`MODIFIER_EVENT_ON_ATTACK`),
 	 * through its resistances as they stand - Snakebite's punish; none by default
 	 * (`Unit.OwnAttackHits`).
@@ -627,6 +634,19 @@ declare class Modifier {
 	 * (`StateCarriers`); zero for one that brings none, such as a push that only carries.
 	 */
 	public get States(): Nullable<bigint>
+	/**
+	 * Whether its bearer sits where it cannot walk and leaves by a leap of its own, a spell it
+	 * casts: Monkey King on a tree. No slow keeps such a unit where it is, as it never walked;
+	 * what takes the leap away does - a silence, a hex, a stun, or a root, which disables it.
+	 * `false` by default.
+	 */
+	public get IsPerch(): boolean
+	/**
+	 * Whether the modifier is a leap its bearer made itself, to end where the bearer chose: Monkey
+	 * King's at a tree, off one, or his Primal Spring. The stun it shows through the flight
+	 * (`States`) is no hold: the bearer lands free, to leap on or to walk. `false` by default.
+	 */
+	public get IsOwnLeap(): boolean
 	/** Whether its class counts the modifier a disable (`IDisable`): a stun, a fear. */
 	public IsDisable(): this is IDisable
 	/** Whether its class counts the modifier a shield (`IShield`): a barrier, a block. */

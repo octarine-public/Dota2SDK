@@ -63,8 +63,9 @@ declare class Roshan extends Unit {
 	public static get HPRegen(): number
 	/**
 	 * The speed the SDK walks this Roshan at out of sight: the last `MoveSpeed` it saw him at, 270
-	 * ({@link Roshan.StaticMoveSpeed}) before that, 0 before its first prediction. `MoveSpeed`
-	 * answers it while he is unseen and there is a {@link Roshan.Spawner}.
+	 * ({@link Roshan.StaticMoveSpeed}) before that, 0 before its first prediction; what a walk
+	 * between the pits added to it (`modifier_roshan_moving.SpeedBonus`) ends with that walk.
+	 * `MoveSpeed` answers it while he is unseen and there is a {@link Roshan.Spawner}.
 	 */
 	public PredictionMoveSpeed: number
 	/**

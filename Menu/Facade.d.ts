@@ -19,6 +19,16 @@ declare namespace MenuSDK {
 		get HotkeysVisible(): boolean
 		set HotkeysVisible(value: boolean)
 		/**
+		 * Who besides the user may change this entry and everything under it: `"allow"`, `"confirm"`
+		 * (only once the user agrees) or `"deny"`; `undefined` leaves it to the node above and to the
+		 * entry's kind. A setting stricter than the one above wins; a looser one is ignored, but for
+		 * `"allow"` on a button or a keybind of a trusted package.
+		 * @example
+		 * menu.AddButton("Delete route").Guard = "deny"
+		 */
+		get Guard(): Nullable<EntryGuard>
+		set Guard(value: Nullable<EntryGuard>)
+		/**
 		 * Whether the control is disabled, by the script or by a Safe mode lock. Setting it changes
 		 * the script's part only.
 		 */
@@ -62,6 +72,9 @@ declare namespace MenuSDK {
 		set IsHidden(value: boolean)
 		/** The name the control was created with, as the script gave it. */
 		get Name(): string
+		/** The label shown on the row; changing it does not change the saved configuration key. */
+		get DisplayName(): string
+		set DisplayName(value: string)
 		/** The hint shown with the control; `undefined` for none. */
 		get Hint(): Nullable<MenuHint>
 		set Hint(value: Nullable<MenuHint>)
@@ -535,10 +548,11 @@ declare namespace MenuSDK {
 		/**
 		 * Rides an image on each option, given in the order the options were, so a list of things with
 		 * faces is picked from by the face. An option whose entry is empty keeps its name alone.
+		 * Pass `true` for `glyphs` to tint monochrome icons with the theme's text colour.
 		 * @example
 		 * hero.SetOptionIcons(names.map(name => `${PathData.HeroIconsPath}/${name}_png.vtex_c`))
 		 */
-		public SetOptionIcons(icons: readonly string[]): Dropdown
+		public SetOptionIcons(icons: readonly string[], glyphs?: boolean): Dropdown
 		/** The images riding the options, or nothing where the list is names alone. */
 		public get optionIcons(): string[]
 		/**
@@ -1065,6 +1079,15 @@ declare namespace MenuSDK {
 		 */
 		public get HiddenValues(): ReadonlySet<string>
 		public set HiddenValues(next: ReadonlySet<string>)
+		/**
+		 * The image path a tile is drawn from, by value, in the row and in the browse modal: for a
+		 * value whose tile should show something other than what the host resolves it to. A value it
+		 * does not name keeps the host's picture.
+		 * @example
+		 * guards.Pictures = new Map([["item_bottle", illusionBottlePath]])
+		 */
+		public get Pictures(): ReadonlyMap<string, string>
+		public set Pictures(next: ReadonlyMap<string, string>)
 		/** The selection as the config carries it. Same state as {@link enabledValues}. */
 		public get ConfigValue(): Map<string, boolean>
 		public set ConfigValue(next: Map<string, boolean> | [string, boolean][])
@@ -1072,6 +1095,12 @@ declare namespace MenuSDK {
 		public IsEnabled(value: string): boolean
 		/** Turns the tile `value` on or off, as a click on it does. */
 		public SetEnabled(value: string, on: boolean): void
+		/**
+		 * Edits the given tile states and optionally moves the listed, already offered tiles to the
+		 * front in that order. Other states and the row's defaults are preserved. Listeners are
+		 * notified once if anything changed.
+		 */
+		public UpdateTiles(states: readonly (readonly [string, boolean])[], order?: readonly string[]): void
 		/**
 		 * Adds a tile after the selector was built, e.g. an ability the game only now revealed: with the
 		 * state and place the config kept for it, `enabled` at the end for a tile it has never seen.
@@ -1682,6 +1711,8 @@ declare namespace MenuSDK {
 	type AnyLogic = LogicHandle<DrivenValue>
 	/** A new handle over `entry`, of the class its kind calls for. */
 	function WrapEntry(entry: Entry): AnyHandle
-	/** The root of the menu tree; a node added to it is a tab. */
+	/** Creates a node outside the saved menu tree, for controls bound to another store. */
+	function CreateDetachedNode(name: string): Node
+	/** The root of the menu tree. Each node added directly to it becomes a tab. */
 	const Menu: Node
 }

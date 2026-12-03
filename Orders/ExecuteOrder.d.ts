@@ -108,14 +108,18 @@ declare class ExecuteOrder {
 	 */
 	public static HoldOrdersSteer: boolean
 	/**
-	 * A unit the humanizer's cursor goes to and waits on while its queue holds no order, so an
-	 * order a script gives at it soon finds the cursor there - a last hit's creep. The cursor
-	 * reacts to a new one first (`cursorReactionMs`), and a script's walk at the player's cursor
-	 * (`AtCursor`) or the player's own click takes it back. None: the cursor waits as it would.
+	 * The unit or point the humanizer's cursor goes to and waits on while its queue holds no order,
+	 * the camera moved there first when it is off screen, so a script's order at it soon finds the
+	 * cursor there: a last hit's creep, a blink's point while it cools down. A new one is reacted
+	 * to first (`cursorReactionMs`); a point moved elsewhere moves the wait without one. The
+	 * player's click or a script's walk at the player's cursor (`AtCursor`) takes it back. None:
+	 * the cursor waits as it would. A script clears only what it set.
 	 * @example
 	 * ExecuteOrder.PreAim = inRange ? creep : undefined
+	 * @example
+	 * ExecuteOrder.PreAim = blink.CanBeCasted() ? undefined : hero.InFront(blink.CastRange)
 	 */
-	public static PreAim: Nullable<Entity>
+	public static PreAim: Nullable<Entity | Vector3>
 	/**
 	 * How far an order's target may lie from where the humanizer's camera looks, in default camera
 	 * distances (`CameraSDK.DefaultDistance`), before the camera gets there by the minimap rather
@@ -510,7 +514,11 @@ declare class ExecuteOrder {
 	 * `aimAt`, the enemy unit a cast at a point or at nothing is meant for, whose reaction holds it
 	 * (`TargetReaction`);
 	 * `computed`, a walk to a point the script worked out, which the humanizer spreads
-	 * (`MoveSpreadMin`)
+	 * (`MoveSpreadMin`);
+	 * `byCursor`, a cast at a point the player's cursor picks, such as a blink on a held key: given
+	 * within `CursorReach` of the ground under it, it goes as a script's walk there does
+	 * (`AtCursor`) - the humanizer's cursor follows the player's for it, wherever on the screen
+	 * that is
 	 * @example
 	 * const order = ExecuteOrder.PrepareOrder({
 	 * 	orderType: dotaunitorder_t.DOTA_UNIT_ORDER_MOVE_TO_POSITION,
@@ -540,6 +548,7 @@ declare class ExecuteOrder {
 		merges?: boolean
 		aimAt?: Unit
 		computed?: boolean
+		byCursor?: boolean
 	}): ExecuteOrder
 	/**
 	 * Buys the local player's hero back: a script's order given to no unit, as `PrepareOrder` gives
@@ -589,6 +598,7 @@ declare class ExecuteOrder {
 		merges?: boolean
 		aimAt?: Unit
 		computed?: boolean
+		byCursor?: boolean
 	}): ExecuteOrder
 	/**
 	 * Whether the order takes its units off what they do now: a walk, an attack, a stop or a hold,

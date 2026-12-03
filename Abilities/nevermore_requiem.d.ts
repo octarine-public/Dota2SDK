@@ -1,5 +1,7 @@
 // AUTO-GENERATED - do not edit.
 declare class nevermore_requiem extends Ability {
+	/** Its lines spreads out of the caster at its `Speed`. */
+	public get SpreadsFromCaster(): boolean
 	/**
 	 * Radius of each Requiem line where it ends, `requiem_radius` on from where it begins:
 	 * `requiem_line_width_end`. `AOERadius` is `requiem_radius` with this added.

@@ -14,24 +14,31 @@
 declare class ThreatStore {
 	/** Every threat on its way now. */
 	public get Threats(): readonly Threat[]
+	/**
+	 * The fields among the threats (`Threat.Lingers`): Shrapnel on the ground, Scorched Earth round
+	 * Doom - what keeps ticking on the units that stand in it (`Threat.Holds`,
+	 * `Threat.FieldDamageUntil`).
+	 */
+	public get Fields(): readonly Threat[]
 	/** Bumped as a threat comes or goes: an answer worked out from the threats is stale once it moves. */
 	public get Version(): number
 	/**
 	 * Whether a unit of hull `hull` standing at `position` at the game time `time` is inside what a
-	 * threat not bound to a unit covers then and gets to it (`Ability.ReachesAt`) - one of the
-	 * other side's; one landing later or gone by then not.
+	 * threat not bound to it (`Threat.BoundTo`) covers then and gets to it (`Threat.ReachesAt`) -
+	 * one of the other side's; one landing later or gone by then not.
 	 */
 	public CoversAt(unit: IPredictionTarget, position: Vector3, time: number, hull: number): boolean
 	/**
-	 * Whether a threat a walk can answer, one of the other side's not bound to a unit, covers the
-	 * spot `position` for `unit` of hull `hull` over its whole life, and can affect the unit when
-	 * it gets there, or now when it already has: the threats reaching the unit where it stands are
-	 * not the only ones a spot has to be clear of.
+	 * Whether a threat a walk can answer covers the spot `position` for `unit` of hull `hull` over
+	 * its whole life, and can affect the unit when it gets there, or now when it already has. Such
+	 * a threat is one of the other side's not bound to `unit` (`Threat.BoundTo`), the area one
+	 * bound to another unit lays round it included. The threats reaching the unit where it stands
+	 * are not the only ones a spot has to be clear of.
 	 */
 	public Covers(unit: IPredictionTarget, position: Vector3, hull: number): boolean
 	/**
 	 * The threats that reach `unit` within `horizon` seconds along its predicted path and get to
-	 * it when they do (`IThreatAbility.ReachesAt`), earliest first, written into `into`. `unit.Threats` gives the same
+	 * it when they do (`Threat.ReachesAt`), earliest first, written into `into`. `unit.Threats` gives the same
 	 * at the threat horizon, worked out once a tick for every reader.
 	 */
 	public For(unit: IPredictionTarget, horizon: number, into?: Threat[]): Threat[]

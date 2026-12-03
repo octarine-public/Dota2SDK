@@ -161,6 +161,17 @@ declare namespace MenuSDK {
 		 * panel.Dockable = false
 		 */
 		public Dockable: boolean
+		/**
+		 * Draws the outline the panel wears while it is in hand, in place of the default: a hairline
+		 * in the accent round the panel at a card's corner radius. For a panel that is no card - bare
+		 * tiles, corners of its own. It is called after the content with the panel's rect in px, which
+		 * is the panel's own and not to be kept.
+		 *
+		 * @example
+		 * panel.DragOutline = r =>
+		 * 	MenuSDK.HudCard.Chip(r.x, r.y, r.Width, r.Height, 5, MenuSDK.HudColors.accent, 0, 255)
+		 */
+		public DragOutline: Nullable<(rect: Rectangle) => void>
 		/** @param life when the panel stands; see {@link EPanelLife}. */
 		constructor(menu: IOverlayMenu, key?: string, life?: EPanelLife)
 		/** The size factor {@link IOverlayMenu.Scale} holds, or 1 when the menu has none. */
@@ -290,7 +301,7 @@ declare namespace MenuSDK {
 	 * 	}
 	 * )
 	 */
-	function OnPanelPress(listener: (key: VMouseKeys) => unknown, extra?: (claims: IInputClaims) => void, priority?: number): void
+	function OnPanelPress(listener: (key: VMouseKeys) => unknown, extra?: (claims: MenuInputClaims) => void, priority?: number): void
 	/**
 	 * Hooks `listener` to every key press as one that keeps only the keys `claims` names, by their
 	 * virtual-key codes. As with {@link OnPanelPress}, the game then waits for the scripts on those
@@ -308,5 +319,5 @@ declare namespace MenuSDK {
 	 * 	}
 	 * )
 	 */
-	function OnKeyPress(listener: (key: VKeys) => unknown, claims: (claims: IInputClaims) => void, priority?: number): void
+	function OnKeyPress(listener: (key: VKeys) => unknown, claims: (claims: MenuInputClaims) => void, priority?: number): void
 }

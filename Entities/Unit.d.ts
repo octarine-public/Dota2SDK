@@ -394,6 +394,12 @@ declare class Unit extends Entity {
 	 */
 	public IsInEnemySight: boolean
 	/**
+	 * The unit the game shows to this one's enemies where it stands hidden, and takes along with
+	 * it: the cloud of Slark's Shadow Dance (`npc_dota_slark_visual`). The modifier that makes it
+	 * sets it; it stays after the cloud is gone - `IsMarked` tells whether it marks the unit now.
+	 */
+	public Marker: Nullable<Unit>
+	/**
 	 * Whether an Aghanim's Scepter buff is on the unit or the item is in its inventory;
 	 * `HasScepter` adds `HasStolenScepter`.
 	 */
@@ -747,6 +753,17 @@ declare class Unit extends Entity {
 	public get IsReflection(): boolean
 	public get IsHideWorldHud(): boolean
 	/**
+	 * Game time the unit's healing stays off till as its modifiers stand
+	 * (`MODIFIER_PROPERTY_DISABLE_HEALING`: Ice Blast's frostbite, Doom). Nothing adds to its
+	 * health before then: no regeneration, heal or lifesteal, nor the health a gain of strength
+	 * brings (an Armlet's, `item_armlet.UnholyHealsFrom`), while what takes its health does, a
+	 * negative regeneration too. `Infinity` under one without an end, -Infinity while it heals.
+	 * `HealthAt`, `DiesAt` and `HealOverTimeUntil` count by it.
+	 * @example
+	 * const heals = GameState.RawGameTime >= hero.HealingDisabledUntil
+	 */
+	public get HealingDisabledUntil(): number
+	/**
 	 * Whether a modifier on the unit suppresses its critical strikes
 	 * (`MODIFIER_PROPERTY_SUPPRESS_CRIT`).
 	 */
@@ -882,6 +899,16 @@ declare class Unit extends Entity {
 	 * `MODIFIER_STATE_UNTARGETABLE` in `UnitStateMask`.
 	 */
 	public get IsUntargetable(): boolean
+	/**
+	 * Whether `by` can aim neither an attack nor a cast at a unit at this one: it is untargetable
+	 * to all (`IsUntargetable`), or to the side `by` is on - `MODIFIER_STATE_UNTARGETABLE_ENEMY`
+	 * for an enemy of it, `MODIFIER_STATE_UNTARGETABLE_ALLIED` for an ally,
+	 * `MODIFIER_STATE_UNTARGETABLE_SELF` for itself. Dark Willow in her Shadow Realm is so to both
+	 * sides and not to herself; an area still takes her.
+	 * @example
+	 * const aimable = enemy.IsVisible && !enemy.UntargetableBy(hero)
+	 */
+	public UntargetableBy(by: Unit): boolean
 	/**
 	 * Whether the unit is spell immune: a spell that cannot hit spell-immune enemies, or allies
 	 * for an ally, cannot target it. `MODIFIER_STATE_MAGIC_IMMUNE` in `UnitStateMask`.
@@ -1112,6 +1139,14 @@ declare class Unit extends Entity {
 	 * const unseenFor = GameState.RawGameTime - enemy.SeenAt
 	 */
 	public get SeenAt(): number
+	/**
+	 * Whether the unit, not seen, is known to stand where a unit the game shows stands (`Marker`),
+	 * tick by tick: Slark in his Shadow Dance, under its cloud. Nothing can be aimed at it, an area
+	 * cast where it stands takes it.
+	 * @example
+	 * const placed = enemy.IsVisible || enemy.IsMarked
+	 */
+	public get IsMarked(): boolean
 	/**
 	 * Whether the unit is seen, or unseen still walks the course it was last seen on: no hint since
 	 * placed it off that course (`HintAt`), and our sight did not rule the course out
@@ -1684,9 +1719,10 @@ declare class Unit extends Entity {
 	public TurnDegrees(seconds: number): number
 	/**
 	 * Seconds the unit needs to turn `angle` radians from its heading: to face a path only as
-	 * far as walking needs when `movement`, all the way otherwise.
+	 * far as walking needs when `movement`, all the way otherwise; `fromRest` ignores the unit's
+	 * current yaw velocity (a fresh turn given after a delay or against its current turn).
 	 */
-	public TurnTimeForAngle(angle: number, movement: boolean): number
+	public TurnTimeForAngle(angle: number, movement: boolean, fromRest?: boolean): number
 	/**
 	 * Seconds, in whole ticks, the unit needs to turn toward `target` as the game turns it, from
 	 * its turning now (`YawVelocity`): as far as a walk needs with `movement`, else as far as the
@@ -1876,8 +1912,9 @@ declare class Unit extends Entity {
 	public LotusAt(time: number): boolean
 	/**
 	 * Health at the game time `time`: regeneration and heals over time until then added
-	 * (`HealOverTimeUntil`), capped at the maximum, then the blows on their way that land by then
-	 * and the damage over time due by then (`DamageOverTimeUntil`) taken off; never below 0.
+	 * (`HealOverTimeUntil`), none while its healing is off (`HealingDisabledUntil`) but a negative
+	 * regeneration, and capped at the maximum; then the blows on their way that land by then and
+	 * the damage over time due by then (`DamageOverTimeUntil`) taken off; never below 0.
 	 * @param except A unit whose blows are left out: the one asking about its own attack.
 	 * @param incoming The roll the blows and ticks count at, the lowest by default, which reads the
 	 * health high while several are on their way; a last hit racing other units wants the average.
@@ -1997,10 +2034,10 @@ declare class Unit extends Entity {
 	/**
 	 * The first game time within `horizon` seconds the unit's health runs out, tick by tick, by the
 	 * blows on their way and the damage over time on it at the highest roll, its regeneration and
-	 * heals over time added; `Infinity` when it lives through. Its invulnerability now
-	 * (`InvulnerableUntil`) and least health now (Shallow Grave) count, and so does what `rescue`
-	 * brings. What it gains is capped at its maximum health as it stands then, so a heal makes up
-	 * what was taken before it.
+	 * heals over time added (none of them, nor `rescue`'s heal, while its healing is off:
+	 * `HealingDisabledUntil`); `Infinity` when it lives through. Its invulnerability now
+	 * (`InvulnerableUntil`), its least health now (Shallow Grave) and what `rescue` brings count.
+	 * Gains are capped at its maximum health then, so a heal makes up what was taken before it.
 	 * @example
 	 * const dies = hero.DiesAt(3)
 	 * const up = hero.ResponseTime(greaves)
@@ -2029,8 +2066,8 @@ declare class Unit extends Entity {
 	 * The health heals over time give the unit from now until the game time `time`, on top of
 	 * `HPRegen`, which leaves them out: of each modifier on it while it lasts
 	 * (`Modifier.HealPerSecond`: Cold Embrace, Living Armor) and of those that heal the units
-	 * around their parents (`Modifier.HealersAround`: Nature's Attendants). Heal amplification is
-	 * not counted.
+	 * around their parents (`Modifier.HealersAround`: Nature's Attendants) - none of it while the
+	 * unit's healing is off (`HealingDisabledUntil`). Heal amplification is not counted.
 	 */
 	public HealOverTimeUntil(time: number): number
 	/**
@@ -2051,11 +2088,12 @@ declare class Unit extends Entity {
 	 */
 	public MagicTakenAt(health: number, maxHealth?: number): number
 	/**
-	 * The damage the damage over time on the unit deals it from now until the game time `time`:
-	 * the ticks due by then of the modifiers that keep damaging it (`Modifier.DamageUntil`: Urn,
-	 * Frostbite) and of the units around that do (`Modifier.DamagersAround`: Death Ward), through
-	 * its shields in turn (`ShieldLedger`). It counts the rum's hangover, which never kills
-	 * (`SpareDamageUntil`).
+	 * The damage the damage over time on the unit deals it from now until the game time `time`: the
+	 * ticks due by then of the modifiers that keep damaging it (`Modifier.DamageUntil`: Urn,
+	 * Frostbite), of the units around that do (`Modifier.DamagersAround`: Death Ward) and of the
+	 * fields it stands in whose ticks no debuff on it carries (`ThreatStore.Fields`: Scorched
+	 * Earth, Firestorm, Shrapnel; one field of an ability at a time), through its shields in turn
+	 * (`ShieldLedger`). It counts the rum's hangover, which never kills (`SpareDamageUntil`).
 	 * @param strength The roll, the lowest by default: what surely lands.
 	 * @param type Only damage of this type, when given.
 	 * @param pool Shields to spend, as other blows left them; the unit's own when not given.
@@ -2182,12 +2220,12 @@ declare class Unit extends Entity {
 	 */
 	public ResponseTime(response: Ability, at?: Unit | Vector3): number
 	/**
-	 * The nearest spot the unit can walk to before the earliest of `threats` lands that no threat
-	 * in the store covers, with when the walk has to start. The walk goes round blocked cells, at
-	 * the speed the unit is expected to have on the way (`WalkDistance`), its turn counted; a spot
-	 * keeps half a grid cell clear of a threat's edge where one in time does. A field the unit
-	 * stands in (`Threat.Lingers`: Macropyre, Rot) it leaves at once. `undefined` with no spot in
-	 * time, or when every threat is bound to the unit.
+	 * The nearest spot no threat in the store covers that the unit can walk to before the earliest
+	 * of `threats` lands, with when the walk has to start. The walk goes round blocked cells at the
+	 * speed the unit is expected to have (`WalkDistance`), its turn counted; the spot keeps half a
+	 * grid cell clear of the edge of a threat in time. It leaves a field it stands in
+	 * (`Threat.Lingers`: Macropyre, Rot) at once. `undefined` with no spot in time, or when every
+	 * threat is bound to the unit (`Threat.BoundTo`).
 	 * @param threats `Threats` by default; leave out a field the unit is to stay in.
 	 * @param speedUp A buff that quickens the unit (`Ability.SpeedsUp`: Phase Boots): the walk
 	 * starts once it is up (`ResponseTime`), at the speed it gives, its cast in `Escape.Travel`.

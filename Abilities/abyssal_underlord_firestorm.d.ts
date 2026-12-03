@@ -1,4 +1,9 @@
 // AUTO-GENERATED - do not edit.
+/**
+ * Firestorm: waves of fire fall on an area, each burning the units in it on. Its field is known by
+ * its thinker's modifier where that is seen, the waves falling on its time a second apart from its
+ * creation, and by each wave's particle, shown a server tick after the wave.
+ */
 declare class abyssal_underlord_firestorm extends Ability implements INuke {
 	public IsNuke(): this is INuke
 	public GetBaseAOERadiusForLevel(level: number): number

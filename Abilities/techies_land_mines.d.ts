@@ -1,7 +1,8 @@
 // AUTO-GENERATED - do not edit.
 /**
  * Proximity Mines: a mine planted at the point. The server turns a mine down within
- * `placement_radius` of another of its side's mines, or off walkable ground (`CanPlaceAt`).
+ * `placement_radius` of another of its side's mines, off walkable ground, or inside a building's
+ * hull (`CanPlaceAt`).
  */
 declare class techies_land_mines extends Ability {
 	public GetBaseAOERadiusForLevel(level: number): number
@@ -26,8 +27,11 @@ declare class techies_land_mines extends Ability {
 	/** How near another mine of its side a mine may not go. */
 	public get PlacementRadius(): number
 	/**
-	 * Whether a mine may go at `position`: on walkable ground, and with no mine of its owner's side
-	 * within `PlacementRadius` of it, the mine's hull counted - the server turns any other down.
+	 * Whether a mine may go at `position`: with no mine of its owner's side within
+	 * `PlacementRadius` of it, the mine's hull counted, on walkable ground, and inside no
+	 * building's hull - the server turns any other down. The mines are asked first and the
+	 * buildings last: round a target that has its mines every point falls to the few mines, and
+	 * the map's buildings are not gone through.
 	 * @example
 	 * const point = enemy.Position.Extend2D(hero.Position, 210)
 	 * if (mines.CanPlaceAt(point)) {

@@ -2,6 +2,11 @@
 declare class primal_beast_pulverize extends Ability implements INuke {
 	public get AppliesUnitState(): bigint
 	/**
+	 * A strong dispel takes its hold off the unit held, and the channel ends with it; the data
+	 * names no `SpellDispellableType` for it.
+	 */
+	public DispellableOf(): SPELL_DISPELLABLE_TYPES
+	/**
 	 * Where `unit`, taken up by `beast` at the game time `since`, is until `until`, the channel's
 	 * end: in his hand (its networked place stays put), then thrown `cast_range` before him, the
 	 * way he faced as he took it.

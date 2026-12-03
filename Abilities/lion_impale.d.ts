@@ -1,5 +1,6 @@
 // AUTO-GENERATED - do not edit.
 declare class lion_impale extends Ability implements INuke {
+	public get ProjectileForwardOnly(): boolean
 	public get AppliesUnitState(): bigint
 	public get SkillshotRange(): number
 	/**
@@ -7,6 +8,9 @@ declare class lion_impale extends Ability implements INuke {
 	 * which a talent gives. `EndRadius` widens with it.
 	 */
 	public get IsConeShaped(): boolean
+	/** Radians between the center spike and either outer spike when the cone talent is active. */
+	public get SpikeSpread(): number
+	public GetShapeTimeline(input: PredictionInput, output: PredictionOutput): IShapeTimeline
 	/** The spikes fly `length_buffer` past the cast range. */
 	public get Range(): number
 	/**

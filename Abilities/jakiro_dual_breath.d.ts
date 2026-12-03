@@ -1,5 +1,14 @@
 // AUTO-GENERATED - do not edit.
 declare class jakiro_dual_breath extends Ability {
+	public get ProjectileForwardOnly(): boolean
+	/** The launch position, end position, speed and radii of one ice or fire breath. */
+	public ReadBreathFlight(particle: NetworkedParticle): Nullable<{
+		Origin: Vector3
+		End: Vector3
+		Speed: number
+		StartRadius: number
+		EndRadius: number
+	}>
 	public get EndRadius(): number
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number

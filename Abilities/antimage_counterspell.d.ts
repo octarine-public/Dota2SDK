@@ -9,10 +9,9 @@ declare class antimage_counterspell extends Ability {
 	public get BlocksTargetedSpells(): boolean
 	public get ReflectsTargetedSpells(): boolean
 	/**
-	 * Whether its shell, standing as `threat` lands, sends it back: an enemy's spell bound to a
-	 * unit (`Threat.Bound`) that a Lotus Orb sends back too (`TriggersSpellBlock`), homing on its
-	 * owner or still in its cast point. For one in its cast point, the threat's `ImpactTime` on him
-	 * tells whether it is at him.
+	 * Whether its shell, standing as `threat` lands, sends it back: an enemy's spell bound to its
+	 * owner (`Threat.BoundTo`) that a Lotus Orb sends back too (`Threat.TriggersSpellBlock`), homing
+	 * on him or still in its cast point at him - not Hairball's goo, nor one bound to another unit.
 	 * @example
 	 * const back = antimage.Threats.some(threat => counterspell.SendsBack(threat))
 	 */

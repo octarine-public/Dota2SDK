@@ -227,6 +227,7 @@ declare namespace Menu {
 		readonly Sparkles: "menu/ui/sparkles.svg"
 		readonly SkipBack: "menu/ui/skip-back.svg"
 		readonly SkipForward: "menu/ui/skip-forward.svg"
+		readonly Snowflake: "menu/ui/snowflake.svg"
 		readonly SquareStack: "menu/ui/square-stack.svg"
 		readonly StarBadge: "menu/ui/star-badge.svg"
 		readonly StarCharm: "menu/ui/star-charm.svg"

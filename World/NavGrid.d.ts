@@ -51,9 +51,10 @@ declare class NavGrid {
 	 * Whether a unit of `hullRadius` can stand in the cell. Flying units ignore trees and
 	 * unwalkable ground but not movement blockers. With `avoidUnits` a unit standing in the cell
 	 * blocks it only where there is no room to slide past, a clearance below two cells: the server
-	 * brushes past units in the open and detours around one in a gap.
+	 * brushes past units in the open and detours around one in a gap. With `throughTrees` trees
+	 * do not block a walker and its hull needs no room.
 	 */
-	public IsPassable(cell: number, hullRadius: number, flying: boolean, avoidUnits: boolean): boolean
+	public IsPassable(cell: number, hullRadius: number, flying: boolean, avoidUnits: boolean, throughTrees?: boolean): boolean
 	/**
 	 * The centre of the cell nearest `position` on the plane that a unit of `hullRadius` can stand
 	 * in (`IsPassable`, units ignored), no farther than `range` from it, written into `out` with

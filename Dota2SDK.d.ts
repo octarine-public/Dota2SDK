@@ -342,8 +342,9 @@ declare const Dota2SDK: {
 	/** Declares the modifiers a cast of the class puts on the unit or thinker where its effect lands. */
 	ThreatModifier(...names: string[]): (constructor: Constructor<IThreatAbility>) => void
 	/**
-	 * Declares the modifiers a cast of the class puts on a unit it spawned, whose end is when its
-	 * effect lands: Supernova's egg bursts as `modifier_phoenix_sun` runs out.
+	 * Declares the modifiers a cast of the class puts on its caster or on a unit it spawned, whose
+	 * end is when its effect lands: Supernova's egg bursts as `modifier_phoenix_sun` runs out, Hoof
+	 * Stomp lands as Centaur's windup does.
 	 */
 	ThreatModifierEnd(...names: string[]): (constructor: Constructor<IThreatAbility>) => void
 	/** Declares the particle a cast of the class shows and the roles of its control points. */
@@ -380,6 +381,25 @@ declare const Dota2SDK: {
 	readonly WardObserver: typeof WardObserver
 	readonly WardSpawner: typeof WardSpawner
 	readonly WardTrueSight: typeof WardTrueSight
+	/**
+	 * A circle that spreads out of `Center` from `Start` at `Speed` to `Radius`: a wave round its
+	 * caster - Ravage's spikes, Poison Nova, Shiva's blast. Its edge sets out `Lead` units out and
+	 * takes a unit as it gets to the unit's hull, once (`Passes`). `ShapeAt` returns the disc it has
+	 * covered, `ActiveAt` its edge alone, one tick of travel thick, so a unit it has passed is out of
+	 * its way.
+	 */
+	readonly WaveShapeTimeline: {
+		new (
+	/** Where the wave spreads out of: its caster's spot as it went off. */
+	Center: Vector2, 
+	/** How far out the edge stops. */
+	Radius: number, Start: number, 
+	/** Units per second the edge runs at. */
+	Speed: number, 
+	/** How far out the edge is as the wave sets out. */
+	Lead?: number): WaveShapeTimeline
+		readonly prototype: WaveShapeTimeline
+	}
 	readonly Wearable: typeof Wearable
 	readonly WearableData: typeof WearableData
 	readonly World: typeof World
@@ -2690,6 +2710,7 @@ declare const Dota2SDK: {
 	readonly modifier_item_fluffy_hat: typeof modifier_item_fluffy_hat
 	readonly modifier_item_foragers_health: typeof modifier_item_foragers_health
 	readonly modifier_item_foragers_mana: typeof modifier_item_foragers_mana
+	readonly modifier_item_foragers_nuts_consumed: typeof modifier_item_foragers_nuts_consumed
 	readonly modifier_item_foragers_stats: typeof modifier_item_foragers_stats
 	readonly modifier_item_force_boots: typeof modifier_item_force_boots
 	readonly modifier_item_force_field: typeof modifier_item_force_field
@@ -3321,7 +3342,6 @@ declare const Dota2SDK: {
 	readonly modifier_lycan_summon_wolves_spirited: typeof modifier_lycan_summon_wolves_spirited
 	readonly modifier_lycan_summonwolves_hamstring: typeof modifier_lycan_summonwolves_hamstring
 	readonly modifier_lycan_summonwolves_hamstring_damageamp: typeof modifier_lycan_summonwolves_hamstring_damageamp
-	readonly modifier_lycan_wolf_bite_attack_range: typeof modifier_lycan_wolf_bite_attack_range
 	readonly modifier_lycan_wolf_uncontrollable: typeof modifier_lycan_wolf_uncontrollable
 	readonly modifier_maelstrom_chain: typeof modifier_maelstrom_chain
 	readonly modifier_magic_immune: typeof modifier_magic_immune

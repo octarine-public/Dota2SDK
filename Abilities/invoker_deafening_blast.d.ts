@@ -2,6 +2,7 @@
 declare class invoker_deafening_blast extends invoker_spell_extends implements INuke {
 	/** Whether a cast sends blasts all around Invoker rather than one: `RadialCount` above 1. */
 	public get IsRadial(): boolean
+	public GetShapeTimeline(input: PredictionInput, output: PredictionOutput): IShapeTimeline
 	public get EndRadius(): number
 	/** The blast's damage by Exort's level, as the game's `levelkey`. */
 	public get AbilityDamage(): number

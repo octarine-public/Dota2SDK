@@ -127,6 +127,12 @@ interface UnitModifierManager {
 	 */
 	get IsLinkensProtected(): boolean
 	/**
+	 * Game time the unit's healing stays off till as its modifiers stand (`DISABLE_HEALING` at 1:
+	 * Ice Blast's frostbite, Doom): the latest end of those that turn it off - `Infinity` for an
+	 * aura's and for one without a duration; -Infinity while it heals.
+	 */
+	get HealingDisabledUntil(): number
+	/**
 	 * Whether a modifier on the unit turns its mana costs into health costs
 	 * (`CONVERT_MANA_COST_TO_HEALTH_COST`): Huskar's Blood Magic.
 	 */

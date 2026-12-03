@@ -377,6 +377,15 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public get FlatFront(): boolean
 	/**
+	 * Whether its area round the caster (`SkillShotType` AreaOfEffect) spreads out of him at its
+	 * `Speed` from where he stood as it went off, taking each unit as it gets there: Ravage's
+	 * spikes, Poison Nova, Scream of Pain's bolts, Shiva's blast. Off for an area whose `Speed` is
+	 * the caster's own or his attack's - Gyroshell, Shukuchi, Flak Cannon.
+	 */
+	public get SpreadsFromCaster(): boolean
+	/** Units out of the caster the edge of a wave spreading out of him (`SpreadsFromCaster`) sets out at. */
+	public get WaveLead(): number
+	/**
 	 * Whether it is cast at a unit with no shape its caster's facing places - a hex, a Laguna
 	 * Blade, a Lightning Bolt that strikes the unit nearest its spot: aimed at the unit its caster
 	 * faces, it lands on that unit wherever it goes.
@@ -389,10 +398,11 @@ declare class Ability extends Entity implements IPredictionProfile {
 	public get ThreatReach(): number
 	/**
 	 * Seconds its effect flies from the caster to a unit `distance` away with hull `hull` once the
-	 * cast goes off: to the unit's edge for a cast at it (`AimsAtUnit`); to the point a circle
-	 * lands at, the unit's middle when it is cast at the unit; for another shape, until its front
-	 * reaches the unit - its width ahead of it, or the unit's middle for a flat front
-	 * (`FlatFront`). None for one that lands at once.
+	 * cast goes off: to the unit's edge for a cast at it (`AimsAtUnit`), and for a wave spreading
+	 * out of the caster (`SpreadsFromCaster`) less the edge it sets out with (`WaveLead`); to the
+	 * point a circle lands at, the unit's middle when it is cast at the unit; for another shape,
+	 * until its front reaches the unit - its width ahead of it, or the unit's middle for a flat
+	 * front (`FlatFront`). None for one that lands at once.
 	 */
 	public FlightTo(distance: number, hull: number): number
 	/**
@@ -616,10 +626,16 @@ declare class Ability extends Entity implements IPredictionProfile {
 	/** Its target flags, as its data names them; a class may name its own. */
 	public get TargetFlagsMask(): DOTA_UNIT_TARGET_FLAGS
 	/**
-	 * How a dispel takes off what it lays, as its data says (`DispelledBy`);
-	 * `SPELL_DISPELLABLE_NONE` where the data does not say.
+	 * How a dispel takes off what it lays (`DispelledBy`): its data's, or its class's own
+	 * (`DispellableOf`); `SPELL_DISPELLABLE_NONE` where neither says.
 	 */
 	public get SpellDispellableType(): SPELL_DISPELLABLE_TYPES
+	/**
+	 * How a dispel takes off what an ability of this class lays, `data` its game data: the data's,
+	 * but the class's own where the data does not say. Read off the class's prototype as
+	 * `TargetTypeOf` is.
+	 */
+	public DispellableOf(data: AbilityData): SPELL_DISPELLABLE_TYPES
 	/**
 	 * Which pools its special values raise: `HP` for a strength or health bonus, `Mana` for an
 	 * intellect or mana one, `All` for a bonus to all stats.
@@ -864,6 +880,14 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * for most - a radius may count units round the target (Soul Rip) and hit no one.
 	 */
 	public get HitsAroundTarget(): boolean
+	/**
+	 * The radius round the unit it is cast at within which its effect lands on its caster's other
+	 * enemies too, the moment it lands on that unit: its `Radius` when the game's data calls the
+	 * cast at a unit an area (`DOTA_ABILITY_BEHAVIOR_AOE`: Storm Hammer, Unstable Concoction, Toss).
+	 * None for the rest - the radius of a cast at a unit may be how far it jumps on from it (Mystic
+	 * Snake, Chain Frost), each jump an effect of its own.
+	 */
+	public get SplashRadius(): number
 	/**
 	 * Whether its effect lands on every enemy hero of its caster's wherever they stand, with its
 	 * radius the largest there is: Thundergod's Wrath, Global Silence - no walk, move or fade gets
@@ -1148,12 +1172,12 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public MotionAlong(_target: Unit, _from: Vector3, _way: Vector3, _landsAt: number): Nullable<Motion>
 	/**
-	 * How a cast at `target` given now plays out, stretch by stretch (`CastTimeline`), into `out`.
-	 * The walk goes over the grid to the nearest point in cast range of where a unit will be as it
-	 * ends, so a unit carried off by a push, leap or lift is met where it is left. A unit is aimed
-	 * at where it will be as the effect lands; a cast at a point catches one in a teleport at its
-	 * start or waits for it at its end (`WaitTime`). A cast at nothing or at the caster waits for
-	 * no cursor glide (`DispatchTime`). With no owner, `Reachable` is false.
+	 * How a cast at `target` given now plays out (`CastTimeline`), into `out`. The walk goes over
+	 * the grid to the nearest point in cast range of where a unit will be, so one carried off by a
+	 * push, leap or lift is met where it is left. A unit is aimed at where it will be as the effect
+	 * lands; at a point, one in a teleport is caught at its start or waited for at its end
+	 * (`WaitTime`). A cast at nothing or the caster waits for no cursor glide (`DispatchTime`); at
+	 * a point given a unit, for the glide to the ground under it. No owner: `Reachable` is false.
 	 * @example
 	 * const timeline = ability.GetCastTimeline(enemy)
 	 * const landsAt = GameState.RawGameTime + timeline.HitTime
@@ -1190,8 +1214,9 @@ declare class Ability extends Entity implements IPredictionProfile {
 	/**
 	 * Whether the ability may be aimed at `unit` now: alive and spawned (`Unit.IsSpawned`), on a
 	 * team it targets (`MayAimAt`), of a type it targets and no flag excludes, and not spell immune
-	 * where it does not pierce that. A cast at a unit also refuses one untargetable, or one
-	 * invulnerable unless its flags allow it. A custom type lets heroes and creeps other than the
+	 * where it does not pierce that. A cast at a unit also refuses one its caster cannot aim at
+	 * (`Unit.UntargetableBy`: Dark Willow in her Shadow Realm), or one invulnerable unless its flags
+	 * allow it. A custom type lets heroes and creeps other than the
 	 * caster by. Whether the effect affects the unit as it lands is `CanHitAt`.
 	 */
 	public CanTarget(unit: Unit): boolean
@@ -1249,6 +1274,8 @@ declare class Ability extends Entity implements IPredictionProfile {
 	public GetTravelTime(from: Vector3, to: Vector3): number
 	/** Where the effect really lands for the placement in `output`; the target's predicted position by default. */
 	public GetHitPosition(output: PredictionOutput): Vector3
+	/** Whether a projectile with modeled round collision ignores unit centers behind its launch point. */
+	public get ProjectileForwardOnly(): boolean
 	/**
 	 * The shape the placement in `output` covers over time, from the profile: a line as a
 	 * capsule with a running front, a cone as a trapezoid that widens as its front runs, a
@@ -1412,6 +1439,37 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * tick that finishes the target when one does. `landsAt` for a cast that lays no ticks.
 	 */
 	public DamageEndsAt(target: Unit, landsAt?: number, strength?: ATTACK_DAMAGE_STRENGTH): number
+	/**
+	 * Damage its field (`LingersFor`) standing since game time `since` deals `target`, which stands
+	 * in it, from now until game time `until`: the ticks of its damage over time (`DamageOverTime`)
+	 * due by then, laid as the field came on - no blow of a cast, nor what a debuff the field lays
+	 * deals beside (`BesideOverTime`), which that debuff counts. At the lowest roll `strength`, the
+	 * default, only the ticks due while the target cannot walk out count (`Unit.ImmobileUntil`); at
+	 * the others the target stays in the field. 0 for an ability that lays no field.
+	 * @param shields The target's shields each tick goes through; as they stand when left out.
+	 * @param type Only ticks of this damage type, when given.
+	 * @param hits Takes each tick counted (`DamageHits.From`).
+	 * @example
+	 * // what Scorched Earth cast 3 s ago burns off the creep beside Doom in the next 2 s
+	 * const burnt = scorched.FieldDamageUntil(creep, now - 3, now + 2, ATTACK_DAMAGE_STRENGTH.DAMAGE_MAX)
+	 */
+	public FieldDamageUntil(target: Unit, since: number, until: number, strength?: ATTACK_DAMAGE_STRENGTH, shields?: ShieldLedger, type?: DAMAGE_TYPES, hits?: DamageHits): number
+	/**
+	 * Game time the last tick of its field standing since game time `since` is due at `target` in
+	 * it, of those `FieldDamageUntil` counts at the roll `strength` (the lowest by default) - the
+	 * tick that finishes the target when one does; `-Infinity` for none.
+	 */
+	public FieldDamageEndsAt(target: Unit, since: number, strength?: ATTACK_DAMAGE_STRENGTH, shields?: ShieldLedger): number
+	/**
+	 * Game time the next tick of its field standing since game time `since` may land on `target` in
+	 * it after game time `from`, now by default, at the earliest it may (`DamageTicks.NextAt`);
+	 * `Infinity` for none, or for an ability that lays no field.
+	 * @example
+	 * if (scorched.NextFieldTickAt(hero, cast) > GameState.RawGameTime + toggle) {
+	 * 	// no tick of the fire lands while Armlet turns
+	 * }
+	 */
+	public NextFieldTickAt(target: Unit, since: number, from?: number): number
 	/**
 	 * Damage every tick of its damage over time adds at `target` beside its own, before what the
 	 * target takes of it: none by default - Sticky Napalm's stacks on the target for Batrider's, an
@@ -1588,12 +1646,29 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public get IsCombatBuff(): boolean
 	/**
+	 * Whether the buff it lays on its caster heals it by the damage its attacks deal while it
+	 * lasts, as Satanic's Unholy Rage does: worth casting once the caster has health to win back
+	 * and a target within its attack. False for most.
+	 * @example
+	 * if (satanic.IsLifestealBuff && hero.HPPercent < 50) {
+	 * 	// cast it once the hero's attack reaches the target
+	 * }
+	 */
+	public get IsLifestealBuff(): boolean
+	/**
 	 * The attack range the buff it lays on its caster adds while it lasts - Elder Dragon Form's
 	 * dragon attacks from range: how much farther the caster reaches once it is cast. None for most.
 	 * @example
 	 * const fightsFrom = hero.GetAttackRange(enemy, form.AttackRangeBonus)
 	 */
 	public get AttackRangeBonus(): number
+	/**
+	 * The cast range the buff it lays on its caster adds to every spell and item of the caster
+	 * while it lasts - Burrow's: how much farther the caster casts once it is cast. None for most.
+	 * @example
+	 * const reachUnderground = impale.CastRange + burrow.CastRangeBonus
+	 */
+	public get CastRangeBonus(): number
 	/**
 	 * How many stacks the effect it lays on a unit builds up to, each cast adding one and renewing
 	 * the rest, as Viscous Nasal Goo's does: a cast while the effect lasts is not wasted. 0 for

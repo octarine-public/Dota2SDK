@@ -1,5 +1,7 @@
 // AUTO-GENERATED - do not edit.
 declare class void_spirit_resonant_pulse extends Ability implements INuke {
+	/** Its ring spreads out of the caster at its `Speed`. */
+	public get SpreadsFromCaster(): boolean
 	public get MaxCharges(): number
 	public get MaxChargeRestoreTime(): number
 	public IsNuke(): this is INuke

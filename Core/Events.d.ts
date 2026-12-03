@@ -565,8 +565,9 @@ interface EventsMap {
 	 */
 	ModifierChanged: [mod: Modifier]
 	/**
-	 * The server sent `mod` again unchanged, not having sent it in the packet before. For a bearer
-	 * of the local team the SDK takes that as the enemy catching sight of it
+	 * The server sent `mod` again unchanged, not having sent it in the packet before, along with
+	 * another modifier of its bearer or as the only one the bearer holds. For a bearer of the
+	 * local team the SDK takes that as the enemy catching sight of it
 	 * (`UnitVBEModifierChanged`). Not raised for a bearer that lost, in the same update, a
 	 * modifier whose removal makes the server send the others again.
 	 */

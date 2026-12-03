@@ -4,6 +4,8 @@
  * as it ends, or as `keeper_of_the_light_illuminate_end` releases it, and runs `range` down a
  * line `radius` wide at `speed`, dealing up to `total_damage` for a whole channel. In Spirit Form
  * a spirit left where Keeper of the Light stood channels it: he walks, attacks and casts meanwhile.
+ * The wave is no projectile the client hears of: only its particle, shown as it leaves, tells it -
+ * the channel's end takes the cast's threat away, and in Spirit Form there is no channel at all.
  */
 declare class keeper_of_the_light_illuminate extends Ability implements INuke {
 	public IsNuke(): this is INuke

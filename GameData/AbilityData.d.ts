@@ -369,12 +369,12 @@ declare class AbilityData {
 	 */
 	public GetTopSpecialValue(specialName: string, abilityName?: string): number
 	/**
-	 * The special value `specialName` at `level` as `owner` has it. The data's value, 0 where it
-	 * needs a Shard, Scepter or facet `owner` lacks, takes the bonuses `owner` holds: talents it or
-	 * the unit owning it learned, Aghanim's Scepter and Shard while `checkScepter` / `checkShard`
-	 * are on, its facet's while `useFacet` is on, and `hero_levelup` per `levelup_interval` hero
-	 * levels. A value marked `apply_curio_bonus` or `affected_by_aoe_increase` then takes the
-	 * owner's Curio or AoE bonus. 0 for a level below 1 or a name not among its special values.
+	 * The special value `specialName` at `level` as `owner` has it: the data's value (0 where it
+	 * needs a Shard, Scepter or facet `owner` lacks) with the bonuses `owner` holds: talents it or
+	 * its unit learned, Scepter and Shard while `checkScepter` / `checkShard` are on, its facet's
+	 * while `useFacet` is on, and `hero_levelup` per `levelup_interval` levels. A value marked
+	 * `apply_curio_bonus` or `affected_by_aoe_increase` takes the Curio or AoE bonus, an area of 0
+	 * none. 0 for a level below 1 or an unknown name.
 	 * @param abilityName Names the ability in the error a missing value logs under the debugger.
 	 * @param isStolen Whether `owner` stole it: with Aghanim's Shard and Devour, its AoE then grows
 	 * by Devour's `bonus_aoe_pct` percent.

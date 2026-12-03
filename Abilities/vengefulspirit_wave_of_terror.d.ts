@@ -5,6 +5,7 @@
  * damage for `duration`. The cut is what it is for: cast again while it is on, it only renews it.
  */
 declare class vengefulspirit_wave_of_terror extends Ability implements INuke, IDebuff {
+	public get ProjectileForwardOnly(): boolean
 	public readonly DebuffModifierName = "modifier_vengefulspirit_wave_of_terror"
 	public get SkillshotRange(): number
 	public IsNuke(): this is INuke

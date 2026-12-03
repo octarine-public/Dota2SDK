@@ -36,6 +36,10 @@ interface IParticleRoles {
 	 * covers its spot from then, no flight and no delay before it.
 	 */
 	readonly Lands?: boolean
+	/** Whether the particle reports the launch of a projectile the server does not announce separately. */
+	readonly Flight?: boolean
+	/** Whether the flight's particle keeps reporting its position as it changes direction. */
+	readonly TrackFlight?: boolean
 	/**
 	 * Whether the particle shows a field round its caster, on him, while it lasts - going where he
 	 * goes: Scorched Earth's on Doom (`AuraSign`).

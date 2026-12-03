@@ -161,6 +161,13 @@ declare class TrackingProjectile extends Projectile {
 	 */
 	public IsDodged: boolean
 	/**
+	 * Whether the game launched it from a point with no unit throwing it, as Hairball's goo
+	 * flies from where it bursts and Paralyzing Cask bounces off a unit. It is no cast at its
+	 * target: no spell block takes it. One the game names no source of but that set off where the
+	 * owner of its ability stands is his throw - Paralyzing Cask's first.
+	 */
+	public FromPoint: boolean
+	/**
 	 * The ability that threw it, as the game names it. Failing that, the first read with
 	 * `Position` known looks once for a learned ability of a class flying as `ParticlePathNoEcon`
 	 * (`@ProjectileParticle`), its owner hostile to `Target` and nearest `Position`. `undefined`
