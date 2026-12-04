@@ -140,14 +140,6 @@ declare const Dota2SDK: {
 		 */
 		DueBy(first: number, interval: number, time: number): number
 	}
-	readonly DarkCarnivalCreature: typeof DarkCarnivalCreature
-	readonly DarkCarnivalEventNPC: typeof DarkCarnivalEventNPC
-	readonly DarkCarnivalEventOffer: typeof DarkCarnivalEventOffer
-	readonly DarkCarnivalEventOption: typeof DarkCarnivalEventOption
-	readonly DarkCarnivalGameMode: typeof DarkCarnivalGameMode
-	readonly DarkCarnivalLogicEntity: typeof DarkCarnivalLogicEntity
-	readonly DarkCarnivalPlayerData: typeof DarkCarnivalPlayerData
-	readonly DarkCarnivalStageObjective: typeof DarkCarnivalStageObjective
 	readonly DataTeamPlayer: typeof DataTeamPlayer
 	readonly DeathProphetExorcismSpirit: typeof DeathProphetExorcismSpirit
 	readonly DotaMap: typeof DotaMap
