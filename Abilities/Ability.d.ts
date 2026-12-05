@@ -248,6 +248,12 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public ReturnsDamageAt(_time: number): boolean
 	/**
+	 * Whether a cast of it disarms whoever lands an attack on the unit it lies on, for its
+	 * `GuardDuration`: that blow lands, the attacker's next do not come - Reactive Tazer. An
+	 * attacker immune to debuffs is not disarmed. Read off the class's prototype; none for most.
+	 */
+	public get DisarmsAttackers(): boolean
+	/**
 	 * Whether a cast of it keeps the unit it lands on alive for its `GuardDuration`: a least health
 	 * of 1 its modifier declares (`MODIFIER_PROPERTY_MIN_HEALTH`) - Shallow Grave, Battle Trance;
 	 * the blows and the states land all the same. None for most.

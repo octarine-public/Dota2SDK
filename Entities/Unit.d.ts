@@ -1285,6 +1285,38 @@ declare class Unit extends Entity {
 	 */
 	public static LayHeroHealthBar(anchor: Vector2, hasMana: boolean, level?: number): IHeroHealthBar
 	/**
+	 * The plain bar the game draws over a creep, a summon or another unit that is no hero, no
+	 * building and counts no attacks, standing on `anchor` ({@link HealthBarAnchor}): the
+	 * rectangle its sprites are stretched over, and what they show of it - the bar as it is seen
+	 * ({@link ICreepHealthBar.Frame}) and its health row. 60 layout pixels wide, 80 for a unit
+	 * whose `UnitType` carries `0x800`. Laid out for the camera at its default distance. With a
+	 * zero `anchor` the rectangles are offsets from {@link HealthBarRenderAnchor}.
+	 * @example
+	 * const bar = spirit.GetCreepHealthBar(new Vector2())
+	 * canvas.Anchor(spirit.HealthBarRenderAnchor)
+	 * canvas.Text("12", new Vector2(bar.Frame.pos2.x + 4, bar.Frame.pos1.y))
+	 */
+	public GetCreepHealthBar(anchor: Vector2): ICreepHealthBar
+	/**
+	 * The modifier the unit's lifetime runs by (`Modifier.GivesLifetime`): `modifier_kill` of a
+	 * summon, the modifier of an illusion, of a ward, of Eidolons. None for a unit that stays.
+	 */
+	public get LifetimeModifier(): Nullable<Modifier>
+	/**
+	 * The share of its lifetime the unit has left, 1 as it comes down to 0 as it goes
+	 * (`MODIFIER_PROPERTY_LIFETIME_FRACTION`); 0 for a unit without a lifetime. The game shows it
+	 * as a disc left of the health bar of an allied unit that is no hero ({@link LifetimeTimerRect}).
+	 */
+	public get LifetimeFraction(): number
+	/**
+	 * The square the game stretches the lifetime disc's sprites over for a bar standing on
+	 * `anchor` ({@link HealthBarAnchor}): 12 layout pixels a side, its right edge on the left edge
+	 * of the bar's rectangle and its top on the bar's - a plain bar's ({@link GetCreepHealthBar})
+	 * or a segmented one's. The disc itself is 1/16 of the side in from every edge. With a zero
+	 * `anchor` the square is an offset from {@link HealthBarRenderAnchor}.
+	 */
+	public LifetimeTimerRect(anchor: Vector2): Rectangle
+	/**
 	 * Segments of the health bar, as the game splits the bar of a unit that counts attacks
 	 * (Nether Ward, Tombstone, couriers…); 0 for a plain bar.
 	 */
@@ -2243,6 +2275,10 @@ declare class Unit extends Entity {
 	 * of a cast at it still in its cast point, and no nearer a seen enemy hero while another will
 	 * do. Spots lie each way round the unit within its cast range, at the ground under the cursor
 	 * and at its double tap (`Ability.DoubleTapPoint`).
+	 * @param threats `Threats` by default. A field the unit stands in (`Threat.Lingers`) sets no
+	 * time to land by: it is left at once, `Escape.Impact` the game time the cast sets the unit
+	 * down; leave out one the unit is to stay in. So is a field still to land (`Ability.LingersFor`)
+	 * that no cast gets out of in time, the unit set down before anything else lands.
 	 * @param turns False when orders are bound to the cursor: a cast along the facing goes the way
 	 * the unit faces, one at a point only to its double tap or the cursor, and none that has to be
 	 * aimed (`Ability.MovesTo`, `Ability.MovesOnto`).

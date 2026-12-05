@@ -276,6 +276,12 @@ declare class Modifier {
 	 */
 	public get ElapsedTime(): number
 	/**
+	 * Whether the modifier gives its unit a lifetime: one of those the game declares
+	 * `MODIFIER_PROPERTY_LIFETIME_FRACTION` for, whose share left the game shows as a small disc
+	 * beside the unit's health bar (`Unit.LifetimeFraction`).
+	 */
+	public get GivesLifetime(): boolean
+	/**
 	 * Seconds the modifier has left at the game time its unit's values are read for
 	 * (`UnitModifierManager.ReadTime`): now, or the later time a prediction reads them at. 0 once
 	 * it has run out and for one without a duration, where `RemainingAt` gives `Infinity`.

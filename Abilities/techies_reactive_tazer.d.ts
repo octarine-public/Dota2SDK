@@ -13,4 +13,6 @@ declare class techies_reactive_tazer extends Ability implements IBuff {
 	 */
 	public get IsCombatBuff(): boolean
 	public GetBaseDamageForLevel(level: number): number
+	/** An enemy landing an attack on the bearer is disarmed for `disarm_duration`. */
+	public get DisarmsAttackers(): boolean
 }

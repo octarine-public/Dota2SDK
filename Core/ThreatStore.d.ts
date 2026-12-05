@@ -25,9 +25,10 @@ declare class ThreatStore {
 	/**
 	 * Whether a unit of hull `hull` standing at `position` at the game time `time` is inside what a
 	 * threat not bound to it (`Threat.BoundTo`) covers then and gets to it (`Threat.ReachesAt`) -
-	 * one of the other side's; one landing later or gone by then not.
+	 * one of the other side's; one landing later or gone by then not. With `leaving`, where the
+	 * unit stands now, a field that covers that spot too (`Ability.LingersFor`) is not counted.
 	 */
-	public CoversAt(unit: IPredictionTarget, position: Vector3, time: number, hull: number): boolean
+	public CoversAt(unit: IPredictionTarget, position: Vector3, time: number, hull: number, leaving?: Vector3): boolean
 	/**
 	 * Whether a threat a walk can answer covers the spot `position` for `unit` of hull `hull` over
 	 * its whole life, and can affect the unit when it gets there, or now when it already has. Such
