@@ -106,9 +106,10 @@ interface CTopBarTeam {
 	/** One entry per player actually in the match on this team, in slot order. */
 	get Players(): CTopBarPlayer[]
 	/**
-	 * One rectangle per slot the game lays out for this team, in the game's own slot order, so
-	 * index by a player's team slot. A slot with no player in it reads undefined rather than
-	 * being dropped, which would shift every later index.
+	 * One rectangle per player slot the game lays out for this team, in the game's own slot
+	 * order, so index by a player's team slot. A slot with no player in it reads undefined rather
+	 * than being dropped, which would shift every later index; the coach's slot is no player slot
+	 * and is left out.
 	 */
 	Rects(kind: PlayerRect): Nullable<Rectangle>[]
 	/** Lets a team borrow the other side's geometry when the game lays out none of its own. */
