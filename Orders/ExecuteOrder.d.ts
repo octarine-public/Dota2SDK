@@ -417,9 +417,9 @@ declare class ExecuteOrder {
 	/**
 	 * Moves the order to go next to the head of the humanizer's queue, unless the head is already
 	 * sent. It picks among unsent orders that no earlier unsent order of their units holds back (an
-	 * escape or the player's own passes a script's): one that goes `now`, then an escape, then the
-	 * player's own, then the higher `Priority`, then the earlier in the queue. The humanizer calls
-	 * it before it takes a new head.
+	 * escape or the player's own passes a script's): the player's own before a script's that is no
+	 * escape, then one that goes `now`, then an escape, then the player's own, then the higher
+	 * `Priority`, then the earlier in the queue. The humanizer calls it before it takes a new head.
 	 */
 	public static Promote(): void
 	/**
@@ -727,11 +727,10 @@ declare class ExecuteOrder {
 	public Execute(cursorWrites?: number, holdsCursor?: boolean): void
 	/**
 	 * Gives an order built with `fromObject`, as `PrepareOrder` does; `Stage` and `DropReason` tell
-	 * where it got. Before any wait, it is dropped when every unit of it is gone, when they are
-	 * someone else's for the moment (`OrderPolicy`), when it cannot go by `NotAfter`, or when a
-	 * script's walk repeats the one they are on. Then it waits out a cast it keeps, its units'
-	 * pause and reaction. Through the humanizer, the player's own that `Interrupts` takes the
-	 * place of its units' waiting script's orders; of an escape only as a stop or a hold.
+	 * where it got. It is dropped at once when its units are gone or someone else's (`OrderPolicy`),
+	 * past `NotAfter`, or a script's walk repeating the one they are on; else it waits out a cast it
+	 * keeps, their pause and reaction. The player's own that `Interrupts` replaces their waiting
+	 * script's orders; an escape or a cast used as it arrives (`UsedOnArrival`), only as a stop or hold.
 	 */
 	public ExecuteQueued(): void
 }

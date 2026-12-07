@@ -138,8 +138,8 @@ declare class SpreadingShapeTimeline implements IShapeTimeline {
  * A circle that spreads out of `Center` from `Start` at `Speed` to `Radius`: a wave round its
  * caster - Ravage's spikes, Poison Nova, Shiva's blast. Its edge sets out `Lead` units out and
  * takes a unit as it gets to the unit's hull, once (`Passes`). `ShapeAt` returns the disc it has
- * covered, `ActiveAt` its edge alone, one tick of travel thick, so a unit it has passed is out of
- * its way.
+ * covered, `ActiveAt` the whole initial disc `[0, Lead]` at `Start` and after that its edge alone,
+ * one tick of travel thick, so a unit it has passed is out of its way.
  */
 interface WaveShapeTimeline extends IShapeTimeline {
 	/** Where the wave spreads out of: its caster's spot as it went off. */

@@ -1,11 +1,18 @@
 // AUTO-GENERATED - do not edit.
 /**
  * Amphibian Rhapsody: on, Largo's bar takes his three songs in the places of Catchy Lick,
- * Frogstomp and Croak of Genius (`Swaps`). A song strummed on the beat takes; off the beat it is
- * lost. A beat comes every `rhythm_interval` from the one the server shows
- * (`modifier_largo_amphibian_rhapsody_self.BeatAt`) and is `rhythm_grace_period` wide.
+ * Frogstomp and Croak of Genius (`Swaps`). The first song may be strummed at any time and starts
+ * the rhythm (`SongStartTime`); after it a beat comes every `rhythm_interval`, and a song takes
+ * only within half of `rhythm_grace_period` of a beat. One song per beat (`BeatPlayed`).
  */
 declare class largo_amphibian_rhapsody extends Ability {
+	/**
+	 * Game time of the first song of the current rhapsody: beats are counted from it. Keeps the
+	 * previous rhapsody's value until `FirstSongPlayed`.
+	 */
+	public readonly SongStartTime: number
+	/** Whether a song was strummed in the current rhapsody. */
+	public readonly FirstSongPlayed: boolean
 	/** Whether the rhapsody on takes `ability` off Largo's bar, a song in its place. */
 	public Swaps(ability: Ability): boolean
 	/** The radius round Largo his songs take, the rhapsody's own. */
@@ -15,15 +22,19 @@ declare class largo_amphibian_rhapsody extends Ability {
 	/** Seconds wide a beat is: a strum within half of it either side takes. */
 	public get BeatGrace(): number
 	/**
-	 * Seconds the game time `time` lies past the last beat of the rhapsody on now - below
-	 * `BeatInterval`; NaN while it is off.
+	 * Seconds from the beat nearest to the game time `time`, negative before it; NaN while the
+	 * rhapsody is off or before its first song.
 	 */
-	public SinceBeat(time: number): number
+	public FromBeat(time: number): number
 	/**
-	 * Whether a song strummed at the game time `time` takes: on a beat, at it or just past it -
-	 * within half its grace, the tick it may land late counted. The grace before the beat takes
-	 * too, but a strum there would leave the rest of the beat to a second one, which the game
-	 * counts a miss; past it, the songs' cooldown outlasts the beat.
+	 * Whether the beat whose window is open now already has its song: the server schedules no
+	 * next window until this one closes (`modifier_largo_amphibian_rhapsody_self.NextWindowAt`).
+	 */
+	public get BeatPlayed(): boolean
+	/**
+	 * Whether a song strummed at the game time `time` takes: any time before the first song; after
+	 * it from the beat up to half its grace, less a tick. Aiming at the beat rather than the
+	 * window's edge leaves room for the strum to land a little early or late.
 	 */
 	public OnBeatAt(time: number): boolean
 }

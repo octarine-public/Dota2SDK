@@ -1,11 +1,11 @@
 // AUTO-GENERATED - do not edit.
-/** Amphibian Rhapsody on Largo: its beat as the server keeps it (`BeatAt`). */
+/** The buff Largo plays his songs under while the ult is on; its fade time paces the beat windows. */
 declare class modifier_largo_amphibian_rhapsody_self extends Modifier {
 	/**
-	 * The game time of a beat of the rhapsody, as the server shows it (its fade time): the next,
-	 * moving on to the one after a quarter of a beat past it. The beats go one every
-	 * `rhythm_interval` from it, not from the moment the rhapsody came on.
+	 * Game time the strum window of the next beat opens (the fade time): half the grace before
+	 * the beat, set when the previous window closes. -1 before the first song and from a strum
+	 * until its window closes. Not the beat itself: see `largo_amphibian_rhapsody.FromBeat`.
 	 */
-	public get BeatAt(): number
+	public get NextWindowAt(): number
 	public get IsPurgable(): boolean
 }

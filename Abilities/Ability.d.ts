@@ -392,9 +392,10 @@ declare class Ability extends Entity implements IPredictionProfile {
 	/** Units out of the caster the edge of a wave spreading out of him (`SpreadsFromCaster`) sets out at. */
 	public get WaveLead(): number
 	/**
-	 * Whether it is cast at a unit with no shape its caster's facing places - a hex, a Laguna
-	 * Blade, a Lightning Bolt that strikes the unit nearest its spot: aimed at the unit its caster
-	 * faces, it lands on that unit wherever it goes.
+	 * Whether it is cast at a unit with no shape its caster's facing places (a hex, a Laguna Blade,
+	 * a Lightning Bolt that strikes the unit nearest its spot): aimed at the unit its caster faces,
+	 * it lands on that unit wherever it goes. A vector cast at a unit too, such as Walrus Kick: the
+	 * vector only says where the unit is sent.
 	 */
 	public get AimsAtUnit(): boolean
 	/**

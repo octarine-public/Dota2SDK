@@ -167,6 +167,8 @@ declare class Threat {
 	 * block takes.
 	 */
 	public FromPoint: boolean
+	/** Whether the hold of the effect is already on `Target` and only its ending blow remains. */
+	public HoldApplied: boolean
 	/**
 	 * Game time the effect first covered anything, kept while its shape is laid anew (`Relay`): the
 	 * moment a field (`Lingers`) came on, which its ticks count from - Scorched Earth's a second
@@ -281,6 +283,8 @@ declare class Threat {
 	 * const blocked = threat.BoundTo(hero) && threat.TriggersSpellBlock && hero.SpellBlockAt(lands)
 	 */
 	public get TriggersSpellBlock(): boolean
+	/** The unit states the effect landing at `time` puts on `unit`, or `0n` once its hold is already on `Target`. */
+	public StatesOnAt(unit: IPredictionTarget, time: number): bigint
 	/**
 	 * Game time the cast goes off, its cast point over; `-Infinity` for an effect already on its
 	 * way. Before it a cast at a unit breaks off when the unit turns invulnerable or out of reach,
