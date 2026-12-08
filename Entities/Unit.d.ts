@@ -1967,10 +1967,10 @@ declare class Unit extends Entity {
 	/**
 	 * The next swings within `horizon` seconds of the units attacking this one, into `out`
 	 * (cleared first): each unit alive and seen that swung at it (`LastSwingTarget`) within two of
-	 * its attack intervals and did not cancel that swing (`LastSwingCancelled`) swings again at its
-	 * rate, each landing its last swing's attack point (`LastSwingPoint`) and its projectile's
-	 * flight after it starts, twice for a unit that attacks twice (`AttackRepeater`). The swing in
-	 * progress is on its way already (`IncomingDamage`); other units are in `FirstSwings`.
+	 * its attack intervals and did not cancel that swing (`LastSwingCancelled`), a first swing
+	 * counting from its attack point on, swings again at its rate, each landing `LastSwingPoint`
+	 * and its projectile's flight after it starts, twice for a unit that attacks twice
+	 * (`AttackRepeater`). The swing in progress is in `IncomingDamage`, other units in `FirstSwings`.
 	 * @param strength The roll, the highest by default: damage as `GetSwingDamage` gives it, with
 	 * the hits landing before counted.
 	 * @returns `out`, each swing with its stun (`IncomingDamageEntry.Stuns`) and the soonest it may

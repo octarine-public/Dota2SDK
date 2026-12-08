@@ -5,7 +5,8 @@ declare class modifier_winter_wyvern_arctic_burn_slow extends Modifier implement
 	public IsDebuff(): this is IDebuff
 	/**
 	 * `percent_damage` percent of the unit's health then a second over each `tick_rate` while it
-	 * lasts, the first a tick after the attack, the last as it ends.
+	 * lasts, the first a tick after the first attack, the last as it ends; an attack renews the
+	 * time, not the ticks'.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 }

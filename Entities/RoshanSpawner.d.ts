@@ -13,6 +13,11 @@ declare class RoshanSpawner extends Entity {
 	/** Seconds of game time between two of Roshan's upgrades. */
 	public static get UpgradeRate(): number
 	/**
+	 * Upgrades Roshan has had so far: the whole {@link UpgradeRate}s in `GameRules.GameTime`, 0
+	 * while that clock is negative.
+	 */
+	public static get Upgrades(): number
+	/**
 	 * Seconds until Roshan next changes pits by the clock: to {@link InitialTime} before that has
 	 * passed, then to the end of the current 300 seconds of `GameRules.GameTime`. Through pre-game,
 	 * while that clock is negative, it comes out short by twice the seconds left to 0.
