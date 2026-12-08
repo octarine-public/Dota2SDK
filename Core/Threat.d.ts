@@ -64,6 +64,11 @@ interface IThreatAbility {
 	 */
 	GetDamage(target: IPredictionTarget): number
 	/**
+	 * Seconds within which one wave of its projectiles is launched, when each tick of its damage
+	 * over time flies as a wave of its own, a unit taking one of a wave; 0 for the rest.
+	 */
+	readonly WaveSpan: number
+	/**
 	 * The damage it deals `target` within `seconds` after it lands at game time `landsAt`, its damage
 	 * over time with its blow, at the roll `strength`, through `shields` when given.
 	 */
@@ -84,6 +89,11 @@ interface IThreatAbility {
 	 * inside it after game time `from`; `Infinity` for none.
 	 */
 	NextFieldTickAt(target: IPredictionTarget, since: number, from?: number): number
+	/**
+	 * Seconds the ticks of its field standing since game time `since` run off their rule, as one
+	 * seen landing at game time `at` tells; 0 for one on time.
+	 */
+	FieldLagAt(since: number, at: number): number
 }
 /**
  * How a threat still being aimed reaches units: a cast in progress can turn to anyone within
@@ -167,6 +177,11 @@ declare class Threat {
 	 * block takes.
 	 */
 	public FromPoint: boolean
+	/**
+	 * The projectiles launched in one wave with it, itself among them, in the order they were
+	 * (`IThreatAbility.WaveSpan`): a unit takes the one that reaches it first. None for the rest.
+	 */
+	public Wave?: Threat[]
 	/** Whether the hold of the effect is already on `Target` and only its ending blow remains. */
 	public HoldApplied: boolean
 	/**
@@ -333,7 +348,8 @@ declare class Threat {
 	 * Game time the effect first reaches `unit` walking its predicted path, looking at most
 	 * `horizon` seconds ahead; `Infinity` when it never does. A bound effect lands on its unit
 	 * when it arrives, then on the units inside the area it lays round it (`Splashes`), and on
-	 * nobody else; a sweeping effect that already hurt the unit is past it.
+	 * nobody else; a sweeping effect that already hurt the unit is past it, and of the projectiles
+	 * of one wave (`Wave`) only the first to reach the unit does.
 	 */
 	public ImpactTime(unit: IPredictionTarget, horizon: number): number
 	/**
@@ -366,7 +382,8 @@ declare class Threat {
 	 * Damage the effect may deal to `unit` after its resistances and blocks: its blow and every tick
 	 * of the damage over time it lays, the unit staying in its area and keeping it to the end
 	 * (`Ability.DamageUntil` at the highest roll) - through `shields` as other blows left them,
-	 * spending them, when given, else through its shields as they stand.
+	 * spending them, when given, else through its shields as they stand. A projectile of an ability
+	 * whose ticks fly as waves of their own (`IThreatAbility.WaveSpan`) deals its blow alone.
 	 */
 	public Damage(unit: IPredictionTarget, shields?: ShieldLedger): number
 	/**
@@ -379,8 +396,18 @@ declare class Threat {
 	public Answer(unit: IPredictionTarget, response: IThreatAbility, until: number): void
 	/** What answers the effect for `unit` at the game time `time` (`Answer`); none once its answer has run out. */
 	public AnswerFor(unit: IPredictionTarget, time?: number): Nullable<IThreatAbility>
-	/** Records that the effect hurt the unit with entity index `index`; a sweeping effect is past it from then on. */
+	/**
+	 * Records that the effect hurt the unit with entity index `index`; a sweeping effect is past it
+	 * from then on. A field's tick seen a server tick off its time moves the ones after it as far
+	 * (`Since`, `IThreatAbility.FieldLagAt`).
+	 */
 	public Landed(index: number): void
+	/**
+	 * Whether the effect, a sweep that has not hurt `unit` yet (`Shape.Passes`), first reaches it
+	 * later than `after` seconds from now: a hurt of its ability landing now is another's - the ice
+	 * of Dual Breath, its fire a moment behind.
+	 */
+	public ComesAfter(unit: IPredictionTarget, after: number): boolean
 	/** Lays a new shape from the game time `created`: the caster turned, the projectile moved on. */
 	public Relay(shape: IShapeTimeline, created: number): void
 }

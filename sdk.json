@@ -6,8 +6,8 @@
 		"shared-sdk": "7ecc6e8",
 		"source2-sdk": "4bd2d16",
 		"menu-sdk": "da74d25",
-		"dota2-sdk": "1cdc0d5"
+		"dota2-sdk": "ee08a1f"
 	},
 	"files": 5651,
-	"treeHash": "sha256:bd0954431247e128aa14d35c542b8bb00769844370d9be57eda8332fefb753bd"
+	"treeHash": "sha256:c9a1e773b50b26f7ddc63f30eba61728fc55376bb503c2fbef69fdd5fc79b173"
 }

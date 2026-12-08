@@ -3,6 +3,12 @@ declare class drow_ranger_multishot extends Ability implements INuke {
 	/** Always `DAMAGE_TYPES.DAMAGE_TYPE_NONE`. */
 	public get DamageBlockType(): DAMAGE_TYPES
 	public get EndRadius(): number
+	/** Each arrow flies its own line `arrow_width` wide: the cone is the spread of the arrows. */
+	public get ProjectileEndRadius(): number
+	/** An arrow hits where it flies, not a cone's width ahead of it. */
+	public get FrontLead(): number
+	/** Each wave is arrows of its own, launched within half the time between two waves. */
+	public get WaveSpan(): number
 	public IsNuke(): this is INuke
 	public GetRawDamage(_target: Unit): number
 	/** An arrow of `rawDamage` at `target`: through its blocks and amplification. */

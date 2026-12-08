@@ -337,6 +337,12 @@ declare class Unit extends Entity {
 	 */
 	public LastSwingPoint: number
 	/**
+	 * Whether the unit cancelled its last swing before its attack point (`AttackEnded`): no blow
+	 * came of it and its attack is as ready as before it, so `NextSwings` foresees none from it
+	 * until it swings again, `FirstSwings` its next one.
+	 */
+	public LastSwingCancelled: boolean
+	/**
 	 * The last game time the enemy team caught sight of the unit: the game re-sends a unit's
 	 * modifiers on the tick a team it was hidden from starts seeing it, and on no other - it
 	 * tells neither how long they keep seeing it nor when they stop.
@@ -1961,10 +1967,10 @@ declare class Unit extends Entity {
 	/**
 	 * The next swings within `horizon` seconds of the units attacking this one, into `out`
 	 * (cleared first): each unit alive and seen that swung at it (`LastSwingTarget`) within two of
-	 * its attack intervals swings again at its rate (`AttacksPerSecond`), each landing its last
-	 * swing's attack point (`LastSwingPoint`) and its projectile's flight after it starts. The
-	 * swing in progress is a blow on its way already (`IncomingDamage`); a unit that has not swung
-	 * at this one yet is in `FirstSwings`.
+	 * its attack intervals and did not cancel that swing (`LastSwingCancelled`) swings again at its
+	 * rate, each landing its last swing's attack point (`LastSwingPoint`) and its projectile's
+	 * flight after it starts, twice for a unit that attacks twice (`AttackRepeater`). The swing in
+	 * progress is on its way already (`IncomingDamage`); other units are in `FirstSwings`.
 	 * @param strength The roll, the highest by default: damage as `GetSwingDamage` gives it, with
 	 * the hits landing before counted.
 	 * @returns `out`, each swing with its stun (`IncomingDamageEntry.Stuns`) and the soonest it may
@@ -2024,7 +2030,8 @@ declare class Unit extends Entity {
 	/**
 	 * What the unit's attack takes off `target` at the roll `strength`, its chance procs
 	 * (`Modifier.SwingProc`) as the roll goes: at the highest each comes, the largest crit; at the
-	 * average each weighed by its chance; at the lowest none.
+	 * average each weighed by its chance; at the lowest none. With it, what the target's modifiers
+	 * add to each hit (`AddedToBlowOf`).
 	 * @param hitsAhead Its hits on `target` landing before this one: procs that count hits read
 	 * their count that many on (`IModifierParams.HitsAhead`).
 	 * @param started For a swing begun: a crit its animation shows is in already.
@@ -2034,6 +2041,14 @@ declare class Unit extends Entity {
 	 * const third = ursa.GetSwingDamage(hero, ATTACK_DAMAGE_STRENGTH.DAMAGE_MAX, 2)
 	 */
 	public GetSwingDamage(target: Unit, strength: ATTACK_DAMAGE_STRENGTH, hitsAhead: number, started?: boolean, shielded?: boolean): number
+	/**
+	 * The modifier on the unit that launches another attack after each one it launches at `target`
+	 * (`Modifier.AttackRepeatDelay`): Double Trouble's. `NextSwings` and the blows on their way
+	 * (`IncomingDamage.Repeat`) count that second blow; none for most units.
+	 * @example
+	 * const twice = jakiro.AttackRepeater(hero) !== undefined
+	 */
+	public AttackRepeater(target: Unit): Nullable<Modifier>
 	/** Whether what this unit's attacks deal or bring depends on its hits so far (`Modifier.CountsHits`). */
 	public get CountsHits(): boolean
 	/**
@@ -2192,6 +2207,18 @@ declare class Unit extends Entity {
 	 */
 	public SavedBelowAt(time: number): number
 	/**
+	 * Damage the unit takes on top of a blow `source` deals it: the blows of the modifiers on it
+	 * that answer each hit with one of their own (`Modifier.BlowAddedOn`), Liquid Ice's, through
+	 * the unit's resistances. Each tick of damage over time and each swing (`GetSwingDamage`)
+	 * counts it.
+	 * @param inflictor The ability dealing the blow; none for an attack.
+	 * @param context The health and shields the blow left, and the game time it lands; now without.
+	 * @param hits Takes each blow added, named by its ability (`DamageHits.From`).
+	 * @example
+	 * const hit = jakiro.GetAttackDamage(hero) + hero.AddedToBlowOf(jakiro)
+	 */
+	public AddedToBlowOf(source: Unit, inflictor?: Ability, context?: IDamageContext, hits?: DamageHits): number
+	/**
 	 * Whether something keeps the unit alive through `damageType` landing at the game time
 	 * `time`: Shallow Grave, Borrowed Time, False Promise, a ready Reincarnation or Aeon Disk, the
 	 * ghost form of Ghost Scepter and Ethereal Blade against physical damage - of the modifiers that
@@ -2339,10 +2366,12 @@ declare class Unit extends Entity {
 	 * the walk into range along the grid, the turn and the next attack point; for a ranged unit
 	 * with `includeProjectile`, the projectile's flight to where the target will be when it
 	 * arrives (`ProjectileArrivalTime`).
+	 * @param walks Seconds from now the target keeps walking before it stands; 0 has it stand where
+	 * it is, the flight to a target that stops.
 	 * @example
 	 * const landsAt = GameState.RawGameTime + hero.GetAttackLandingTime(creep)
 	 */
-	public GetAttackLandingTime(target: Unit, includeProjectile?: boolean): number
+	public GetAttackLandingTime(target: Unit, includeProjectile?: boolean, walks?: number): number
 	/**
 	 * Where the unit is in `delay` seconds walking straight along its facing at `MoveSpeed`,
 	 * stopped at the first wall (`ExtendUntilWall`) unless `useUntilWall` is false; `Position` for

@@ -61,6 +61,12 @@ declare class IncomingDamageEntry {
 	 * than its last (`Unit.NextSwings`); `LandsAt` for a blow on its way.
 	 */
 	public EarliestAt: number
+	/**
+	 * Index of the ability the game names for the blow as it lands, when that is known beforehand:
+	 * only the hurt it names settles the blow (`IncomingDamage.Landed`). -1 for a blow not told
+	 * apart so.
+	 */
+	public Inflictor: number
 	/** The game time it may land at the soonest (`EarliestAt`), `LandsAt` unless told. */
 	public get Soonest(): number
 	/**
@@ -87,6 +93,12 @@ declare class IncomingDamageEntry {
  * after their landing time when nothing confirms them, such as a missed attack.
  */
 declare class IncomingDamage {
+	/**
+	 * Seconds sooner than its delay tells that the second blow of an attack launched twice may
+	 * land (`Repeat`): its projectile leaves another spot of the unit and flies its own way. It
+	 * may land a server tick later than told as well.
+	 */
+	public static readonly RepeatSooner = 0.1
 	/** The blows on their way, in the order they were registered, not by landing time. */
 	public readonly Entries: IncomingDamageEntry[]
 	/**
@@ -105,6 +117,13 @@ declare class IncomingDamage {
 	 * the same source still waiting for its projectile is replaced.
 	 */
 	public Add(source: number, damage: number, landsAt: number, hasProjectile: boolean, maxDamage?: number, avgDamage?: number, isAttack?: boolean): IncomingDamageEntry
+	/**
+	 * Registers one more blow of the attack `swing`, landing `delay` seconds after it and the same
+	 * at each roll, which the game names by the ability with the index `inflictor`: Double
+	 * Trouble's second attack. It waits for a projectile of its own as a swing does, and until
+	 * then may land sooner by `RepeatSooner`.
+	 */
+	public Repeat(swing: IncomingDamageEntry, delay: number, inflictor: number): IncomingDamageEntry
 	/** The blow from `source` that has no projectile yet: the swing a projectile is about to leave. */
 	public Pending(source: number): Nullable<IncomingDamageEntry>
 	/** Drops the swing from `source` that never reached its attack point. */
@@ -116,8 +135,12 @@ declare class IncomingDamage {
 	 * (`IsAttack`) when `attack`, else a spell's. The SDK sets `attack` for damage the game reports
 	 * with no ability behind it, so the damage of a spell or an attack's proc dealt beside an
 	 * attack, such as a Poison Attack tick, settles no attack still on its way.
+	 * @param dueBy With no spell's blow from `source` to settle, its attack due by this game time
+	 * settles instead: the game names an ability for the attacks of some units, as a Familiar's.
+	 * @param inflictor Index of the ability the game named: the earliest blow from `source` told
+	 * apart by it (`IncomingDamageEntry.Inflictor`) settles first, and no other hurt settles one.
 	 */
-	public Landed(source: number, attack?: boolean): void
+	public Landed(source: number, attack?: boolean, dueBy?: number, inflictor?: number): void
 	/** Drops the blows the game never confirmed within `grace` seconds after their landing time. */
 	public Prune(now: number, grace: number): void
 	/** Drops every blow on its way. */

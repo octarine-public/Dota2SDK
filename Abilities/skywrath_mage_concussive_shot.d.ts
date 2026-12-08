@@ -17,4 +17,11 @@ declare class skywrath_mage_concussive_shot extends Ability {
 	 * the other side sees it.
 	 */
 	public CanHitAt(target: Unit, time: number): boolean
+	/**
+	 * The unit a cast now sends the shot at; `undefined` with none in reach (`ReachOf`), the cast
+	 * then failing. The server takes the nearest enemy hero its side sees, not invisible and no
+	 * illusion, a spell immune or invulnerable one too; with no such hero, the nearest creep or
+	 * courier the same way - Spirit Bear among them.
+	 */
+	public get ShotTarget(): Nullable<Unit>
 }

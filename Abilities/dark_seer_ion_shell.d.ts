@@ -11,7 +11,7 @@ declare class dark_seer_ion_shell extends Ability implements IBuff {
 	/**
 	 * The shell hurts the enemies within `radius` of the unit it is on while it lasts:
 	 * `damage_per_second` over each `tick_interval`, the first a tick after it lands, none after a
-	 * unit walks out.
+	 * unit walks out. A cast on a unit that has one renews it without moving its ticks.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 }

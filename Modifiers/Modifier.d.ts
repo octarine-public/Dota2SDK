@@ -491,6 +491,18 @@ declare class Modifier {
 	 */
 	public TriggeredBlows(_victim: Unit, _horizon: number, _out: IncomingDamageEntry[]): void
 	/**
+	 * Seconds after its parent launches an attack at `target` that it launches another, a blow
+	 * the game names by the modifier's ability (`Unit.AttackRepeater`): Double Trouble's second
+	 * head. 0 for none, as by default.
+	 */
+	public AttackRepeatDelay(_target: Unit): number
+	/**
+	 * Raw damage its parent takes as one more blow of the modifier's ability each time `source`
+	 * hurts it (`Unit.AddedToBlowOf`): Liquid Ice's on what its caster deals. `inflictor` is the
+	 * ability that hurt it, none for an attack. None by default.
+	 */
+	public BlowAddedOn(_source: Unit, _inflictor: Nullable<Ability>): number
+	/**
 	 * The damage it blocks of each blow alone - Meat Shield's, what is left of Living Armor's: none
 	 * by default (`ShieldLedger`). Of the block its class declares
 	 * (`MODIFIER_PROPERTY_TOTAL_CONSTANT_BLOCK`): it is read only off a unit a modifier declares a

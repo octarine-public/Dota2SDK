@@ -186,6 +186,13 @@ interface DamageTicks {
 	 */
 	NextAt(ability: Ability, target: Unit, start: number, end: number, from: number, strength?: ATTACK_DAMAGE_STRENGTH): number
 	/**
+	 * Seconds the ticks laid at game time `start` run off their rule, as one seen landing at game
+	 * time `at` tells: a server tick later or sooner, when it landed that far from the one due
+	 * nearest - the server runs a tick late when its time rounds past the tick it is due on, and
+	 * those it re-arms from then follow; 0 for one on time, one farther off, or a rule of one tick.
+	 */
+	LagAt(start: number, at: number): number
+	/**
 	 * Makes ticks laid anew at game time `start` keep the time of the ones first laid at game time
 	 * `origin` - a renewal that does not move them, Mage Slayer's: the first after `start` comes
 	 * as theirs would. None of it for `origin` not before `start`.

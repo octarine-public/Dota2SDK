@@ -1,5 +1,10 @@
 // AUTO-GENERATED - do not edit.
 declare class riki_tricks_of_the_trade extends Ability {
+	/**
+	 * Seconds before the channel's end its last strike comes: the strikes spread over the channel
+	 * less this. The ability's data does not say.
+	 */
+	public static readonly LastStrikeBefore = 0.1
 	/** Its cast dodges the projectiles flying at its caster. */
 	public get Disjoints(): boolean
 	public GetBaseAOERadiusForLevel(level: number): number
@@ -9,7 +14,7 @@ declare class riki_tricks_of_the_trade extends Ability {
 	/**
 	 * Riki's strikes while he channels: `attack_count` of them, `scepter_bonus_attacks` more with
 	 * the Scepter, which also adds `scepter_bonus_duration` to the channel. The first comes as the
-	 * channel starts and the rest spread over the channel less a frame, each at the units it picks
+	 * channel starts and the rest spread over the channel less `LastStrikeBefore`, each at the units it picks
 	 * (`TickChance`) and as hard as `TickBonus`; none after a unit walks out of `radius`.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean

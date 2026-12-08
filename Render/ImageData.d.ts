@@ -165,7 +165,8 @@ declare namespace ImageData {
 	 * Path of the picture of the unit `name` under `panorama/images/heroes`, unchecked. A name that
 	 * starts with `npc_dota_lycan_wolf`, `npc_dota_unit_undying_zombie`,
 	 * `npc_dota_necronomicon_archer`, `npc_dota_necronomicon_warrior` or `npc_dota_visage_familiar`
-	 * gets that prefix's picture, and `npc_dota_brewmaster_*` drops its trailing `_<level>`.
+	 * gets that prefix's picture, `npc_dota_brewmaster_*` drops its trailing `_<level>`, and a golden
+	 * neutral `npc_dota_neutral_*_gold` gets the plain creep's picture (`*_split_doom` the `*_split`).
 	 */
 	function GetCreepTexture(name: string): string
 	/**

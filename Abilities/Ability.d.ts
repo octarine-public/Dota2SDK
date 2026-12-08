@@ -677,6 +677,12 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public get ProjectileEndRadius(): number
 	/**
+	 * Seconds within which one wave of its projectiles is launched, when each tick of its damage
+	 * over time flies as a wave of its own: a projectile of it carries its blow alone, and a unit
+	 * takes one of a wave. Multishot's arrows; 0 for the rest.
+	 */
+	public get WaveSpan(): number
+	/**
 	 * The radius one projectile of it hits with: its `Radius` for most; less for a cast whose
 	 * width is the spread of its many projectiles - March of the Machines, `radius` across, sends
 	 * robots of `collision_radius` each.
@@ -1449,10 +1455,10 @@ declare class Ability extends Entity implements IPredictionProfile {
 	/**
 	 * Damage its field (`LingersFor`) standing since game time `since` deals `target`, which stands
 	 * in it, from now until game time `until`: the ticks of its damage over time (`DamageOverTime`)
-	 * due by then, laid as the field came on - no blow of a cast, nor what a debuff the field lays
-	 * deals beside (`BesideOverTime`), which that debuff counts. At the lowest roll `strength`, the
-	 * default, only the ticks due while the target cannot walk out count (`Unit.ImmobileUntil`); at
-	 * the others the target stays in the field. 0 for an ability that lays no field.
+	 * due by then, laid as the field reaches it (`ReachesAfter`) - no blow of a cast, nor what a
+	 * debuff the field lays deals beside (`BesideOverTime`), which that debuff counts. At the lowest
+	 * roll `strength`, the default, only the ticks due while the target cannot walk out count
+	 * (`Unit.ImmobileUntil`); at the others it stays in the field. 0 for an ability that lays none.
 	 * @param shields The target's shields each tick goes through; as they stand when left out.
 	 * @param type Only ticks of this damage type, when given.
 	 * @param hits Takes each tick counted (`DamageHits.From`).
@@ -1477,6 +1483,11 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * }
 	 */
 	public NextFieldTickAt(target: Unit, since: number, from?: number): number
+	/**
+	 * Seconds the ticks of its field standing since game time `since` run off their rule, as one
+	 * seen landing at game time `at` tells (`DamageTicks.LagAt`); 0 for an ability that lays no field.
+	 */
+	public FieldLagAt(since: number, at: number): number
 	/**
 	 * Damage every tick of its damage over time adds at `target` beside its own, before what the
 	 * target takes of it: none by default - Sticky Napalm's stacks on the target for Batrider's, an
