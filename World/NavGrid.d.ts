@@ -56,6 +56,16 @@ declare class NavGrid {
 	 */
 	public IsPassable(cell: number, hullRadius: number, flying: boolean, avoidUnits: boolean, throughTrees?: boolean): boolean
 	/**
+	 * Whether a unit of `hullRadius` can walk from cell `from` to cell `to`, other units aside: a
+	 * line of cells it can stand in (`IsPassable`), each beside the last, joins them. From a cell
+	 * it cannot stand in it steps out to those beside it. The joined regions of each kind of walker
+	 * are found once per `StaticVersion`.
+	 * @example
+	 * const grid = PathfinderSDK.NavGrid
+	 * const walks = grid.Connected(grid.CellOf(hero.Position), grid.CellOf(spot), hero.HullRadius, false)
+	 */
+	public Connected(from: number, to: number, hullRadius: number, flying: boolean, throughTrees?: boolean): boolean
+	/**
 	 * The centre of the cell nearest `position` on the plane that a unit of `hullRadius` can stand
 	 * in (`IsPassable`, units ignored), no farther than `range` from it, written into `out` with
 	 * the terrain height: where the game sets down a unit teleported onto ground it cannot stand

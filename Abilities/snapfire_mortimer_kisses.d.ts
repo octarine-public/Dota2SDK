@@ -19,6 +19,12 @@ declare class snapfire_mortimer_kisses extends Ability {
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 	/**
+	 * The pools of firespit the globs leave: `burn_damage` a second over each `burn_interval` from
+	 * the first glob to the last pool's end (`burn_ground_duration`) and `burn_linger_duration`
+	 * after a unit leaves them - the pools burn a unit once at a time.
+	 */
+	public BesideOverTime(out: DamageTicks, level: number): boolean
+	/**
 	 * A circle, not a line: each glob is lobbed to the point it was aimed at and burns around it
 	 * there. The game keeps a lob between `min_lob_travel_time` and `max_lob_travel_time`, which a
 	 * flight at `projectile_speed` does not.

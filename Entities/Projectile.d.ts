@@ -104,8 +104,8 @@ declare class LinearProjectile extends Projectile {
 	public readonly TargetLoc: Vector3
 	/**
 	 * The ability that threw it: the source's learned ability of a class flying as
-	 * `ParticlePathNoEcon` (`@ProjectileParticle`); with several such classes, the one whose
-	 * ability's `Speed` equals the projectile's. Looked for once at launch; `undefined` when the
+	 * `ParticlePathNoEcon` (`@ProjectileParticle`); when the source has several such abilities, the
+	 * one whose `Speed` equals the projectile's. Looked for once at launch; `undefined` when the
 	 * source was no `Unit` then, when none matches, and once the ability is destroyed.
 	 */
 	public get Ability(): Nullable<Ability>

@@ -10,7 +10,11 @@ declare const WASM: {
 	ScreenToWorld: ((screen: Vector2, cameraPosition: Vector3, cameraDistance: number, cameraAngles: QAngle, windowSize: Vector2) => Vector3)
 }
 
-/** Where the map's height map (its `.vhcg`) lies: the X and Y it covers, read as the map loads. */
+/**
+ * The X and Y the height maps (`.vhcg`) cover: the map's, joined with the ground of the maps its
+ * spawn groups place into the world. Read again as the map loads and as each spawn group comes and
+ * goes.
+ */
 interface CHeightMap {
 	/** The corner with the lowest X and Y; a copy. */
 	get MinMapCoords(): Vector2
@@ -21,5 +25,8 @@ interface CHeightMap {
 	/** Whether the X and Y of `pos` lie on the height map, its edges included. */
 	Contains(pos: Vector2 | Vector3): boolean
 }
-/** The current map's height map; undefined while no map has loaded or its `.vhcg` did not parse. */
+/**
+ * Where the height maps lie; undefined while neither the map nor a spawn group's map has a `.vhcg`
+ * that parsed.
+ */
 declare let HeightMap: Nullable<CHeightMap>

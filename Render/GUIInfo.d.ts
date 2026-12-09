@@ -31,6 +31,13 @@ interface CGUIInfo {
 	get Shop(): CShop
 	/** The shop the game opens over the HUD. */
 	get OpenShop(): COpenShop
+	/** The shop the shopkeeper of a Dark Carnival match opens over the HUD. */
+	get DarkCarnivalShop(): CDarkCarnivalShop
+	/**
+	 * The Dark Carnival affixes on the HUD: the pile of those waiting in the stash and the grid
+	 * that puts one into a socket.
+	 */
+	get DarkCarnivalAffixes(): CDarkCarnivalAffixes
 	/**
 	 * The same section as {@link CGUIInfo.OpenShop}.
 	 * @deprecated the game lays out one shop — read {@link CGUIInfo.OpenShop}.
@@ -141,7 +148,9 @@ interface CGUIInfo {
 	ContainsMiniMap(position: Vector2): boolean
 	/**
 	 * True while the shop is open and `position`, in screen pixels, falls on its item grid,
-	 * header, guide, pinned items or combines strip, or on the stash or its take-all button.
+	 * header, guide, pinned items or combines strip, or on the stash or its take-all button; or
+	 * while the Dark Carnival shop is open and it falls on that shop, its tab, its close button,
+	 * the stash or its take-all button.
 	 */
 	ContainsShop(position: Vector2): boolean
 	/**

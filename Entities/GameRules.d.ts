@@ -49,6 +49,11 @@ declare class CGameRules extends Entity {
 	/** The match's game mode; `DOTA_GAMEMODE_NONE` until the server sends it. */
 	public readonly GameMode: DOTAGameMode
 	/**
+	 * The difficulty the lobby set for a custom game or an event, such as a Dark Carnival run's
+	 * ascension level; 0 until the server sends it.
+	 */
+	public readonly CustomGameDifficulty: number
+	/**
 	 * Game time in seconds the match clock counts from, together with {@link GameLoadTime}:
 	 * outside pre-game {@link GameTime} is `RawGameTime` less the two.
 	 */

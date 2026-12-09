@@ -15,4 +15,11 @@ declare class abyssal_underlord_firestorm extends Ability implements INuke {
 	 * `modifier_abyssal_underlord_firestorm_burn`).
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
+	/**
+	 * The burn each wave lays on a unit within `radius`: `burn_damage` percent of its maximum
+	 * health a tick, a tick each `burn_interval` from the first wave, the last as it ends,
+	 * `burn_duration` after the last wave that reached the unit - both a quarter sooner with the
+	 * Shard.
+	 */
+	public BesideOverTime(out: DamageTicks, level: number): boolean
 }

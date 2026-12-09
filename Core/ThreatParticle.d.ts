@@ -1,6 +1,6 @@
 // AUTO-GENERATED - do not edit.
 /** Which control points of a particle carry the cast it shows: the caster, where the effect starts and ends, the unit it is bound to. */
-interface IParticleRoles {
+interface IParticleRoles<T extends Ability = Ability> {
 	/** Control point whose entity is the caster; its fallback position starts the effect when `Start` is absent. */
 	readonly Source?: number
 	/** Control point whose position starts the effect, for one that does not start at the caster. */
@@ -45,4 +45,9 @@ interface IParticleRoles {
 	 * goes: Scorched Earth's on Doom (`AuraSign`).
 	 */
 	readonly Aura?: boolean
+	/**
+	 * The part of the ability's effects the particle shows, for one that hurts on terms of its own
+	 * (`AbilityPart`): the cloud Cogliacci leaves beside his ride.
+	 */
+	readonly Part?: new (ability: Ability) => AbilityPart<T>
 }

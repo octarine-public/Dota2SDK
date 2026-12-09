@@ -2389,7 +2389,8 @@ declare class Unit extends Entity {
 	/**
 	 * Casts `ability` the way its behaviour asks: its autocast or toggle switched on when asked to
 	 * check them, else at nothing, at the point of `target` or at `target` itself. The order it
-	 * gave; none for an ability cast in none of these ways.
+	 * gave; none for an ability cast in none of these ways, and none for a cast at a unit with no
+	 * unit given.
 	 */
 	public UseSmartAbility(ability: Ability, target?: Vector3 | Entity, checkAutoCast?: boolean, checkToggled?: boolean, queue?: boolean, showEffects?: boolean): Nullable<ExecuteOrder>
 	/** Orders the unit to walk to `position`; `queue` queues it as Shift does. */
@@ -2399,6 +2400,14 @@ declare class Unit extends Entity {
 	 * (`DOTA_UNIT_ORDER_MOVE_TO_TARGET`).
 	 */
 	public MoveToTarget(target: Entity | number, queue?: boolean, showEffects?: boolean): ExecuteOrder
+	/**
+	 * Orders the unit to walk to `target` and interact with it, as a right-click on a unit the game
+	 * makes interactable does (`DOTA_UNIT_ORDER_INTERACT_WITH_TARGET`): a Dark Carnival outpost
+	 * starts its channel so.
+	 * @example
+	 * hero.InteractWith(outpost)
+	 */
+	public InteractWith(target: Entity | number, queue?: boolean, showEffects?: boolean): ExecuteOrder
 	/** Orders the unit to attack-move to `position` (`DOTA_UNIT_ORDER_ATTACK_MOVE`). */
 	public AttackMove(position: Vector3, queue?: boolean, showEffects?: boolean): ExecuteOrder
 	/** Orders the unit to attack `target`, an entity or its index. */

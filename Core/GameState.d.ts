@@ -124,6 +124,11 @@ interface CDotaGameState extends CGameState {
 	 * dashboard until the game reports one.
 	 */
 	UIState: DOTAGameUIState
+	/**
+	 * The Steam account ID of the account the client plays with; 0 until the Game Coordinator sends
+	 * the account.
+	 */
+	AccountID: number
 	LocalTeam: Team
 	/**
 	 * The round trip to the server (`GetLatency`), in milliseconds.
@@ -149,6 +154,13 @@ interface CDotaGameState extends CGameState {
 	get AnswerLag(): number
 	/** Whether the game is the hero demo (the `hero_demo` addon), whatever map it runs on. */
 	get IsDemo(): boolean
+	/**
+	 * Where the running custom game keeps its file `path`: in its addon's folder when the file is
+	 * there, as a custom game played on Valve's servers has it, otherwise `path` itself.
+	 * @example
+	 * const items = parseKV(GameState.CustomGameFile("scripts/npc/npc_items_custom.txt"))
+	 */
+	CustomGameFile(path: string): string
 	/**
 	 * Whether a screen overlay would land on the game world right now: connected, with the match
 	 * UI up rather than the dashboard or another full-screen panorama page.

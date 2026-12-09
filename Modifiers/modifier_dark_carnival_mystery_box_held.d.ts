@@ -1,0 +1,3 @@
+// AUTO-GENERATED - do not edit.
+declare class modifier_dark_carnival_mystery_box_held extends Modifier {
+}

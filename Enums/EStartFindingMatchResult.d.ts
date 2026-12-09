@@ -1,0 +1,48 @@
+// AUTO-GENERATED - do not edit.
+/**
+ * How the Game Coordinator answered a request to start finding a match
+ * (`MatchmakingSDK.StartFindingMatch`): the `result` of `MatchFindingAnswered`.
+ */
+declare const enum EStartFindingMatchResult {
+	Invalid = 0,
+	OK = 1,
+	AlreadySearching = 2,
+	FailGeneric = 100,
+	FailedIgnore = 101,
+	MatchmakingDisabled = 102,
+	RegionOffline = 103,
+	MatchmakingCooldown = 104,
+	ClientOutOfDate = 105,
+	CompetitiveNoLowPriority = 106,
+	CompetitiveNotUnlocked = 107,
+	GameModeNotUnlocked = 108,
+	CompetitiveNotEnoughPlayTime = 109,
+	MissingInitialSkill = 110,
+	CompetitiveRankSpreadTooLarge = 111,
+	MemberAlreadyInLobby = 112,
+	MemberNotVACVerified = 113,
+	WeekendTourneyBadPartySize = 114,
+	WeekendTourneyTeamBuyInTooSmall = 115,
+	WeekendTourneyIndividualBuyInTooLarge = 116,
+	WeekendTourneyTeamBuyInTooLarge = 117,
+	MemberMissingEventOwnership = 118,
+	WeekendTourneyNotUnlocked = 119,
+	WeekendTourneyRecentParticipation = 120,
+	MemberMissingAnchoredPhoneNumber = 121,
+	NotMemberOfClan = 122,
+	CoachesChallengeBadPartySize = 123,
+	CoachesChallengeRequirementsNotMet = 124,
+	InvalidRoleSelections = 125,
+	PhoneNumberDiscrepancy = 126,
+	NoQueuePoints = 127,
+	MemberMissingGauntletFlag = 128,
+	MemberGauntletTooRecent = 129,
+	DifficultyNotUnlocked = 130,
+	CoachesNotAllowedInParty = 131,
+	MatchmakingBusy = 132,
+	SteamChinaBanned = 133,
+	SteamChinaInvalidMixedParty = 134,
+	RestrictedFromRanked = 135,
+	RankPreventsParties = 136,
+	RegisteredNameRequired = 137
+}

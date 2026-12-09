@@ -97,4 +97,15 @@ declare class Player extends Entity {
 	 * order, whichever player it is called on.
 	 */
 	public Scan(position: Vector3, queue?: boolean, showEffects?: boolean): void
+	/**
+	 * Picks the hero named `heroName` (`npc_dota_hero_lina`) in the pick screen, as its pick
+	 * button does; `PlayerCustomData.SelectedHeroID` shows the hero once the server took it. It
+	 * goes out as the local player's, whichever player it is called on.
+	 */
+	public SelectHero(heroName: string): void
+	/**
+	 * Says the player is ready to leave the strategy time, as the pick screen's ready button
+	 * does. It goes out as the local player's, whichever player it is called on.
+	 */
+	public SkipIntoGame(): void
 }

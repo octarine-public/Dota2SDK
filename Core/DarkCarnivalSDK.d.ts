@@ -1,0 +1,185 @@
+// AUTO-GENERATED - do not edit.
+/**
+ * The account's Dark Carnival progress the Game Coordinator keeps between games: blessing level,
+ * currency, active blessings and bought heroes, with the requests that change it. The blessing
+ * tree, the costs and the event's heroes are the game's event data. In a match it reaches the game
+ * mode and sends the local player's shop requests. Use the `DarkCarnivalSDK` instance. Octarine's
+ * statistics count difficulty as the game's ascension level, from 0 (`AscensionName_0` is Clown),
+ * one below the lobby's (match 9130425149: Joker, 2, ascension 1); the requests convert it.
+ * @example
+ * EventsSDK.on("DarkCarnivalProgressChanged", () => {
+ * 	const levels = DarkCarnivalSDK.AffordableLevels
+ * 	if (levels !== 0) {
+ * 		DarkCarnivalSDK.PurchaseLevels(levels)
+ * 	}
+ * })
+ * DarkCarnivalSDK.Refresh()
+ */
+interface CDarkCarnival {
+	/**
+	 * Whether the progress came since the scripts started; until then the level and currency are
+	 * 0 and nothing counts as active or bought.
+	 */
+	HasProgress: boolean
+	/** The blessing level: blessing points the active blessings' costs share. */
+	BlessingLevel: number
+	/** The event's currency the account has to buy blessing levels and heroes with. */
+	Currency: number
+	/** The game mode of the Dark Carnival match the client is in; `undefined` outside one. */
+	get GameMode(): Nullable<DOTADarkCarnivalGameMode>
+	/**
+	 * The props of the match's pressure plates: four by the way out of each room, a step of the
+	 * room until every hero stands on one. A hero on one has
+	 * `modifier_dark_carnival_pressure_plate_standing`.
+	 * @example
+	 * const near = DarkCarnivalSDK.PressurePlates.filter(plate => plate.Distance2D(hero) < 1000)
+	 */
+	get PressurePlates(): readonly Entity[]
+	/**
+	 * Where the arrow to the room's way out points once the way opens; `undefined` while the game
+	 * shows none.
+	 */
+	get AirlockArrow(): Nullable<Vector3>
+	/** The local player's state in the match; `undefined` outside one. */
+	get LocalPlayerData(): Nullable<DarkCarnivalPlayerData>
+	/** Every node of the blessing tree. */
+	get Blessings(): readonly DarkCarnivalBlessing[]
+	/** The heroes the event is played with. */
+	get Heroes(): readonly DarkCarnivalHero[]
+	/** The heroes that are picked only once bought. */
+	get HeroUnlocks(): readonly DarkCarnivalHeroUnlock[]
+	/** The blessings the account has active. */
+	get ActiveBlessings(): ReadonlySet<DarkCarnivalBlessing>
+	/** The highest blessing level the account can reach. */
+	get MaxBlessingLevel(): number
+	/** How many blessing levels {@link Currency} buys at once, up to {@link MaxBlessingLevel}. */
+	get AffordableLevels(): number
+	/** The currency the blessing level after `level` costs. */
+	LevelCost(level?: number): number
+	/** The blessing the Game Coordinator knows by `id`, `undefined` for none. */
+	GetBlessing(id: number): Nullable<DarkCarnivalBlessing>
+	/**
+	 * Whether `blessings` can be active together with `points` blessing points: their costs fit
+	 * and each one is reached from a start node through the others.
+	 */
+	CanActivate(blessings: readonly DarkCarnivalBlessing[], points?: number): boolean
+	/** The event's hero named `heroName` (`npc_dota_hero_kez`), `undefined` for none. */
+	GetHero(heroName: string): Nullable<DarkCarnivalHero>
+	/**
+	 * Whether the hero named `heroName` (`npc_dota_hero_kez`) can be picked: the event's, and free
+	 * or bought.
+	 */
+	CanPickHero(heroName: string): boolean
+	/** Whether the account bought `unlock`'s hero. */
+	IsBought(unlock: DarkCarnivalHeroUnlock): boolean
+	/** The difficulties the client's play menu has picked for the next search. */
+	get Difficulties(): EDarkCarnivalDifficulty
+	/**
+	 * Starts finding a Dark Carnival match at `difficulties`, by default those the client's play
+	 * menu has picked; `MatchFindingAnswered` brings the Game Coordinator's answer.
+	 * @example
+	 * DarkCarnivalSDK.FindMatch(EDarkCarnivalDifficulty.Clown | EDarkCarnivalDifficulty.Joker)
+	 */
+	FindMatch(difficulties?: EDarkCarnivalDifficulty): void
+	/**
+	 * Asks Octarine's statistics how every hero does in Dark Carnival runs at `difficulty`
+	 * (`GameRules.CustomGameDifficulty`), -1 for every difficulty: its runs, win rate and pick rate,
+	 * as the server's JSON; "" when there is none or the client cannot ask.
+	 * @example
+	 * const json = await DarkCarnivalSDK.RequestHeroes(GameRules?.CustomGameDifficulty ?? -1)
+	 */
+	RequestHeroes(difficulty?: number): Promise<string>
+	/**
+	 * Asks Octarine's statistics what the players of the hero `heroID` end Dark Carnival runs holding
+	 * at `difficulty`, -1 for every difficulty: items, souvenirs, affixes and ability levels with how
+	 * well each did, as the server's JSON; "" when there is none or the client cannot ask.
+	 * @example
+	 * const json = await DarkCarnivalSDK.RequestHeroBuild(hero.HeroID, GameRules?.CustomGameDifficulty ?? -1)
+	 */
+	RequestHeroBuild(heroID: number, difficulty?: number): Promise<string>
+	/**
+	 * The hero cards of the Dark Carnival's blessings page in the dashboard, by the hero each
+	 * shows; empty while the page is not built. A script's own panels go under a card. The same map
+	 * comes back until the cards change. Main thread only.
+	 */
+	get BlessingsHeroCards(): ReadonlyMap<number, Panel>
+	/**
+	 * The cards of the hero selection grid a Dark Carnival match picks from, by the hero each
+	 * shows: the panel over the hero's image a script's own panels go under. Empty while the grid
+	 * is not built. The same map comes back until the cards change. Main thread only.
+	 */
+	get PickHeroCards(): ReadonlyMap<number, Panel>
+	/**
+	 * Asks the Game Coordinator for the progress; `DarkCarnivalProgressChanged` fires as it comes.
+	 * False while the account is not known yet.
+	 */
+	Refresh(): boolean
+	/**
+	 * Buys `count` blessing levels above {@link BlessingLevel}; the answer comes as
+	 * `DarkCarnivalLevelsPurchased`.
+	 */
+	PurchaseLevels(count: number): void
+	/**
+	 * Makes `blessings` the active ones; the answer comes as `DarkCarnivalBlessingsSaved`.
+	 * {@link CanActivate} checks them against the tree's rules first.
+	 */
+	SaveBlessings(blessings: readonly DarkCarnivalBlessing[]): void
+	/**
+	 * Buys `unlock`'s hero; the answer comes as `DarkCarnivalHeroUnlocked`. False while its hero
+	 * ID is not known.
+	 */
+	UnlockHero(unlock: DarkCarnivalHeroUnlock): boolean
+	/**
+	 * The affix named `name` (`DarkCarnivalShopItem.AffixName`, or the `ItemName` of an enchantment
+	 * scroll); `undefined` for a name the game's data does not define.
+	 * @example
+	 * const affix = DarkCarnivalSDK.GetAffix(offer.AffixName ?? "")
+	 * const gold = affix?.GoldCost(offer.AffixLevel) ?? 0
+	 */
+	GetAffix(name: string): Nullable<DarkCarnivalAffix>
+	/** Opens the local player's shop. */
+	OpenShop(): void
+	/**
+	 * Buys component `component` of slot `slot` of the local player's shop
+	 * (`DarkCarnivalPlayerData.ShopItems`). False when there is no such component.
+	 */
+	BuyShopItem(slot: number, component: number): boolean
+	/**
+	 * Buys recipe `index` of `DarkCarnivalPlayerData.Recipes`, which builds its item. False when
+	 * there is no such recipe.
+	 */
+	BuyRecipe(index: number): boolean
+	/** Rolls new items into the local player's shop for `DarkCarnivalPlayerData.RerollCost`. */
+	RerollShop(): void
+	/** Pins slot `slot` of the local player's shop, or unpins a pinned one. */
+	ToggleShopItemLock(slot: number): void
+	/** Buys the local player a life. */
+	PurchaseLife(): void
+	/**
+	 * Closes the notice of the gold the game took to buy the local player a life
+	 * (`DarkCarnivalPlayerData.AutoReviveGoldCharged`), as its button does.
+	 */
+	DismissAutoReviveNotice(): void
+	/**
+	 * Buys scroll `index` of `DarkCarnivalPlayerData.EnchantmentScrollOffers`; its affix waits in
+	 * `DarkCarnivalAffixManager.StashedItems` until {@link MoveAffix} puts it into a socket.
+	 */
+	PurchaseEnchantmentScroll(index: number): void
+	/** Buys offer `index` of `DarkCarnivalPlayerData.LimitedTimeOffers`. */
+	PurchaseLimitedTimeOffer(index: number): void
+	/**
+	 * Puts `affix` into socket `socket` of `item`, the socket's index in
+	 * `DarkCarnivalItemSockets.AffixHandles`, and closes the game's socket picker as a click on a
+	 * socket does.
+	 */
+	MoveAffix(affix: Item, item: Item, socket: number): void
+	/**
+	 * Takes option `option` of `npc`, its index in the local player's
+	 * `DarkCarnivalEventNPC.GetPlayerOptions`; the answer comes as `DarkCarnivalEventNPCResponded`.
+	 * The dialog has to be open (`DarkCarnivalEventNPCInteracted`). False when there is no such
+	 * option.
+	 */
+	PickEventOption(npc: DarkCarnivalEventNPC, option: number): boolean
+}
+/** The account's Dark Carnival progress: the one {@link CDarkCarnival}. */
+declare const DarkCarnivalSDK: CDarkCarnival

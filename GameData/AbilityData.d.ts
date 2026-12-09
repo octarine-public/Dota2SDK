@@ -10,9 +10,21 @@ interface ISpecialValueOptions {
 	useFacet?: boolean
 }
 /**
+ * A stat an item raises, as a line of its tooltip names it: `+$agi` is agility, `%+$move_speed`
+ * movement speed in percent. The game's localization names the stat
+ * `dota_ability_variable_<Name>`.
+ */
+interface IAbilityStat {
+	/** The word after the line's `$`: `agi`, `health`, `move_speed`… */
+	readonly Name: string
+	/** Whether the line shows the value as a percentage, starting with `%`. */
+	readonly Percentage: boolean
+}
+/**
  * The game's data of one ability or item: its entry in `scripts/npc/npc_abilities.txt`,
- * `items.txt`, a hero's `AbilityDefinitions` or the custom files. An entry takes every key it does
- * not set from the entry its `BaseClass` names, `ability_base` when it names none. Loaded anew each
+ * `items.txt`, a hero's `AbilityDefinitions` or the custom files, with a custom game's
+ * `npc_abilities_override.txt` laid over it. An entry takes every key it does not set from the
+ * entry its `BaseClass` names, `ability_base` when it names none. Loaded anew each
  * time the client joins a server; an ability's own is `Ability.AbilityData`.
  * @example
  * const range = AbilityData.GetAbilityByName("item_blink")?.GetSpecialValue("blink_range", 1)
@@ -40,8 +52,8 @@ declare class AbilityData {
 	/** The data of the ability or item `name`; `undefined` for a name the game does not define. */
 	public static GetAbilityByName(name: string): Nullable<AbilityData>
 	/**
-	 * The name `scripts/npc/npc_ability_ids.txt` gives the ability or item of id `id`; `undefined`
-	 * for an id it does not list.
+	 * The name `scripts/npc/npc_ability_ids.txt`, or a custom game's `npc_ability_ids_custom.txt`,
+	 * gives the ability or item of id `id`; `undefined` for an id neither lists.
 	 */
 	public static GetAbilityNameByID(id: number): Nullable<string>
 	/**
@@ -139,11 +151,16 @@ declare class AbilityData {
 	 * entry, its recipe too, marked so.
 	 */
 	public readonly IsObsolete: boolean
+	/**
+	 * Whether its owner may cast it while the game hides it, `IsCastableWhileHidden` 1 in its data:
+	 * Templar Assassin's Hidden Gates, the Dark Carnival's box opening.
+	 */
+	public readonly IsCastableWhileHidden: boolean
 	/** The damage type its data's `AbilityUnitDamageType` names; `DAMAGE_TYPE_NONE` when absent. */
 	public readonly DamageType: DAMAGE_TYPES
 	/**
-	 * Hero levels its data's `LevelsBetweenUpgrades` puts between two upgrades of it; -1 when
-	 * absent.
+	 * Hero levels between two upgrades of it: the data's `LevelsBetweenUpgrades`, else the step
+	 * the game takes for one whose data names none, 6 for an ultimate and 2 for the rest.
 	 */
 	public readonly LevelsBetweenUpgrades: number
 	/**
@@ -177,6 +194,27 @@ declare class AbilityData {
 	public readonly ItemQuality: Nullable<string>
 	/** On a recipe, the item it makes (`ItemResult`); `undefined` when absent. */
 	public readonly ItemResult: Nullable<string>
+	/**
+	 * The values it changes on other abilities and items, as a Dark Carnival affix does: a block of
+	 * its `AbilityValues` named after one holds each value's amount at each of its own levels. By
+	 * that one's name, then the value's; empty for nearly every entry.
+	 */
+	public readonly ValueChanges: ReadonlyMap<string, ReadonlyMap<string, readonly number[]>>
+	/**
+	 * The modifier a Dark Carnival affix does what it does through, its data's `AffixModifierName`;
+	 * empty when absent.
+	 */
+	public readonly AffixModifierName: string
+	/**
+	 * The pool a Dark Carnival affix comes from, its data's `AffixPool`: `Item`, `Eldritch`…; empty
+	 * when absent, as for an affix of an ability or a relic.
+	 */
+	public readonly AffixPool: string
+	/**
+	 * The gold its data's `AbilityGoldCost` names for each level, as a Dark Carnival affix's price;
+	 * empty when absent.
+	 */
+	public readonly GoldCosts: readonly number[]
 	/** The data's `ItemStockTime` read as a whole number, `900.0` as 900; 0 when absent. */
 	public readonly ItemStockTime: number
 	/** Whether Aghanim's Shard upgrades it, `HasShardUpgrade` 1 in its data. */
@@ -209,6 +247,11 @@ declare class AbilityData {
 	public readonly SuggestPregame: boolean
 	/** Whether the data marks it a support item, `ItemSupport` not 0; false when absent. */
 	public readonly ItemSupport: boolean
+	/**
+	 * Whether the item stays once its charges are spent, its data's `ItemPermanent` not 0; true
+	 * when absent. Consumables, wards and the Shard are not.
+	 */
+	public readonly ItemPermanent: boolean
 	/**
 	 * Whether the data bars it from the neutral item slot, `SpeciallyBannedFromNeutralSlot` not 0;
 	 * false when absent.
@@ -299,6 +342,24 @@ declare class AbilityData {
 	/** Whether the static `AbilityData.ShouldBeDrawable` holds its name. */
 	public get ShouldBeDrawable(): boolean
 	/**
+	 * Whether its `AbilityValues` hold any value. An item without one, such as a courier or a
+	 * token, has no effect its data describes.
+	 */
+	public get HasSpecialValues(): boolean
+	/**
+	 * The stats its tooltip lists, by the special value that gives each: the localization's line
+	 * `DOTA_Tooltip_ability_<name>_<value>`, as `+$agi` or `%+$move_speed`. Empty for an entry
+	 * whose tooltip lists none, as an ability's.
+	 * @example
+	 * const yasha = AbilityData.GetAbilityByName("item_yasha")
+	 * for (const [value, stat] of yasha?.Stats ?? []) {
+	 * 	console.log(stat.Name, stat.Percentage, yasha?.GetSpecialValue(value, 1))
+	 * }
+	 */
+	public get Stats(): ReadonlyMap<string, IAbilityStat>
+	/** Whether its `AbilityValues` hold the value `name`. */
+	public HasSpecialValue(name: string): boolean
+	/**
 	 * Whether it reaches a spell-immune enemy: only where its `AbilityImmunityType` is
 	 * `SPELL_IMMUNITY_ENEMIES_YES`.
 	 */
@@ -355,11 +416,21 @@ declare class AbilityData {
 	public IsAffectedByEffectiveness(specialName: string): boolean
 	/**
 	 * The special value `specialName` at `level` as the data writes it, no unit's bonus applied:
-	 * one value per level, the last past the top. 0 for a level below 1, a name not among its
-	 * special values, or a value only one facet has (`RequiresFacet`).
+	 * one value per level. Past the top, where a relic adds a level, the game carries the list on
+	 * by its last step; a list that falls toward 0 takes that step once, then shrinks by the ratio
+	 * it gives (`20 15 10` is 5, then 2.5). 0 for a level below 1, a name not among its special
+	 * values, or a value only one facet has (`RequiresFacet`).
 	 * @param abilityName Names the ability in the error a missing value logs under the debugger.
 	 */
 	public GetSpecialValue(specialName: string, level: number, abilityName?: string): number
+	/**
+	 * How much it changes the value `valueName` of the ability or item `abilityName` at `level`
+	 * ({@link ValueChanges}): one amount per level, the last past the top. 0 for a level below 1
+	 * or a value it does not change.
+	 * @example
+	 * const bounces = affix.AbilityData.GetValueChange("hoodwink_acorn_shot", "bounce_count", affix.Level)
+	 */
+	public GetValueChange(abilityName: string, valueName: string, level: number): number
 	/**
 	 * The special value `specialName` at its top level with every bonus its data names for it:
 	 * Aghanim's Scepter and Shard in any variant and every talent, but neither a facet's nor the
@@ -382,46 +453,50 @@ declare class AbilityData {
 	public GetSpecialValueWithTalent(owner: Unit, specialName: string, level: number, abilityName: string, { useFacet }: ISpecialValueOptions, checkShard?: boolean, checkScepter?: boolean, isStolen?: boolean): number
 	/**
 	 * The cast range at `level` by the data's top-level `AbilityCastRange`, one value per level,
-	 * the last past the top; 0 for a level below 1 or no such key. See `HasCastRangeSpecial`.
+	 * carried on past the top as the game carries it; 0 for a level below 1 or no such key. See
+	 * `HasCastRangeSpecial`.
 	 */
 	public GetCastRange(level: number): number
 	/**
 	 * The health cost at `level` by the data's top-level `AbilityHealthCost`, one value per level,
-	 * the last past the top; 0 for a level below 1 or no such key. See `HasHealthCostSpecial`.
+	 * carried on past the top as the game carries it; 0 for a level below 1 or no such key. See
+	 * `HasHealthCostSpecial`.
 	 */
 	public GetHealthCost(level: number): number
 	/**
-	 * The mana cost at `level` by the data's top-level `AbilityManaCost`, one value per level, the
-	 * last past the top; 0 for a level below 1 or no such key. See `HasManaCostSpecial`.
+	 * The mana cost at `level` by the data's top-level `AbilityManaCost`, one value per level,
+	 * carried on past the top as the game carries it; 0 for a level below 1 or no such key. See
+	 * `HasManaCostSpecial`.
 	 */
 	public GetManaCost(level: number): number
 	/**
 	 * Seconds its effect lasts at `level` by the data's top-level `AbilityDuration`, one value per
-	 * level, the last past the top; 0 for a level below 1 or no such key. See
-	 * `HasMaxDurationSpecial`.
+	 * level, carried on past the top as the game carries it; 0 for a level below 1 or no such key.
+	 * See `HasMaxDurationSpecial`.
 	 */
 	public GetMaxDurationForLevel(level: number): number
 	/**
 	 * Its cooldown in seconds at `level` by the data's top-level `AbilityCooldown`, one value per
-	 * level, the last past the top; 0 for a level below 1 or no such key. See
-	 * `HasMaxCooldownSpecial`.
+	 * level, carried on past the top as the game carries it; 0 for a level below 1 or no such key.
+	 * See `HasMaxCooldownSpecial`.
 	 */
 	public GetMaxCooldownForLevel(level: number): number
 	/**
 	 * Seconds it channels at `level` by the data's top-level `AbilityChannelTime`, one value per
-	 * level, the last past the top; 0 for a level below 1 or no such key. See
-	 * `HasChannelTimeSpecial`.
+	 * level, carried on past the top as the game carries it; 0 for a level below 1 or no such key.
+	 * See `HasChannelTimeSpecial`.
 	 */
 	public GetChannelTime(level: number): number
 	/**
-	 * Its damage at `level` by the data's top-level `AbilityDamage`, one value per level, the last
-	 * past the top; 0 for a level below 1 or no such key. See `HasAbilityDamageSpecial`.
+	 * Its damage at `level` by the data's top-level `AbilityDamage`, one value per level, carried
+	 * on past the top as the game carries it; 0 for a level below 1 or no such key. See
+	 * `HasAbilityDamageSpecial`.
 	 */
 	public GetAbilityDamage(level: number): number
 	/**
 	 * Its cast point in seconds at `level` by the data's top-level `AbilityCastPoint`, one value
-	 * per level, the last past the top; 0 for a level below 1 or no such key. See
-	 * `HasCastPointSpecial`.
+	 * per level, carried on past the top as the game carries it; 0 for a level below 1 or no such
+	 * key. See `HasCastPointSpecial`.
 	 */
 	public GetCastPoint(level: number): number
 	/**
@@ -431,8 +506,8 @@ declare class AbilityData {
 	public GetMaxCharges(level: number): number
 	/**
 	 * Seconds one charge takes to restore at `level` by the data's top-level
-	 * `AbilityChargeRestoreTime`, one value per level, the last past the top; 0 for a level below 1
-	 * or no such key. See `HasChargeRestoreTimeSpecial`.
+	 * `AbilityChargeRestoreTime`, one value per level, carried on past the top as the game carries
+	 * it; 0 for a level below 1 or no such key. See `HasChargeRestoreTimeSpecial`.
 	 */
 	public GetChargeRestoreTime(level: number): number
 }

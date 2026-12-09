@@ -626,6 +626,44 @@ interface EventsMap {
 	 */
 	MatchmakingStatsUpdated: [msg: RecursiveMap]
 	/**
+	 * The Game Coordinator answered a request to start finding a match, the script's or the
+	 * game's: `result` is `OK` when the search started.
+	 */
+	MatchFindingAnswered: [result: EStartFindingMatchResult]
+	/**
+	 * The Game Coordinator sent the account's Dark Carnival progress: asked for by
+	 * `DarkCarnivalSDK.Refresh` or by the game, or along with its answer to a change.
+	 * `DarkCarnivalSDK` holds the new blessing level, currency, active blessings and bought heroes.
+	 */
+	DarkCarnivalProgressChanged: []
+	/**
+	 * The Game Coordinator answered a purchase of Dark Carnival blessing levels, the script's or the
+	 * game's: `level` is the blessing level it left.
+	 */
+	DarkCarnivalLevelsPurchased: [result: EDarkCarnivalLevelPurchase, level: number]
+	/**
+	 * The Game Coordinator answered a save of the active Dark Carnival blessings, the script's or
+	 * the game's. On success the new progress comes with it as `DarkCarnivalProgressChanged`.
+	 */
+	DarkCarnivalBlessingsSaved: [result: EDarkCarnivalBlessingsSave]
+	/** The Game Coordinator answered a purchase of a Dark Carnival hero, the script's or the game's. */
+	DarkCarnivalHeroUnlocked: [result: EDarkCarnivalHeroUnlock]
+	/**
+	 * `hero` reached `npc`, a Dark Carnival event NPC it was ordered to, and its dialog opened; the
+	 * shopkeeper's is the shop. `DarkCarnivalSDK.PickEventOption` answers it.
+	 */
+	DarkCarnivalEventNPCInteracted: [hero: Unit, npc: DarkCarnivalEventNPC]
+	/**
+	 * The server answered `hero`'s pick of option `option` of `npc`, a Dark Carnival event NPC:
+	 * `result` says whether it was taken, the dialog closed or why it was refused.
+	 */
+	DarkCarnivalEventNPCResponded: [
+		hero: Unit,
+		npc: DarkCarnivalEventNPC,
+		option: number,
+		result: EDarkCarnivalEventNPCResponseResult
+	]
+	/**
 	 * An object the Game Coordinator keeps for the account arrived, changed or went, parsed: the
 	 * account, a party, a lobby, an invite, a challenge or a static lobby, as `typeID` says.
 	 * `reason` is 0 for one new to the client, 1 for a change, 2 for one removed. Every object
@@ -740,6 +778,11 @@ interface NativeEventsMap {
 	 * SDK's listener raises `MatchmakingStatsUpdated` of `EventsSDK` with them parsed.
 	 */
 	MatchmakingStatsUpdated: [msg: ArrayBuffer]
+	/**
+	 * The Game Coordinator sent the client a protobuf message: `msgType` is its `EDOTAGCMsg` id,
+	 * `body` its protobuf bytes without the header.
+	 */
+	GCMessageReceived: [msgType: number, body: ArrayBuffer]
 	/**
 	 * The Game Coordinator sent the account's rank of `rankType`, and it differs from the last one:
 	 * `rankValue` and `rankData1` to `rankData3` as sent. Every rank held that is not all zeros

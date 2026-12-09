@@ -1,8 +1,11 @@
 // AUTO-GENERATED - do not edit.
 /**
- * The map's navigation grid, read from the map's `.gnv` file: for each square cell, one byte
- * whose bit `n` is set for each `GridNavCellFlags` value `n` the cell has. A cell's centre in the
- * world is `Offset` plus its grid position times `EdgeSize`.
+ * The navigation grid of the `.gnv` files of the map and of the maps its spawn groups place: per
+ * square cell one byte, bit `n` set for each `GridNavCellFlags` value `n` it has; a cell's centre
+ * is `Offset` plus its grid position times `EdgeSize`. `MovementBlocker` is also set on the cells
+ * a `func_dota_nav_blocker` of the placed maps covers part of from above, on each tile a Dark
+ * Carnival match blocks (squares of 512 units from -16384) and on the four cells meeting at each
+ * obstruction blocking every team.
  */
 interface CGridNav {
 	/** Side of a cell, in world units. */
@@ -67,8 +70,10 @@ interface CGridNav {
 	UpdateTreeState(tree: INavTree): void
 }
 /**
- * The navigation grid of the current map, read from `maps/<map>.gnv` when the server's info names
- * the map. `undefined` before that, after the game ends, and when the map has no such file or it
- * does not parse.
+ * The navigation grid of the maps the loaded spawn groups place into the world, the server's own
+ * map among them, each read from its `.gnv`, turned and moved where its spawn group places it.
+ * The map's own is there from its server info on, the others from the data update after they
+ * load. `undefined` before that, after the game ends, and while none has a `.gnv` that parses.
+ * A new object whenever a map is placed or taken out.
  */
 declare let GridNav: Nullable<CGridNav>

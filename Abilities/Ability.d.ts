@@ -136,9 +136,9 @@ declare class Ability extends Entity implements IPredictionProfile {
 	/**
 	 * The shape prediction places for the ability, read from its behavior, radius and speed at
 	 * the moment of the call: a vector cast is `Vector`, a point cast with a radius is `Line`
-	 * when it travels, `Cone` when it widens, `Circle` otherwise, a no-target cast with a radius
-	 * is `AreaOfEffect`, and unit targets, passives and attacks are `None`. A class overrides
-	 * this only for a shape the behavior cannot tell, such as an arc.
+	 * when it travels, `Cone` when it widens or swings (`SectorAngle`), `Circle` otherwise, a
+	 * no-target cast with a radius is `AreaOfEffect`, and unit targets, passives and attacks are
+	 * `None`. A class overrides this only for a shape the behavior cannot tell, such as an arc.
 	 */
 	public get SkillShotType(): ESkillShotType
 	/** Radius of the shape: how far a line reaches from its axis, or a circle's radius. */
@@ -587,7 +587,10 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * unreachable. Part of `CastTimeline.PrepareTime`.
 	 */
 	public get PrepareTime(): number
-	/** Whether it can be used at all: valid, not `IsHidden`, and `IsActivated`. */
+	/**
+	 * Whether it can be used at all: valid, `IsActivated`, and not `IsHidden` unless its data lets it
+	 * be cast hidden (`AbilityData.IsCastableWhileHidden`).
+	 */
 	public get CanBeUsable(): boolean
 	/** The unit that carries it; `undefined` while none is known. */
 	public get Owner(): Nullable<Unit>
@@ -671,6 +674,16 @@ declare class Ability extends Entity implements IPredictionProfile {
 	/** Radius the shape ends with: the wide end of a cone when the class names it, the radius otherwise. */
 	public get EndRadius(): number
 	/**
+	 * Degrees its cone spans when it is a circular sector of `Radius` round its caster, a cleave's
+	 * swing; 0 for a cone that widens along its length to `EndRadius`.
+	 */
+	public get SectorAngle(): number
+	/**
+	 * Seconds a unit its cast sets rolling takes to turn over once, its position circling the
+	 * centre it rolls on (`ThreatRoll`); 0 for one whose position is that centre.
+	 */
+	public get RollPeriod(): number
+	/**
 	 * The end radius one projectile of it widens to: its `EndRadius` by default. A cast whose width
 	 * is the spread of several projectiles keeps each to its own radius: Earth Spike's cone of
 	 * spikes, March of the Machines' robots.
@@ -731,7 +744,10 @@ declare class Ability extends Entity implements IPredictionProfile {
 	public get DamageType(): DAMAGE_TYPES
 	/** Its id in the game data; -1 where the game gives it none. */
 	public get ID(): number
-	/** Whether it is channelling now: started (`ChannelStartTime`) and within `MaxChannelTime`. */
+	/**
+	 * Whether it is channelling now: started (`ChannelStartTime`) and within `MaxChannelTime`, or
+	 * for a channel its data gives no length, until the game ends it.
+	 */
 	public get IsChanneling(): boolean
 	/**
 	 * Whether its channel goes on through a cast of another spell or item of its caster's - Sinister
@@ -792,8 +808,23 @@ declare class Ability extends Entity implements IPredictionProfile {
 	public get IsGrantedByShard(): boolean
 	/** Whether it is an item: its name starts with `item_`. */
 	public get IsItem(): boolean
-	/** Hero levels between two of its upgrades, as its data says; -1 where it does not. */
+	/**
+	 * Hero levels between two of its upgrades: its data's, else 6 for an ultimate and 2 for
+	 * another.
+	 */
 	public get LevelsBetweenUpgrades(): number
+	/**
+	 * Hero level its next point needs: `RequiredLevel` for the first, `LevelsBetweenUpgrades` more
+	 * for each it has, as Panorama's `Abilities.GetHeroLevelRequiredToUpgrade` gives it; `Infinity`
+	 * at `MaxLevel`. Not a talent's (`IsTalent`): the row of the talent tree it sits in sets that,
+	 * and its data does not hold the row. The server may still refuse the point: the Dark Carnival
+	 * takes none before the door prize and no talent at all.
+	 * @example
+	 * const learnable = hero.AbilityPoints > 0 && hero.Level >= ability.HeroLevelToUpgrade
+	 */
+	public get HeroLevelToUpgrade(): number
+	/** Whether it is one of its owner's talents (`UnitData.Talents`). */
+	public get IsTalent(): boolean
 	/**
 	 * Its top level: `MaxLevelOverride` when the server sets one, else its data's, which is 3 for
 	 * an ultimate and 4 for another where the data names none.
@@ -1328,11 +1359,11 @@ declare class Ability extends Entity implements IPredictionProfile {
 	public PredictAt(target: Unit, position: Vector3, options?: IPredictOptions, out?: PredictionOutput): PredictionOutput
 	/**
 	 * Predicts and casts when the ability can be cast now and the prediction is good enough:
-	 * `HitChance` at least `MinHitChance` and the shape covering at least `MinTargets` units.
-	 * Returns the prediction when the order went out, `undefined` when it did not. Called again
-	 * while the cast is still before its cast point, it sends no new order: it predicts afresh
-	 * and takes the cast back with a stop order when the target has left what the cast covers,
-	 * so a caller that calls it every tick guards its own casts.
+	 * `HitChance` at least `MinHitChance`, the shape covering at least `MinTargets` units, a cast
+	 * at a unit only at one it may aim at (`CanTarget`). Returns the prediction when the order
+	 * went out, `undefined` when not. Called again before the cast point, it sends no new order:
+	 * it predicts afresh and takes the cast back with a stop order once the target has left what
+	 * the cast covers, so a caller that calls it every tick guards its own casts.
 	 * @example
 	 * if (hook.CastPredicted(enemy, { MinHitChance: EHitChance.High }) !== undefined) {
 	 * 	return
@@ -1383,8 +1414,10 @@ declare class Ability extends Entity implements IPredictionProfile {
 	/**
 	 * Fills `out` with the ticks of the damage over time a cast of it lays on an enemy at `level`;
 	 * whether it lays any. None for most.
+	 * @param target The unit they land on, for a rule that tells units apart - a hero bleeding a
+	 * share of its health, a creep a set amount; left out where no unit is in question.
 	 */
-	public DamageOverTime(_out: DamageTicks, _level: number): boolean
+	public DamageOverTime(_out: DamageTicks, _level: number, _target?: Unit): boolean
 	/**
 	 * Damage the modifiers `target` wears at game time `landsAt` (now by default) send back at its
 	 * owner off a blow of it (`Modifier.DamageReturnedTo`), as Blade Mail and Dispersion do.
@@ -1505,6 +1538,11 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * default - Icarus Dive's arc gets to a unit on its way.
 	 */
 	public ReachesAfter(_target: Unit): number
+	/**
+	 * Fills `out` with the second rule of the ticks a cast of it lays at `level`, beside the first
+	 * (`DamageTicks.Beside`): none by default - Firestorm's burn beside its waves.
+	 */
+	public BesideOverTime(_out: DamageTicks, _level: number): boolean
 	/**
 	 * Has its owner cast it the way its behaviour asks (`Unit.UseSmartAbility`): at nothing, at the
 	 * point of `target`, or at `target` itself. With `checkAutoCast` or `checkToggled`, an autocast

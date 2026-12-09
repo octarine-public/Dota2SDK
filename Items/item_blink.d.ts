@@ -17,6 +17,7 @@ declare class item_blink extends Item {
 	public IsDoubleTap(order: ExecuteOrder): boolean
 	/** Its cast dodges the projectiles flying at its caster. */
 	public get Disjoints(): boolean
+	public IsBlink(): boolean
 	public get IsCastRangeFake(): boolean
 	/** How far a blink cast beyond its reach goes that way: shorter than the reach. */
 	public get RangeClamp(): number

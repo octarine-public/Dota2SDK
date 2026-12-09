@@ -77,8 +77,9 @@ interface CPathfinder {
 	get TickSearchTime(): number
 	/**
 	 * The cheapest walkable route from `from` to `to`, its corners as world points with terrain
-	 * height; `undefined` when the goal cannot be reached. A goal inside an obstacle is moved to
-	 * the nearest passable cell within three cells.
+	 * height; `undefined` when no line of cells the walker can stand in joins them, other units
+	 * aside (`NavGrid.Connected`). A goal inside an obstacle is moved to the nearest passable cell
+	 * within three cells.
 	 * @example
 	 * const path = PathfinderSDK.FindPath(hero.Position, target, { unit: hero })
 	 */

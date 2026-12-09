@@ -142,6 +142,11 @@ interface CPanelTree {
 	get Wanted(): boolean
 	/** Bumped whenever every cached lookup has to be made again. */
 	get ResolveEpoch(): number
+	/**
+	 * Bumped whenever Panorama made or destroyed panels: a {@link HUDPanel.Descendant} not
+	 * found before is looked for again.
+	 */
+	get StructureEpoch(): number
 	/** Counts every panel measurement that came out different from the one before it. */
 	get Changes(): number
 	/** Bumped once a reading; the first read of a panel after it re-measures. */
@@ -164,6 +169,8 @@ interface CPanelTree {
 	NoteChange(): void
 	/** Drops every cached lookup, so the next read walks the game's tree again. */
 	Invalidate(): void
+	/** Notes that Panorama made or destroyed panels ({@link StructureEpoch}). */
+	Restructure(): void
 	/** Opens a new frame: the next read of any panel measures it again. */
 	Tick(): void
 	/**

@@ -1,0 +1,11 @@
+// AUTO-GENERATED - do not edit.
+/** The kind of match a search asks the Game Coordinator for. */
+declare const enum MatchType {
+	MATCH_TYPE_CASUAL = 0,
+	MATCH_TYPE_COOP_BOTS = 1,
+	MATCH_TYPE_COMPETITIVE = 4,
+	MATCH_TYPE_WEEKEND_TOURNEY = 5,
+	MATCH_TYPE_EVENT = 7,
+	MATCH_TYPE_COACHES_CHALLENGE = 12,
+	MATCH_TYPE_NEW_PLAYER_POOL = 14
+}

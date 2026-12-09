@@ -346,10 +346,10 @@ declare class ExecuteOrder {
 	 */
 	public static EstimateDispatchDelay(target?: Vector3 | Entity, priority?: EOrderPriority, now?: boolean, caster?: Unit): number
 	/**
-	 * Whether `unit` has a cast still to show it took: one waiting in the humanizer's queue, not
-	 * queued after what the unit does (`but` left out), or one sent and neither `Started` nor
-	 * `Lost` yet, its unit perhaps still walking or turning to it. A swing through a cast (an orb)
-	 * is an attack and does not count.
+	 * Whether `unit` has a cast still to show it took: one waiting in the humanizer's queue or held
+	 * back there (`HoldBack`), not queued after what the unit does (`but` left out), or one sent and
+	 * neither `Started` nor `Lost` yet, its unit perhaps still walking or turning to it. A swing
+	 * through a cast (an orb) is an attack and does not count.
 	 */
 	public static CastOnItsWay(unit: Unit, but?: ExecuteOrder): boolean
 	/**

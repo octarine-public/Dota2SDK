@@ -5,6 +5,7 @@ declare const Dota2SDK: {
 	readonly ATTACK_DAMAGE_STRENGTH: typeof ATTACK_DAMAGE_STRENGTH
 	readonly Ability: typeof Ability
 	readonly AbilityData: typeof AbilityData
+	readonly AbilityPart: typeof AbilityPart
 	readonly AbilityPrediction: typeof AbilityPrediction
 	readonly AdditionalWearable: typeof AdditionalWearable
 	readonly Additive: typeof Additive
@@ -46,11 +47,46 @@ declare const Dota2SDK: {
 	}
 	readonly CCustomGameEvents: typeof CCustomGameEvents
 	readonly CCustomHeroPickRules: typeof CCustomHeroPickRules
+	/**
+	 * The account's Dark Carnival progress the Game Coordinator keeps between games: blessing level,
+	 * currency, active blessings and bought heroes, with the requests that change it. The blessing
+	 * tree, the costs and the event's heroes are the game's event data. In a match it reaches the game
+	 * mode and sends the local player's shop requests. Use the `DarkCarnivalSDK` instance. Octarine's
+	 * statistics count difficulty as the game's ascension level, from 0 (`AscensionName_0` is Clown),
+	 * one below the lobby's (match 9130425149: Joker, 2, ascension 1); the requests convert it.
+	 * @example
+	 * EventsSDK.on("DarkCarnivalProgressChanged", () => {
+	 * 	const levels = DarkCarnivalSDK.AffordableLevels
+	 * 	if (levels !== 0) {
+	 * 		DarkCarnivalSDK.PurchaseLevels(levels)
+	 * 	}
+	 * })
+	 * DarkCarnivalSDK.Refresh()
+	 */
+	readonly CDarkCarnival: {
+		new (): CDarkCarnival
+		readonly prototype: CDarkCarnival
+	}
 	readonly CDotaSafeMode: typeof CDotaSafeMode
 	readonly CFileSystem: typeof CFileSystem
 	readonly CGameManager: typeof CGameManager
 	readonly CGameRules: typeof CGameRules
 	readonly CHumanizer: typeof CHumanizer
+	/**
+	 * The account's matchmaking as the Game Coordinator keeps it: the party's search, the found match
+	 * and its lobby, with the requests that start and stop a search, accept a match and leave a lobby.
+	 * A search carries what the client's own carries: its version from `steam.inf`, the regions,
+	 * languages and options of its matchmaking convars, the region pings of the party's last search
+	 * and the match language the client gives its `cl_language`. Use the `MatchmakingSDK` instance.
+	 * @example
+	 * if (MatchmakingSDK.LobbyState === DOTALobbyState.READYUP && !MatchmakingSDK.HasAnswered) {
+	 * 	MatchmakingSDK.AcceptMatch()
+	 * }
+	 */
+	readonly CMatchmaking: {
+		new (): CMatchmaking
+		readonly prototype: CMatchmaking
+	}
 	/**
 	 * Notifications to the player, as a card at the side of the screen or as a line in the game chat,
 	 * and the menu row that picks between them.
@@ -71,7 +107,11 @@ declare const Dota2SDK: {
 	readonly CPlayerResource: typeof CPlayerResource
 	readonly CTargetReaction: typeof CTargetReaction
 	readonly CTurboHeroPickRules: typeof CTurboHeroPickRules
-	/** The map's camera bounds; `undefined` while the map has none. */
+	/**
+	 * The map's camera bounds, the box the game keeps the camera in; `undefined` while the map has
+	 * none. A map built of spawn groups, such as Dark Carnival's, brings one with every room, and
+	 * the game keeps to the map's own, the one created first (`CreateTime`).
+	 */
 	readonly CameraBounds: Nullable<CCameraBounds>
 	readonly CameraSDK: typeof CameraSDK
 	readonly CastPredictor: typeof CastPredictor
@@ -94,6 +134,7 @@ declare const Dota2SDK: {
 	readonly DAMAGE_TYPES: typeof DAMAGE_TYPES
 	readonly DOTABaseGameMode: typeof DOTABaseGameMode
 	readonly DOTACustomHeroPickRulesPhase: typeof DOTACustomHeroPickRulesPhase
+	readonly DOTADarkCarnivalGameMode: typeof DOTADarkCarnivalGameMode
 	readonly DOTAFogOfWarTempViewers: typeof DOTAFogOfWarTempViewers
 	readonly DOTAGameMode: typeof DOTAGameMode
 	readonly DOTAGameModeMutation: typeof DOTAGameModeMutation
@@ -103,6 +144,9 @@ declare const Dota2SDK: {
 	readonly DOTAHUDVisibility: typeof DOTAHUDVisibility
 	readonly DOTAHeroPickState: typeof DOTAHeroPickState
 	readonly DOTAHullSize: typeof DOTAHullSize
+	readonly DOTALobbyReadyState: typeof DOTALobbyReadyState
+	readonly DOTALobbyState: typeof DOTALobbyState
+	readonly DOTAPartyState: typeof DOTAPartyState
 	readonly DOTAScriptInventorySlot: typeof DOTAScriptInventorySlot
 	readonly DOTATeam: typeof DOTATeam
 	readonly DOTAUnitAttackCapability: typeof DOTAUnitAttackCapability
@@ -140,6 +184,56 @@ declare const Dota2SDK: {
 		 */
 		DueBy(first: number, interval: number, time: number): number
 	}
+	/**
+	 * A Dark Carnival affix as its data describes it (`DarkCarnivalSDK.GetAffix`): what it changes and
+	 * the gold the shop asks for it on top of the item it comes on.
+	 */
+	readonly DarkCarnivalAffix: {
+		new (): DarkCarnivalAffix
+		readonly prototype: DarkCarnivalAffix
+	}
+	readonly DarkCarnivalAffixManager: typeof DarkCarnivalAffixManager
+	readonly DarkCarnivalAirlock: typeof DarkCarnivalAirlock
+	readonly DarkCarnivalBlessing: typeof DarkCarnivalBlessing
+	readonly DarkCarnivalBonusChicken: typeof DarkCarnivalBonusChicken
+	readonly DarkCarnivalCapturePointObjective: typeof DarkCarnivalCapturePointObjective
+	readonly DarkCarnivalChannelObjective: typeof DarkCarnivalChannelObjective
+	readonly DarkCarnivalCombatArena: typeof DarkCarnivalCombatArena
+	readonly DarkCarnivalEscortObjective: typeof DarkCarnivalEscortObjective
+	readonly DarkCarnivalEventNPC: typeof DarkCarnivalEventNPC
+	readonly DarkCarnivalEventOption: typeof DarkCarnivalEventOption
+	readonly DarkCarnivalEventRound: typeof DarkCarnivalEventRound
+	readonly DarkCarnivalHero: typeof DarkCarnivalHero
+	readonly DarkCarnivalHeroCannonball: typeof DarkCarnivalHeroCannonball
+	readonly DarkCarnivalHeroCannonballCannon: typeof DarkCarnivalHeroCannonballCannon
+	readonly DarkCarnivalHeroCannonballTarget: typeof DarkCarnivalHeroCannonballTarget
+	readonly DarkCarnivalHeroUnlock: typeof DarkCarnivalHeroUnlock
+	readonly DarkCarnivalHiddenDoor: typeof DarkCarnivalHiddenDoor
+	readonly DarkCarnivalHoldoutStadium: typeof DarkCarnivalHoldoutStadium
+	readonly DarkCarnivalItemSockets: typeof DarkCarnivalItemSockets
+	readonly DarkCarnivalLogicEntity: typeof DarkCarnivalLogicEntity
+	readonly DarkCarnivalMysteryBox: typeof DarkCarnivalMysteryBox
+	readonly DarkCarnivalOptionalObjective: typeof DarkCarnivalOptionalObjective
+	readonly DarkCarnivalPickup: typeof DarkCarnivalPickup
+	readonly DarkCarnivalPlayerBattleArena: typeof DarkCarnivalPlayerBattleArena
+	readonly DarkCarnivalPlayerData: typeof DarkCarnivalPlayerData
+	readonly DarkCarnivalPlayerEventOptions: typeof DarkCarnivalPlayerEventOptions
+	readonly DarkCarnivalPressObjective: typeof DarkCarnivalPressObjective
+	readonly DarkCarnivalRelic: typeof DarkCarnivalRelic
+	readonly DarkCarnivalRescueObjective: typeof DarkCarnivalRescueObjective
+	readonly DarkCarnivalRetrievalObjective: typeof DarkCarnivalRetrievalObjective
+	readonly DarkCarnivalRollingGlobe: typeof DarkCarnivalRollingGlobe
+	readonly DarkCarnivalRollingGlobeBall: typeof DarkCarnivalRollingGlobeBall
+	readonly DarkCarnivalRoundProgress: typeof DarkCarnivalRoundProgress
+	readonly DarkCarnivalSDK: typeof DarkCarnivalSDK
+	readonly DarkCarnivalShopItem: typeof DarkCarnivalShopItem
+	readonly DarkCarnivalShopItemTree: typeof DarkCarnivalShopItemTree
+	readonly DarkCarnivalStageObjective: typeof DarkCarnivalStageObjective
+	readonly DarkCarnivalStartingRoom: typeof DarkCarnivalStartingRoom
+	readonly DarkCarnivalStashedItem: typeof DarkCarnivalStashedItem
+	readonly DarkCarnivalTightRope: typeof DarkCarnivalTightRope
+	readonly DarkCarnivalTightRopeSegment: typeof DarkCarnivalTightRopeSegment
+	readonly DarkCarnivalUnicycleRace: typeof DarkCarnivalUnicycleRace
 	readonly DataTeamPlayer: typeof DataTeamPlayer
 	readonly DeathProphetExorcismSpirit: typeof DeathProphetExorcismSpirit
 	readonly DotaMap: typeof DotaMap
@@ -151,8 +245,18 @@ declare const Dota2SDK: {
 	readonly EChamsOverride: typeof EChamsOverride
 	readonly EDOTASpecialBonusOperation: typeof EDOTASpecialBonusOperation
 	readonly EDOTASpecialBonusStats: typeof EDOTASpecialBonusStats
+	readonly EDarkCarnivalBlessingsSave: typeof EDarkCarnivalBlessingsSave
+	readonly EDarkCarnivalDifficulty: typeof EDarkCarnivalDifficulty
+	readonly EDarkCarnivalEventNPCResponseResult: typeof EDarkCarnivalEventNPCResponseResult
+	readonly EDarkCarnivalHeroUnlock: typeof EDarkCarnivalHeroUnlock
+	readonly EDarkCarnivalLevelPurchase: typeof EDarkCarnivalLevelPurchase
+	readonly EDarkCarnivalMysteryBoxPrize: typeof EDarkCarnivalMysteryBoxPrize
+	readonly EDarkCarnivalOptionalObjectiveState: typeof EDarkCarnivalOptionalObjectiveState
+	readonly EDarkCarnivalStageObjective: typeof EDarkCarnivalStageObjective
 	readonly EEscapeSpot: typeof EEscapeSpot
+	readonly EEvent: typeof EEvent
 	readonly EFontName: typeof EFontName
+	readonly EFunhouseGameState: typeof EFunhouseGameState
 	readonly EHitChance: typeof EHitChance
 	readonly EMatchGroupServerStatus: typeof EMatchGroupServerStatus
 	readonly EMotionKind: typeof EMotionKind
@@ -170,6 +274,7 @@ declare const Dota2SDK: {
 	readonly ERuneSpawnerLocation: typeof ERuneSpawnerLocation
 	readonly EShareAbility: typeof EShareAbility
 	readonly ESkillShotType: typeof ESkillShotType
+	readonly EStartFindingMatchResult: typeof EStartFindingMatchResult
 	readonly EStoneFeatherAttribute: typeof EStoneFeatherAttribute
 	readonly EThreatKind: typeof EThreatKind
 	readonly ETormentorLocation: typeof ETormentorLocation
@@ -203,8 +308,10 @@ declare const Dota2SDK: {
 	readonly GameState: typeof GameState
 	readonly GatheringModifier: typeof GatheringModifier
 	/**
-	 * The ground height at the X and Y of `loc`, from the map's height map and 0 outside it; with no
-	 * height map loaded, from the map's geometry, -16384 where that has none.
+	 * The ground height at the X and Y of `loc`: the highest of the maps spawn groups placed there
+	 * with ground at it and of the map's height map where it covers `loc`; the map's alone, 0
+	 * outside it, where no spawn group's map has ground. With no height map loaded, from the map's
+	 * geometry; -16384 where nothing has ground.
 	 */
 	GetPositionHeight(loc: Vector2 | Vector3): number
 	readonly GridNav: typeof GridNav
@@ -237,6 +344,8 @@ declare const Dota2SDK: {
 	readonly LotusPool: typeof LotusPool
 	readonly MangoTree: typeof MangoTree
 	readonly MapArea: typeof MapArea
+	readonly MatchType: typeof MatchType
+	readonly MatchmakingSDK: typeof MatchmakingSDK
 	readonly MathSDK: typeof MathSDK
 	readonly Menu: typeof Menu
 	readonly Miniboss: typeof Miniboss
@@ -325,6 +434,7 @@ declare const Dota2SDK: {
 	readonly Shrine: typeof Shrine
 	readonly Siege: typeof Siege
 	readonly SignonState: typeof SignonState
+	readonly SimpleObstruction: typeof SimpleObstruction
 	readonly SkillShotType: typeof SkillShotType
 	readonly SpeechBubbleManager: typeof SpeechBubbleManager
 	readonly SpiritBear: typeof SpiritBear
@@ -348,7 +458,7 @@ declare const Dota2SDK: {
 	 */
 	ThreatModifierEnd(...names: string[]): (constructor: Constructor<IThreatAbility>) => void
 	/** Declares the particle a cast of the class shows and the roles of its control points. */
-	ThreatParticle(path: string, roles?: IParticleRoles): (constructor: Constructor<IThreatAbility>) => void
+	ThreatParticle<T extends Ability = Ability>(path: string, roles?: IParticleRoles<T>): (constructor: Constructor<T>) => void
 	/**
 	 * A sign of a cast that keeps following the game after its threat is in the store: the caster
 	 * turning before the effect goes off, a unit flying as the projectile, a particle getting its
@@ -411,7 +521,9 @@ declare const Dota2SDK: {
 	readonly abaddon_frostmourne: typeof abaddon_frostmourne
 	readonly abaddon_withering_mist: typeof abaddon_withering_mist
 	readonly ability_capture: typeof ability_capture
+	readonly ability_dark_carnival_channel_outpost: typeof ability_dark_carnival_channel_outpost
 	readonly ability_lamp_use: typeof ability_lamp_use
+	readonly absolute_no_cc: typeof absolute_no_cc
 	readonly abyssal_underlord_abyssal_horde: typeof abyssal_underlord_abyssal_horde
 	readonly abyssal_underlord_atrophy_aura: typeof abyssal_underlord_atrophy_aura
 	readonly abyssal_underlord_cancel_dark_rift: typeof abyssal_underlord_cancel_dark_rift
@@ -421,6 +533,10 @@ declare const Dota2SDK: {
 	readonly abyssal_underlord_pit_of_malice: typeof abyssal_underlord_pit_of_malice
 	readonly abyssal_underlord_portal_warp: typeof abyssal_underlord_portal_warp
 	readonly abyssal_underlord_raid_boss: typeof abyssal_underlord_raid_boss
+	readonly aghanim_empty_spell1: typeof aghanim_empty_spell1
+	readonly aghanim_empty_spell2: typeof aghanim_empty_spell2
+	readonly aghanim_empty_spell3: typeof aghanim_empty_spell3
+	readonly aghanim_empty_spell4: typeof aghanim_empty_spell4
 	readonly alchemist_acid_spray: typeof alchemist_acid_spray
 	readonly alchemist_berserk_potion: typeof alchemist_berserk_potion
 	readonly alchemist_chemical_rage: typeof alchemist_chemical_rage
@@ -448,17 +564,27 @@ declare const Dota2SDK: {
 	readonly antimage_persectur: typeof antimage_persectur
 	readonly antimage_spell_shield: typeof antimage_spell_shield
 	readonly arc_warden_flux: typeof arc_warden_flux
+	readonly arc_warden_flux_dc: typeof arc_warden_flux_dc
 	readonly arc_warden_magnetic_field: typeof arc_warden_magnetic_field
+	readonly arc_warden_magnetic_field_dc: typeof arc_warden_magnetic_field_dc
 	readonly arc_warden_runic_infusion: typeof arc_warden_runic_infusion
 	readonly arc_warden_scepter: typeof arc_warden_scepter
 	readonly arc_warden_spark_wraith: typeof arc_warden_spark_wraith
+	readonly arc_warden_spark_wraith_dc: typeof arc_warden_spark_wraith_dc
+	readonly arc_warden_summon_runes_dc: typeof arc_warden_summon_runes_dc
 	readonly arc_warden_tempest_double: typeof arc_warden_tempest_double
+	readonly arc_warden_tempest_double_dc: typeof arc_warden_tempest_double_dc
 	readonly arc_warden_tempest_recall: typeof arc_warden_tempest_recall
 	readonly axe_battle_hunger: typeof axe_battle_hunger
+	readonly axe_battle_hunger_dc: typeof axe_battle_hunger_dc
 	readonly axe_berserkers_call: typeof axe_berserkers_call
+	readonly axe_berserkers_call_dc: typeof axe_berserkers_call_dc
 	readonly axe_counter_helix: typeof axe_counter_helix
+	readonly axe_counter_helix_dc: typeof axe_counter_helix_dc
 	readonly axe_culling_blade: typeof axe_culling_blade
+	readonly axe_culling_blade_dc: typeof axe_culling_blade_dc
 	readonly axe_one_man_army: typeof axe_one_man_army
+	readonly axe_one_man_army_dc: typeof axe_one_man_army_dc
 	readonly bane_brain_sap: typeof bane_brain_sap
 	readonly bane_enfeeble: typeof bane_enfeeble
 	readonly bane_fiends_grip: typeof bane_fiends_grip
@@ -513,6 +639,7 @@ declare const Dota2SDK: {
 	readonly bounty_hunter_track: typeof bounty_hunter_track
 	readonly bounty_hunter_wind_walk: typeof bounty_hunter_wind_walk
 	readonly bounty_hunter_wind_walk_ally: typeof bounty_hunter_wind_walk_ally
+	readonly breathe_fire: typeof breathe_fire
 	readonly brewmaster_cinder_brew: typeof brewmaster_cinder_brew
 	readonly brewmaster_drunken_brawler: typeof brewmaster_drunken_brawler
 	readonly brewmaster_drunken_haze: typeof brewmaster_drunken_haze
@@ -546,6 +673,7 @@ declare const Dota2SDK: {
 	readonly broodmother_spin_web: typeof broodmother_spin_web
 	readonly broodmother_spin_web_destroy: typeof broodmother_spin_web_destroy
 	readonly broodmother_sticky_snare: typeof broodmother_sticky_snare
+	readonly cc_resistance: typeof cc_resistance
 	readonly centaur_double_edge: typeof centaur_double_edge
 	readonly centaur_hoof_stomp: typeof centaur_hoof_stomp
 	readonly centaur_horsepower: typeof centaur_horsepower
@@ -605,21 +733,211 @@ declare const Dota2SDK: {
 	readonly creep_irresolute: typeof creep_irresolute
 	readonly creep_siege: typeof creep_siege
 	readonly crystal_maiden_brilliance_aura: typeof crystal_maiden_brilliance_aura
+	readonly crystal_maiden_brilliance_aura_dc: typeof crystal_maiden_brilliance_aura_dc
 	readonly crystal_maiden_crystal_clone: typeof crystal_maiden_crystal_clone
 	readonly crystal_maiden_crystal_nova: typeof crystal_maiden_crystal_nova
 	readonly crystal_maiden_freezing_field: typeof crystal_maiden_freezing_field
+	readonly crystal_maiden_freezing_field_dc: typeof crystal_maiden_freezing_field_dc
 	readonly crystal_maiden_freezing_field_stop: typeof crystal_maiden_freezing_field_stop
+	readonly crystal_maiden_freezing_field_stop_dc: typeof crystal_maiden_freezing_field_stop_dc
 	readonly crystal_maiden_frostbite: typeof crystal_maiden_frostbite
+	readonly crystal_maiden_frostbite_dc: typeof crystal_maiden_frostbite_dc
 	readonly crystal_maiden_let_it_go: typeof crystal_maiden_let_it_go
+	readonly dark_carnival_aghanim_blink: typeof dark_carnival_aghanim_blink
+	readonly dark_carnival_aghanim_crystal_attack: typeof dark_carnival_aghanim_crystal_attack
+	readonly dark_carnival_aghanim_passive: typeof dark_carnival_aghanim_passive
+	readonly dark_carnival_aghanim_shard_attack: typeof dark_carnival_aghanim_shard_attack
+	readonly dark_carnival_aghanim_spear: typeof dark_carnival_aghanim_spear
+	readonly dark_carnival_aghanim_spell_swap: typeof dark_carnival_aghanim_spell_swap
+	readonly dark_carnival_aghanim_staff_beams: typeof dark_carnival_aghanim_staff_beams
+	readonly dark_carnival_aghanim_summon_portals: typeof dark_carnival_aghanim_summon_portals
+	readonly dark_carnival_axe_automaton_battle_hunger: typeof dark_carnival_axe_automaton_battle_hunger
+	readonly dark_carnival_axe_automaton_berserkers_call: typeof dark_carnival_axe_automaton_berserkers_call
+	readonly dark_carnival_axe_automaton_counter_helix: typeof dark_carnival_axe_automaton_counter_helix
+	readonly dark_carnival_axe_automaton_culling_blade: typeof dark_carnival_axe_automaton_culling_blade
+	readonly dark_carnival_bashy_bash: typeof dark_carnival_bashy_bash
+	readonly dark_carnival_bashy_crush: typeof dark_carnival_bashy_crush
+	readonly dark_carnival_bashy_passive: typeof dark_carnival_bashy_passive
+	readonly dark_carnival_bashy_sprint: typeof dark_carnival_bashy_sprint
+	readonly dark_carnival_bonus_chicken: typeof dark_carnival_bonus_chicken
+	readonly dark_carnival_broodmother_incapacitating_bite: typeof dark_carnival_broodmother_incapacitating_bite
+	readonly dark_carnival_broodmother_kidnap: typeof dark_carnival_broodmother_kidnap
+	readonly dark_carnival_broodmother_lay_eggs: typeof dark_carnival_broodmother_lay_eggs
+	readonly dark_carnival_broodmother_spin_web: typeof dark_carnival_broodmother_spin_web
+	readonly dark_carnival_bubble_cannon: typeof dark_carnival_bubble_cannon
+	readonly dark_carnival_chilling_cane: typeof dark_carnival_chilling_cane
+	readonly dark_carnival_cogliacci_bounce_attack: typeof dark_carnival_cogliacci_bounce_attack
+	readonly dark_carnival_cogliacci_impalement_arts: typeof dark_carnival_cogliacci_impalement_arts
+	readonly dark_carnival_cogliacci_passive: typeof dark_carnival_cogliacci_passive
+	readonly dark_carnival_cogliacci_spotlight: typeof dark_carnival_cogliacci_spotlight
+	readonly dark_carnival_cogliacci_the_box_summons: typeof dark_carnival_cogliacci_the_box_summons
+	readonly dark_carnival_cogliacci_transformation: typeof dark_carnival_cogliacci_transformation
+	readonly dark_carnival_cogliacci_unicycle_move: typeof dark_carnival_cogliacci_unicycle_move
+	readonly dark_carnival_cogliacci_weak_man_tonic: typeof dark_carnival_cogliacci_weak_man_tonic
+	readonly dark_carnival_cogliacci_wheel_of_wonder: typeof dark_carnival_cogliacci_wheel_of_wonder
+	readonly dark_carnival_cogliacci_whip: typeof dark_carnival_cogliacci_whip
+	readonly dark_carnival_cosmic_jelly_acid_burst: typeof dark_carnival_cosmic_jelly_acid_burst
+	readonly dark_carnival_cosmic_roshan_roar: typeof dark_carnival_cosmic_roshan_roar
+	readonly dark_carnival_death_prophet_spirit_siphon: typeof dark_carnival_death_prophet_spirit_siphon
+	readonly dark_carnival_elite_status_resistance: typeof dark_carnival_elite_status_resistance
+	readonly dark_carnival_faceless_void_time_walk: typeof dark_carnival_faceless_void_time_walk
+	readonly dark_carnival_faceless_void_time_zone_bolt: typeof dark_carnival_faceless_void_time_zone_bolt
+	readonly dark_carnival_flamethrower: typeof dark_carnival_flamethrower
+	readonly dark_carnival_frog_mystic_bloodlust: typeof dark_carnival_frog_mystic_bloodlust
+	readonly dark_carnival_frog_mystic_bubble_lob: typeof dark_carnival_frog_mystic_bubble_lob
+	readonly dark_carnival_frog_shaman_fish_hex: typeof dark_carnival_frog_shaman_fish_hex
+	readonly dark_carnival_frog_shaman_swing: typeof dark_carnival_frog_shaman_swing
+	readonly dark_carnival_frogmen_tendrils_of_the_deep: typeof dark_carnival_frogmen_tendrils_of_the_deep
+	readonly dark_carnival_gaoler_melee_smash: typeof dark_carnival_gaoler_melee_smash
+	readonly dark_carnival_gaoler_passive: typeof dark_carnival_gaoler_passive
+	readonly dark_carnival_gaoler_shock: typeof dark_carnival_gaoler_shock
+	readonly dark_carnival_hero_cannonball_arena: typeof dark_carnival_hero_cannonball_arena
+	readonly dark_carnival_hero_cannonball_fire: typeof dark_carnival_hero_cannonball_fire
+	readonly dark_carnival_lich_automaton_chain_frost_linear: typeof dark_carnival_lich_automaton_chain_frost_linear
+	readonly dark_carnival_lich_automaton_dead_mans_drift: typeof dark_carnival_lich_automaton_dead_mans_drift
+	readonly dark_carnival_lich_automaton_hypothermia: typeof dark_carnival_lich_automaton_hypothermia
+	readonly dark_carnival_lich_automaton_icicle: typeof dark_carnival_lich_automaton_icicle
+	readonly dark_carnival_lich_automaton_icicle_bomb: typeof dark_carnival_lich_automaton_icicle_bomb
+	readonly dark_carnival_lich_automaton_impending_gaze: typeof dark_carnival_lich_automaton_impending_gaze
+	readonly dark_carnival_lich_automaton_lich_frost_shield: typeof dark_carnival_lich_automaton_lich_frost_shield
+	readonly dark_carnival_lich_automaton_lich_ice_spire: typeof dark_carnival_lich_automaton_lich_ice_spire
+	readonly dark_carnival_life_stealer_automaton_infest: typeof dark_carnival_life_stealer_automaton_infest
+	readonly dark_carnival_life_stealer_automaton_infest_ally: typeof dark_carnival_life_stealer_automaton_infest_ally
+	readonly dark_carnival_life_stealer_automaton_open_wounds: typeof dark_carnival_life_stealer_automaton_open_wounds
+	readonly dark_carnival_life_stealer_automaton_rage: typeof dark_carnival_life_stealer_automaton_rage
+	readonly dark_carnival_life_stealer_automaton_swipe: typeof dark_carnival_life_stealer_automaton_swipe
+	readonly dark_carnival_lifestealer_enraged_pulse: typeof dark_carnival_lifestealer_enraged_pulse
+	readonly dark_carnival_mecha_donkey_explosion: typeof dark_carnival_mecha_donkey_explosion
+	readonly dark_carnival_mecha_donkey_explosion_giga: typeof dark_carnival_mecha_donkey_explosion_giga
+	readonly dark_carnival_mecha_donkey_explosion_large: typeof dark_carnival_mecha_donkey_explosion_large
+	readonly dark_carnival_melee_creep_magic_barrier: typeof dark_carnival_melee_creep_magic_barrier
+	readonly dark_carnival_monkey_king_boundless_strike: typeof dark_carnival_monkey_king_boundless_strike
+	readonly dark_carnival_morphling_automaton_agi_adaptive_strike: typeof dark_carnival_morphling_automaton_agi_adaptive_strike
+	readonly dark_carnival_morphling_automaton_agi_waveform: typeof dark_carnival_morphling_automaton_agi_waveform
+	readonly dark_carnival_morphling_automaton_arc_warden_spark_wraith: typeof dark_carnival_morphling_automaton_arc_warden_spark_wraith
+	readonly dark_carnival_morphling_automaton_axe_culling_blade: typeof dark_carnival_morphling_automaton_axe_culling_blade
+	readonly dark_carnival_morphling_automaton_crystal_maiden_freezing_field: typeof dark_carnival_morphling_automaton_crystal_maiden_freezing_field
+	readonly dark_carnival_morphling_automaton_dark_seer_ion_shell: typeof dark_carnival_morphling_automaton_dark_seer_ion_shell
+	readonly dark_carnival_morphling_automaton_dazzle_poison_touch: typeof dark_carnival_morphling_automaton_dazzle_poison_touch
+	readonly dark_carnival_morphling_automaton_gyrocopter_homing_missile: typeof dark_carnival_morphling_automaton_gyrocopter_homing_missile
+	readonly dark_carnival_morphling_automaton_hoodwink_sharpshooter: typeof dark_carnival_morphling_automaton_hoodwink_sharpshooter
+	readonly dark_carnival_morphling_automaton_invoker_chaos_meteor: typeof dark_carnival_morphling_automaton_invoker_chaos_meteor
+	readonly dark_carnival_morphling_automaton_keeper_of_the_light_will_o_wisp: typeof dark_carnival_morphling_automaton_keeper_of_the_light_will_o_wisp
+	readonly dark_carnival_morphling_automaton_kez_raptor_dance: typeof dark_carnival_morphling_automaton_kez_raptor_dance
+	readonly dark_carnival_morphling_automaton_kunkka_ghostship: typeof dark_carnival_morphling_automaton_kunkka_ghostship
+	readonly dark_carnival_morphling_automaton_largo_bullbelly_blitz: typeof dark_carnival_morphling_automaton_largo_bullbelly_blitz
+	readonly dark_carnival_morphling_automaton_legion_commander_press_the_attack: typeof dark_carnival_morphling_automaton_legion_commander_press_the_attack
+	readonly dark_carnival_morphling_automaton_lina_dragon_slave: typeof dark_carnival_morphling_automaton_lina_dragon_slave
+	readonly dark_carnival_morphling_automaton_marci_dispose: typeof dark_carnival_morphling_automaton_marci_dispose
+	readonly dark_carnival_morphling_automaton_mirana_starstorm: typeof dark_carnival_morphling_automaton_mirana_starstorm
+	readonly dark_carnival_morphling_automaton_modes: typeof dark_carnival_morphling_automaton_modes
+	readonly dark_carnival_morphling_automaton_morph_arc_warden_spark_wraith: typeof dark_carnival_morphling_automaton_morph_arc_warden_spark_wraith
+	readonly dark_carnival_morphling_automaton_morph_axe_culling_blade: typeof dark_carnival_morphling_automaton_morph_axe_culling_blade
+	readonly dark_carnival_morphling_automaton_morph_crystal_maiden_freezing_field: typeof dark_carnival_morphling_automaton_morph_crystal_maiden_freezing_field
+	readonly dark_carnival_morphling_automaton_morph_dark_seer_ion_shell: typeof dark_carnival_morphling_automaton_morph_dark_seer_ion_shell
+	readonly dark_carnival_morphling_automaton_morph_dazzle_poison_touch: typeof dark_carnival_morphling_automaton_morph_dazzle_poison_touch
+	readonly dark_carnival_morphling_automaton_morph_gyrocopter_homing_missile: typeof dark_carnival_morphling_automaton_morph_gyrocopter_homing_missile
+	readonly dark_carnival_morphling_automaton_morph_hoodwink_sharpshooter: typeof dark_carnival_morphling_automaton_morph_hoodwink_sharpshooter
+	readonly dark_carnival_morphling_automaton_morph_invoker_chaos_meteor: typeof dark_carnival_morphling_automaton_morph_invoker_chaos_meteor
+	readonly dark_carnival_morphling_automaton_morph_keeper_of_the_light_will_o_wisp: typeof dark_carnival_morphling_automaton_morph_keeper_of_the_light_will_o_wisp
+	readonly dark_carnival_morphling_automaton_morph_kez_raptor_dance: typeof dark_carnival_morphling_automaton_morph_kez_raptor_dance
+	readonly dark_carnival_morphling_automaton_morph_kunkka_ghost_ship: typeof dark_carnival_morphling_automaton_morph_kunkka_ghost_ship
+	readonly dark_carnival_morphling_automaton_morph_largo_amphibian_rhapsody: typeof dark_carnival_morphling_automaton_morph_largo_amphibian_rhapsody
+	readonly dark_carnival_morphling_automaton_morph_legion_commander_press_the_attack: typeof dark_carnival_morphling_automaton_morph_legion_commander_press_the_attack
+	readonly dark_carnival_morphling_automaton_morph_lina_dragon_slave: typeof dark_carnival_morphling_automaton_morph_lina_dragon_slave
+	readonly dark_carnival_morphling_automaton_morph_marci_dispose: typeof dark_carnival_morphling_automaton_morph_marci_dispose
+	readonly dark_carnival_morphling_automaton_morph_mirana_starstorm: typeof dark_carnival_morphling_automaton_morph_mirana_starstorm
+	readonly dark_carnival_morphling_automaton_morph_muerta_the_calling: typeof dark_carnival_morphling_automaton_morph_muerta_the_calling
+	readonly dark_carnival_morphling_automaton_morph_snapfire_scatterblast: typeof dark_carnival_morphling_automaton_morph_snapfire_scatterblast
+	readonly dark_carnival_morphling_automaton_morph_sniper_shrapnel: typeof dark_carnival_morphling_automaton_morph_sniper_shrapnel
+	readonly dark_carnival_morphling_automaton_morph_spirit_breaker_nether_strike: typeof dark_carnival_morphling_automaton_morph_spirit_breaker_nether_strike
+	readonly dark_carnival_morphling_automaton_morph_techies_blastoff: typeof dark_carnival_morphling_automaton_morph_techies_blastoff
+	readonly dark_carnival_morphling_automaton_morph_timbersaw_chakram: typeof dark_carnival_morphling_automaton_morph_timbersaw_chakram
+	readonly dark_carnival_morphling_automaton_morph_troll_warlord_fervor: typeof dark_carnival_morphling_automaton_morph_troll_warlord_fervor
+	readonly dark_carnival_morphling_automaton_morph_ursa_earthshock: typeof dark_carnival_morphling_automaton_morph_ursa_earthshock
+	readonly dark_carnival_morphling_automaton_morph_venomancer_plague_ward: typeof dark_carnival_morphling_automaton_morph_venomancer_plague_ward
+	readonly dark_carnival_morphling_automaton_morph_void_spirit_aether_remnant: typeof dark_carnival_morphling_automaton_morph_void_spirit_aether_remnant
+	readonly dark_carnival_morphling_automaton_muerta_the_calling: typeof dark_carnival_morphling_automaton_muerta_the_calling
+	readonly dark_carnival_morphling_automaton_snapfire_scatterblast: typeof dark_carnival_morphling_automaton_snapfire_scatterblast
+	readonly dark_carnival_morphling_automaton_sniper_shrapnel: typeof dark_carnival_morphling_automaton_sniper_shrapnel
+	readonly dark_carnival_morphling_automaton_spirit_breaker_nether_strike: typeof dark_carnival_morphling_automaton_spirit_breaker_nether_strike
+	readonly dark_carnival_morphling_automaton_str_adaptive_strike: typeof dark_carnival_morphling_automaton_str_adaptive_strike
+	readonly dark_carnival_morphling_automaton_str_waveform: typeof dark_carnival_morphling_automaton_str_waveform
+	readonly dark_carnival_morphling_automaton_techies_suicide: typeof dark_carnival_morphling_automaton_techies_suicide
+	readonly dark_carnival_morphling_automaton_timbersaw_chakram: typeof dark_carnival_morphling_automaton_timbersaw_chakram
+	readonly dark_carnival_morphling_automaton_troll_warlord_berserkers_rage: typeof dark_carnival_morphling_automaton_troll_warlord_berserkers_rage
+	readonly dark_carnival_morphling_automaton_troll_warlord_fervor: typeof dark_carnival_morphling_automaton_troll_warlord_fervor
+	readonly dark_carnival_morphling_automaton_ursa_earthshock: typeof dark_carnival_morphling_automaton_ursa_earthshock
+	readonly dark_carnival_morphling_automaton_venomancer_plague_ward: typeof dark_carnival_morphling_automaton_venomancer_plague_ward
+	readonly dark_carnival_morphling_automaton_venomancer_venomous_gale: typeof dark_carnival_morphling_automaton_venomancer_venomous_gale
+	readonly dark_carnival_morphling_automaton_void_spirit_aether_remnant: typeof dark_carnival_morphling_automaton_void_spirit_aether_remnant
+	readonly dark_carnival_mystery_box_arena: typeof dark_carnival_mystery_box_arena
+	readonly dark_carnival_mystery_box_open: typeof dark_carnival_mystery_box_open
+	readonly dark_carnival_nyx_assassin_impale: typeof dark_carnival_nyx_assassin_impale
+	readonly dark_carnival_nyx_assassin_spiked_carapace: typeof dark_carnival_nyx_assassin_spiked_carapace
+	readonly dark_carnival_nyx_assassin_summon_zealots: typeof dark_carnival_nyx_assassin_summon_zealots
+	readonly dark_carnival_player_battle_arena: typeof dark_carnival_player_battle_arena
+	readonly dark_carnival_primal_beast_boss_onslaught: typeof dark_carnival_primal_beast_boss_onslaught
+	readonly dark_carnival_primal_beast_pulverize: typeof dark_carnival_primal_beast_pulverize
+	readonly dark_carnival_primal_beast_trample: typeof dark_carnival_primal_beast_trample
+	readonly dark_carnival_primal_beast_uproar: typeof dark_carnival_primal_beast_uproar
+	readonly dark_carnival_primal_spring: typeof dark_carnival_primal_spring
+	readonly dark_carnival_pugna_automaton_decrepify: typeof dark_carnival_pugna_automaton_decrepify
+	readonly dark_carnival_pugna_automaton_life_drain: typeof dark_carnival_pugna_automaton_life_drain
+	readonly dark_carnival_pugna_automaton_nether_blast: typeof dark_carnival_pugna_automaton_nether_blast
+	readonly dark_carnival_pugna_automaton_nether_ward_swap: typeof dark_carnival_pugna_automaton_nether_ward_swap
+	readonly dark_carnival_pugna_automaton_summon_wards: typeof dark_carnival_pugna_automaton_summon_wards
+	readonly dark_carnival_respawn: typeof dark_carnival_respawn
+	readonly dark_carnival_riftshadow_clones: typeof dark_carnival_riftshadow_clones
+	readonly dark_carnival_rolling_globe_arena: typeof dark_carnival_rolling_globe_arena
+	readonly dark_carnival_rolling_globe_mad_dash: typeof dark_carnival_rolling_globe_mad_dash
+	readonly dark_carnival_roshan_grab_and_throw: typeof dark_carnival_roshan_grab_and_throw
+	readonly dark_carnival_shrine: typeof dark_carnival_shrine
+	readonly dark_carnival_side_gunner: typeof dark_carnival_side_gunner
+	readonly dark_carnival_smashy_corrosive_haze: typeof dark_carnival_smashy_corrosive_haze
+	readonly dark_carnival_smashy_crush: typeof dark_carnival_smashy_crush
+	readonly dark_carnival_smashy_passive: typeof dark_carnival_smashy_passive
+	readonly dark_carnival_splitting_horror_eldritch_grasp: typeof dark_carnival_splitting_horror_eldritch_grasp
+	readonly dark_carnival_splitting_horror_split_large: typeof dark_carnival_splitting_horror_split_large
+	readonly dark_carnival_splitting_horror_split_medium: typeof dark_carnival_splitting_horror_split_medium
+	readonly dark_carnival_sven_automaton_cleave_wave: typeof dark_carnival_sven_automaton_cleave_wave
+	readonly dark_carnival_sven_automaton_cleaving_strike: typeof dark_carnival_sven_automaton_cleaving_strike
+	readonly dark_carnival_sven_automaton_gods_strength: typeof dark_carnival_sven_automaton_gods_strength
+	readonly dark_carnival_sven_automaton_storm_hammer: typeof dark_carnival_sven_automaton_storm_hammer
+	readonly dark_carnival_sven_automaton_warcry_orbit: typeof dark_carnival_sven_automaton_warcry_orbit
+	readonly dark_carnival_tendril_of_beyond_strike: typeof dark_carnival_tendril_of_beyond_strike
+	readonly dark_carnival_tidehunter_automaton_anchor_smash: typeof dark_carnival_tidehunter_automaton_anchor_smash
+	readonly dark_carnival_tidehunter_automaton_backstroke: typeof dark_carnival_tidehunter_automaton_backstroke
+	readonly dark_carnival_tidehunter_automaton_dead_in_the_water: typeof dark_carnival_tidehunter_automaton_dead_in_the_water
+	readonly dark_carnival_tidehunter_automaton_gush: typeof dark_carnival_tidehunter_automaton_gush
+	readonly dark_carnival_tidehunter_automaton_kraken_shell: typeof dark_carnival_tidehunter_automaton_kraken_shell
+	readonly dark_carnival_tidehunter_automaton_ravage: typeof dark_carnival_tidehunter_automaton_ravage
+	readonly dark_carnival_tight_rope_dagger_thrower: typeof dark_carnival_tight_rope_dagger_thrower
+	readonly dark_carnival_tight_rope_jump: typeof dark_carnival_tight_rope_jump
+	readonly dark_carnival_tight_rope_shield: typeof dark_carnival_tight_rope_shield
+	readonly dark_carnival_tree_dance: typeof dark_carnival_tree_dance
+	readonly dark_carnival_undead_ogre_seal_flop: typeof dark_carnival_undead_ogre_seal_flop
+	readonly dark_carnival_undead_tusk_bone_ball: typeof dark_carnival_undead_tusk_bone_ball
+	readonly dark_carnival_undead_tusk_walrus_kick: typeof dark_carnival_undead_tusk_walrus_kick
+	readonly dark_carnival_undying_clown_decay: typeof dark_carnival_undying_clown_decay
+	readonly dark_carnival_undying_clown_tombstone: typeof dark_carnival_undying_clown_tombstone
+	readonly dark_carnival_undying_clown_zombie_bite: typeof dark_carnival_undying_clown_zombie_bite
+	readonly dark_carnival_unicycle_race_track: typeof dark_carnival_unicycle_race_track
+	readonly dark_carnival_whoopie_blast: typeof dark_carnival_whoopie_blast
 	readonly dark_seer_aggrandize: typeof dark_seer_aggrandize
+	readonly dark_seer_aggrandize_dc: typeof dark_seer_aggrandize_dc
 	readonly dark_seer_heart_of_battle: typeof dark_seer_heart_of_battle
 	readonly dark_seer_ion_shell: typeof dark_seer_ion_shell
 	readonly dark_seer_mental_fortitude: typeof dark_seer_mental_fortitude
 	readonly dark_seer_normal_punch: typeof dark_seer_normal_punch
+	readonly dark_seer_normal_punch_dc: typeof dark_seer_normal_punch_dc
 	readonly dark_seer_quick_wit: typeof dark_seer_quick_wit
 	readonly dark_seer_surge: typeof dark_seer_surge
+	readonly dark_seer_surge_dc: typeof dark_seer_surge_dc
 	readonly dark_seer_vacuum: typeof dark_seer_vacuum
+	readonly dark_seer_vacuum_dc: typeof dark_seer_vacuum_dc
 	readonly dark_seer_wall_of_replica: typeof dark_seer_wall_of_replica
+	readonly dark_seer_wall_of_replica_dc: typeof dark_seer_wall_of_replica_dc
 	readonly dark_troll_warlord_ensnare: typeof dark_troll_warlord_ensnare
 	readonly dark_troll_warlord_raise_dead: typeof dark_troll_warlord_raise_dead
 	readonly dark_willow_bedlam: typeof dark_willow_bedlam
@@ -628,6 +946,11 @@ declare const Dota2SDK: {
 	readonly dark_willow_pixie_dust: typeof dark_willow_pixie_dust
 	readonly dark_willow_shadow_realm: typeof dark_willow_shadow_realm
 	readonly dark_willow_terrorize: typeof dark_willow_terrorize
+	readonly darkcarnival_slark_dark_pact: typeof darkcarnival_slark_dark_pact
+	readonly darkcarnival_slark_essence_shift: typeof darkcarnival_slark_essence_shift
+	readonly darkcarnival_slark_pounce: typeof darkcarnival_slark_pounce
+	readonly darkcarnival_slark_saltwater_shiv: typeof darkcarnival_slark_saltwater_shiv
+	readonly darkcarnival_slark_shadow_dance: typeof darkcarnival_slark_shadow_dance
 	readonly dawnbreaker_break_of_dawn: typeof dawnbreaker_break_of_dawn
 	readonly dawnbreaker_celestial_hammer: typeof dawnbreaker_celestial_hammer
 	readonly dawnbreaker_converge: typeof dawnbreaker_converge
@@ -641,9 +964,11 @@ declare const Dota2SDK: {
 	readonly dazzle_innate_weave: typeof dazzle_innate_weave
 	readonly dazzle_nothl_boon: typeof dazzle_nothl_boon
 	readonly dazzle_nothl_projection: typeof dazzle_nothl_projection
+	readonly dazzle_nothl_projection_dc: typeof dazzle_nothl_projection_dc
 	readonly dazzle_poison_touch: typeof dazzle_poison_touch
 	readonly dazzle_rain_of_vermin: typeof dazzle_rain_of_vermin
 	readonly dazzle_shadow_wave: typeof dazzle_shadow_wave
+	readonly dazzle_shadow_wave_dc: typeof dazzle_shadow_wave_dc
 	readonly dazzle_shallow_grave: typeof dazzle_shallow_grave
 	readonly dazzle_through_the_realm: typeof dazzle_through_the_realm
 	readonly dazzle_weave: typeof dazzle_weave
@@ -740,6 +1065,8 @@ declare const Dota2SDK: {
 	readonly forest_troll_high_priest_heal_amp_aura: typeof forest_troll_high_priest_heal_amp_aura
 	readonly forest_troll_high_priest_mana_aura: typeof forest_troll_high_priest_mana_aura
 	readonly forged_spirit_melting_strike: typeof forged_spirit_melting_strike
+	readonly frog_emerge: typeof frog_emerge
+	readonly frog_submerge: typeof frog_submerge
 	readonly frogmen_arm_of_the_deep: typeof frogmen_arm_of_the_deep
 	readonly frogmen_congregation_of_the_deep: typeof frogmen_congregation_of_the_deep
 	readonly frogmen_tendrils_of_the_deep: typeof frogmen_tendrils_of_the_deep
@@ -765,8 +1092,14 @@ declare const Dota2SDK: {
 	readonly furion_wrath_of_nature: typeof furion_wrath_of_nature
 	readonly generic_hidden: typeof generic_hidden
 	readonly ghost_frost_attack: typeof ghost_frost_attack
+	readonly giant_clown_melee_smash: typeof giant_clown_melee_smash
 	readonly giant_wolf_critical_strike: typeof giant_wolf_critical_strike
 	readonly giant_wolf_intimidate: typeof giant_wolf_intimidate
+	readonly giga_clown_earth_shock: typeof giga_clown_earth_shock
+	readonly giga_clown_jump_smash: typeof giga_clown_jump_smash
+	readonly giga_clown_melee_smash: typeof giga_clown_melee_smash
+	readonly giga_frog_melee_smash: typeof giga_frog_melee_smash
+	readonly giga_frog_rock_throw: typeof giga_frog_rock_throw
 	readonly gnoll_assassin_envenomed_weapon: typeof gnoll_assassin_envenomed_weapon
 	readonly granite_golem_bash: typeof granite_golem_bash
 	readonly granite_golem_hp_aura: typeof granite_golem_hp_aura
@@ -822,8 +1155,11 @@ declare const Dota2SDK: {
 	readonly gyrocopter_chop_shop: typeof gyrocopter_chop_shop
 	readonly gyrocopter_flak_cannon: typeof gyrocopter_flak_cannon
 	readonly gyrocopter_homing_missile: typeof gyrocopter_homing_missile
+	readonly gyrocopter_homing_missile_dc: typeof gyrocopter_homing_missile_dc
 	readonly gyrocopter_lock_on: typeof gyrocopter_lock_on
 	readonly gyrocopter_rocket_barrage: typeof gyrocopter_rocket_barrage
+	readonly gyrocopter_rocket_barrage_dc: typeof gyrocopter_rocket_barrage_dc
+	readonly gyrocopter_side_gunner_spawn_ability_dc: typeof gyrocopter_side_gunner_spawn_ability_dc
 	readonly harpy_scout_take_off: typeof harpy_scout_take_off
 	readonly harpy_storm_chain_lightning: typeof harpy_storm_chain_lightning
 	readonly high_five: typeof high_five
@@ -848,12 +1184,15 @@ declare const Dota2SDK: {
 	readonly invoker_attribute_bonus: typeof invoker_attribute_bonus
 	readonly invoker_chaos_meteor: typeof invoker_chaos_meteor
 	readonly invoker_chaos_meteor_ad: typeof invoker_chaos_meteor_ad
+	readonly invoker_chaos_meteor_dc: typeof invoker_chaos_meteor_dc
 	readonly invoker_cold_snap: typeof invoker_cold_snap
 	readonly invoker_cold_snap_ad: typeof invoker_cold_snap_ad
+	readonly invoker_cold_snap_dc: typeof invoker_cold_snap_dc
 	readonly invoker_deafening_blast: typeof invoker_deafening_blast
 	readonly invoker_deafening_blast_ad: typeof invoker_deafening_blast_ad
 	readonly invoker_emp: typeof invoker_emp
 	readonly invoker_emp_ad: typeof invoker_emp_ad
+	readonly invoker_emp_dc: typeof invoker_emp_dc
 	readonly invoker_empty1: typeof invoker_empty1
 	readonly invoker_empty2: typeof invoker_empty2
 	readonly invoker_exort: typeof invoker_exort
@@ -868,8 +1207,10 @@ declare const Dota2SDK: {
 	readonly invoker_quas: typeof invoker_quas
 	readonly invoker_sun_strike: typeof invoker_sun_strike
 	readonly invoker_sun_strike_ad: typeof invoker_sun_strike_ad
+	readonly invoker_sun_strike_dc: typeof invoker_sun_strike_dc
 	readonly invoker_tornado: typeof invoker_tornado
 	readonly invoker_tornado_ad: typeof invoker_tornado_ad
+	readonly invoker_tornado_dc: typeof invoker_tornado_dc
 	readonly invoker_wex: typeof invoker_wex
 	readonly item_abyssal_blade: typeof item_abyssal_blade
 	readonly item_aegis: typeof item_aegis
@@ -877,6 +1218,7 @@ declare const Dota2SDK: {
 	readonly item_aether_lens: typeof item_aether_lens
 	readonly item_aghanims_shard: typeof item_aghanims_shard
 	readonly item_aghanims_shard_roshan: typeof item_aghanims_shard_roshan
+	readonly item_ambient_sorcery: typeof item_ambient_sorcery
 	readonly item_ancient_guardian: typeof item_ancient_guardian
 	readonly item_ancient_janggo: typeof item_ancient_janggo
 	readonly item_angels_demise: typeof item_angels_demise
@@ -889,8 +1231,10 @@ declare const Dota2SDK: {
 	readonly item_ash_legion_shield: typeof item_ash_legion_shield
 	readonly item_assault: typeof item_assault
 	readonly item_avianas_feather: typeof item_avianas_feather
+	readonly item_bag_of_gold: typeof item_bag_of_gold
 	readonly item_ballista: typeof item_ballista
 	readonly item_basher: typeof item_basher
+	readonly item_bear_cloak: typeof item_bear_cloak
 	readonly item_belt_of_strength: typeof item_belt_of_strength
 	readonly item_berserkers_sabatons: typeof item_berserkers_sabatons
 	readonly item_bfury: typeof item_bfury
@@ -907,6 +1251,9 @@ declare const Dota2SDK: {
 	readonly item_bloodslinger: typeof item_bloodslinger
 	readonly item_bloodstone: typeof item_bloodstone
 	readonly item_bloodthorn: typeof item_bloodthorn
+	readonly item_bogduggs_baldric: typeof item_bogduggs_baldric
+	readonly item_bogduggs_cudgel: typeof item_bogduggs_cudgel
+	readonly item_bogduggs_lucky_femur: typeof item_bogduggs_lucky_femur
 	readonly item_book_of_shadows: typeof item_book_of_shadows
 	readonly item_boots: typeof item_boots
 	readonly item_boots_of_bearing: typeof item_boots_of_bearing
@@ -922,6 +1269,7 @@ declare const Dota2SDK: {
 	readonly item_bullwhip: typeof item_bullwhip
 	readonly item_butterfly: typeof item_butterfly
 	readonly item_caduceus: typeof item_caduceus
+	readonly item_carapace_of_qaldin: typeof item_carapace_of_qaldin
 	readonly item_caster_rapier: typeof item_caster_rapier
 	readonly item_ceremonial_robe: typeof item_ceremonial_robe
 	readonly item_chainmail: typeof item_chainmail
@@ -938,6 +1286,7 @@ declare const Dota2SDK: {
 	readonly item_cornucopia: typeof item_cornucopia
 	readonly item_courier: typeof item_courier
 	readonly item_craggy_coat: typeof item_craggy_coat
+	readonly item_creed_of_omniscience: typeof item_creed_of_omniscience
 	readonly item_crellas_crozier: typeof item_crellas_crozier
 	readonly item_crimson_guard: typeof item_crimson_guard
 	readonly item_crippling_crossbow: typeof item_crippling_crossbow
@@ -950,6 +1299,257 @@ declare const Dota2SDK: {
 	readonly item_dagon_4: typeof item_dagon_4
 	readonly item_dagon_5: typeof item_dagon_5
 	readonly item_dandelion_amulet: typeof item_dandelion_amulet
+	readonly item_dark_carnival_affix: typeof item_dark_carnival_affix
+	readonly item_dark_carnival_attribute_tome_pickup: typeof item_dark_carnival_attribute_tome_pickup
+	readonly item_dark_carnival_enchantment_paper: typeof item_dark_carnival_enchantment_paper
+	readonly item_dark_carnival_fragile_egg: typeof item_dark_carnival_fragile_egg
+	readonly item_dark_carnival_goblins_greed_bag_of_gold: typeof item_dark_carnival_goblins_greed_bag_of_gold
+	readonly item_dark_carnival_gold_bag_pickup: typeof item_dark_carnival_gold_bag_pickup
+	readonly item_dark_carnival_health_potion: typeof item_dark_carnival_health_potion
+	readonly item_dark_carnival_huge_stuffed_animal: typeof item_dark_carnival_huge_stuffed_animal
+	readonly item_dark_carnival_kraken_shell_fish: typeof item_dark_carnival_kraken_shell_fish
+	readonly item_dark_carnival_life_pickup: typeof item_dark_carnival_life_pickup
+	readonly item_dark_carnival_mana_potion: typeof item_dark_carnival_mana_potion
+	readonly item_dark_carnival_relic_adepts_talon: typeof item_dark_carnival_relic_adepts_talon
+	readonly item_dark_carnival_relic_admirals_cutlass: typeof item_dark_carnival_relic_admirals_cutlass
+	readonly item_dark_carnival_relic_aether_echoes: typeof item_dark_carnival_relic_aether_echoes
+	readonly item_dark_carnival_relic_aggrons_lucky_tibia: typeof item_dark_carnival_relic_aggrons_lucky_tibia
+	readonly item_dark_carnival_relic_arcane_bolt: typeof item_dark_carnival_relic_arcane_bolt
+	readonly item_dark_carnival_relic_arctic_coat: typeof item_dark_carnival_relic_arctic_coat
+	readonly item_dark_carnival_relic_attunement_core: typeof item_dark_carnival_relic_attunement_core
+	readonly item_dark_carnival_relic_autocannon: typeof item_dark_carnival_relic_autocannon
+	readonly item_dark_carnival_relic_aviators_radio: typeof item_dark_carnival_relic_aviators_radio
+	readonly item_dark_carnival_relic_bandits_net: typeof item_dark_carnival_relic_bandits_net
+	readonly item_dark_carnival_relic_barbed_plate: typeof item_dark_carnival_relic_barbed_plate
+	readonly item_dark_carnival_relic_bear_scouts_sash: typeof item_dark_carnival_relic_bear_scouts_sash
+	readonly item_dark_carnival_relic_behemoths_sinew: typeof item_dark_carnival_relic_behemoths_sinew
+	readonly item_dark_carnival_relic_berserkers_blood: typeof item_dark_carnival_relic_berserkers_blood
+	readonly item_dark_carnival_relic_berserkers_kit: typeof item_dark_carnival_relic_berserkers_kit
+	readonly item_dark_carnival_relic_blade_dance: typeof item_dark_carnival_relic_blade_dance
+	readonly item_dark_carnival_relic_bladed_fletchettes: typeof item_dark_carnival_relic_bladed_fletchettes
+	readonly item_dark_carnival_relic_blastfire_wraith: typeof item_dark_carnival_relic_blastfire_wraith
+	readonly item_dark_carnival_relic_bloody_stew: typeof item_dark_carnival_relic_bloody_stew
+	readonly item_dark_carnival_relic_bombastic_ordnance: typeof item_dark_carnival_relic_bombastic_ordnance
+	readonly item_dark_carnival_relic_bone_guard: typeof item_dark_carnival_relic_bone_guard
+	readonly item_dark_carnival_relic_boomstick: typeof item_dark_carnival_relic_boomstick
+	readonly item_dark_carnival_relic_bottomless_gullet: typeof item_dark_carnival_relic_bottomless_gullet
+	readonly item_dark_carnival_relic_brightest_core: typeof item_dark_carnival_relic_brightest_core
+	readonly item_dark_carnival_relic_bristleback: typeof item_dark_carnival_relic_bristleback
+	readonly item_dark_carnival_relic_bronze_legion_emblem: typeof item_dark_carnival_relic_bronze_legion_emblem
+	readonly item_dark_carnival_relic_captains_wheel: typeof item_dark_carnival_relic_captains_wheel
+	readonly item_dark_carnival_relic_caustic_finale: typeof item_dark_carnival_relic_caustic_finale
+	readonly item_dark_carnival_relic_celestial_saddle: typeof item_dark_carnival_relic_celestial_saddle
+	readonly item_dark_carnival_relic_chaotic_sacrifice: typeof item_dark_carnival_relic_chaotic_sacrifice
+	readonly item_dark_carnival_relic_chilling_cane: typeof item_dark_carnival_relic_chilling_cane
+	readonly item_dark_carnival_relic_claddish_cutlass: typeof item_dark_carnival_relic_claddish_cutlass
+	readonly item_dark_carnival_relic_clasureme_cloak: typeof item_dark_carnival_relic_clasureme_cloak
+	readonly item_dark_carnival_relic_cluster_charge: typeof item_dark_carnival_relic_cluster_charge
+	readonly item_dark_carnival_relic_colosseum: typeof item_dark_carnival_relic_colosseum
+	readonly item_dark_carnival_relic_commanders_warhorn: typeof item_dark_carnival_relic_commanders_warhorn
+	readonly item_dark_carnival_relic_conifer_caltrops: typeof item_dark_carnival_relic_conifer_caltrops
+	readonly item_dark_carnival_relic_counter_helix: typeof item_dark_carnival_relic_counter_helix
+	readonly item_dark_carnival_relic_curiosity: typeof item_dark_carnival_relic_curiosity
+	readonly item_dark_carnival_relic_damathryx_belt: typeof item_dark_carnival_relic_damathryx_belt
+	readonly item_dark_carnival_relic_dancing_dragon: typeof item_dark_carnival_relic_dancing_dragon
+	readonly item_dark_carnival_relic_dark_rift_scythe: typeof item_dark_carnival_relic_dark_rift_scythe
+	readonly item_dark_carnival_relic_deadeye_flintlocks: typeof item_dark_carnival_relic_deadeye_flintlocks
+	readonly item_dark_carnival_relic_death_ward: typeof item_dark_carnival_relic_death_ward
+	readonly item_dark_carnival_relic_deploy_turrets: typeof item_dark_carnival_relic_deploy_turrets
+	readonly item_dark_carnival_relic_dezun_charm: typeof item_dark_carnival_relic_dezun_charm
+	readonly item_dark_carnival_relic_dimensional_blade: typeof item_dark_carnival_relic_dimensional_blade
+	readonly item_dark_carnival_relic_dirty_claws: typeof item_dark_carnival_relic_dirty_claws
+	readonly item_dark_carnival_relic_double_bubble: typeof item_dark_carnival_relic_double_bubble
+	readonly item_dark_carnival_relic_dragon_shells: typeof item_dark_carnival_relic_dragon_shells
+	readonly item_dark_carnival_relic_drum_magazine: typeof item_dark_carnival_relic_drum_magazine
+	readonly item_dark_carnival_relic_eldwurms_heart: typeof item_dark_carnival_relic_eldwurms_heart
+	readonly item_dark_carnival_relic_emberfall_gauntlets: typeof item_dark_carnival_relic_emberfall_gauntlets
+	readonly item_dark_carnival_relic_executioners_whetstone: typeof item_dark_carnival_relic_executioners_whetstone
+	readonly item_dark_carnival_relic_false_prophets_manuscripts: typeof item_dark_carnival_relic_false_prophets_manuscripts
+	readonly item_dark_carnival_relic_fatal_bonds: typeof item_dark_carnival_relic_fatal_bonds
+	readonly item_dark_carnival_relic_fatespinners_threads: typeof item_dark_carnival_relic_fatespinners_threads
+	readonly item_dark_carnival_relic_fire_remnant: typeof item_dark_carnival_relic_fire_remnant
+	readonly item_dark_carnival_relic_flak_bombs: typeof item_dark_carnival_relic_flak_bombs
+	readonly item_dark_carnival_relic_flux_repulsor: typeof item_dark_carnival_relic_flux_repulsor
+	readonly item_dark_carnival_relic_frenzied_whistle: typeof item_dark_carnival_relic_frenzied_whistle
+	readonly item_dark_carnival_relic_frogling_flippers: typeof item_dark_carnival_relic_frogling_flippers
+	readonly item_dark_carnival_relic_froglings: typeof item_dark_carnival_relic_froglings
+	readonly item_dark_carnival_relic_frostbite_skull: typeof item_dark_carnival_relic_frostbite_skull
+	readonly item_dark_carnival_relic_frostbound_compass: typeof item_dark_carnival_relic_frostbound_compass
+	readonly item_dark_carnival_relic_frosty_locket: typeof item_dark_carnival_relic_frosty_locket
+	readonly item_dark_carnival_relic_gatling_core: typeof item_dark_carnival_relic_gatling_core
+	readonly item_dark_carnival_relic_goblins_greed: typeof item_dark_carnival_relic_goblins_greed
+	readonly item_dark_carnival_relic_gorgons_gem: typeof item_dark_carnival_relic_gorgons_gem
+	readonly item_dark_carnival_relic_gravediggers_cloak: typeof item_dark_carnival_relic_gravediggers_cloak
+	readonly item_dark_carnival_relic_gummy_vitamin: typeof item_dark_carnival_relic_gummy_vitamin
+	readonly item_dark_carnival_relic_healing_hammer: typeof item_dark_carnival_relic_healing_hammer
+	readonly item_dark_carnival_relic_healing_ward: typeof item_dark_carnival_relic_healing_ward
+	readonly item_dark_carnival_relic_heavy_dice: typeof item_dark_carnival_relic_heavy_dice
+	readonly item_dark_carnival_relic_hexbloom_orchid: typeof item_dark_carnival_relic_hexbloom_orchid
+	readonly item_dark_carnival_relic_holy_persuasion: typeof item_dark_carnival_relic_holy_persuasion
+	readonly item_dark_carnival_relic_hypnotic_salts: typeof item_dark_carnival_relic_hypnotic_salts
+	readonly item_dark_carnival_relic_imperators_regalia: typeof item_dark_carnival_relic_imperators_regalia
+	readonly item_dark_carnival_relic_ishkafels_kaleidoscope: typeof item_dark_carnival_relic_ishkafels_kaleidoscope
+	readonly item_dark_carnival_relic_jaw_of_the_vile: typeof item_dark_carnival_relic_jaw_of_the_vile
+	readonly item_dark_carnival_relic_juxtapose: typeof item_dark_carnival_relic_juxtapose
+	readonly item_dark_carnival_relic_kazurai_katana: typeof item_dark_carnival_relic_kazurai_katana
+	readonly item_dark_carnival_relic_kraken_shell: typeof item_dark_carnival_relic_kraken_shell
+	readonly item_dark_carnival_relic_kraws_old_faithful: typeof item_dark_carnival_relic_kraws_old_faithful
+	readonly item_dark_carnival_relic_legion_standard: typeof item_dark_carnival_relic_legion_standard
+	readonly item_dark_carnival_relic_lifeline_chain: typeof item_dark_carnival_relic_lifeline_chain
+	readonly item_dark_carnival_relic_lightning_hands: typeof item_dark_carnival_relic_lightning_hands
+	readonly item_dark_carnival_relic_mark: typeof item_dark_carnival_relic_mark
+	readonly item_dark_carnival_relic_medic_spring: typeof item_dark_carnival_relic_medic_spring
+	readonly item_dark_carnival_relic_meteoric_lodestone: typeof item_dark_carnival_relic_meteoric_lodestone
+	readonly item_dark_carnival_relic_miasma_fang: typeof item_dark_carnival_relic_miasma_fang
+	readonly item_dark_carnival_relic_miniature_igloo: typeof item_dark_carnival_relic_miniature_igloo
+	readonly item_dark_carnival_relic_monkeys_paw: typeof item_dark_carnival_relic_monkeys_paw
+	readonly item_dark_carnival_relic_moon_glaive: typeof item_dark_carnival_relic_moon_glaive
+	readonly item_dark_carnival_relic_moonlit_fletching: typeof item_dark_carnival_relic_moonlit_fletching
+	readonly item_dark_carnival_relic_moonstrider_saddle: typeof item_dark_carnival_relic_moonstrider_saddle
+	readonly item_dark_carnival_relic_napalm_array: typeof item_dark_carnival_relic_napalm_array
+	readonly item_dark_carnival_relic_nesting_urn: typeof item_dark_carnival_relic_nesting_urn
+	readonly item_dark_carnival_relic_nishai_totem: typeof item_dark_carnival_relic_nishai_totem
+	readonly item_dark_carnival_relic_nothl_sigil: typeof item_dark_carnival_relic_nothl_sigil
+	readonly item_dark_carnival_relic_old_pebble: typeof item_dark_carnival_relic_old_pebble
+	readonly item_dark_carnival_relic_overload: typeof item_dark_carnival_relic_overload
+	readonly item_dark_carnival_relic_oyo_malt_draught: typeof item_dark_carnival_relic_oyo_malt_draught
+	readonly item_dark_carnival_relic_planeshifting_gauntlets: typeof item_dark_carnival_relic_planeshifting_gauntlets
+	readonly item_dark_carnival_relic_pocket_mirror: typeof item_dark_carnival_relic_pocket_mirror
+	readonly item_dark_carnival_relic_porters_gauntlets: typeof item_dark_carnival_relic_porters_gauntlets
+	readonly item_dark_carnival_relic_prayer_beads: typeof item_dark_carnival_relic_prayer_beads
+	readonly item_dark_carnival_relic_proximity_mine: typeof item_dark_carnival_relic_proximity_mine
+	readonly item_dark_carnival_relic_purification: typeof item_dark_carnival_relic_purification
+	readonly item_dark_carnival_relic_pyrebrand: typeof item_dark_carnival_relic_pyrebrand
+	readonly item_dark_carnival_relic_pyromancers_flint: typeof item_dark_carnival_relic_pyromancers_flint
+	readonly item_dark_carnival_relic_quantum_knuckles: typeof item_dark_carnival_relic_quantum_knuckles
+	readonly item_dark_carnival_relic_rage_band: typeof item_dark_carnival_relic_rage_band
+	readonly item_dark_carnival_relic_raging_rotor: typeof item_dark_carnival_relic_raging_rotor
+	readonly item_dark_carnival_relic_rampage_paws: typeof item_dark_carnival_relic_rampage_paws
+	readonly item_dark_carnival_relic_red_mist_war_drum: typeof item_dark_carnival_relic_red_mist_war_drum
+	readonly item_dark_carnival_relic_resonant_uchigatana: typeof item_dark_carnival_relic_resonant_uchigatana
+	readonly item_dark_carnival_relic_resounding_gong: typeof item_dark_carnival_relic_resounding_gong
+	readonly item_dark_carnival_relic_restless_round: typeof item_dark_carnival_relic_restless_round
+	readonly item_dark_carnival_relic_revenant_charm: typeof item_dark_carnival_relic_revenant_charm
+	readonly item_dark_carnival_relic_reverberating_gloves: typeof item_dark_carnival_relic_reverberating_gloves
+	readonly item_dark_carnival_relic_rift_aid_kit: typeof item_dark_carnival_relic_rift_aid_kit
+	readonly item_dark_carnival_relic_riftshadow_crystal: typeof item_dark_carnival_relic_riftshadow_crystal
+	readonly item_dark_carnival_relic_rocket_rig: typeof item_dark_carnival_relic_rocket_rig
+	readonly item_dark_carnival_relic_royal_escort_sash: typeof item_dark_carnival_relic_royal_escort_sash
+	readonly item_dark_carnival_relic_runic_infusion: typeof item_dark_carnival_relic_runic_infusion
+	readonly item_dark_carnival_relic_sanctified_shroud: typeof item_dark_carnival_relic_sanctified_shroud
+	readonly item_dark_carnival_relic_sawed_off_barrel: typeof item_dark_carnival_relic_sawed_off_barrel
+	readonly item_dark_carnival_relic_scattering_prism: typeof item_dark_carnival_relic_scattering_prism
+	readonly item_dark_carnival_relic_sea_legs: typeof item_dark_carnival_relic_sea_legs
+	readonly item_dark_carnival_relic_seed_repeater: typeof item_dark_carnival_relic_seed_repeater
+	readonly item_dark_carnival_relic_serpent_locket: typeof item_dark_carnival_relic_serpent_locket
+	readonly item_dark_carnival_relic_shadow_wave: typeof item_dark_carnival_relic_shadow_wave
+	readonly item_dark_carnival_relic_shadowhawks_charm: typeof item_dark_carnival_relic_shadowhawks_charm
+	readonly item_dark_carnival_relic_sharp_shredders: typeof item_dark_carnival_relic_sharp_shredders
+	readonly item_dark_carnival_relic_shopkeepers_favor: typeof item_dark_carnival_relic_shopkeepers_favor
+	readonly item_dark_carnival_relic_shukuchi: typeof item_dark_carnival_relic_shukuchi
+	readonly item_dark_carnival_relic_side_gunner: typeof item_dark_carnival_relic_side_gunner
+	readonly item_dark_carnival_relic_smoldering_soul: typeof item_dark_carnival_relic_smoldering_soul
+	readonly item_dark_carnival_relic_solar_mirror: typeof item_dark_carnival_relic_solar_mirror
+	readonly item_dark_carnival_relic_spare_coil: typeof item_dark_carnival_relic_spare_coil
+	readonly item_dark_carnival_relic_spectral_prowlers: typeof item_dark_carnival_relic_spectral_prowlers
+	readonly item_dark_carnival_relic_spiteblood_gland: typeof item_dark_carnival_relic_spiteblood_gland
+	readonly item_dark_carnival_relic_splintered_bolt: typeof item_dark_carnival_relic_splintered_bolt
+	readonly item_dark_carnival_relic_spread_shooter: typeof item_dark_carnival_relic_spread_shooter
+	readonly item_dark_carnival_relic_springstep_boots: typeof item_dark_carnival_relic_springstep_boots
+	readonly item_dark_carnival_relic_squirrel_scope: typeof item_dark_carnival_relic_squirrel_scope
+	readonly item_dark_carnival_relic_starcallers_sight: typeof item_dark_carnival_relic_starcallers_sight
+	readonly item_dark_carnival_relic_stomping_metronome: typeof item_dark_carnival_relic_stomping_metronome
+	readonly item_dark_carnival_relic_stonehall_gauntlet: typeof item_dark_carnival_relic_stonehall_gauntlet
+	readonly item_dark_carnival_relic_stormcrafters_armor: typeof item_dark_carnival_relic_stormcrafters_armor
+	readonly item_dark_carnival_relic_strygwyrs_tooth: typeof item_dark_carnival_relic_strygwyrs_tooth
+	readonly item_dark_carnival_relic_sugarsnaps: typeof item_dark_carnival_relic_sugarsnaps
+	readonly item_dark_carnival_relic_sun_beam: typeof item_dark_carnival_relic_sun_beam
+	readonly item_dark_carnival_relic_sunbreeze_twine: typeof item_dark_carnival_relic_sunbreeze_twine
+	readonly item_dark_carnival_relic_sunburst_quiver: typeof item_dark_carnival_relic_sunburst_quiver
+	readonly item_dark_carnival_relic_supernova: typeof item_dark_carnival_relic_supernova
+	readonly item_dark_carnival_relic_swan_song_score: typeof item_dark_carnival_relic_swan_song_score
+	readonly item_dark_carnival_relic_tag_team: typeof item_dark_carnival_relic_tag_team
+	readonly item_dark_carnival_relic_tailwind: typeof item_dark_carnival_relic_tailwind
+	readonly item_dark_carnival_relic_tempest_wraps: typeof item_dark_carnival_relic_tempest_wraps
+	readonly item_dark_carnival_relic_tether: typeof item_dark_carnival_relic_tether
+	readonly item_dark_carnival_relic_tiny_boat: typeof item_dark_carnival_relic_tiny_boat
+	readonly item_dark_carnival_relic_total_rebuke: typeof item_dark_carnival_relic_total_rebuke
+	readonly item_dark_carnival_relic_training_scope: typeof item_dark_carnival_relic_training_scope
+	readonly item_dark_carnival_relic_trample_hooves: typeof item_dark_carnival_relic_trample_hooves
+	readonly item_dark_carnival_relic_trick_hatchets: typeof item_dark_carnival_relic_trick_hatchets
+	readonly item_dark_carnival_relic_unicycle: typeof item_dark_carnival_relic_unicycle
+	readonly item_dark_carnival_relic_veil_of_avernus: typeof item_dark_carnival_relic_veil_of_avernus
+	readonly item_dark_carnival_relic_veilwalkers_shroud: typeof item_dark_carnival_relic_veilwalkers_shroud
+	readonly item_dark_carnival_relic_warped_saw: typeof item_dark_carnival_relic_warped_saw
+	readonly item_dark_carnival_relic_wheel_of_fortune: typeof item_dark_carnival_relic_wheel_of_fortune
+	readonly item_dark_carnival_relic_whirling_death: typeof item_dark_carnival_relic_whirling_death
+	readonly item_dark_carnival_relic_whirlwind_rig: typeof item_dark_carnival_relic_whirlwind_rig
+	readonly item_dark_carnival_relic_wild_raptors: typeof item_dark_carnival_relic_wild_raptors
+	readonly item_dark_carnival_relic_wingmans_badge: typeof item_dark_carnival_relic_wingmans_badge
+	readonly item_dark_carnival_relic_wisp_spirits: typeof item_dark_carnival_relic_wisp_spirits
+	readonly item_dark_carnival_relic_wizards_staff: typeof item_dark_carnival_relic_wizards_staff
+	readonly item_dark_carnival_scroll_of_aghanim: typeof item_dark_carnival_scroll_of_aghanim
+	readonly item_dark_carnival_socket_tool_duplicate: typeof item_dark_carnival_socket_tool_duplicate
+	readonly item_dark_carnival_socket_tool_extract: typeof item_dark_carnival_socket_tool_extract
+	readonly item_dark_carnival_socket_tool_upgrade: typeof item_dark_carnival_socket_tool_upgrade
+	readonly item_dark_carnival_souvenir_activator: typeof item_dark_carnival_souvenir_activator
+	readonly item_dark_carnival_tome_of_aghanim: typeof item_dark_carnival_tome_of_aghanim
+	readonly item_dark_carnival_unwavering_condition: typeof item_dark_carnival_unwavering_condition
+	readonly item_dark_carnival_xp_pickup: typeof item_dark_carnival_xp_pickup
+	readonly item_dc_acorn_shot_tome: typeof item_dc_acorn_shot_tome
+	readonly item_dc_ballista: typeof item_dc_ballista
+	readonly item_dc_bandits_arbalest: typeof item_dc_bandits_arbalest
+	readonly item_dc_boots_of_bearing: typeof item_dc_boots_of_bearing
+	readonly item_dc_bronze_legion_gauntlets: typeof item_dc_bronze_legion_gauntlets
+	readonly item_dc_bushwhack_tome: typeof item_dc_bushwhack_tome
+	readonly item_dc_cluster_bomb: typeof item_dc_cluster_bomb
+	readonly item_dc_conjurers_catalyst: typeof item_dc_conjurers_catalyst
+	readonly item_dc_crusaders_sabatons: typeof item_dc_crusaders_sabatons
+	readonly item_dc_demolitionists_boots: typeof item_dc_demolitionists_boots
+	readonly item_dc_devils_will: typeof item_dc_devils_will
+	readonly item_dc_divine_regalia: typeof item_dc_divine_regalia
+	readonly item_dc_divine_regalia_broken: typeof item_dc_divine_regalia_broken
+	readonly item_dc_elven_tunic: typeof item_dc_elven_tunic
+	readonly item_dc_enchanted_quiver: typeof item_dc_enchanted_quiver
+	readonly item_dc_explosive_spring: typeof item_dc_explosive_spring
+	readonly item_dc_fairy_trinket: typeof item_dc_fairy_trinket
+	readonly item_dc_force_boots: typeof item_dc_force_boots
+	readonly item_dc_giants_ring: typeof item_dc_giants_ring
+	readonly item_dc_grove_bow: typeof item_dc_grove_bow
+	readonly item_dc_havoc_hammer: typeof item_dc_havoc_hammer
+	readonly item_dc_imp_claw: typeof item_dc_imp_claw
+	readonly item_dc_ironwood_tree: typeof item_dc_ironwood_tree
+	readonly item_dc_keen_optic: typeof item_dc_keen_optic
+	readonly item_dc_khanda: typeof item_dc_khanda
+	readonly item_dc_minotaur_horn: typeof item_dc_minotaur_horn
+	readonly item_dc_mistwoods_striders: typeof item_dc_mistwoods_striders
+	readonly item_dc_moment_of_courage_tome: typeof item_dc_moment_of_courage_tome
+	readonly item_dc_ofrenda: typeof item_dc_ofrenda
+	readonly item_dc_ogre_seal_totem: typeof item_dc_ogre_seal_totem
+	readonly item_dc_overwhelming_odds_tome: typeof item_dc_overwhelming_odds_tome
+	readonly item_dc_paladin_sword: typeof item_dc_paladin_sword
+	readonly item_dc_penta_edged_sword: typeof item_dc_penta_edged_sword
+	readonly item_dc_press_the_attack_tome: typeof item_dc_press_the_attack_tome
+	readonly item_dc_princes_knife: typeof item_dc_princes_knife
+	readonly item_dc_proximity_mine_tome: typeof item_dc_proximity_mine_tome
+	readonly item_dc_pyrebrand: typeof item_dc_pyrebrand
+	readonly item_dc_quickening_charm: typeof item_dc_quickening_charm
+	readonly item_dc_reactive_tazer_tome: typeof item_dc_reactive_tazer_tome
+	readonly item_dc_revenants_tome: typeof item_dc_revenants_tome
+	readonly item_dc_scurry_tome: typeof item_dc_scurry_tome
+	readonly item_dc_sharpshooter_tome: typeof item_dc_sharpshooter_tome
+	readonly item_dc_spell_prism: typeof item_dc_spell_prism
+	readonly item_dc_sticky_bomb_tome: typeof item_dc_sticky_bomb_tome
+	readonly item_dc_stygian_desolator: typeof item_dc_stygian_desolator
+	readonly item_dc_telescope: typeof item_dc_telescope
+	readonly item_dc_tesla_coil: typeof item_dc_tesla_coil
+	readonly item_dc_timeless_relic: typeof item_dc_timeless_relic
+	readonly item_dc_tomokan_ballista: typeof item_dc_tomokan_ballista
+	readonly item_dc_tranquil_boots: typeof item_dc_tranquil_boots
+	readonly item_dc_trickster_cloak: typeof item_dc_trickster_cloak
+	readonly item_dc_trident: typeof item_dc_trident
+	readonly item_dc_unknown_antique: typeof item_dc_unknown_antique
+	readonly item_dc_vambrace: typeof item_dc_vambrace
 	readonly item_defiant_shell: typeof item_defiant_shell
 	readonly item_demon_edge: typeof item_demon_edge
 	readonly item_demonicon: typeof item_demonicon
@@ -1020,8 +1620,10 @@ declare const Dota2SDK: {
 	readonly item_giant_maul: typeof item_giant_maul
 	readonly item_giants_ring: typeof item_giants_ring
 	readonly item_glimmer_cape: typeof item_glimmer_cape
+	readonly item_glimmerdark_shield: typeof item_glimmerdark_shield
 	readonly item_gloves: typeof item_gloves
 	readonly item_gossamer_cape: typeof item_gossamer_cape
+	readonly item_gravel_foot: typeof item_gravel_foot
 	readonly item_great_famango: typeof item_great_famango
 	readonly item_greater_crit: typeof item_greater_crit
 	readonly item_greater_faerie_fire: typeof item_greater_faerie_fire
@@ -1030,6 +1632,7 @@ declare const Dota2SDK: {
 	readonly item_grisgris: typeof item_grisgris
 	readonly item_grove_bow: typeof item_grove_bow
 	readonly item_guardian_greaves: typeof item_guardian_greaves
+	readonly item_guardian_shell: typeof item_guardian_shell
 	readonly item_gungir: typeof item_gungir
 	readonly item_gunpowder_gauntlets: typeof item_gunpowder_gauntlets
 	readonly item_hand_of_midas: typeof item_hand_of_midas
@@ -1050,6 +1653,7 @@ declare const Dota2SDK: {
 	readonly item_hurricane_pike: typeof item_hurricane_pike
 	readonly item_hydras_breath: typeof item_hydras_breath
 	readonly item_hyperstone: typeof item_hyperstone
+	readonly item_ice_dragon_maw: typeof item_ice_dragon_maw
 	readonly item_idol_of_screeauk: typeof item_idol_of_screeauk
 	readonly item_illusionsts_cape: typeof item_illusionsts_cape
 	readonly item_imp_claw: typeof item_imp_claw
@@ -1067,6 +1671,7 @@ declare const Dota2SDK: {
 	readonly item_lesser_crit: typeof item_lesser_crit
 	readonly item_lifesteal: typeof item_lifesteal
 	readonly item_light_collector: typeof item_light_collector
+	readonly item_longclaws_amulet: typeof item_longclaws_amulet
 	readonly item_lotus_orb: typeof item_lotus_orb
 	readonly item_maelstrom: typeof item_maelstrom
 	readonly item_mage_slayer: typeof item_mage_slayer
@@ -1099,12 +1704,14 @@ declare const Dota2SDK: {
 	readonly item_necronomicon: typeof item_necronomicon
 	readonly item_necronomicon_2: typeof item_necronomicon_2
 	readonly item_necronomicon_3: typeof item_necronomicon_3
+	readonly item_necronomicon_4: typeof item_necronomicon_4
 	readonly item_nemesis_curse: typeof item_nemesis_curse
 	readonly item_nether_shawl: typeof item_nether_shawl
 	readonly item_ninja_gear: typeof item_ninja_gear
 	readonly item_null_talisman: typeof item_null_talisman
 	readonly item_nullifier: typeof item_nullifier
 	readonly item_oblivion_staff: typeof item_oblivion_staff
+	readonly item_oblivions_locket: typeof item_oblivions_locket
 	readonly item_occult_bracelet: typeof item_occult_bracelet
 	readonly item_ocean_heart: typeof item_ocean_heart
 	readonly item_octarine_core: typeof item_octarine_core
@@ -1124,6 +1731,8 @@ declare const Dota2SDK: {
 	readonly item_paladin_sword: typeof item_paladin_sword
 	readonly item_panic_button: typeof item_panic_button
 	readonly item_pavise: typeof item_pavise
+	readonly item_paw_of_lucius: typeof item_paw_of_lucius
+	readonly item_pelt_of_the_old_wolf: typeof item_pelt_of_the_old_wolf
 	readonly item_penta_edged_sword: typeof item_penta_edged_sword
 	readonly item_pers: typeof item_pers
 	readonly item_phase_boots: typeof item_phase_boots
@@ -1141,6 +1750,8 @@ declare const Dota2SDK: {
 	readonly item_poor_mans_shield: typeof item_poor_mans_shield
 	readonly item_possessed_mask: typeof item_possessed_mask
 	readonly item_power_treads: typeof item_power_treads
+	readonly item_precious_egg: typeof item_precious_egg
+	readonly item_preserved_skull: typeof item_preserved_skull
 	readonly item_princes_knife: typeof item_princes_knife
 	readonly item_psychic_headband: typeof item_psychic_headband
 	readonly item_pupils_gift: typeof item_pupils_gift
@@ -1190,11 +1801,13 @@ declare const Dota2SDK: {
 	readonly item_shawl: typeof item_shawl
 	readonly item_sheepstick: typeof item_sheepstick
 	readonly item_shivas_guard: typeof item_shivas_guard
+	readonly item_sign_of_the_arachnid: typeof item_sign_of_the_arachnid
 	readonly item_silver_edge: typeof item_silver_edge
 	readonly item_sisters_shroud: typeof item_sisters_shroud
 	readonly item_skadi: typeof item_skadi
 	readonly item_skypiercer: typeof item_skypiercer
 	readonly item_slippers: typeof item_slippers
+	readonly item_slippers_of_the_abyss: typeof item_slippers_of_the_abyss
 	readonly item_smoke_of_deceit: typeof item_smoke_of_deceit
 	readonly item_sobi_mask: typeof item_sobi_mask
 	readonly item_solar_crest: typeof item_solar_crest
@@ -1211,6 +1824,8 @@ declare const Dota2SDK: {
 	readonly item_staff_of_wizardry: typeof item_staff_of_wizardry
 	readonly item_starforge: typeof item_starforge
 	readonly item_stonefeather_satchel: typeof item_stonefeather_satchel
+	readonly item_stonework_pendant: typeof item_stonework_pendant
+	readonly item_stony_coat: typeof item_stony_coat
 	readonly item_stormcrafter: typeof item_stormcrafter
 	readonly item_stout_shield: typeof item_stout_shield
 	readonly item_stygian_desolator: typeof item_stygian_desolator
@@ -1229,12 +1844,14 @@ declare const Dota2SDK: {
 	readonly item_tier5_token: typeof item_tier5_token
 	readonly item_timeless_relic: typeof item_timeless_relic
 	readonly item_titan_sliver: typeof item_titan_sliver
+	readonly item_tombstone: typeof item_tombstone
 	readonly item_tome_of_aghanim: typeof item_tome_of_aghanim
 	readonly item_tome_of_knowledge: typeof item_tome_of_knowledge
 	readonly item_tpscroll: typeof item_tpscroll
 	readonly item_tranquil_boots: typeof item_tranquil_boots
 	readonly item_travel_boots: typeof item_travel_boots
 	readonly item_travel_boots_2: typeof item_travel_boots_2
+	readonly item_treads_of_ermacor: typeof item_treads_of_ermacor
 	readonly item_trickster_cloak: typeof item_trickster_cloak
 	readonly item_trident: typeof item_trident
 	readonly item_trusty_shovel: typeof item_trusty_shovel
@@ -1256,13 +1873,16 @@ declare const Dota2SDK: {
 	readonly item_vladmir: typeof item_vladmir
 	readonly item_void_stone: typeof item_void_stone
 	readonly item_voodoo_mask: typeof item_voodoo_mask
+	readonly item_wand_of_the_brine: typeof item_wand_of_the_brine
 	readonly item_ward_dispenser: typeof item_ward_dispenser
 	readonly item_ward_observer: typeof item_ward_observer
 	readonly item_ward_sentry: typeof item_ward_sentry
+	readonly item_watchers_gaze: typeof item_watchers_gaze
 	readonly item_weighted_dice: typeof item_weighted_dice
 	readonly item_whisper_of_the_dread: typeof item_whisper_of_the_dread
 	readonly item_wind_lace: typeof item_wind_lace
 	readonly item_wind_waker: typeof item_wind_waker
+	readonly item_winter_embrace: typeof item_winter_embrace
 	readonly item_witch_blade: typeof item_witch_blade
 	readonly item_witless_shako: typeof item_witless_shako
 	readonly item_wizard_hat: typeof item_wizard_hat
@@ -1277,6 +1897,8 @@ declare const Dota2SDK: {
 	readonly jakiro_liquid_fire: typeof jakiro_liquid_fire
 	readonly jakiro_liquid_ice: typeof jakiro_liquid_ice
 	readonly jakiro_macropyre: typeof jakiro_macropyre
+	readonly jester_arrow_barrage: typeof jester_arrow_barrage
+	readonly jester_summon_jack_in_the_box: typeof jester_summon_jack_in_the_box
 	readonly juggernaut_blade_dance: typeof juggernaut_blade_dance
 	readonly juggernaut_blade_fury: typeof juggernaut_blade_fury
 	readonly juggernaut_bladeform: typeof juggernaut_bladeform
@@ -1288,6 +1910,7 @@ declare const Dota2SDK: {
 	readonly juggernaut_swift_slash: typeof juggernaut_swift_slash
 	readonly keeper_of_the_light_blinding_light: typeof keeper_of_the_light_blinding_light
 	readonly keeper_of_the_light_bright_speed: typeof keeper_of_the_light_bright_speed
+	readonly keeper_of_the_light_bright_speed_dc: typeof keeper_of_the_light_bright_speed_dc
 	readonly keeper_of_the_light_chakra_magic: typeof keeper_of_the_light_chakra_magic
 	readonly keeper_of_the_light_empty1: typeof keeper_of_the_light_empty1
 	readonly keeper_of_the_light_empty2: typeof keeper_of_the_light_empty2
@@ -1296,6 +1919,7 @@ declare const Dota2SDK: {
 	readonly keeper_of_the_light_mana_leak: typeof keeper_of_the_light_mana_leak
 	readonly keeper_of_the_light_mana_magnifier: typeof keeper_of_the_light_mana_magnifier
 	readonly keeper_of_the_light_radiant_bind: typeof keeper_of_the_light_radiant_bind
+	readonly keeper_of_the_light_radiant_bind_dc: typeof keeper_of_the_light_radiant_bind_dc
 	readonly keeper_of_the_light_recall: typeof keeper_of_the_light_recall
 	readonly keeper_of_the_light_special_reserve: typeof keeper_of_the_light_special_reserve
 	readonly keeper_of_the_light_spirit_form: typeof keeper_of_the_light_spirit_form
@@ -1321,23 +1945,29 @@ declare const Dota2SDK: {
 	readonly kunkka_admirals_rum: typeof kunkka_admirals_rum
 	readonly kunkka_ghostship: typeof kunkka_ghostship
 	readonly kunkka_return: typeof kunkka_return
+	readonly kunkka_return_dc: typeof kunkka_return_dc
 	readonly kunkka_tidal_wave: typeof kunkka_tidal_wave
 	readonly kunkka_tidebringer: typeof kunkka_tidebringer
 	readonly kunkka_torrent: typeof kunkka_torrent
 	readonly kunkka_torrent_storm: typeof kunkka_torrent_storm
 	readonly kunkka_x_marks_the_spot: typeof kunkka_x_marks_the_spot
+	readonly kunkka_x_marks_the_spot_dc: typeof kunkka_x_marks_the_spot_dc
 	readonly largo_amphibian_rhapsody: typeof largo_amphibian_rhapsody
 	readonly largo_catchy_lick: typeof largo_catchy_lick
 	readonly largo_croak_of_genius: typeof largo_croak_of_genius
+	readonly largo_dc_catchy_lick: typeof largo_dc_catchy_lick
 	readonly largo_encore: typeof largo_encore
 	readonly largo_frogstomp: typeof largo_frogstomp
 	readonly largo_song_double_time: typeof largo_song_double_time
 	readonly largo_song_fight_song: typeof largo_song_fight_song
 	readonly largo_song_good_vibrations: typeof largo_song_good_vibrations
 	readonly legion_commander_duel: typeof legion_commander_duel
+	readonly legion_commander_gladiators_unite: typeof legion_commander_gladiators_unite
 	readonly legion_commander_moment_of_courage: typeof legion_commander_moment_of_courage
+	readonly legion_commander_moment_of_courage_dc: typeof legion_commander_moment_of_courage_dc
 	readonly legion_commander_outfight_them: typeof legion_commander_outfight_them
 	readonly legion_commander_overwhelming_odds: typeof legion_commander_overwhelming_odds
+	readonly legion_commander_overwhelming_odds_dc: typeof legion_commander_overwhelming_odds_dc
 	readonly legion_commander_press_the_attack: typeof legion_commander_press_the_attack
 	readonly leshrac_chronoptic_nourishment: typeof leshrac_chronoptic_nourishment
 	readonly leshrac_defilement: typeof leshrac_defilement
@@ -1371,6 +2001,7 @@ declare const Dota2SDK: {
 	readonly life_stealer_rage: typeof life_stealer_rage
 	readonly life_stealer_unfettered: typeof life_stealer_unfettered
 	readonly lina_dragon_slave: typeof lina_dragon_slave
+	readonly lina_dragon_slave_dc: typeof lina_dragon_slave_dc
 	readonly lina_fiery_soul: typeof lina_fiery_soul
 	readonly lina_flame_cloak: typeof lina_flame_cloak
 	readonly lina_laguna_blade: typeof lina_laguna_blade
@@ -1424,16 +2055,25 @@ declare const Dota2SDK: {
 	readonly magnus_magnetic_horn: typeof magnus_magnetic_horn
 	readonly magnus_strength_of_joelrak: typeof magnus_strength_of_joelrak
 	readonly marci_bodyguard: typeof marci_bodyguard
+	readonly marci_bodyguard_dc: typeof marci_bodyguard_dc
 	readonly marci_companion_run: typeof marci_companion_run
 	readonly marci_grapple: typeof marci_grapple
+	readonly marci_grapple_dc: typeof marci_grapple_dc
+	readonly marci_grapple_throw_dc: typeof marci_grapple_throw_dc
 	readonly marci_guardian: typeof marci_guardian
 	readonly marci_special_delivery: typeof marci_special_delivery
+	readonly marci_special_delivery_dc: typeof marci_special_delivery_dc
 	readonly marci_unleash: typeof marci_unleash
 	readonly mars_arena_of_blood: typeof mars_arena_of_blood
+	readonly mars_arena_of_blood_dc: typeof mars_arena_of_blood_dc
 	readonly mars_bulwark: typeof mars_bulwark
+	readonly mars_bulwark_dc: typeof mars_bulwark_dc
 	readonly mars_dauntless: typeof mars_dauntless
+	readonly mars_dauntless_dc: typeof mars_dauntless_dc
 	readonly mars_gods_rebuke: typeof mars_gods_rebuke
+	readonly mars_gods_rebuke_dc: typeof mars_gods_rebuke_dc
 	readonly mars_spear: typeof mars_spear
+	readonly mars_spear_dc: typeof mars_spear_dc
 	readonly medusa_cold_blooded: typeof medusa_cold_blooded
 	readonly medusa_gorgon_grasp: typeof medusa_gorgon_grasp
 	readonly medusa_mana_shield: typeof medusa_mana_shield
@@ -1451,11 +2091,13 @@ declare const Dota2SDK: {
 	readonly meepo_ransack: typeof meepo_ransack
 	readonly meepo_sticky_fingers: typeof meepo_sticky_fingers
 	readonly mirana_arrow: typeof mirana_arrow
+	readonly mirana_celestial_quiver_dc: typeof mirana_celestial_quiver_dc
 	readonly mirana_invis: typeof mirana_invis
 	readonly mirana_leap: typeof mirana_leap
 	readonly mirana_selemenes_faithful: typeof mirana_selemenes_faithful
 	readonly mirana_solar_flare: typeof mirana_solar_flare
 	readonly mirana_starfall: typeof mirana_starfall
+	readonly mirana_starfall_dc: typeof mirana_starfall_dc
 	readonly modifer_hoodwink_acorn_shot_tree_thinker: typeof modifer_hoodwink_acorn_shot_tree_thinker
 	readonly modifer_pine_cone_acorn_shot_tree_thinker: typeof modifer_pine_cone_acorn_shot_tree_thinker
 	readonly modifier_731_teaser_stun: typeof modifier_731_teaser_stun
@@ -1473,6 +2115,7 @@ declare const Dota2SDK: {
 	readonly modifier_abaddon_the_quickening: typeof modifier_abaddon_the_quickening
 	readonly modifier_abaddon_withering_mist: typeof modifier_abaddon_withering_mist
 	readonly modifier_abaddon_withering_mist_debuff: typeof modifier_abaddon_withering_mist_debuff
+	readonly modifier_absolute_no_cc: typeof modifier_absolute_no_cc
 	readonly modifier_abyssal_underling_archer_aoe: typeof modifier_abyssal_underling_archer_aoe
 	readonly modifier_abyssal_underling_archer_aoe_aura: typeof modifier_abyssal_underling_archer_aoe_aura
 	readonly modifier_abyssal_underling_warrior_last_will: typeof modifier_abyssal_underling_warrior_last_will
@@ -1625,15 +2268,24 @@ declare const Dota2SDK: {
 	readonly modifier_antimage_thirst_effect: typeof modifier_antimage_thirst_effect
 	readonly modifier_arc_warden_flux: typeof modifier_arc_warden_flux
 	readonly modifier_arc_warden_flux_alone: typeof modifier_arc_warden_flux_alone
+	readonly modifier_arc_warden_flux_dc: typeof modifier_arc_warden_flux_dc
+	readonly modifier_arc_warden_flux_push_dc: typeof modifier_arc_warden_flux_push_dc
 	readonly modifier_arc_warden_magnetic_field_attack_speed: typeof modifier_arc_warden_magnetic_field_attack_speed
+	readonly modifier_arc_warden_magnetic_field_attack_speed_dc: typeof modifier_arc_warden_magnetic_field_attack_speed_dc
 	readonly modifier_arc_warden_magnetic_field_evasion: typeof modifier_arc_warden_magnetic_field_evasion
+	readonly modifier_arc_warden_magnetic_field_evasion_dc: typeof modifier_arc_warden_magnetic_field_evasion_dc
 	readonly modifier_arc_warden_magnetic_field_thinker_attack_speed: typeof modifier_arc_warden_magnetic_field_thinker_attack_speed
+	readonly modifier_arc_warden_magnetic_field_thinker_attack_speed_dc: typeof modifier_arc_warden_magnetic_field_thinker_attack_speed_dc
 	readonly modifier_arc_warden_magnetic_field_thinker_evasion: typeof modifier_arc_warden_magnetic_field_thinker_evasion
+	readonly modifier_arc_warden_magnetic_field_thinker_evasion_dc: typeof modifier_arc_warden_magnetic_field_thinker_evasion_dc
 	readonly modifier_arc_warden_magnetic_field_thinker_rune_magnet: typeof modifier_arc_warden_magnetic_field_thinker_rune_magnet
 	readonly modifier_arc_warden_runic_infusion: typeof modifier_arc_warden_runic_infusion
 	readonly modifier_arc_warden_scepter: typeof modifier_arc_warden_scepter
 	readonly modifier_arc_warden_spark_wraith_purge: typeof modifier_arc_warden_spark_wraith_purge
+	readonly modifier_arc_warden_spark_wraith_purge_dc: typeof modifier_arc_warden_spark_wraith_purge_dc
 	readonly modifier_arc_warden_spark_wraith_thinker: typeof modifier_arc_warden_spark_wraith_thinker
+	readonly modifier_arc_warden_spark_wraith_thinker_dc: typeof modifier_arc_warden_spark_wraith_thinker_dc
+	readonly modifier_arc_warden_summon_runes_intrinsic_dc: typeof modifier_arc_warden_summon_runes_intrinsic_dc
 	readonly modifier_arc_warden_tempest_double: typeof modifier_arc_warden_tempest_double
 	readonly modifier_arc_warden_tempest_double_debuff: typeof modifier_arc_warden_tempest_double_debuff
 	readonly modifier_arcane_boots_mana_regen: typeof modifier_arcane_boots_mana_regen
@@ -1649,13 +2301,17 @@ declare const Dota2SDK: {
 	readonly modifier_attack_immune: typeof modifier_attack_immune
 	readonly modifier_attribute_bonus: typeof modifier_attribute_bonus
 	readonly modifier_axe_battle_hunger: typeof modifier_axe_battle_hunger
+	readonly modifier_axe_battle_hunger_dc: typeof modifier_axe_battle_hunger_dc
 	readonly modifier_axe_battle_hunger_self_movespeed: typeof modifier_axe_battle_hunger_self_movespeed
 	readonly modifier_axe_berserkers_call: typeof modifier_axe_berserkers_call
 	readonly modifier_axe_berserkers_call_armor: typeof modifier_axe_berserkers_call_armor
+	readonly modifier_axe_berserkers_call_dc_attack_speed: typeof modifier_axe_berserkers_call_dc_attack_speed
 	readonly modifier_axe_counter_helix: typeof modifier_axe_counter_helix
 	readonly modifier_axe_counter_helix_damage_reduction: typeof modifier_axe_counter_helix_damage_reduction
+	readonly modifier_axe_counter_helix_dc: typeof modifier_axe_counter_helix_dc
 	readonly modifier_axe_culling_blade_boost: typeof modifier_axe_culling_blade_boost
 	readonly modifier_axe_culling_blade_charge: typeof modifier_axe_culling_blade_charge
+	readonly modifier_axe_culling_blade_dc_leap: typeof modifier_axe_culling_blade_dc_leap
 	readonly modifier_axe_culling_blade_jungle_weapon_gesture: typeof modifier_axe_culling_blade_jungle_weapon_gesture
 	readonly modifier_axe_culling_blade_no_min_health: typeof modifier_axe_culling_blade_no_min_health
 	readonly modifier_axe_culling_blade_permanent: typeof modifier_axe_culling_blade_permanent
@@ -1854,6 +2510,7 @@ declare const Dota2SDK: {
 	readonly modifier_building_dispelssmoke: typeof modifier_building_dispelssmoke
 	readonly modifier_buyback_gold_penalty: typeof modifier_buyback_gold_penalty
 	readonly modifier_camera_follow: typeof modifier_camera_follow
+	readonly modifier_cc_resistance: typeof modifier_cc_resistance
 	readonly modifier_celestial_hammer_thinker: typeof modifier_celestial_hammer_thinker
 	readonly modifier_centaur_cart: typeof modifier_centaur_cart
 	readonly modifier_centaur_double_edge_damage_tracking: typeof modifier_centaur_double_edge_damage_tracking
@@ -1961,6 +2618,9 @@ declare const Dota2SDK: {
 	readonly modifier_crystal_maiden_crystal_nova: typeof modifier_crystal_maiden_crystal_nova
 	readonly modifier_crystal_maiden_crystal_nova_barrier: typeof modifier_crystal_maiden_crystal_nova_barrier
 	readonly modifier_crystal_maiden_freezing_field: typeof modifier_crystal_maiden_freezing_field
+	readonly modifier_crystal_maiden_freezing_field_dc: typeof modifier_crystal_maiden_freezing_field_dc
+	readonly modifier_crystal_maiden_freezing_field_dc_center: typeof modifier_crystal_maiden_freezing_field_dc_center
+	readonly modifier_crystal_maiden_freezing_field_dc_steering: typeof modifier_crystal_maiden_freezing_field_dc_steering
 	readonly modifier_crystal_maiden_freezing_field_slow: typeof modifier_crystal_maiden_freezing_field_slow
 	readonly modifier_crystal_maiden_freezing_field_tracker: typeof modifier_crystal_maiden_freezing_field_tracker
 	readonly modifier_crystal_maiden_frostbite: typeof modifier_crystal_maiden_frostbite
@@ -1974,19 +2634,371 @@ declare const Dota2SDK: {
 	readonly modifier_crystal_maiden_let_it_go_thinker: typeof modifier_crystal_maiden_let_it_go_thinker
 	readonly modifier_cyclone: typeof modifier_cyclone
 	readonly modifier_dagon: typeof modifier_dagon
+	readonly modifier_dark_carnival_aghanim_crystal_attack_active: typeof modifier_dark_carnival_aghanim_crystal_attack_active
+	readonly modifier_dark_carnival_aghanim_crystal_attack_debuff: typeof modifier_dark_carnival_aghanim_crystal_attack_debuff
+	readonly modifier_dark_carnival_aghanim_defeat_unkillable: typeof modifier_dark_carnival_aghanim_defeat_unkillable
+	readonly modifier_dark_carnival_aghanim_passive: typeof modifier_dark_carnival_aghanim_passive
+	readonly modifier_dark_carnival_aghanim_portal_spawn_effect: typeof modifier_dark_carnival_aghanim_portal_spawn_effect
+	readonly modifier_dark_carnival_aghanim_spell_swap: typeof modifier_dark_carnival_aghanim_spell_swap
+	readonly modifier_dark_carnival_aghanim_spell_swap_crystal: typeof modifier_dark_carnival_aghanim_spell_swap_crystal
+	readonly modifier_dark_carnival_aghanim_staff_beams_debuff: typeof modifier_dark_carnival_aghanim_staff_beams_debuff
+	readonly modifier_dark_carnival_aghanim_staff_beams_linger_thinker: typeof modifier_dark_carnival_aghanim_staff_beams_linger_thinker
+	readonly modifier_dark_carnival_aghanim_staff_beams_thinker: typeof modifier_dark_carnival_aghanim_staff_beams_thinker
+	readonly modifier_dark_carnival_aghanim_summon_portals_thinker: typeof modifier_dark_carnival_aghanim_summon_portals_thinker
+	readonly modifier_dark_carnival_airlock_immunity: typeof modifier_dark_carnival_airlock_immunity
+	readonly modifier_dark_carnival_airlock_npc_blind: typeof modifier_dark_carnival_airlock_npc_blind
+	readonly modifier_dark_carnival_airlock_waiting: typeof modifier_dark_carnival_airlock_waiting
+	readonly modifier_dark_carnival_ascension: typeof modifier_dark_carnival_ascension
+	readonly modifier_dark_carnival_axe_automaton_battle_hunger: typeof modifier_dark_carnival_axe_automaton_battle_hunger
+	readonly modifier_dark_carnival_axe_automaton_berserkers_call: typeof modifier_dark_carnival_axe_automaton_berserkers_call
+	readonly modifier_dark_carnival_axe_automaton_berserkers_call_armor: typeof modifier_dark_carnival_axe_automaton_berserkers_call_armor
+	readonly modifier_dark_carnival_axe_automaton_counter_helix: typeof modifier_dark_carnival_axe_automaton_counter_helix
+	readonly modifier_dark_carnival_balloon_thinker: typeof modifier_dark_carnival_balloon_thinker
+	readonly modifier_dark_carnival_bashy_bash: typeof modifier_dark_carnival_bashy_bash
+	readonly modifier_dark_carnival_bashy_passive: typeof modifier_dark_carnival_bashy_passive
+	readonly modifier_dark_carnival_bonus_chicken: typeof modifier_dark_carnival_bonus_chicken
+	readonly modifier_dark_carnival_bonus_chicken_expire: typeof modifier_dark_carnival_bonus_chicken_expire
+	readonly modifier_dark_carnival_bonus_chicken_portal_exit: typeof modifier_dark_carnival_bonus_chicken_portal_exit
+	readonly modifier_dark_carnival_boss_cinematic_actor: typeof modifier_dark_carnival_boss_cinematic_actor
+	readonly modifier_dark_carnival_boss_intro: typeof modifier_dark_carnival_boss_intro
+	readonly modifier_dark_carnival_boss_intro_recovery: typeof modifier_dark_carnival_boss_intro_recovery
+	readonly modifier_dark_carnival_boss_spawn_animation: typeof modifier_dark_carnival_boss_spawn_animation
+	readonly modifier_dark_carnival_boss_spawn_pose: typeof modifier_dark_carnival_boss_spawn_pose
+	readonly modifier_dark_carnival_broodmother_egg: typeof modifier_dark_carnival_broodmother_egg
+	readonly modifier_dark_carnival_broodmother_incapacitating_bite: typeof modifier_dark_carnival_broodmother_incapacitating_bite
+	readonly modifier_dark_carnival_broodmother_incapacitating_bite_debuff: typeof modifier_dark_carnival_broodmother_incapacitating_bite_debuff
+	readonly modifier_dark_carnival_broodmother_kidnap: typeof modifier_dark_carnival_broodmother_kidnap
+	readonly modifier_dark_carnival_broodmother_kidnap_self: typeof modifier_dark_carnival_broodmother_kidnap_self
+	readonly modifier_dark_carnival_broodmother_web: typeof modifier_dark_carnival_broodmother_web
+	readonly modifier_dark_carnival_broodmother_web_buff: typeof modifier_dark_carnival_broodmother_web_buff
+	readonly modifier_dark_carnival_bubble_cannon_slow: typeof modifier_dark_carnival_bubble_cannon_slow
+	readonly modifier_dark_carnival_channel_outpost: typeof modifier_dark_carnival_channel_outpost
+	readonly modifier_dark_carnival_channel_outpost_channeling: typeof modifier_dark_carnival_channel_outpost_channeling
+	readonly modifier_dark_carnival_cogliacci_borrowed_time_fx: typeof modifier_dark_carnival_cogliacci_borrowed_time_fx
+	readonly modifier_dark_carnival_cogliacci_bounce_ball: typeof modifier_dark_carnival_cogliacci_bounce_ball
+	readonly modifier_dark_carnival_cogliacci_box_chase: typeof modifier_dark_carnival_cogliacci_box_chase
+	readonly modifier_dark_carnival_cogliacci_box_prisoner: typeof modifier_dark_carnival_cogliacci_box_prisoner
+	readonly modifier_dark_carnival_cogliacci_box_slide: typeof modifier_dark_carnival_cogliacci_box_slide
+	readonly modifier_dark_carnival_cogliacci_box_throw: typeof modifier_dark_carnival_cogliacci_box_throw
+	readonly modifier_dark_carnival_cogliacci_clown_victory_pose: typeof modifier_dark_carnival_cogliacci_clown_victory_pose
+	readonly modifier_dark_carnival_cogliacci_ending_unkillable: typeof modifier_dark_carnival_cogliacci_ending_unkillable
+	readonly modifier_dark_carnival_cogliacci_impalement_dagger: typeof modifier_dark_carnival_cogliacci_impalement_dagger
+	readonly modifier_dark_carnival_cogliacci_passive: typeof modifier_dark_carnival_cogliacci_passive
+	readonly modifier_dark_carnival_cogliacci_respawn_box: typeof modifier_dark_carnival_cogliacci_respawn_box
+	readonly modifier_dark_carnival_cogliacci_spotlight_blind: typeof modifier_dark_carnival_cogliacci_spotlight_blind
+	readonly modifier_dark_carnival_cogliacci_spotlight_darkness: typeof modifier_dark_carnival_cogliacci_spotlight_darkness
+	readonly modifier_dark_carnival_cogliacci_spotlight_hook: typeof modifier_dark_carnival_cogliacci_spotlight_hook
+	readonly modifier_dark_carnival_cogliacci_spotlight_hook_pull: typeof modifier_dark_carnival_cogliacci_spotlight_hook_pull
+	readonly modifier_dark_carnival_cogliacci_spotlight_preview: typeof modifier_dark_carnival_cogliacci_spotlight_preview
+	readonly modifier_dark_carnival_cogliacci_spotlight_thinker: typeof modifier_dark_carnival_cogliacci_spotlight_thinker
+	readonly modifier_dark_carnival_cogliacci_stolen_items: typeof modifier_dark_carnival_cogliacci_stolen_items
+	readonly modifier_dark_carnival_cogliacci_summon_box: typeof modifier_dark_carnival_cogliacci_summon_box
+	readonly modifier_dark_carnival_cogliacci_transformation_heal: typeof modifier_dark_carnival_cogliacci_transformation_heal
+	readonly modifier_dark_carnival_cogliacci_unicycle_escalation: typeof modifier_dark_carnival_cogliacci_unicycle_escalation
+	readonly modifier_dark_carnival_cogliacci_unicycle_move: typeof modifier_dark_carnival_cogliacci_unicycle_move
+	readonly modifier_dark_carnival_cogliacci_victory_prisoner: typeof modifier_dark_carnival_cogliacci_victory_prisoner
+	readonly modifier_dark_carnival_cogliacci_weak_man_tonic: typeof modifier_dark_carnival_cogliacci_weak_man_tonic
+	readonly modifier_dark_carnival_cogliacci_weak_man_tonic_vessel: typeof modifier_dark_carnival_cogliacci_weak_man_tonic_vessel
+	readonly modifier_dark_carnival_cogliacci_wheel_of_wonder_thinker: typeof modifier_dark_carnival_cogliacci_wheel_of_wonder_thinker
+	readonly modifier_dark_carnival_cogliacci_whip: typeof modifier_dark_carnival_cogliacci_whip
+	readonly modifier_dark_carnival_cogliacci_whip_fear: typeof modifier_dark_carnival_cogliacci_whip_fear
+	readonly modifier_dark_carnival_cogliacci_whip_thinker: typeof modifier_dark_carnival_cogliacci_whip_thinker
+	readonly modifier_dark_carnival_cogliacci_whoopee_arc: typeof modifier_dark_carnival_cogliacci_whoopee_arc
+	readonly modifier_dark_carnival_cogliacci_whoopee_cloud: typeof modifier_dark_carnival_cogliacci_whoopee_cloud
+	readonly modifier_dark_carnival_cogliacci_whoopee_cloud_debuff: typeof modifier_dark_carnival_cogliacci_whoopee_cloud_debuff
+	readonly modifier_dark_carnival_cosmic_jelly_acid_burst: typeof modifier_dark_carnival_cosmic_jelly_acid_burst
+	readonly modifier_dark_carnival_cosmic_jelly_acid_burst_fuse: typeof modifier_dark_carnival_cosmic_jelly_acid_burst_fuse
+	readonly modifier_dark_carnival_cosmic_jelly_acid_burst_slow: typeof modifier_dark_carnival_cosmic_jelly_acid_burst_slow
+	readonly modifier_dark_carnival_cosmic_jelly_acid_pool: typeof modifier_dark_carnival_cosmic_jelly_acid_pool
+	readonly modifier_dark_carnival_cosmic_roshan_grabbed: typeof modifier_dark_carnival_cosmic_roshan_grabbed
+	readonly modifier_dark_carnival_cosmic_roshan_grabbing: typeof modifier_dark_carnival_cosmic_roshan_grabbing
+	readonly modifier_dark_carnival_cosmic_roshan_roar_stunned: typeof modifier_dark_carnival_cosmic_roshan_roar_stunned
+	readonly modifier_dark_carnival_cosmic_roshan_roar_thinker: typeof modifier_dark_carnival_cosmic_roshan_roar_thinker
+	readonly modifier_dark_carnival_cosmic_roshan_thrown: typeof modifier_dark_carnival_cosmic_roshan_thrown
+	readonly modifier_dark_carnival_death_prophet_merqueen: typeof modifier_dark_carnival_death_prophet_merqueen
+	readonly modifier_dark_carnival_death_prophet_spirit_siphon: typeof modifier_dark_carnival_death_prophet_spirit_siphon
+	readonly modifier_dark_carnival_elite: typeof modifier_dark_carnival_elite
+	readonly modifier_dark_carnival_elite_bulwark: typeof modifier_dark_carnival_elite_bulwark
+	readonly modifier_dark_carnival_elite_burning: typeof modifier_dark_carnival_elite_burning
+	readonly modifier_dark_carnival_elite_burning_aura: typeof modifier_dark_carnival_elite_burning_aura
+	readonly modifier_dark_carnival_elite_burning_burn: typeof modifier_dark_carnival_elite_burning_burn
+	readonly modifier_dark_carnival_elite_chest: typeof modifier_dark_carnival_elite_chest
+	readonly modifier_dark_carnival_elite_chest_opened: typeof modifier_dark_carnival_elite_chest_opened
+	readonly modifier_dark_carnival_elite_flicker: typeof modifier_dark_carnival_elite_flicker
+	readonly modifier_dark_carnival_elite_freezing: typeof modifier_dark_carnival_elite_freezing
+	readonly modifier_dark_carnival_elite_freezing_frostbite: typeof modifier_dark_carnival_elite_freezing_frostbite
+	readonly modifier_dark_carnival_elite_freezing_slow: typeof modifier_dark_carnival_elite_freezing_slow
+	readonly modifier_dark_carnival_elite_meteoric: typeof modifier_dark_carnival_elite_meteoric
+	readonly modifier_dark_carnival_elite_meteoric_land: typeof modifier_dark_carnival_elite_meteoric_land
+	readonly modifier_dark_carnival_elite_meteoric_thinker: typeof modifier_dark_carnival_elite_meteoric_thinker
+	readonly modifier_dark_carnival_elite_shell: typeof modifier_dark_carnival_elite_shell
+	readonly modifier_dark_carnival_elite_shell_counterspell: typeof modifier_dark_carnival_elite_shell_counterspell
+	readonly modifier_dark_carnival_elite_shock: typeof modifier_dark_carnival_elite_shock
+	readonly modifier_dark_carnival_elite_shock_bolt_thinker: typeof modifier_dark_carnival_elite_shock_bolt_thinker
+	readonly modifier_dark_carnival_elite_shock_slow: typeof modifier_dark_carnival_elite_shock_slow
+	readonly modifier_dark_carnival_elite_shock_thinker: typeof modifier_dark_carnival_elite_shock_thinker
+	readonly modifier_dark_carnival_elite_swarm: typeof modifier_dark_carnival_elite_swarm
+	readonly modifier_dark_carnival_elite_swarm_copy: typeof modifier_dark_carnival_elite_swarm_copy
+	readonly modifier_dark_carnival_enable_motion_control: typeof modifier_dark_carnival_enable_motion_control
+	readonly modifier_dark_carnival_escort_crystal_mined: typeof modifier_dark_carnival_escort_crystal_mined
+	readonly modifier_dark_carnival_escort_waypoint: typeof modifier_dark_carnival_escort_waypoint
+	readonly modifier_dark_carnival_event_npc_dialog: typeof modifier_dark_carnival_event_npc_dialog
+	readonly modifier_dark_carnival_event_round_retired: typeof modifier_dark_carnival_event_round_retired
+	readonly modifier_dark_carnival_faceless_void_time_walk: typeof modifier_dark_carnival_faceless_void_time_walk
+	readonly modifier_dark_carnival_faceless_void_time_zone: typeof modifier_dark_carnival_faceless_void_time_zone
+	readonly modifier_dark_carnival_faceless_void_time_zone_effect: typeof modifier_dark_carnival_faceless_void_time_zone_effect
+	readonly modifier_dark_carnival_firework: typeof modifier_dark_carnival_firework
+	readonly modifier_dark_carnival_frog_mystic_bloodlust_barrier: typeof modifier_dark_carnival_frog_mystic_bloodlust_barrier
+	readonly modifier_dark_carnival_frog_shaman_swing: typeof modifier_dark_carnival_frog_shaman_swing
+	readonly modifier_dark_carnival_game_mode_modifier: typeof modifier_dark_carnival_game_mode_modifier
+	readonly modifier_dark_carnival_gaoler_lamp: typeof modifier_dark_carnival_gaoler_lamp
+	readonly modifier_dark_carnival_gaoler_melee_smash_thinker: typeof modifier_dark_carnival_gaoler_melee_smash_thinker
+	readonly modifier_dark_carnival_gaoler_passive: typeof modifier_dark_carnival_gaoler_passive
+	readonly modifier_dark_carnival_gaoler_shock: typeof modifier_dark_carnival_gaoler_shock
+	readonly modifier_dark_carnival_glass_cannon: typeof modifier_dark_carnival_glass_cannon
+	readonly modifier_dark_carnival_health_lost: typeof modifier_dark_carnival_health_lost
+	readonly modifier_dark_carnival_hero_ambient_effects: typeof modifier_dark_carnival_hero_ambient_effects
+	readonly modifier_dark_carnival_hero_cannonball_in_air: typeof modifier_dark_carnival_hero_cannonball_in_air
+	readonly modifier_dark_carnival_hero_cannonball_in_cannon: typeof modifier_dark_carnival_hero_cannonball_in_cannon
+	readonly modifier_dark_carnival_hero_cannonball_reloading: typeof modifier_dark_carnival_hero_cannonball_reloading
+	readonly modifier_dark_carnival_hero_corpse_sink: typeof modifier_dark_carnival_hero_corpse_sink
+	readonly modifier_dark_carnival_holdout_waiting: typeof modifier_dark_carnival_holdout_waiting
+	readonly modifier_dark_carnival_intro_run: typeof modifier_dark_carnival_intro_run
+	readonly modifier_dark_carnival_lich_chain_frost_bounce_delay: typeof modifier_dark_carnival_lich_chain_frost_bounce_delay
+	readonly modifier_dark_carnival_lich_dead_mans_drift: typeof modifier_dark_carnival_lich_dead_mans_drift
+	readonly modifier_dark_carnival_lich_hypothermia_freeze: typeof modifier_dark_carnival_lich_hypothermia_freeze
+	readonly modifier_dark_carnival_lich_hypothermia_gloat: typeof modifier_dark_carnival_lich_hypothermia_gloat
+	readonly modifier_dark_carnival_lich_hypothermia_push: typeof modifier_dark_carnival_lich_hypothermia_push
+	readonly modifier_dark_carnival_lich_hypothermia_slow: typeof modifier_dark_carnival_lich_hypothermia_slow
+	readonly modifier_dark_carnival_lich_hypothermia_thinker: typeof modifier_dark_carnival_lich_hypothermia_thinker
+	readonly modifier_dark_carnival_lich_icicle_bomb_thinker: typeof modifier_dark_carnival_lich_icicle_bomb_thinker
+	readonly modifier_dark_carnival_lich_icicle_slow: typeof modifier_dark_carnival_lich_icicle_slow
+	readonly modifier_dark_carnival_lich_impending_gaze: typeof modifier_dark_carnival_lich_impending_gaze
+	readonly modifier_dark_carnival_lich_impending_gaze_pull: typeof modifier_dark_carnival_lich_impending_gaze_pull
+	readonly modifier_dark_carnival_lich_spire_movement: typeof modifier_dark_carnival_lich_spire_movement
+	readonly modifier_dark_carnival_life_stealer_automaton_infest: typeof modifier_dark_carnival_life_stealer_automaton_infest
+	readonly modifier_dark_carnival_life_stealer_automaton_infest_exit_stun: typeof modifier_dark_carnival_life_stealer_automaton_infest_exit_stun
+	readonly modifier_dark_carnival_life_stealer_automaton_infest_host: typeof modifier_dark_carnival_life_stealer_automaton_infest_host
+	readonly modifier_dark_carnival_life_stealer_automaton_open_wounds_leap: typeof modifier_dark_carnival_life_stealer_automaton_open_wounds_leap
+	readonly modifier_dark_carnival_life_stealer_automaton_open_wounds_slow: typeof modifier_dark_carnival_life_stealer_automaton_open_wounds_slow
+	readonly modifier_dark_carnival_life_stealer_automaton_rage: typeof modifier_dark_carnival_life_stealer_automaton_rage
+	readonly modifier_dark_carnival_life_stealer_automaton_rage_meter: typeof modifier_dark_carnival_life_stealer_automaton_rage_meter
+	readonly modifier_dark_carnival_life_stealer_automaton_self_stun: typeof modifier_dark_carnival_life_stealer_automaton_self_stun
+	readonly modifier_dark_carnival_life_stealer_automaton_swipe_slow: typeof modifier_dark_carnival_life_stealer_automaton_swipe_slow
+	readonly modifier_dark_carnival_lifestealer_enraged_pulse: typeof modifier_dark_carnival_lifestealer_enraged_pulse
+	readonly modifier_dark_carnival_lifestealer_passive: typeof modifier_dark_carnival_lifestealer_passive
+	readonly modifier_dark_carnival_magic_barrier: typeof modifier_dark_carnival_magic_barrier
+	readonly modifier_dark_carnival_mecha_donkey_explosion: typeof modifier_dark_carnival_mecha_donkey_explosion
+	readonly modifier_dark_carnival_melee_smash_bonus_damage: typeof modifier_dark_carnival_melee_smash_bonus_damage
+	readonly modifier_dark_carnival_monkey_king_boundless_strike_leap: typeof modifier_dark_carnival_monkey_king_boundless_strike_leap
+	readonly modifier_dark_carnival_monkey_king_spring_telegraph: typeof modifier_dark_carnival_monkey_king_spring_telegraph
+	readonly modifier_dark_carnival_morphling_automaton_aether_remnant: typeof modifier_dark_carnival_morphling_automaton_aether_remnant
+	readonly modifier_dark_carnival_morphling_automaton_aether_remnant_pull: typeof modifier_dark_carnival_morphling_automaton_aether_remnant_pull
+	readonly modifier_dark_carnival_morphling_automaton_agi_mode: typeof modifier_dark_carnival_morphling_automaton_agi_mode
+	readonly modifier_dark_carnival_morphling_automaton_berserkers_rage: typeof modifier_dark_carnival_morphling_automaton_berserkers_rage
+	readonly modifier_dark_carnival_morphling_automaton_berserkers_rage_maim: typeof modifier_dark_carnival_morphling_automaton_berserkers_rage_maim
+	readonly modifier_dark_carnival_morphling_automaton_blast_off_leap: typeof modifier_dark_carnival_morphling_automaton_blast_off_leap
+	readonly modifier_dark_carnival_morphling_automaton_bullbelly_blitz: typeof modifier_dark_carnival_morphling_automaton_bullbelly_blitz
+	readonly modifier_dark_carnival_morphling_automaton_chakram_spiral: typeof modifier_dark_carnival_morphling_automaton_chakram_spiral
+	readonly modifier_dark_carnival_morphling_automaton_chaos_meteor_burn: typeof modifier_dark_carnival_morphling_automaton_chaos_meteor_burn
+	readonly modifier_dark_carnival_morphling_automaton_chaos_meteor_land: typeof modifier_dark_carnival_morphling_automaton_chaos_meteor_land
+	readonly modifier_dark_carnival_morphling_automaton_chaos_meteor_volley: typeof modifier_dark_carnival_morphling_automaton_chaos_meteor_volley
+	readonly modifier_dark_carnival_morphling_automaton_culling_blade_thinker: typeof modifier_dark_carnival_morphling_automaton_culling_blade_thinker
+	readonly modifier_dark_carnival_morphling_automaton_dispose_leap: typeof modifier_dark_carnival_morphling_automaton_dispose_leap
+	readonly modifier_dark_carnival_morphling_automaton_dispose_lock: typeof modifier_dark_carnival_morphling_automaton_dispose_lock
+	readonly modifier_dark_carnival_morphling_automaton_dispose_slow: typeof modifier_dark_carnival_morphling_automaton_dispose_slow
+	readonly modifier_dark_carnival_morphling_automaton_dispose_throw: typeof modifier_dark_carnival_morphling_automaton_dispose_throw
+	readonly modifier_dark_carnival_morphling_automaton_dragon_slave_burn: typeof modifier_dark_carnival_morphling_automaton_dragon_slave_burn
+	readonly modifier_dark_carnival_morphling_automaton_dragon_slave_flames: typeof modifier_dark_carnival_morphling_automaton_dragon_slave_flames
+	readonly modifier_dark_carnival_morphling_automaton_dragon_slave_trail: typeof modifier_dark_carnival_morphling_automaton_dragon_slave_trail
+	readonly modifier_dark_carnival_morphling_automaton_earthshock_leap: typeof modifier_dark_carnival_morphling_automaton_earthshock_leap
+	readonly modifier_dark_carnival_morphling_automaton_earthshock_slow: typeof modifier_dark_carnival_morphling_automaton_earthshock_slow
+	readonly modifier_dark_carnival_morphling_automaton_earthshock_thinker: typeof modifier_dark_carnival_morphling_automaton_earthshock_thinker
+	readonly modifier_dark_carnival_morphling_automaton_fervor: typeof modifier_dark_carnival_morphling_automaton_fervor
+	readonly modifier_dark_carnival_morphling_automaton_fervor_form: typeof modifier_dark_carnival_morphling_automaton_fervor_form
+	readonly modifier_dark_carnival_morphling_automaton_freezing_field: typeof modifier_dark_carnival_morphling_automaton_freezing_field
+	readonly modifier_dark_carnival_morphling_automaton_freezing_field_slow: typeof modifier_dark_carnival_morphling_automaton_freezing_field_slow
+	readonly modifier_dark_carnival_morphling_automaton_ghost_ship_wake: typeof modifier_dark_carnival_morphling_automaton_ghost_ship_wake
+	readonly modifier_dark_carnival_morphling_automaton_ghost_ship_wake_slow: typeof modifier_dark_carnival_morphling_automaton_ghost_ship_wake_slow
+	readonly modifier_dark_carnival_morphling_automaton_homing_missile: typeof modifier_dark_carnival_morphling_automaton_homing_missile
+	readonly modifier_dark_carnival_morphling_automaton_ion_shell_zone: typeof modifier_dark_carnival_morphling_automaton_ion_shell_zone
+	readonly modifier_dark_carnival_morphling_automaton_morph: typeof modifier_dark_carnival_morphling_automaton_morph
+	readonly modifier_dark_carnival_morphling_automaton_morph_hoodwink_sharpshooter_aim: typeof modifier_dark_carnival_morphling_automaton_morph_hoodwink_sharpshooter_aim
+	readonly modifier_dark_carnival_morphling_automaton_morph_snapfire_scatterblast_aim: typeof modifier_dark_carnival_morphling_automaton_morph_snapfire_scatterblast_aim
+	readonly modifier_dark_carnival_morphling_automaton_morph_stagger: typeof modifier_dark_carnival_morphling_automaton_morph_stagger
+	readonly modifier_dark_carnival_morphling_automaton_plague_ward_gale: typeof modifier_dark_carnival_morphling_automaton_plague_ward_gale
+	readonly modifier_dark_carnival_morphling_automaton_plague_ward_status: typeof modifier_dark_carnival_morphling_automaton_plague_ward_status
+	readonly modifier_dark_carnival_morphling_automaton_poison_touch: typeof modifier_dark_carnival_morphling_automaton_poison_touch
+	readonly modifier_dark_carnival_morphling_automaton_press_the_attack: typeof modifier_dark_carnival_morphling_automaton_press_the_attack
+	readonly modifier_dark_carnival_morphling_automaton_raptor_dance_immune: typeof modifier_dark_carnival_morphling_automaton_raptor_dance_immune
+	readonly modifier_dark_carnival_morphling_automaton_scatterblast_slow: typeof modifier_dark_carnival_morphling_automaton_scatterblast_slow
+	readonly modifier_dark_carnival_morphling_automaton_sharpshooter_debuff: typeof modifier_dark_carnival_morphling_automaton_sharpshooter_debuff
+	readonly modifier_dark_carnival_morphling_automaton_sharpshooter_recoil: typeof modifier_dark_carnival_morphling_automaton_sharpshooter_recoil
+	readonly modifier_dark_carnival_morphling_automaton_sharpshooter_windup: typeof modifier_dark_carnival_morphling_automaton_sharpshooter_windup
+	readonly modifier_dark_carnival_morphling_automaton_shrapnel_patch: typeof modifier_dark_carnival_morphling_automaton_shrapnel_patch
+	readonly modifier_dark_carnival_morphling_automaton_shrapnel_slow: typeof modifier_dark_carnival_morphling_automaton_shrapnel_slow
+	readonly modifier_dark_carnival_morphling_automaton_shrapnel_volley: typeof modifier_dark_carnival_morphling_automaton_shrapnel_volley
+	readonly modifier_dark_carnival_morphling_automaton_slow: typeof modifier_dark_carnival_morphling_automaton_slow
+	readonly modifier_dark_carnival_morphling_automaton_spark_wraith_slow: typeof modifier_dark_carnival_morphling_automaton_spark_wraith_slow
+	readonly modifier_dark_carnival_morphling_automaton_spark_wraith_thinker: typeof modifier_dark_carnival_morphling_automaton_spark_wraith_thinker
+	readonly modifier_dark_carnival_morphling_automaton_spell_target_watch: typeof modifier_dark_carnival_morphling_automaton_spell_target_watch
+	readonly modifier_dark_carnival_morphling_automaton_star_storm_thinker: typeof modifier_dark_carnival_morphling_automaton_star_storm_thinker
+	readonly modifier_dark_carnival_morphling_automaton_str_adaptive_strike_thinker: typeof modifier_dark_carnival_morphling_automaton_str_adaptive_strike_thinker
+	readonly modifier_dark_carnival_morphling_automaton_str_mode: typeof modifier_dark_carnival_morphling_automaton_str_mode
+	readonly modifier_dark_carnival_morphling_automaton_the_calling_silence: typeof modifier_dark_carnival_morphling_automaton_the_calling_silence
+	readonly modifier_dark_carnival_morphling_automaton_the_calling_slow: typeof modifier_dark_carnival_morphling_automaton_the_calling_slow
+	readonly modifier_dark_carnival_morphling_automaton_the_calling_thinker: typeof modifier_dark_carnival_morphling_automaton_the_calling_thinker
+	readonly modifier_dark_carnival_morphling_automaton_ursa_overpower: typeof modifier_dark_carnival_morphling_automaton_ursa_overpower
+	readonly modifier_dark_carnival_morphling_automaton_venomous_gale_poison: typeof modifier_dark_carnival_morphling_automaton_venomous_gale_poison
+	readonly modifier_dark_carnival_morphling_automaton_waveform_invulnerable: typeof modifier_dark_carnival_morphling_automaton_waveform_invulnerable
+	readonly modifier_dark_carnival_mystery_box_camera_return: typeof modifier_dark_carnival_mystery_box_camera_return
+	readonly modifier_dark_carnival_mystery_box_drop: typeof modifier_dark_carnival_mystery_box_drop
+	readonly modifier_dark_carnival_mystery_box_held: typeof modifier_dark_carnival_mystery_box_held
+	readonly modifier_dark_carnival_mystery_box_in_box: typeof modifier_dark_carnival_mystery_box_in_box
+	readonly modifier_dark_carnival_mystery_box_landmine: typeof modifier_dark_carnival_mystery_box_landmine
+	readonly modifier_dark_carnival_mystery_box_silence: typeof modifier_dark_carnival_mystery_box_silence
+	readonly modifier_dark_carnival_mystery_box_tries: typeof modifier_dark_carnival_mystery_box_tries
+	readonly modifier_dark_carnival_mystery_box_watching: typeof modifier_dark_carnival_mystery_box_watching
+	readonly modifier_dark_carnival_nyx_assassin_impale: typeof modifier_dark_carnival_nyx_assassin_impale
+	readonly modifier_dark_carnival_nyx_assassin_impale_targeted: typeof modifier_dark_carnival_nyx_assassin_impale_targeted
+	readonly modifier_dark_carnival_nyx_assassin_spiked_carapace: typeof modifier_dark_carnival_nyx_assassin_spiked_carapace
+	readonly modifier_dark_carnival_nyx_assassin_zealot_mound: typeof modifier_dark_carnival_nyx_assassin_zealot_mound
+	readonly modifier_dark_carnival_optional_objective_capture_point: typeof modifier_dark_carnival_optional_objective_capture_point
+	readonly modifier_dark_carnival_optional_objective_escort: typeof modifier_dark_carnival_optional_objective_escort
+	readonly modifier_dark_carnival_pied: typeof modifier_dark_carnival_pied
+	readonly modifier_dark_carnival_player_battle_damage_tally: typeof modifier_dark_carnival_player_battle_damage_tally
+	readonly modifier_dark_carnival_player_battle_last_life_drain: typeof modifier_dark_carnival_player_battle_last_life_drain
+	readonly modifier_dark_carnival_player_battle_victory_pose: typeof modifier_dark_carnival_player_battle_victory_pose
+	readonly modifier_dark_carnival_point_defense_vip: typeof modifier_dark_carnival_point_defense_vip
+	readonly modifier_dark_carnival_pressure_plate_standing: typeof modifier_dark_carnival_pressure_plate_standing
+	readonly modifier_dark_carnival_previous_airlock_zap: typeof modifier_dark_carnival_previous_airlock_zap
+	readonly modifier_dark_carnival_primal_beast_boss_onslaught_knockback: typeof modifier_dark_carnival_primal_beast_boss_onslaught_knockback
+	readonly modifier_dark_carnival_primal_beast_boss_onslaught_movement: typeof modifier_dark_carnival_primal_beast_boss_onslaught_movement
+	readonly modifier_dark_carnival_primal_beast_boss_onslaught_skewer_impact: typeof modifier_dark_carnival_primal_beast_boss_onslaught_skewer_impact
+	readonly modifier_dark_carnival_primal_beast_boss_onslaught_windup: typeof modifier_dark_carnival_primal_beast_boss_onslaught_windup
+	readonly modifier_dark_carnival_primal_beast_onslaught_counter: typeof modifier_dark_carnival_primal_beast_onslaught_counter
+	readonly modifier_dark_carnival_primal_beast_pulverize: typeof modifier_dark_carnival_primal_beast_pulverize
+	readonly modifier_dark_carnival_primal_beast_pulverize_self: typeof modifier_dark_carnival_primal_beast_pulverize_self
+	readonly modifier_dark_carnival_primal_beast_roared_self: typeof modifier_dark_carnival_primal_beast_roared_self
+	readonly modifier_dark_carnival_primal_beast_trample: typeof modifier_dark_carnival_primal_beast_trample
+	readonly modifier_dark_carnival_primal_beast_uproar_slow: typeof modifier_dark_carnival_primal_beast_uproar_slow
+	readonly modifier_dark_carnival_primal_spring_thinker: typeof modifier_dark_carnival_primal_spring_thinker
+	readonly modifier_dark_carnival_pugna_automaton_decrepify_wave: typeof modifier_dark_carnival_pugna_automaton_decrepify_wave
+	readonly modifier_dark_carnival_pugna_automaton_life_drain: typeof modifier_dark_carnival_pugna_automaton_life_drain
+	readonly modifier_dark_carnival_pugna_automaton_life_drain_channel: typeof modifier_dark_carnival_pugna_automaton_life_drain_channel
+	readonly modifier_dark_carnival_pugna_automaton_nether_ward_tracking: typeof modifier_dark_carnival_pugna_automaton_nether_ward_tracking
+	readonly modifier_dark_carnival_relic_spectral_prowlers_phased: typeof modifier_dark_carnival_relic_spectral_prowlers_phased
+	readonly modifier_dark_carnival_rescue_captive: typeof modifier_dark_carnival_rescue_captive
+	readonly modifier_dark_carnival_respawn_invulnerability: typeof modifier_dark_carnival_respawn_invulnerability
+	readonly modifier_dark_carnival_respawn_protection: typeof modifier_dark_carnival_respawn_protection
+	readonly modifier_dark_carnival_retrieval_carrier: typeof modifier_dark_carnival_retrieval_carrier
+	readonly modifier_dark_carnival_retrieval_object: typeof modifier_dark_carnival_retrieval_object
+	readonly modifier_dark_carnival_retrieval_vip: typeof modifier_dark_carnival_retrieval_vip
+	readonly modifier_dark_carnival_revive_relocation: typeof modifier_dark_carnival_revive_relocation
+	readonly modifier_dark_carnival_revive_relocation_thinker: typeof modifier_dark_carnival_revive_relocation_thinker
+	readonly modifier_dark_carnival_riftshadow_clones: typeof modifier_dark_carnival_riftshadow_clones
+	readonly modifier_dark_carnival_ringmaster_box: typeof modifier_dark_carnival_ringmaster_box
+	readonly modifier_dark_carnival_rolling_globe_catch_breath: typeof modifier_dark_carnival_rolling_globe_catch_breath
+	readonly modifier_dark_carnival_rolling_globe_fall: typeof modifier_dark_carnival_rolling_globe_fall
+	readonly modifier_dark_carnival_rolling_globe_mad_dash: typeof modifier_dark_carnival_rolling_globe_mad_dash
+	readonly modifier_dark_carnival_rolling_globe_on_ball: typeof modifier_dark_carnival_rolling_globe_on_ball
+	readonly modifier_dark_carnival_rolling_globe_thinker: typeof modifier_dark_carnival_rolling_globe_thinker
+	readonly modifier_dark_carnival_roshan_moving: typeof modifier_dark_carnival_roshan_moving
+	readonly modifier_dark_carnival_run_activity_modifier: typeof modifier_dark_carnival_run_activity_modifier
+	readonly modifier_dark_carnival_scroll_of_aghanim: typeof modifier_dark_carnival_scroll_of_aghanim
+	readonly modifier_dark_carnival_shop_discount: typeof modifier_dark_carnival_shop_discount
+	readonly modifier_dark_carnival_shrine: typeof modifier_dark_carnival_shrine
+	readonly modifier_dark_carnival_shrine_heal: typeof modifier_dark_carnival_shrine_heal
+	readonly modifier_dark_carnival_side_gunner: typeof modifier_dark_carnival_side_gunner
+	readonly modifier_dark_carnival_smashy_passive: typeof modifier_dark_carnival_smashy_passive
+	readonly modifier_dark_carnival_souvenir_mute_watcher: typeof modifier_dark_carnival_souvenir_mute_watcher
+	readonly modifier_dark_carnival_spectate: typeof modifier_dark_carnival_spectate
+	readonly modifier_dark_carnival_splashy_attributes: typeof modifier_dark_carnival_splashy_attributes
+	readonly modifier_dark_carnival_splitting_horror_eldritch_grasp: typeof modifier_dark_carnival_splitting_horror_eldritch_grasp
+	readonly modifier_dark_carnival_splitting_horror_eldritch_grasp_pull: typeof modifier_dark_carnival_splitting_horror_eldritch_grasp_pull
+	readonly modifier_dark_carnival_splitting_horror_emerge: typeof modifier_dark_carnival_splitting_horror_emerge
+	readonly modifier_dark_carnival_splitting_horror_split: typeof modifier_dark_carnival_splitting_horror_split
+	readonly modifier_dark_carnival_spotlight: typeof modifier_dark_carnival_spotlight
+	readonly modifier_dark_carnival_stagger: typeof modifier_dark_carnival_stagger
+	readonly modifier_dark_carnival_summoning_box: typeof modifier_dark_carnival_summoning_box
+	readonly modifier_dark_carnival_summoning_box_hide: typeof modifier_dark_carnival_summoning_box_hide
+	readonly modifier_dark_carnival_sven_automaton_gods_strength: typeof modifier_dark_carnival_sven_automaton_gods_strength
+	readonly modifier_dark_carnival_sven_automaton_gods_strength_blast_thinker: typeof modifier_dark_carnival_sven_automaton_gods_strength_blast_thinker
+	readonly modifier_dark_carnival_sven_automaton_self_stun: typeof modifier_dark_carnival_sven_automaton_self_stun
+	readonly modifier_dark_carnival_sven_automaton_stormbolt_hide: typeof modifier_dark_carnival_sven_automaton_stormbolt_hide
+	readonly modifier_dark_carnival_sven_automaton_warcry_orbit: typeof modifier_dark_carnival_sven_automaton_warcry_orbit
+	readonly modifier_dark_carnival_sven_automaton_warcry_orbit_shield_damage_model: typeof modifier_dark_carnival_sven_automaton_warcry_orbit_shield_damage_model
+	readonly modifier_dark_carnival_teleport_then_delete: typeof modifier_dark_carnival_teleport_then_delete
+	readonly modifier_dark_carnival_tendril_of_beyond_death: typeof modifier_dark_carnival_tendril_of_beyond_death
+	readonly modifier_dark_carnival_tendril_of_beyond_passive: typeof modifier_dark_carnival_tendril_of_beyond_passive
+	readonly modifier_dark_carnival_tidehunter_automaton_backstroke: typeof modifier_dark_carnival_tidehunter_automaton_backstroke
+	readonly modifier_dark_carnival_tight_rope_dagger_thrower: typeof modifier_dark_carnival_tight_rope_dagger_thrower
+	readonly modifier_dark_carnival_tight_rope_death: typeof modifier_dark_carnival_tight_rope_death
+	readonly modifier_dark_carnival_tight_rope_disable: typeof modifier_dark_carnival_tight_rope_disable
+	readonly modifier_dark_carnival_tight_rope_finished: typeof modifier_dark_carnival_tight_rope_finished
+	readonly modifier_dark_carnival_tight_rope_jump: typeof modifier_dark_carnival_tight_rope_jump
+	readonly modifier_dark_carnival_tight_rope_ready: typeof modifier_dark_carnival_tight_rope_ready
+	readonly modifier_dark_carnival_tight_rope_reviving: typeof modifier_dark_carnival_tight_rope_reviving
+	readonly modifier_dark_carnival_tight_rope_shield: typeof modifier_dark_carnival_tight_rope_shield
+	readonly modifier_dark_carnival_tight_rope_tries: typeof modifier_dark_carnival_tight_rope_tries
+	readonly modifier_dark_carnival_tiny_grow: typeof modifier_dark_carnival_tiny_grow
+	readonly modifier_dark_carnival_tiny_shrink: typeof modifier_dark_carnival_tiny_shrink
+	readonly modifier_dark_carnival_tome_of_aghanim: typeof modifier_dark_carnival_tome_of_aghanim
+	readonly modifier_dark_carnival_tonko_aoe_bonus: typeof modifier_dark_carnival_tonko_aoe_bonus
+	readonly modifier_dark_carnival_tonko_cooldown_reduction: typeof modifier_dark_carnival_tonko_cooldown_reduction
+	readonly modifier_dark_carnival_tree_dance_leap: typeof modifier_dark_carnival_tree_dance_leap
+	readonly modifier_dark_carnival_tree_dance_perch: typeof modifier_dark_carnival_tree_dance_perch
+	readonly modifier_dark_carnival_undead_ogre_seal_flop: typeof modifier_dark_carnival_undead_ogre_seal_flop
+	readonly modifier_dark_carnival_undead_tusk_bone_ball: typeof modifier_dark_carnival_undead_tusk_bone_ball
+	readonly modifier_dark_carnival_undead_tusk_bone_ball_contained: typeof modifier_dark_carnival_undead_tusk_bone_ball_contained
+	readonly modifier_dark_carnival_undead_tusk_walrus_kick_air_time: typeof modifier_dark_carnival_undead_tusk_walrus_kick_air_time
+	readonly modifier_dark_carnival_undying_clown_decay_buff: typeof modifier_dark_carnival_undying_clown_decay_buff
+	readonly modifier_dark_carnival_undying_clown_decay_buff_counter: typeof modifier_dark_carnival_undying_clown_decay_buff_counter
+	readonly modifier_dark_carnival_undying_clown_decay_debuff: typeof modifier_dark_carnival_undying_clown_decay_debuff
+	readonly modifier_dark_carnival_undying_clown_decay_debuff_counter: typeof modifier_dark_carnival_undying_clown_decay_debuff_counter
+	readonly modifier_dark_carnival_undying_clown_decay_slow: typeof modifier_dark_carnival_undying_clown_decay_slow
+	readonly modifier_dark_carnival_undying_clown_decay_thinker: typeof modifier_dark_carnival_undying_clown_decay_thinker
+	readonly modifier_dark_carnival_undying_clown_tombstone: typeof modifier_dark_carnival_undying_clown_tombstone
+	readonly modifier_dark_carnival_undying_clown_tombstone_aura: typeof modifier_dark_carnival_undying_clown_tombstone_aura
+	readonly modifier_dark_carnival_undying_clown_zombie: typeof modifier_dark_carnival_undying_clown_zombie
+	readonly modifier_dark_carnival_undying_clown_zombie_bite_swing: typeof modifier_dark_carnival_undying_clown_zombie_bite_swing
+	readonly modifier_dark_carnival_undying_clown_zombie_body: typeof modifier_dark_carnival_undying_clown_zombie_body
+	readonly modifier_dark_carnival_undying_clown_zombie_deathlust: typeof modifier_dark_carnival_undying_clown_zombie_deathlust
+	readonly modifier_dark_carnival_unicycle_race_airlifted: typeof modifier_dark_carnival_unicycle_race_airlifted
+	readonly modifier_dark_carnival_unicycle_race_banana: typeof modifier_dark_carnival_unicycle_race_banana
+	readonly modifier_dark_carnival_unicycle_race_courier: typeof modifier_dark_carnival_unicycle_race_courier
+	readonly modifier_dark_carnival_unicycle_race_drop: typeof modifier_dark_carnival_unicycle_race_drop
+	readonly modifier_dark_carnival_unicycle_race_intro: typeof modifier_dark_carnival_unicycle_race_intro
+	readonly modifier_dark_carnival_unicycle_race_movement: typeof modifier_dark_carnival_unicycle_race_movement
+	readonly modifier_dark_carnival_unicycle_race_racer: typeof modifier_dark_carnival_unicycle_race_racer
+	readonly modifier_dark_carnival_unicycle_race_slow_down: typeof modifier_dark_carnival_unicycle_race_slow_down
+	readonly modifier_dark_carnival_unicycle_race_speed_boost: typeof modifier_dark_carnival_unicycle_race_speed_boost
+	readonly modifier_dark_carnival_unicycle_race_stunned: typeof modifier_dark_carnival_unicycle_race_stunned
+	readonly modifier_dark_carnival_unicycle_race_unicycle: typeof modifier_dark_carnival_unicycle_race_unicycle
+	readonly modifier_dark_carnival_walking_tight_rope: typeof modifier_dark_carnival_walking_tight_rope
+	readonly modifier_dark_carnival_whoopie_blast_leap: typeof modifier_dark_carnival_whoopie_blast_leap
+	readonly modifier_dark_carnival_zappy_magic_resistance: typeof modifier_dark_carnival_zappy_magic_resistance
+	readonly modifier_dark_carnival_zappy_spell_amp: typeof modifier_dark_carnival_zappy_spell_amp
+	readonly modifier_dark_carnival_zombie_modifier: typeof modifier_dark_carnival_zombie_modifier
 	readonly modifier_dark_seer_aggrandize: typeof modifier_dark_seer_aggrandize
+	readonly modifier_dark_seer_dc_hero_replica: typeof modifier_dark_seer_dc_hero_replica
 	readonly modifier_dark_seer_heart_of_battle: typeof modifier_dark_seer_heart_of_battle
 	readonly modifier_dark_seer_ion_shell: typeof modifier_dark_seer_ion_shell
 	readonly modifier_dark_seer_ion_shell_illusion_invulnerability: typeof modifier_dark_seer_ion_shell_illusion_invulnerability
 	readonly modifier_dark_seer_ion_shell_slow: typeof modifier_dark_seer_ion_shell_slow
 	readonly modifier_dark_seer_mental_fortitude: typeof modifier_dark_seer_mental_fortitude
 	readonly modifier_dark_seer_normal_punch: typeof modifier_dark_seer_normal_punch
+	readonly modifier_dark_seer_normal_punch_dc: typeof modifier_dark_seer_normal_punch_dc
+	readonly modifier_dark_seer_normal_punch_dc_collision: typeof modifier_dark_seer_normal_punch_dc_collision
+	readonly modifier_dark_seer_normal_punch_dc_replica_thinker: typeof modifier_dark_seer_normal_punch_dc_replica_thinker
 	readonly modifier_dark_seer_quick_wit: typeof modifier_dark_seer_quick_wit
 	readonly modifier_dark_seer_surge: typeof modifier_dark_seer_surge
 	readonly modifier_dark_seer_surge_trail: typeof modifier_dark_seer_surge_trail
 	readonly modifier_dark_seer_surge_trail_thinker: typeof modifier_dark_seer_surge_trail_thinker
 	readonly modifier_dark_seer_vacuum: typeof modifier_dark_seer_vacuum
+	readonly modifier_dark_seer_vacuum_dc: typeof modifier_dark_seer_vacuum_dc
 	readonly modifier_dark_seer_wall_of_replica: typeof modifier_dark_seer_wall_of_replica
+	readonly modifier_dark_seer_wall_of_replica_dc: typeof modifier_dark_seer_wall_of_replica_dc
 	readonly modifier_dark_seer_wall_slow: typeof modifier_dark_seer_wall_slow
 	readonly modifier_dark_troll_warlord_ensnare: typeof modifier_dark_troll_warlord_ensnare
 	readonly modifier_dark_willow_bedlam: typeof modifier_dark_willow_bedlam
@@ -2002,6 +3014,17 @@ declare const Dota2SDK: {
 	readonly modifier_dark_willow_shadow_realm_buff_attack_logic: typeof modifier_dark_willow_shadow_realm_buff_attack_logic
 	readonly modifier_dark_willow_shadow_realm_fade_time: typeof modifier_dark_willow_shadow_realm_fade_time
 	readonly modifier_dark_willow_terrorize_thinker: typeof modifier_dark_willow_terrorize_thinker
+	readonly modifier_darkcarnival_slark_dark_pact: typeof modifier_darkcarnival_slark_dark_pact
+	readonly modifier_darkcarnival_slark_dark_pact_pulses: typeof modifier_darkcarnival_slark_dark_pact_pulses
+	readonly modifier_darkcarnival_slark_essence_shift: typeof modifier_darkcarnival_slark_essence_shift
+	readonly modifier_darkcarnival_slark_pounce: typeof modifier_darkcarnival_slark_pounce
+	readonly modifier_darkcarnival_slark_pounce_leash: typeof modifier_darkcarnival_slark_pounce_leash
+	readonly modifier_darkcarnival_slark_saltwater_shiv: typeof modifier_darkcarnival_slark_saltwater_shiv
+	readonly modifier_darkcarnival_slark_saltwater_shiv_effect: typeof modifier_darkcarnival_slark_saltwater_shiv_effect
+	readonly modifier_darkcarnival_slark_shadow_dance: typeof modifier_darkcarnival_slark_shadow_dance
+	readonly modifier_darkcarnival_slark_shadow_dance_aura: typeof modifier_darkcarnival_slark_shadow_dance_aura
+	readonly modifier_darkcarnival_slark_shadow_dance_passive_regen: typeof modifier_darkcarnival_slark_shadow_dance_passive_regen
+	readonly modifier_darkcarnival_slark_shadow_dance_visual: typeof modifier_darkcarnival_slark_shadow_dance_visual
 	readonly modifier_darkseer_normal_punch_illusion: typeof modifier_darkseer_normal_punch_illusion
 	readonly modifier_darkseer_normal_punch_illusion_thinker: typeof modifier_darkseer_normal_punch_illusion_thinker
 	readonly modifier_darkseer_wallofreplica_illusion: typeof modifier_darkseer_wallofreplica_illusion
@@ -2033,6 +3056,7 @@ declare const Dota2SDK: {
 	readonly modifier_dazzle_innate_weave_armor_counter: typeof modifier_dazzle_innate_weave_armor_counter
 	readonly modifier_dazzle_nothl_boon: typeof modifier_dazzle_nothl_boon
 	readonly modifier_dazzle_nothl_boon_shield: typeof modifier_dazzle_nothl_boon_shield
+	readonly modifier_dazzle_nothl_projection_body_invisible_dc: typeof modifier_dazzle_nothl_projection_body_invisible_dc
 	readonly modifier_dazzle_nothl_projection_knockback: typeof modifier_dazzle_nothl_projection_knockback
 	readonly modifier_dazzle_nothl_projection_physical_body_debuff: typeof modifier_dazzle_nothl_projection_physical_body_debuff
 	readonly modifier_dazzle_nothl_projection_projectile_return: typeof modifier_dazzle_nothl_projection_projectile_return
@@ -2045,6 +3069,13 @@ declare const Dota2SDK: {
 	readonly modifier_dazzle_shallow_grave: typeof modifier_dazzle_shallow_grave
 	readonly modifier_dazzle_through_the_realm: typeof modifier_dazzle_through_the_realm
 	readonly modifier_dazzle_weave_armor: typeof modifier_dazzle_weave_armor
+	readonly modifier_dc_havoc_hammer_slow: typeof modifier_dc_havoc_hammer_slow
+	readonly modifier_dc_large_frostbitten_icicle: typeof modifier_dc_large_frostbitten_icicle
+	readonly modifier_dc_ogreseal_flop: typeof modifier_dc_ogreseal_flop
+	readonly modifier_dc_penta_edged_sword_maim: typeof modifier_dc_penta_edged_sword_maim
+	readonly modifier_dc_stygian_desolator_debuff: typeof modifier_dc_stygian_desolator_debuff
+	readonly modifier_dc_tesla_coil: typeof modifier_dc_tesla_coil
+	readonly modifier_dc_trickster_cloak_fade: typeof modifier_dc_trickster_cloak_fade
 	readonly modifier_death_explosion: typeof modifier_death_explosion
 	readonly modifier_death_explosion_aura: typeof modifier_death_explosion_aura
 	readonly modifier_death_explosion_delayed: typeof modifier_death_explosion_delayed
@@ -2311,6 +3342,9 @@ declare const Dota2SDK: {
 	readonly modifier_fountain_passive: typeof modifier_fountain_passive
 	readonly modifier_fountain_truesight_aura: typeof modifier_fountain_truesight_aura
 	readonly modifier_fragile_pips: typeof modifier_fragile_pips
+	readonly modifier_frog_emerge: typeof modifier_frog_emerge
+	readonly modifier_frog_submerge: typeof modifier_frog_submerge
+	readonly modifier_frog_submerge_aura_effect: typeof modifier_frog_submerge_aura_effect
 	readonly modifier_frogmen_arm_of_the_deep_stun: typeof modifier_frogmen_arm_of_the_deep_stun
 	readonly modifier_frogmen_riverborn_aura: typeof modifier_frogmen_riverborn_aura
 	readonly modifier_frogmen_riverborn_aura_bonus: typeof modifier_frogmen_riverborn_aura_bonus
@@ -2348,8 +3382,11 @@ declare const Dota2SDK: {
 	readonly modifier_ghost_frost_attack: typeof modifier_ghost_frost_attack
 	readonly modifier_ghost_frost_attack_slow: typeof modifier_ghost_frost_attack_slow
 	readonly modifier_ghost_state: typeof modifier_ghost_state
+	readonly modifier_giant_clown_melee_smash_thinker: typeof modifier_giant_clown_melee_smash_thinker
 	readonly modifier_giant_wolf_critical_strike: typeof modifier_giant_wolf_critical_strike
 	readonly modifier_giant_wolf_intimidate: typeof modifier_giant_wolf_intimidate
+	readonly modifier_giga_clown_earth_shock_thinker: typeof modifier_giga_clown_earth_shock_thinker
+	readonly modifier_giga_clown_jump_smash_no_turning: typeof modifier_giga_clown_jump_smash_no_turning
 	readonly modifier_glyph_reset: typeof modifier_glyph_reset
 	readonly modifier_gnoll_assassin_envenomed_weapon: typeof modifier_gnoll_assassin_envenomed_weapon
 	readonly modifier_gnoll_assassin_envenomed_weapon_poison: typeof modifier_gnoll_assassin_envenomed_weapon_poison
@@ -2397,10 +3434,15 @@ declare const Dota2SDK: {
 	readonly modifier_gyrocopter_flak_cannon_scepter: typeof modifier_gyrocopter_flak_cannon_scepter
 	readonly modifier_gyrocopter_homing_missile: typeof modifier_gyrocopter_homing_missile
 	readonly modifier_gyrocopter_homing_missile_charge_counter: typeof modifier_gyrocopter_homing_missile_charge_counter
+	readonly modifier_gyrocopter_homing_missile_damage_amp_dc: typeof modifier_gyrocopter_homing_missile_damage_amp_dc
+	readonly modifier_gyrocopter_homing_missile_dc: typeof modifier_gyrocopter_homing_missile_dc
 	readonly modifier_gyrocopter_homing_rocket_barrage: typeof modifier_gyrocopter_homing_rocket_barrage
 	readonly modifier_gyrocopter_rocket_barrage: typeof modifier_gyrocopter_rocket_barrage
+	readonly modifier_gyrocopter_rocket_barrage_dc: typeof modifier_gyrocopter_rocket_barrage_dc
+	readonly modifier_gyrocopter_rocket_barrage_dc_turret: typeof modifier_gyrocopter_rocket_barrage_dc_turret
 	readonly modifier_gyrocopter_rocket_barrage_movespeed: typeof modifier_gyrocopter_rocket_barrage_movespeed
 	readonly modifier_gyrocopter_side_gunner: typeof modifier_gyrocopter_side_gunner
+	readonly modifier_gyrocopter_side_gunner_spawn_ability_dc: typeof modifier_gyrocopter_side_gunner_spawn_ability_dc
 	readonly modifier_halloffame_glow: typeof modifier_halloffame_glow
 	readonly modifier_harpy_scout_take_off: typeof modifier_harpy_scout_take_off
 	readonly modifier_harpy_storm_chain_lightning: typeof modifier_harpy_storm_chain_lightning
@@ -2513,6 +3555,8 @@ declare const Dota2SDK: {
 	readonly modifier_item_aghanims_scepter_wait_for_upgrade_selected: typeof modifier_item_aghanims_scepter_wait_for_upgrade_selected
 	readonly modifier_item_aghanims_shard: typeof modifier_item_aghanims_shard
 	readonly modifier_item_aghanims_shard_wait_for_upgrade_selected: typeof modifier_item_aghanims_shard_wait_for_upgrade_selected
+	readonly modifier_item_ambient_sorcery: typeof modifier_item_ambient_sorcery
+	readonly modifier_item_ambient_sorcery_effect: typeof modifier_item_ambient_sorcery_effect
 	readonly modifier_item_ancient_guardian: typeof modifier_item_ancient_guardian
 	readonly modifier_item_ancient_janggo: typeof modifier_item_ancient_janggo
 	readonly modifier_item_ancient_janggo_active: typeof modifier_item_ancient_janggo_active
@@ -2540,6 +3584,8 @@ declare const Dota2SDK: {
 	readonly modifier_item_ballista: typeof modifier_item_ballista
 	readonly modifier_item_balmhook_protection: typeof modifier_item_balmhook_protection
 	readonly modifier_item_battlefury: typeof modifier_item_battlefury
+	readonly modifier_item_bear_cloak: typeof modifier_item_bear_cloak
+	readonly modifier_item_bear_cloak_effect: typeof modifier_item_bear_cloak_effect
 	readonly modifier_item_belt_of_strength: typeof modifier_item_belt_of_strength
 	readonly modifier_item_berserkers_sabatons: typeof modifier_item_berserkers_sabatons
 	readonly modifier_item_berserkers_sabatons_active: typeof modifier_item_berserkers_sabatons_active
@@ -2563,6 +3609,9 @@ declare const Dota2SDK: {
 	readonly modifier_item_bloodstone_aura: typeof modifier_item_bloodstone_aura
 	readonly modifier_item_bloodstone_drained: typeof modifier_item_bloodstone_drained
 	readonly modifier_item_bloodthorn: typeof modifier_item_bloodthorn
+	readonly modifier_item_bogduggs_baldric: typeof modifier_item_bogduggs_baldric
+	readonly modifier_item_bogduggs_cudgel: typeof modifier_item_bogduggs_cudgel
+	readonly modifier_item_bogduggs_lucky_femur: typeof modifier_item_bogduggs_lucky_femur
 	readonly modifier_item_book_of_shadows: typeof modifier_item_book_of_shadows
 	readonly modifier_item_book_of_shadows_buff: typeof modifier_item_book_of_shadows_buff
 	readonly modifier_item_boots_of_bearing: typeof modifier_item_boots_of_bearing
@@ -2589,6 +3638,7 @@ declare const Dota2SDK: {
 	readonly modifier_item_caduceus: typeof modifier_item_caduceus
 	readonly modifier_item_caduceus_haste: typeof modifier_item_caduceus_haste
 	readonly modifier_item_caduceus_slow: typeof modifier_item_caduceus_slow
+	readonly modifier_item_carapace_of_qaldin: typeof modifier_item_carapace_of_qaldin
 	readonly modifier_item_caster_rapier: typeof modifier_item_caster_rapier
 	readonly modifier_item_ceremonial_robe: typeof modifier_item_ceremonial_robe
 	readonly modifier_item_chainmail: typeof modifier_item_chainmail
@@ -2608,6 +3658,7 @@ declare const Dota2SDK: {
 	readonly modifier_item_craggy_coat: typeof modifier_item_craggy_coat
 	readonly modifier_item_craggy_coat_tanky: typeof modifier_item_craggy_coat_tanky
 	readonly modifier_item_cranium_basher: typeof modifier_item_cranium_basher
+	readonly modifier_item_creed_of_omniscience: typeof modifier_item_creed_of_omniscience
 	readonly modifier_item_crellas_crozier: typeof modifier_item_crellas_crozier
 	readonly modifier_item_crellas_crozier_active: typeof modifier_item_crellas_crozier_active
 	readonly modifier_item_crellas_crozier_debuff: typeof modifier_item_crellas_crozier_debuff
@@ -2623,6 +3674,376 @@ declare const Dota2SDK: {
 	readonly modifier_item_dagger_of_ristul_buff: typeof modifier_item_dagger_of_ristul_buff
 	readonly modifier_item_dagon: typeof modifier_item_dagon
 	readonly modifier_item_dandelion_amulet: typeof modifier_item_dandelion_amulet
+	readonly modifier_item_dark_carnival_affix_change_ability_value: typeof modifier_item_dark_carnival_affix_change_ability_value
+	readonly modifier_item_dark_carnival_affix_change_item_attributes: typeof modifier_item_dark_carnival_affix_change_item_attributes
+	readonly modifier_item_dark_carnival_affix_item_extra_charge: typeof modifier_item_dark_carnival_affix_item_extra_charge
+	readonly modifier_item_dark_carnival_fragile_egg: typeof modifier_item_dark_carnival_fragile_egg
+	readonly modifier_item_dark_carnival_huge_stuffed_animal: typeof modifier_item_dark_carnival_huge_stuffed_animal
+	readonly modifier_item_dark_carnival_kazurai_katana: typeof modifier_item_dark_carnival_kazurai_katana
+	readonly modifier_item_dark_carnival_relic_adepts_talon: typeof modifier_item_dark_carnival_relic_adepts_talon
+	readonly modifier_item_dark_carnival_relic_admirals_cutlass: typeof modifier_item_dark_carnival_relic_admirals_cutlass
+	readonly modifier_item_dark_carnival_relic_aether_echoes: typeof modifier_item_dark_carnival_relic_aether_echoes
+	readonly modifier_item_dark_carnival_relic_aggrons_lucky_tibia: typeof modifier_item_dark_carnival_relic_aggrons_lucky_tibia
+	readonly modifier_item_dark_carnival_relic_arcane_bolt: typeof modifier_item_dark_carnival_relic_arcane_bolt
+	readonly modifier_item_dark_carnival_relic_arctic_coat: typeof modifier_item_dark_carnival_relic_arctic_coat
+	readonly modifier_item_dark_carnival_relic_attunement_core: typeof modifier_item_dark_carnival_relic_attunement_core
+	readonly modifier_item_dark_carnival_relic_autocannon: typeof modifier_item_dark_carnival_relic_autocannon
+	readonly modifier_item_dark_carnival_relic_aviators_radio: typeof modifier_item_dark_carnival_relic_aviators_radio
+	readonly modifier_item_dark_carnival_relic_aviators_radio_call_down: typeof modifier_item_dark_carnival_relic_aviators_radio_call_down
+	readonly modifier_item_dark_carnival_relic_bandits_net: typeof modifier_item_dark_carnival_relic_bandits_net
+	readonly modifier_item_dark_carnival_relic_barbed_plate: typeof modifier_item_dark_carnival_relic_barbed_plate
+	readonly modifier_item_dark_carnival_relic_bear_scouts_sash: typeof modifier_item_dark_carnival_relic_bear_scouts_sash
+	readonly modifier_item_dark_carnival_relic_behemoths_sinew: typeof modifier_item_dark_carnival_relic_behemoths_sinew
+	readonly modifier_item_dark_carnival_relic_behemoths_sinew_mark: typeof modifier_item_dark_carnival_relic_behemoths_sinew_mark
+	readonly modifier_item_dark_carnival_relic_berserkers_blood: typeof modifier_item_dark_carnival_relic_berserkers_blood
+	readonly modifier_item_dark_carnival_relic_berserkers_blood_burn: typeof modifier_item_dark_carnival_relic_berserkers_blood_burn
+	readonly modifier_item_dark_carnival_relic_berserkers_kit: typeof modifier_item_dark_carnival_relic_berserkers_kit
+	readonly modifier_item_dark_carnival_relic_blade_dance: typeof modifier_item_dark_carnival_relic_blade_dance
+	readonly modifier_item_dark_carnival_relic_blade_dance_swiftslash: typeof modifier_item_dark_carnival_relic_blade_dance_swiftslash
+	readonly modifier_item_dark_carnival_relic_blade_dance_swiftslash_cooldown: typeof modifier_item_dark_carnival_relic_blade_dance_swiftslash_cooldown
+	readonly modifier_item_dark_carnival_relic_blade_dance_swiftslash_invulnerability: typeof modifier_item_dark_carnival_relic_blade_dance_swiftslash_invulnerability
+	readonly modifier_item_dark_carnival_relic_bladed_fletchettes: typeof modifier_item_dark_carnival_relic_bladed_fletchettes
+	readonly modifier_item_dark_carnival_relic_blastfire_wraith: typeof modifier_item_dark_carnival_relic_blastfire_wraith
+	readonly modifier_item_dark_carnival_relic_block_of_cheese: typeof modifier_item_dark_carnival_relic_block_of_cheese
+	readonly modifier_item_dark_carnival_relic_bloody_stew: typeof modifier_item_dark_carnival_relic_bloody_stew
+	readonly modifier_item_dark_carnival_relic_bombastic_ordnance: typeof modifier_item_dark_carnival_relic_bombastic_ordnance
+	readonly modifier_item_dark_carnival_relic_bone_guard: typeof modifier_item_dark_carnival_relic_bone_guard
+	readonly modifier_item_dark_carnival_relic_bone_guard_skeleton: typeof modifier_item_dark_carnival_relic_bone_guard_skeleton
+	readonly modifier_item_dark_carnival_relic_boomstick: typeof modifier_item_dark_carnival_relic_boomstick
+	readonly modifier_item_dark_carnival_relic_bottomless_gullet: typeof modifier_item_dark_carnival_relic_bottomless_gullet
+	readonly modifier_item_dark_carnival_relic_bottomless_gullet_barrier: typeof modifier_item_dark_carnival_relic_bottomless_gullet_barrier
+	readonly modifier_item_dark_carnival_relic_brightest_core: typeof modifier_item_dark_carnival_relic_brightest_core
+	readonly modifier_item_dark_carnival_relic_brightest_core_thinker: typeof modifier_item_dark_carnival_relic_brightest_core_thinker
+	readonly modifier_item_dark_carnival_relic_bristleback: typeof modifier_item_dark_carnival_relic_bristleback
+	readonly modifier_item_dark_carnival_relic_bristleback_quill: typeof modifier_item_dark_carnival_relic_bristleback_quill
+	readonly modifier_item_dark_carnival_relic_bronze_legion_emblem: typeof modifier_item_dark_carnival_relic_bronze_legion_emblem
+	readonly modifier_item_dark_carnival_relic_bronze_legion_emblem_odds: typeof modifier_item_dark_carnival_relic_bronze_legion_emblem_odds
+	readonly modifier_item_dark_carnival_relic_bronze_legion_emblem_shield: typeof modifier_item_dark_carnival_relic_bronze_legion_emblem_shield
+	readonly modifier_item_dark_carnival_relic_captains_wheel: typeof modifier_item_dark_carnival_relic_captains_wheel
+	readonly modifier_item_dark_carnival_relic_captains_wheel_thinker: typeof modifier_item_dark_carnival_relic_captains_wheel_thinker
+	readonly modifier_item_dark_carnival_relic_caustic_finale: typeof modifier_item_dark_carnival_relic_caustic_finale
+	readonly modifier_item_dark_carnival_relic_caustic_finale_venom: typeof modifier_item_dark_carnival_relic_caustic_finale_venom
+	readonly modifier_item_dark_carnival_relic_celestial_saddle: typeof modifier_item_dark_carnival_relic_celestial_saddle
+	readonly modifier_item_dark_carnival_relic_chaotic_sacrifice: typeof modifier_item_dark_carnival_relic_chaotic_sacrifice
+	readonly modifier_item_dark_carnival_relic_chilling_cane: typeof modifier_item_dark_carnival_relic_chilling_cane
+	readonly modifier_item_dark_carnival_relic_claddish_cutlass: typeof modifier_item_dark_carnival_relic_claddish_cutlass
+	readonly modifier_item_dark_carnival_relic_claddish_cutlass_buff: typeof modifier_item_dark_carnival_relic_claddish_cutlass_buff
+	readonly modifier_item_dark_carnival_relic_clasureme_cloak: typeof modifier_item_dark_carnival_relic_clasureme_cloak
+	readonly modifier_item_dark_carnival_relic_clasureme_cloak_speed: typeof modifier_item_dark_carnival_relic_clasureme_cloak_speed
+	readonly modifier_item_dark_carnival_relic_cluster_charge: typeof modifier_item_dark_carnival_relic_cluster_charge
+	readonly modifier_item_dark_carnival_relic_colosseum: typeof modifier_item_dark_carnival_relic_colosseum
+	readonly modifier_item_dark_carnival_relic_commanders_warhorn: typeof modifier_item_dark_carnival_relic_commanders_warhorn
+	readonly modifier_item_dark_carnival_relic_commanders_warhorn_trooper: typeof modifier_item_dark_carnival_relic_commanders_warhorn_trooper
+	readonly modifier_item_dark_carnival_relic_conifer_caltrops: typeof modifier_item_dark_carnival_relic_conifer_caltrops
+	readonly modifier_item_dark_carnival_relic_counter_helix: typeof modifier_item_dark_carnival_relic_counter_helix
+	readonly modifier_item_dark_carnival_relic_counter_helix_spin: typeof modifier_item_dark_carnival_relic_counter_helix_spin
+	readonly modifier_item_dark_carnival_relic_curiosity: typeof modifier_item_dark_carnival_relic_curiosity
+	readonly modifier_item_dark_carnival_relic_curiosity_counter: typeof modifier_item_dark_carnival_relic_curiosity_counter
+	readonly modifier_item_dark_carnival_relic_curiosity_temporary: typeof modifier_item_dark_carnival_relic_curiosity_temporary
+	readonly modifier_item_dark_carnival_relic_damathryx_belt: typeof modifier_item_dark_carnival_relic_damathryx_belt
+	readonly modifier_item_dark_carnival_relic_damathryx_belt_heal: typeof modifier_item_dark_carnival_relic_damathryx_belt_heal
+	readonly modifier_item_dark_carnival_relic_dancing_dragon: typeof modifier_item_dark_carnival_relic_dancing_dragon
+	readonly modifier_item_dark_carnival_relic_dark_rift_scythe: typeof modifier_item_dark_carnival_relic_dark_rift_scythe
+	readonly modifier_item_dark_carnival_relic_deadeye_flintlocks: typeof modifier_item_dark_carnival_relic_deadeye_flintlocks
+	readonly modifier_item_dark_carnival_relic_death_ward: typeof modifier_item_dark_carnival_relic_death_ward
+	readonly modifier_item_dark_carnival_relic_death_ward_ward: typeof modifier_item_dark_carnival_relic_death_ward_ward
+	readonly modifier_item_dark_carnival_relic_deploy_turrets: typeof modifier_item_dark_carnival_relic_deploy_turrets
+	readonly modifier_item_dark_carnival_relic_deploy_turrets_drop: typeof modifier_item_dark_carnival_relic_deploy_turrets_drop
+	readonly modifier_item_dark_carnival_relic_deploy_turrets_turret: typeof modifier_item_dark_carnival_relic_deploy_turrets_turret
+	readonly modifier_item_dark_carnival_relic_dezun_charm: typeof modifier_item_dark_carnival_relic_dezun_charm
+	readonly modifier_item_dark_carnival_relic_dezun_charm_barrier: typeof modifier_item_dark_carnival_relic_dezun_charm_barrier
+	readonly modifier_item_dark_carnival_relic_dimensional_blade: typeof modifier_item_dark_carnival_relic_dimensional_blade
+	readonly modifier_item_dark_carnival_relic_dimensional_blade_buff: typeof modifier_item_dark_carnival_relic_dimensional_blade_buff
+	readonly modifier_item_dark_carnival_relic_dirty_claws: typeof modifier_item_dark_carnival_relic_dirty_claws
+	readonly modifier_item_dark_carnival_relic_double_bubble: typeof modifier_item_dark_carnival_relic_double_bubble
+	readonly modifier_item_dark_carnival_relic_dragon_shells: typeof modifier_item_dark_carnival_relic_dragon_shells
+	readonly modifier_item_dark_carnival_relic_drum_magazine: typeof modifier_item_dark_carnival_relic_drum_magazine
+	readonly modifier_item_dark_carnival_relic_drum_magazine_buff: typeof modifier_item_dark_carnival_relic_drum_magazine_buff
+	readonly modifier_item_dark_carnival_relic_eldwurms_heart: typeof modifier_item_dark_carnival_relic_eldwurms_heart
+	readonly modifier_item_dark_carnival_relic_eldwurms_heart_cooldown: typeof modifier_item_dark_carnival_relic_eldwurms_heart_cooldown
+	readonly modifier_item_dark_carnival_relic_emberfall_gauntlets: typeof modifier_item_dark_carnival_relic_emberfall_gauntlets
+	readonly modifier_item_dark_carnival_relic_emberfall_gauntlets_attack: typeof modifier_item_dark_carnival_relic_emberfall_gauntlets_attack
+	readonly modifier_item_dark_carnival_relic_emberfall_gauntlets_burn: typeof modifier_item_dark_carnival_relic_emberfall_gauntlets_burn
+	readonly modifier_item_dark_carnival_relic_enchantress_wisp: typeof modifier_item_dark_carnival_relic_enchantress_wisp
+	readonly modifier_item_dark_carnival_relic_enchantress_wisps: typeof modifier_item_dark_carnival_relic_enchantress_wisps
+	readonly modifier_item_dark_carnival_relic_executioners_whetstone: typeof modifier_item_dark_carnival_relic_executioners_whetstone
+	readonly modifier_item_dark_carnival_relic_false_prophets_manuscripts: typeof modifier_item_dark_carnival_relic_false_prophets_manuscripts
+	readonly modifier_item_dark_carnival_relic_false_prophets_manuscripts_buff: typeof modifier_item_dark_carnival_relic_false_prophets_manuscripts_buff
+	readonly modifier_item_dark_carnival_relic_fatal_bonds: typeof modifier_item_dark_carnival_relic_fatal_bonds
+	readonly modifier_item_dark_carnival_relic_fatal_bonds_bond: typeof modifier_item_dark_carnival_relic_fatal_bonds_bond
+	readonly modifier_item_dark_carnival_relic_fatespinners_threads: typeof modifier_item_dark_carnival_relic_fatespinners_threads
+	readonly modifier_item_dark_carnival_relic_fire_remnant: typeof modifier_item_dark_carnival_relic_fire_remnant
+	readonly modifier_item_dark_carnival_relic_fire_remnant_remnant: typeof modifier_item_dark_carnival_relic_fire_remnant_remnant
+	readonly modifier_item_dark_carnival_relic_fire_remnant_travel: typeof modifier_item_dark_carnival_relic_fire_remnant_travel
+	readonly modifier_item_dark_carnival_relic_flak_bombs: typeof modifier_item_dark_carnival_relic_flak_bombs
+	readonly modifier_item_dark_carnival_relic_flak_bombs_tracker: typeof modifier_item_dark_carnival_relic_flak_bombs_tracker
+	readonly modifier_item_dark_carnival_relic_flux_repulsor: typeof modifier_item_dark_carnival_relic_flux_repulsor
+	readonly modifier_item_dark_carnival_relic_frenzied_whistle: typeof modifier_item_dark_carnival_relic_frenzied_whistle
+	readonly modifier_item_dark_carnival_relic_frenzied_whistle_speed: typeof modifier_item_dark_carnival_relic_frenzied_whistle_speed
+	readonly modifier_item_dark_carnival_relic_frogling_flippers: typeof modifier_item_dark_carnival_relic_frogling_flippers
+	readonly modifier_item_dark_carnival_relic_froglings: typeof modifier_item_dark_carnival_relic_froglings
+	readonly modifier_item_dark_carnival_relic_frostbite_skull: typeof modifier_item_dark_carnival_relic_frostbite_skull
+	readonly modifier_item_dark_carnival_relic_frostbite_skull_counter: typeof modifier_item_dark_carnival_relic_frostbite_skull_counter
+	readonly modifier_item_dark_carnival_relic_frostbite_skull_stack: typeof modifier_item_dark_carnival_relic_frostbite_skull_stack
+	readonly modifier_item_dark_carnival_relic_frostbound_compass: typeof modifier_item_dark_carnival_relic_frostbound_compass
+	readonly modifier_item_dark_carnival_relic_frosty_locket: typeof modifier_item_dark_carnival_relic_frosty_locket
+	readonly modifier_item_dark_carnival_relic_gatling_core: typeof modifier_item_dark_carnival_relic_gatling_core
+	readonly modifier_item_dark_carnival_relic_goblins_greed: typeof modifier_item_dark_carnival_relic_goblins_greed
+	readonly modifier_item_dark_carnival_relic_gorgons_gem: typeof modifier_item_dark_carnival_relic_gorgons_gem
+	readonly modifier_item_dark_carnival_relic_gravediggers_cloak: typeof modifier_item_dark_carnival_relic_gravediggers_cloak
+	readonly modifier_item_dark_carnival_relic_gummy_vitamin: typeof modifier_item_dark_carnival_relic_gummy_vitamin
+	readonly modifier_item_dark_carnival_relic_gummy_vitamin_zombie: typeof modifier_item_dark_carnival_relic_gummy_vitamin_zombie
+	readonly modifier_item_dark_carnival_relic_healing_hammer: typeof modifier_item_dark_carnival_relic_healing_hammer
+	readonly modifier_item_dark_carnival_relic_healing_hammer_zeal: typeof modifier_item_dark_carnival_relic_healing_hammer_zeal
+	readonly modifier_item_dark_carnival_relic_healing_ward: typeof modifier_item_dark_carnival_relic_healing_ward
+	readonly modifier_item_dark_carnival_relic_healing_ward_form: typeof modifier_item_dark_carnival_relic_healing_ward_form
+	readonly modifier_item_dark_carnival_relic_healing_ward_heal: typeof modifier_item_dark_carnival_relic_healing_ward_heal
+	readonly modifier_item_dark_carnival_relic_heavy_dice: typeof modifier_item_dark_carnival_relic_heavy_dice
+	readonly modifier_item_dark_carnival_relic_heavy_dice_rebash: typeof modifier_item_dark_carnival_relic_heavy_dice_rebash
+	readonly modifier_item_dark_carnival_relic_hexbloom_orchid: typeof modifier_item_dark_carnival_relic_hexbloom_orchid
+	readonly modifier_item_dark_carnival_relic_holy_persuasion: typeof modifier_item_dark_carnival_relic_holy_persuasion
+	readonly modifier_item_dark_carnival_relic_hypnotic_salts: typeof modifier_item_dark_carnival_relic_hypnotic_salts
+	readonly modifier_item_dark_carnival_relic_imperators_regalia: typeof modifier_item_dark_carnival_relic_imperators_regalia
+	readonly modifier_item_dark_carnival_relic_imperators_regalia_clone: typeof modifier_item_dark_carnival_relic_imperators_regalia_clone
+	readonly modifier_item_dark_carnival_relic_ishkafels_kaleidoscope: typeof modifier_item_dark_carnival_relic_ishkafels_kaleidoscope
+	readonly modifier_item_dark_carnival_relic_ishkafels_kaleidoscope_shell: typeof modifier_item_dark_carnival_relic_ishkafels_kaleidoscope_shell
+	readonly modifier_item_dark_carnival_relic_ishkafels_kaleidoscope_slow: typeof modifier_item_dark_carnival_relic_ishkafels_kaleidoscope_slow
+	readonly modifier_item_dark_carnival_relic_ishkafels_kaleidoscope_zone: typeof modifier_item_dark_carnival_relic_ishkafels_kaleidoscope_zone
+	readonly modifier_item_dark_carnival_relic_jaw_of_the_vile: typeof modifier_item_dark_carnival_relic_jaw_of_the_vile
+	readonly modifier_item_dark_carnival_relic_juxtapose: typeof modifier_item_dark_carnival_relic_juxtapose
+	readonly modifier_item_dark_carnival_relic_kazurai_katana: typeof modifier_item_dark_carnival_relic_kazurai_katana
+	readonly modifier_item_dark_carnival_relic_kraken_shell: typeof modifier_item_dark_carnival_relic_kraken_shell
+	readonly modifier_item_dark_carnival_relic_kraws_old_faithful: typeof modifier_item_dark_carnival_relic_kraws_old_faithful
+	readonly modifier_item_dark_carnival_relic_kraws_old_faithful_grapple: typeof modifier_item_dark_carnival_relic_kraws_old_faithful_grapple
+	readonly modifier_item_dark_carnival_relic_kraws_old_faithful_image: typeof modifier_item_dark_carnival_relic_kraws_old_faithful_image
+	readonly modifier_item_dark_carnival_relic_kunkka_torrent_thinker: typeof modifier_item_dark_carnival_relic_kunkka_torrent_thinker
+	readonly modifier_item_dark_carnival_relic_legion_standard: typeof modifier_item_dark_carnival_relic_legion_standard
+	readonly modifier_item_dark_carnival_relic_lifeline_chain: typeof modifier_item_dark_carnival_relic_lifeline_chain
+	readonly modifier_item_dark_carnival_relic_lifeline_chain_armor: typeof modifier_item_dark_carnival_relic_lifeline_chain_armor
+	readonly modifier_item_dark_carnival_relic_lifeline_chain_barrier: typeof modifier_item_dark_carnival_relic_lifeline_chain_barrier
+	readonly modifier_item_dark_carnival_relic_lightning_hands: typeof modifier_item_dark_carnival_relic_lightning_hands
+	readonly modifier_item_dark_carnival_relic_lightning_hands_arc: typeof modifier_item_dark_carnival_relic_lightning_hands_arc
+	readonly modifier_item_dark_carnival_relic_mark: typeof modifier_item_dark_carnival_relic_mark
+	readonly modifier_item_dark_carnival_relic_mark_debuff: typeof modifier_item_dark_carnival_relic_mark_debuff
+	readonly modifier_item_dark_carnival_relic_medic_spring: typeof modifier_item_dark_carnival_relic_medic_spring
+	readonly modifier_item_dark_carnival_relic_medic_spring_passenger: typeof modifier_item_dark_carnival_relic_medic_spring_passenger
+	readonly modifier_item_dark_carnival_relic_meteoric_lodestone: typeof modifier_item_dark_carnival_relic_meteoric_lodestone
+	readonly modifier_item_dark_carnival_relic_miasma_fang: typeof modifier_item_dark_carnival_relic_miasma_fang
+	readonly modifier_item_dark_carnival_relic_miasma_fang_poison: typeof modifier_item_dark_carnival_relic_miasma_fang_poison
+	readonly modifier_item_dark_carnival_relic_miasma_fang_thinker: typeof modifier_item_dark_carnival_relic_miasma_fang_thinker
+	readonly modifier_item_dark_carnival_relic_miniature_igloo: typeof modifier_item_dark_carnival_relic_miniature_igloo
+	readonly modifier_item_dark_carnival_relic_miniature_igloo_frostbite: typeof modifier_item_dark_carnival_relic_miniature_igloo_frostbite
+	readonly modifier_item_dark_carnival_relic_miniature_igloo_statue: typeof modifier_item_dark_carnival_relic_miniature_igloo_statue
+	readonly modifier_item_dark_carnival_relic_monkeys_paw: typeof modifier_item_dark_carnival_relic_monkeys_paw
+	readonly modifier_item_dark_carnival_relic_moon_glaive: typeof modifier_item_dark_carnival_relic_moon_glaive
+	readonly modifier_item_dark_carnival_relic_moonlit_fletching: typeof modifier_item_dark_carnival_relic_moonlit_fletching
+	readonly modifier_item_dark_carnival_relic_moonstrider_saddle: typeof modifier_item_dark_carnival_relic_moonstrider_saddle
+	readonly modifier_item_dark_carnival_relic_moonstrider_saddle_landing: typeof modifier_item_dark_carnival_relic_moonstrider_saddle_landing
+	readonly modifier_item_dark_carnival_relic_moonstrider_saddle_moonlight: typeof modifier_item_dark_carnival_relic_moonstrider_saddle_moonlight
+	readonly modifier_item_dark_carnival_relic_napalm_array: typeof modifier_item_dark_carnival_relic_napalm_array
+	readonly modifier_item_dark_carnival_relic_napalm_array_burn: typeof modifier_item_dark_carnival_relic_napalm_array_burn
+	readonly modifier_item_dark_carnival_relic_napalm_array_trail: typeof modifier_item_dark_carnival_relic_napalm_array_trail
+	readonly modifier_item_dark_carnival_relic_nesting_urn: typeof modifier_item_dark_carnival_relic_nesting_urn
+	readonly modifier_item_dark_carnival_relic_nishai_totem: typeof modifier_item_dark_carnival_relic_nishai_totem
+	readonly modifier_item_dark_carnival_relic_nivan_dice: typeof modifier_item_dark_carnival_relic_nivan_dice
+	readonly modifier_item_dark_carnival_relic_nothl_sigil: typeof modifier_item_dark_carnival_relic_nothl_sigil
+	readonly modifier_item_dark_carnival_relic_nothl_sigil_soul: typeof modifier_item_dark_carnival_relic_nothl_sigil_soul
+	readonly modifier_item_dark_carnival_relic_oblivion_pendant: typeof modifier_item_dark_carnival_relic_oblivion_pendant
+	readonly modifier_item_dark_carnival_relic_octarine_wand: typeof modifier_item_dark_carnival_relic_octarine_wand
+	readonly modifier_item_dark_carnival_relic_old_pebble: typeof modifier_item_dark_carnival_relic_old_pebble
+	readonly modifier_item_dark_carnival_relic_overload: typeof modifier_item_dark_carnival_relic_overload
+	readonly modifier_item_dark_carnival_relic_overload_empowered: typeof modifier_item_dark_carnival_relic_overload_empowered
+	readonly modifier_item_dark_carnival_relic_oyo_malt_draught: typeof modifier_item_dark_carnival_relic_oyo_malt_draught
+	readonly modifier_item_dark_carnival_relic_planeshifting_gauntlets: typeof modifier_item_dark_carnival_relic_planeshifting_gauntlets
+	readonly modifier_item_dark_carnival_relic_planeshifting_gauntlets_attack: typeof modifier_item_dark_carnival_relic_planeshifting_gauntlets_attack
+	readonly modifier_item_dark_carnival_relic_pocket_mirror: typeof modifier_item_dark_carnival_relic_pocket_mirror
+	readonly modifier_item_dark_carnival_relic_porters_gauntlets: typeof modifier_item_dark_carnival_relic_porters_gauntlets
+	readonly modifier_item_dark_carnival_relic_prayer_beads: typeof modifier_item_dark_carnival_relic_prayer_beads
+	readonly modifier_item_dark_carnival_relic_proximity_mine: typeof modifier_item_dark_carnival_relic_proximity_mine
+	readonly modifier_item_dark_carnival_relic_proximity_mine_debuff: typeof modifier_item_dark_carnival_relic_proximity_mine_debuff
+	readonly modifier_item_dark_carnival_relic_proximity_mine_mine: typeof modifier_item_dark_carnival_relic_proximity_mine_mine
+	readonly modifier_item_dark_carnival_relic_purification: typeof modifier_item_dark_carnival_relic_purification
+	readonly modifier_item_dark_carnival_relic_purification_burn: typeof modifier_item_dark_carnival_relic_purification_burn
+	readonly modifier_item_dark_carnival_relic_purification_glow: typeof modifier_item_dark_carnival_relic_purification_glow
+	readonly modifier_item_dark_carnival_relic_pyrebrand: typeof modifier_item_dark_carnival_relic_pyrebrand
+	readonly modifier_item_dark_carnival_relic_pyrebrand_burn: typeof modifier_item_dark_carnival_relic_pyrebrand_burn
+	readonly modifier_item_dark_carnival_relic_pyromancers_flint: typeof modifier_item_dark_carnival_relic_pyromancers_flint
+	readonly modifier_item_dark_carnival_relic_quantum_knuckles: typeof modifier_item_dark_carnival_relic_quantum_knuckles
+	readonly modifier_item_dark_carnival_relic_quantum_knuckles_buff: typeof modifier_item_dark_carnival_relic_quantum_knuckles_buff
+	readonly modifier_item_dark_carnival_relic_rage_band: typeof modifier_item_dark_carnival_relic_rage_band
+	readonly modifier_item_dark_carnival_relic_raging_rotor: typeof modifier_item_dark_carnival_relic_raging_rotor
+	readonly modifier_item_dark_carnival_relic_raging_rotor_frenzy: typeof modifier_item_dark_carnival_relic_raging_rotor_frenzy
+	readonly modifier_item_dark_carnival_relic_rampage_paws: typeof modifier_item_dark_carnival_relic_rampage_paws
+	readonly modifier_item_dark_carnival_relic_red_mist_war_drum: typeof modifier_item_dark_carnival_relic_red_mist_war_drum
+	readonly modifier_item_dark_carnival_relic_red_mist_war_drum_call: typeof modifier_item_dark_carnival_relic_red_mist_war_drum_call
+	readonly modifier_item_dark_carnival_relic_resonant_uchigatana: typeof modifier_item_dark_carnival_relic_resonant_uchigatana
+	readonly modifier_item_dark_carnival_relic_resounding_gong: typeof modifier_item_dark_carnival_relic_resounding_gong
+	readonly modifier_item_dark_carnival_relic_restless_round: typeof modifier_item_dark_carnival_relic_restless_round
+	readonly modifier_item_dark_carnival_relic_restless_round_thinker: typeof modifier_item_dark_carnival_relic_restless_round_thinker
+	readonly modifier_item_dark_carnival_relic_revenant_charm: typeof modifier_item_dark_carnival_relic_revenant_charm
+	readonly modifier_item_dark_carnival_relic_revenant_charm_revenant: typeof modifier_item_dark_carnival_relic_revenant_charm_revenant
+	readonly modifier_item_dark_carnival_relic_revenant_charm_slow: typeof modifier_item_dark_carnival_relic_revenant_charm_slow
+	readonly modifier_item_dark_carnival_relic_reverberating_gloves: typeof modifier_item_dark_carnival_relic_reverberating_gloves
+	readonly modifier_item_dark_carnival_relic_rift_aid_kit: typeof modifier_item_dark_carnival_relic_rift_aid_kit
+	readonly modifier_item_dark_carnival_relic_rift_aid_kit_passenger: typeof modifier_item_dark_carnival_relic_rift_aid_kit_passenger
+	readonly modifier_item_dark_carnival_relic_riftshadow_crystal: typeof modifier_item_dark_carnival_relic_riftshadow_crystal
+	readonly modifier_item_dark_carnival_relic_rocket_rig: typeof modifier_item_dark_carnival_relic_rocket_rig
+	readonly modifier_item_dark_carnival_relic_royal_escort_sash: typeof modifier_item_dark_carnival_relic_royal_escort_sash
+	readonly modifier_item_dark_carnival_relic_runic_infusion: typeof modifier_item_dark_carnival_relic_runic_infusion
+	readonly modifier_item_dark_carnival_relic_runic_infusion_empower: typeof modifier_item_dark_carnival_relic_runic_infusion_empower
+	readonly modifier_item_dark_carnival_relic_runic_infusion_next_arcane: typeof modifier_item_dark_carnival_relic_runic_infusion_next_arcane
+	readonly modifier_item_dark_carnival_relic_runic_infusion_next_doubledamage: typeof modifier_item_dark_carnival_relic_runic_infusion_next_doubledamage
+	readonly modifier_item_dark_carnival_relic_runic_infusion_next_haste: typeof modifier_item_dark_carnival_relic_runic_infusion_next_haste
+	readonly modifier_item_dark_carnival_relic_runic_infusion_next_illusion: typeof modifier_item_dark_carnival_relic_runic_infusion_next_illusion
+	readonly modifier_item_dark_carnival_relic_runic_infusion_next_regen: typeof modifier_item_dark_carnival_relic_runic_infusion_next_regen
+	readonly modifier_item_dark_carnival_relic_runic_infusion_next_shield: typeof modifier_item_dark_carnival_relic_runic_infusion_next_shield
+	readonly modifier_item_dark_carnival_relic_sanctified_shroud: typeof modifier_item_dark_carnival_relic_sanctified_shroud
+	readonly modifier_item_dark_carnival_relic_sanctified_shroud_evasion: typeof modifier_item_dark_carnival_relic_sanctified_shroud_evasion
+	readonly modifier_item_dark_carnival_relic_sawed_off_barrel: typeof modifier_item_dark_carnival_relic_sawed_off_barrel
+	readonly modifier_item_dark_carnival_relic_scattering_prism: typeof modifier_item_dark_carnival_relic_scattering_prism
+	readonly modifier_item_dark_carnival_relic_sea_legs: typeof modifier_item_dark_carnival_relic_sea_legs
+	readonly modifier_item_dark_carnival_relic_seed_repeater: typeof modifier_item_dark_carnival_relic_seed_repeater
+	readonly modifier_item_dark_carnival_relic_serpent_locket: typeof modifier_item_dark_carnival_relic_serpent_locket
+	readonly modifier_item_dark_carnival_relic_serpent_locket_dispel: typeof modifier_item_dark_carnival_relic_serpent_locket_dispel
+	readonly modifier_item_dark_carnival_relic_shadow_wave: typeof modifier_item_dark_carnival_relic_shadow_wave
+	readonly modifier_item_dark_carnival_relic_shadow_wave_armor: typeof modifier_item_dark_carnival_relic_shadow_wave_armor
+	readonly modifier_item_dark_carnival_relic_shadowhawks_charm: typeof modifier_item_dark_carnival_relic_shadowhawks_charm
+	readonly modifier_item_dark_carnival_relic_sharp_shredders: typeof modifier_item_dark_carnival_relic_sharp_shredders
+	readonly modifier_item_dark_carnival_relic_shopkeepers_favor: typeof modifier_item_dark_carnival_relic_shopkeepers_favor
+	readonly modifier_item_dark_carnival_relic_shukuchi: typeof modifier_item_dark_carnival_relic_shukuchi
+	readonly modifier_item_dark_carnival_relic_shukuchi_cooldown: typeof modifier_item_dark_carnival_relic_shukuchi_cooldown
+	readonly modifier_item_dark_carnival_relic_side_gunner: typeof modifier_item_dark_carnival_relic_side_gunner
+	readonly modifier_item_dark_carnival_relic_smoldering_soul: typeof modifier_item_dark_carnival_relic_smoldering_soul
+	readonly modifier_item_dark_carnival_relic_solar_mirror: typeof modifier_item_dark_carnival_relic_solar_mirror
+	readonly modifier_item_dark_carnival_relic_solar_mirror_burn_zone: typeof modifier_item_dark_carnival_relic_solar_mirror_burn_zone
+	readonly modifier_item_dark_carnival_relic_solar_mirror_chill: typeof modifier_item_dark_carnival_relic_solar_mirror_chill
+	readonly modifier_item_dark_carnival_relic_solar_mirror_swap: typeof modifier_item_dark_carnival_relic_solar_mirror_swap
+	readonly modifier_item_dark_carnival_relic_spare_coil: typeof modifier_item_dark_carnival_relic_spare_coil
+	readonly modifier_item_dark_carnival_relic_spectral_prowlers: typeof modifier_item_dark_carnival_relic_spectral_prowlers
+	readonly modifier_item_dark_carnival_relic_spellslinger: typeof modifier_item_dark_carnival_relic_spellslinger
+	readonly modifier_item_dark_carnival_relic_spellslinger_restore: typeof modifier_item_dark_carnival_relic_spellslinger_restore
+	readonly modifier_item_dark_carnival_relic_spiteblood_gland: typeof modifier_item_dark_carnival_relic_spiteblood_gland
+	readonly modifier_item_dark_carnival_relic_splintered_bolt: typeof modifier_item_dark_carnival_relic_splintered_bolt
+	readonly modifier_item_dark_carnival_relic_splintered_bolt_strike: typeof modifier_item_dark_carnival_relic_splintered_bolt_strike
+	readonly modifier_item_dark_carnival_relic_spread_shooter: typeof modifier_item_dark_carnival_relic_spread_shooter
+	readonly modifier_item_dark_carnival_relic_springstep_boots: typeof modifier_item_dark_carnival_relic_springstep_boots
+	readonly modifier_item_dark_carnival_relic_springstep_boots_fury: typeof modifier_item_dark_carnival_relic_springstep_boots_fury
+	readonly modifier_item_dark_carnival_relic_squirrel_scope: typeof modifier_item_dark_carnival_relic_squirrel_scope
+	readonly modifier_item_dark_carnival_relic_starcallers_sight: typeof modifier_item_dark_carnival_relic_starcallers_sight
+	readonly modifier_item_dark_carnival_relic_stomping_metronome: typeof modifier_item_dark_carnival_relic_stomping_metronome
+	readonly modifier_item_dark_carnival_relic_stonehall_gauntlet: typeof modifier_item_dark_carnival_relic_stonehall_gauntlet
+	readonly modifier_item_dark_carnival_relic_stormcrafters_armor: typeof modifier_item_dark_carnival_relic_stormcrafters_armor
+	readonly modifier_item_dark_carnival_relic_stormcrafters_armor_knockback: typeof modifier_item_dark_carnival_relic_stormcrafters_armor_knockback
+	readonly modifier_item_dark_carnival_relic_strygwyrs_tooth: typeof modifier_item_dark_carnival_relic_strygwyrs_tooth
+	readonly modifier_item_dark_carnival_relic_strygwyrs_tooth_blood_rite: typeof modifier_item_dark_carnival_relic_strygwyrs_tooth_blood_rite
+	readonly modifier_item_dark_carnival_relic_sugarsnaps: typeof modifier_item_dark_carnival_relic_sugarsnaps
+	readonly modifier_item_dark_carnival_relic_sugarsnaps_buff: typeof modifier_item_dark_carnival_relic_sugarsnaps_buff
+	readonly modifier_item_dark_carnival_relic_sun_beam: typeof modifier_item_dark_carnival_relic_sun_beam
+	readonly modifier_item_dark_carnival_relic_sun_beam_active: typeof modifier_item_dark_carnival_relic_sun_beam_active
+	readonly modifier_item_dark_carnival_relic_sun_beam_cooldown: typeof modifier_item_dark_carnival_relic_sun_beam_cooldown
+	readonly modifier_item_dark_carnival_relic_sunbreeze_twine: typeof modifier_item_dark_carnival_relic_sunbreeze_twine
+	readonly modifier_item_dark_carnival_relic_sunburst_quiver: typeof modifier_item_dark_carnival_relic_sunburst_quiver
+	readonly modifier_item_dark_carnival_relic_sunburst_quiver_ally: typeof modifier_item_dark_carnival_relic_sunburst_quiver_ally
+	readonly modifier_item_dark_carnival_relic_supernova: typeof modifier_item_dark_carnival_relic_supernova
+	readonly modifier_item_dark_carnival_relic_supernova_egg: typeof modifier_item_dark_carnival_relic_supernova_egg
+	readonly modifier_item_dark_carnival_relic_supernova_hiding: typeof modifier_item_dark_carnival_relic_supernova_hiding
+	readonly modifier_item_dark_carnival_relic_swan_song_score: typeof modifier_item_dark_carnival_relic_swan_song_score
+	readonly modifier_item_dark_carnival_relic_tag_team: typeof modifier_item_dark_carnival_relic_tag_team
+	readonly modifier_item_dark_carnival_relic_tag_team_debuff: typeof modifier_item_dark_carnival_relic_tag_team_debuff
+	readonly modifier_item_dark_carnival_relic_tag_team_sigil: typeof modifier_item_dark_carnival_relic_tag_team_sigil
+	readonly modifier_item_dark_carnival_relic_tailwind: typeof modifier_item_dark_carnival_relic_tailwind
+	readonly modifier_item_dark_carnival_relic_tailwind_counter: typeof modifier_item_dark_carnival_relic_tailwind_counter
+	readonly modifier_item_dark_carnival_relic_tailwind_stack: typeof modifier_item_dark_carnival_relic_tailwind_stack
+	readonly modifier_item_dark_carnival_relic_tempest_wraps: typeof modifier_item_dark_carnival_relic_tempest_wraps
+	readonly modifier_item_dark_carnival_relic_tempest_wraps_burst: typeof modifier_item_dark_carnival_relic_tempest_wraps_burst
+	readonly modifier_item_dark_carnival_relic_tether: typeof modifier_item_dark_carnival_relic_tether
+	readonly modifier_item_dark_carnival_relic_tether_order: typeof modifier_item_dark_carnival_relic_tether_order
+	readonly modifier_item_dark_carnival_relic_tiny_boat: typeof modifier_item_dark_carnival_relic_tiny_boat
+	readonly modifier_item_dark_carnival_relic_tiny_boat_cannons: typeof modifier_item_dark_carnival_relic_tiny_boat_cannons
+	readonly modifier_item_dark_carnival_relic_total_rebuke: typeof modifier_item_dark_carnival_relic_total_rebuke
+	readonly modifier_item_dark_carnival_relic_training_scope: typeof modifier_item_dark_carnival_relic_training_scope
+	readonly modifier_item_dark_carnival_relic_trample_hooves: typeof modifier_item_dark_carnival_relic_trample_hooves
+	readonly modifier_item_dark_carnival_relic_trick_hatchets: typeof modifier_item_dark_carnival_relic_trick_hatchets
+	readonly modifier_item_dark_carnival_relic_trick_hatchets_whirl: typeof modifier_item_dark_carnival_relic_trick_hatchets_whirl
+	readonly modifier_item_dark_carnival_relic_unicycle: typeof modifier_item_dark_carnival_relic_unicycle
+	readonly modifier_item_dark_carnival_relic_unicycle_ride: typeof modifier_item_dark_carnival_relic_unicycle_ride
+	readonly modifier_item_dark_carnival_relic_veil_of_avernus: typeof modifier_item_dark_carnival_relic_veil_of_avernus
+	readonly modifier_item_dark_carnival_relic_veilwalkers_shroud: typeof modifier_item_dark_carnival_relic_veilwalkers_shroud
+	readonly modifier_item_dark_carnival_relic_warped_saw: typeof modifier_item_dark_carnival_relic_warped_saw
+	readonly modifier_item_dark_carnival_relic_wheel_of_fortune: typeof modifier_item_dark_carnival_relic_wheel_of_fortune
+	readonly modifier_item_dark_carnival_relic_whirling_death: typeof modifier_item_dark_carnival_relic_whirling_death
+	readonly modifier_item_dark_carnival_relic_whirlwind_rig: typeof modifier_item_dark_carnival_relic_whirlwind_rig
+	readonly modifier_item_dark_carnival_relic_wild_raptors: typeof modifier_item_dark_carnival_relic_wild_raptors
+	readonly modifier_item_dark_carnival_relic_wild_raptors_summon_raptor: typeof modifier_item_dark_carnival_relic_wild_raptors_summon_raptor
+	readonly modifier_item_dark_carnival_relic_wingmans_badge: typeof modifier_item_dark_carnival_relic_wingmans_badge
+	readonly modifier_item_dark_carnival_relic_wingmans_badge_barrage: typeof modifier_item_dark_carnival_relic_wingmans_badge_barrage
+	readonly modifier_item_dark_carnival_relic_wingmans_badge_wingman: typeof modifier_item_dark_carnival_relic_wingmans_badge_wingman
+	readonly modifier_item_dark_carnival_relic_wisp_spirits: typeof modifier_item_dark_carnival_relic_wisp_spirits
+	readonly modifier_item_dark_carnival_relic_wizards_staff: typeof modifier_item_dark_carnival_relic_wizards_staff
+	readonly modifier_item_dark_carnival_relic_wizards_staff_aura: typeof modifier_item_dark_carnival_relic_wizards_staff_aura
+	readonly modifier_item_dark_carnival_unwavering_condition: typeof modifier_item_dark_carnival_unwavering_condition
+	readonly modifier_item_dc_acorn_shot_tome: typeof modifier_item_dc_acorn_shot_tome
+	readonly modifier_item_dc_ballista: typeof modifier_item_dc_ballista
+	readonly modifier_item_dc_bandits_arbalest: typeof modifier_item_dc_bandits_arbalest
+	readonly modifier_item_dc_bronze_legion_gauntlets: typeof modifier_item_dc_bronze_legion_gauntlets
+	readonly modifier_item_dc_bushwhack_tome: typeof modifier_item_dc_bushwhack_tome
+	readonly modifier_item_dc_cluster_bomb: typeof modifier_item_dc_cluster_bomb
+	readonly modifier_item_dc_conjurers_catalyst: typeof modifier_item_dc_conjurers_catalyst
+	readonly modifier_item_dc_conjurers_catalyst_overheat: typeof modifier_item_dc_conjurers_catalyst_overheat
+	readonly modifier_item_dc_crusaders_sabatons: typeof modifier_item_dc_crusaders_sabatons
+	readonly modifier_item_dc_demolitionists_boots: typeof modifier_item_dc_demolitionists_boots
+	readonly modifier_item_dc_devils_will: typeof modifier_item_dc_devils_will
+	readonly modifier_item_dc_divine_regalia: typeof modifier_item_dc_divine_regalia
+	readonly modifier_item_dc_elven_tunic: typeof modifier_item_dc_elven_tunic
+	readonly modifier_item_dc_enchanted_quiver: typeof modifier_item_dc_enchanted_quiver
+	readonly modifier_item_dc_explosive_spring: typeof modifier_item_dc_explosive_spring
+	readonly modifier_item_dc_explosive_spring_hop: typeof modifier_item_dc_explosive_spring_hop
+	readonly modifier_item_dc_fairy_trinket: typeof modifier_item_dc_fairy_trinket
+	readonly modifier_item_dc_force_boots: typeof modifier_item_dc_force_boots
+	readonly modifier_item_dc_giants_ring: typeof modifier_item_dc_giants_ring
+	readonly modifier_item_dc_grove_bow: typeof modifier_item_dc_grove_bow
+	readonly modifier_item_dc_grove_bow_debuff: typeof modifier_item_dc_grove_bow_debuff
+	readonly modifier_item_dc_guardian_shell: typeof modifier_item_dc_guardian_shell
+	readonly modifier_item_dc_havoc_hammer: typeof modifier_item_dc_havoc_hammer
+	readonly modifier_item_dc_imp_claw: typeof modifier_item_dc_imp_claw
+	readonly modifier_item_dc_ironwood_tree: typeof modifier_item_dc_ironwood_tree
+	readonly modifier_item_dc_keen_optic: typeof modifier_item_dc_keen_optic
+	readonly modifier_item_dc_khanda: typeof modifier_item_dc_khanda
+	readonly modifier_item_dc_minotaur_horn: typeof modifier_item_dc_minotaur_horn
+	readonly modifier_item_dc_minotaur_horn_debuff_immune: typeof modifier_item_dc_minotaur_horn_debuff_immune
+	readonly modifier_item_dc_mistwoods_striders: typeof modifier_item_dc_mistwoods_striders
+	readonly modifier_item_dc_moment_of_courage_tome: typeof modifier_item_dc_moment_of_courage_tome
+	readonly modifier_item_dc_ofrenda: typeof modifier_item_dc_ofrenda
+	readonly modifier_item_dc_ogre_seal_totem: typeof modifier_item_dc_ogre_seal_totem
+	readonly modifier_item_dc_overwhelming_odds_tome: typeof modifier_item_dc_overwhelming_odds_tome
+	readonly modifier_item_dc_paladin_sword: typeof modifier_item_dc_paladin_sword
+	readonly modifier_item_dc_penta_edged_sword: typeof modifier_item_dc_penta_edged_sword
+	readonly modifier_item_dc_press_the_attack_tome: typeof modifier_item_dc_press_the_attack_tome
+	readonly modifier_item_dc_princes_knife: typeof modifier_item_dc_princes_knife
+	readonly modifier_item_dc_princes_knife_burn: typeof modifier_item_dc_princes_knife_burn
+	readonly modifier_item_dc_proximity_mine_tome: typeof modifier_item_dc_proximity_mine_tome
+	readonly modifier_item_dc_pyrebrand: typeof modifier_item_dc_pyrebrand
+	readonly modifier_item_dc_pyrebrand_commanders_aura: typeof modifier_item_dc_pyrebrand_commanders_aura
+	readonly modifier_item_dc_quickening_charm: typeof modifier_item_dc_quickening_charm
+	readonly modifier_item_dc_revenants_tome: typeof modifier_item_dc_revenants_tome
+	readonly modifier_item_dc_scurry_tome: typeof modifier_item_dc_scurry_tome
+	readonly modifier_item_dc_sharpshooter_tome: typeof modifier_item_dc_sharpshooter_tome
+	readonly modifier_item_dc_spell_prism: typeof modifier_item_dc_spell_prism
+	readonly modifier_item_dc_sticky_bomb_tome: typeof modifier_item_dc_sticky_bomb_tome
+	readonly modifier_item_dc_sticky_bomb_tome_chain: typeof modifier_item_dc_sticky_bomb_tome_chain
+	readonly modifier_item_dc_sticky_bomb_tome_toss: typeof modifier_item_dc_sticky_bomb_tome_toss
+	readonly modifier_item_dc_stygian_desolator: typeof modifier_item_dc_stygian_desolator
+	readonly modifier_item_dc_telescope: typeof modifier_item_dc_telescope
+	readonly modifier_item_dc_telescope_aura: typeof modifier_item_dc_telescope_aura
+	readonly modifier_item_dc_tesla_coil: typeof modifier_item_dc_tesla_coil
+	readonly modifier_item_dc_timeless_relic: typeof modifier_item_dc_timeless_relic
+	readonly modifier_item_dc_tomokan_ballista: typeof modifier_item_dc_tomokan_ballista
+	readonly modifier_item_dc_tomokan_ballista_procdamage: typeof modifier_item_dc_tomokan_ballista_procdamage
+	readonly modifier_item_dc_tranquil_boots: typeof modifier_item_dc_tranquil_boots
+	readonly modifier_item_dc_tranquil_boots_heal: typeof modifier_item_dc_tranquil_boots_heal
+	readonly modifier_item_dc_trickster_cloak: typeof modifier_item_dc_trickster_cloak
+	readonly modifier_item_dc_trident: typeof modifier_item_dc_trident
+	readonly modifier_item_dc_vambrace: typeof modifier_item_dc_vambrace
 	readonly modifier_item_defiant_shell_attack: typeof modifier_item_defiant_shell_attack
 	readonly modifier_item_demon_edge: typeof modifier_item_demon_edge
 	readonly modifier_item_demonicon: typeof modifier_item_demonicon
@@ -2730,8 +4151,11 @@ declare const Dota2SDK: {
 	readonly modifier_item_glimmer_cape: typeof modifier_item_glimmer_cape
 	readonly modifier_item_glimmer_cape_building_limit: typeof modifier_item_glimmer_cape_building_limit
 	readonly modifier_item_glimmer_cape_fade: typeof modifier_item_glimmer_cape_fade
+	readonly modifier_item_glimmerdark_shield: typeof modifier_item_glimmerdark_shield
+	readonly modifier_item_glimmerdark_shield_prism: typeof modifier_item_glimmerdark_shield_prism
 	readonly modifier_item_gloves_of_haste: typeof modifier_item_gloves_of_haste
 	readonly modifier_item_gossamer_cape: typeof modifier_item_gossamer_cape
+	readonly modifier_item_gravel_foot: typeof modifier_item_gravel_foot
 	readonly modifier_item_greater_crit: typeof modifier_item_greater_crit
 	readonly modifier_item_greater_faerie_fire: typeof modifier_item_greater_faerie_fire
 	readonly modifier_item_grisgris: typeof modifier_item_grisgris
@@ -2774,6 +4198,7 @@ declare const Dota2SDK: {
 	readonly modifier_item_hydras_breath_poison: typeof modifier_item_hydras_breath_poison
 	readonly modifier_item_hydras_breath_thinker: typeof modifier_item_hydras_breath_thinker
 	readonly modifier_item_hyperstone: typeof modifier_item_hyperstone
+	readonly modifier_item_ice_dragon_maw: typeof modifier_item_ice_dragon_maw
 	readonly modifier_item_illusionsts_cape: typeof modifier_item_illusionsts_cape
 	readonly modifier_item_illusionsts_cape_aura: typeof modifier_item_illusionsts_cape_aura
 	readonly modifier_item_imp_claw: typeof modifier_item_imp_claw
@@ -2796,6 +4221,7 @@ declare const Dota2SDK: {
 	readonly modifier_item_lesser_crit: typeof modifier_item_lesser_crit
 	readonly modifier_item_light_collector: typeof modifier_item_light_collector
 	readonly modifier_item_light_collector_blind: typeof modifier_item_light_collector_blind
+	readonly modifier_item_longclaws_amulet: typeof modifier_item_longclaws_amulet
 	readonly modifier_item_lotus_orb: typeof modifier_item_lotus_orb
 	readonly modifier_item_lotus_orb_active: typeof modifier_item_lotus_orb_active
 	readonly modifier_item_lotus_orb_channel_check: typeof modifier_item_lotus_orb_channel_check
@@ -2845,6 +4271,7 @@ declare const Dota2SDK: {
 	readonly modifier_item_necronomicon: typeof modifier_item_necronomicon
 	readonly modifier_item_necronomicon_2: typeof modifier_item_necronomicon_2
 	readonly modifier_item_necronomicon_3: typeof modifier_item_necronomicon_3
+	readonly modifier_item_necronomicon_4: typeof modifier_item_necronomicon_4
 	readonly modifier_item_necronomicon_mana_aura: typeof modifier_item_necronomicon_mana_aura
 	readonly modifier_item_necronomicon_mana_aura_2: typeof modifier_item_necronomicon_mana_aura_2
 	readonly modifier_item_necronomicon_mana_aura_3: typeof modifier_item_necronomicon_mana_aura_3
@@ -2858,6 +4285,7 @@ declare const Dota2SDK: {
 	readonly modifier_item_nullifier_mute: typeof modifier_item_nullifier_mute
 	readonly modifier_item_nullifier_slow: typeof modifier_item_nullifier_slow
 	readonly modifier_item_oblivion_staff: typeof modifier_item_oblivion_staff
+	readonly modifier_item_oblivions_locket: typeof modifier_item_oblivions_locket
 	readonly modifier_item_observer_ward: typeof modifier_item_observer_ward
 	readonly modifier_item_occult_bracelet: typeof modifier_item_occult_bracelet
 	readonly modifier_item_occult_bracelet_mana_stack: typeof modifier_item_occult_bracelet_mana_stack
@@ -2885,6 +4313,8 @@ declare const Dota2SDK: {
 	readonly modifier_item_partisans_brand: typeof modifier_item_partisans_brand
 	readonly modifier_item_pavise: typeof modifier_item_pavise
 	readonly modifier_item_pavise_shield: typeof modifier_item_pavise_shield
+	readonly modifier_item_paw_of_lucius: typeof modifier_item_paw_of_lucius
+	readonly modifier_item_pelt_of_the_old_wolf: typeof modifier_item_pelt_of_the_old_wolf
 	readonly modifier_item_penta_edged_sword: typeof modifier_item_penta_edged_sword
 	readonly modifier_item_perseverance: typeof modifier_item_perseverance
 	readonly modifier_item_phase_boots: typeof modifier_item_phase_boots
@@ -2910,6 +4340,9 @@ declare const Dota2SDK: {
 	readonly modifier_item_poor_mans_shield: typeof modifier_item_poor_mans_shield
 	readonly modifier_item_possessed_mask: typeof modifier_item_possessed_mask
 	readonly modifier_item_power_treads: typeof modifier_item_power_treads
+	readonly modifier_item_precious_egg: typeof modifier_item_precious_egg
+	readonly modifier_item_preserved_skull: typeof modifier_item_preserved_skull
+	readonly modifier_item_preserved_skull_effect: typeof modifier_item_preserved_skull_effect
 	readonly modifier_item_princes_knife: typeof modifier_item_princes_knife
 	readonly modifier_item_princes_knife_hex: typeof modifier_item_princes_knife_hex
 	readonly modifier_item_prophets_pendulum: typeof modifier_item_prophets_pendulum
@@ -2968,6 +4401,8 @@ declare const Dota2SDK: {
 	readonly modifier_item_shivas_guard_aura: typeof modifier_item_shivas_guard_aura
 	readonly modifier_item_shivas_guard_blast: typeof modifier_item_shivas_guard_blast
 	readonly modifier_item_shivas_guard_thinker: typeof modifier_item_shivas_guard_thinker
+	readonly modifier_item_sign_of_the_arachnid: typeof modifier_item_sign_of_the_arachnid
+	readonly modifier_item_sign_of_the_arachnid_effect: typeof modifier_item_sign_of_the_arachnid_effect
 	readonly modifier_item_silver_edge: typeof modifier_item_silver_edge
 	readonly modifier_item_silver_edge_windwalk: typeof modifier_item_silver_edge_windwalk
 	readonly modifier_item_sisters_shroud: typeof modifier_item_sisters_shroud
@@ -2976,6 +4411,8 @@ declare const Dota2SDK: {
 	readonly modifier_item_skadi_slow: typeof modifier_item_skadi_slow
 	readonly modifier_item_skypiercer: typeof modifier_item_skypiercer
 	readonly modifier_item_slippers: typeof modifier_item_slippers
+	readonly modifier_item_slippers_of_the_abyss: typeof modifier_item_slippers_of_the_abyss
+	readonly modifier_item_slippers_of_the_abyss_sprint: typeof modifier_item_slippers_of_the_abyss_sprint
 	readonly modifier_item_sobi_mask: typeof modifier_item_sobi_mask
 	readonly modifier_item_solar_crest: typeof modifier_item_solar_crest
 	readonly modifier_item_solar_crest_armor_addition: typeof modifier_item_solar_crest_armor_addition
@@ -3000,6 +4437,8 @@ declare const Dota2SDK: {
 	readonly modifier_item_starforge: typeof modifier_item_starforge
 	readonly modifier_item_starforge_frostfire_burn: typeof modifier_item_starforge_frostfire_burn
 	readonly modifier_item_stonefeather_satchel: typeof modifier_item_stonefeather_satchel
+	readonly modifier_item_stonework_pendant: typeof modifier_item_stonework_pendant
+	readonly modifier_item_stony_coat: typeof modifier_item_stony_coat
 	readonly modifier_item_stormcrafter: typeof modifier_item_stormcrafter
 	readonly modifier_item_stormcrafter_slow: typeof modifier_item_stormcrafter_slow
 	readonly modifier_item_stout_shield: typeof modifier_item_stout_shield
@@ -3023,6 +4462,7 @@ declare const Dota2SDK: {
 	readonly modifier_item_tome_of_knowledge_consumed: typeof modifier_item_tome_of_knowledge_consumed
 	readonly modifier_item_tranquil_boots: typeof modifier_item_tranquil_boots
 	readonly modifier_item_tranquil_boots2: typeof modifier_item_tranquil_boots2
+	readonly modifier_item_treads_of_ermacor: typeof modifier_item_treads_of_ermacor
 	readonly modifier_item_tree_processor: typeof modifier_item_tree_processor
 	readonly modifier_item_tree_processor_speed: typeof modifier_item_tree_processor_speed
 	readonly modifier_item_trickster_cloak: typeof modifier_item_trickster_cloak
@@ -3057,14 +4497,18 @@ declare const Dota2SDK: {
 	readonly modifier_item_voidwalker_phased: typeof modifier_item_voidwalker_phased
 	readonly modifier_item_voidwalker_scythe: typeof modifier_item_voidwalker_scythe
 	readonly modifier_item_voodoo_mask: typeof modifier_item_voodoo_mask
+	readonly modifier_item_wand_of_the_brine: typeof modifier_item_wand_of_the_brine
+	readonly modifier_item_wand_of_the_brine_bubble: typeof modifier_item_wand_of_the_brine_bubble
 	readonly modifier_item_ward_dispenser: typeof modifier_item_ward_dispenser
 	readonly modifier_item_ward_maker: typeof modifier_item_ward_maker
 	readonly modifier_item_ward_recently_spawned: typeof modifier_item_ward_recently_spawned
 	readonly modifier_item_ward_true_sight: typeof modifier_item_ward_true_sight
+	readonly modifier_item_watchers_gaze: typeof modifier_item_watchers_gaze
 	readonly modifier_item_weighted_dice: typeof modifier_item_weighted_dice
 	readonly modifier_item_whisper_of_the_dread: typeof modifier_item_whisper_of_the_dread
 	readonly modifier_item_wind_lace: typeof modifier_item_wind_lace
 	readonly modifier_item_wind_waker: typeof modifier_item_wind_waker
+	readonly modifier_item_winter_embrace: typeof modifier_item_winter_embrace
 	readonly modifier_item_witch_blade: typeof modifier_item_witch_blade
 	readonly modifier_item_witch_blade_slow: typeof modifier_item_witch_blade_slow
 	readonly modifier_item_witless_shako: typeof modifier_item_witless_shako
@@ -3113,11 +4557,13 @@ declare const Dota2SDK: {
 	readonly modifier_keeper_of_the_light_blinding_light: typeof modifier_keeper_of_the_light_blinding_light
 	readonly modifier_keeper_of_the_light_blinding_light_thinker: typeof modifier_keeper_of_the_light_blinding_light_thinker
 	readonly modifier_keeper_of_the_light_bright_speed: typeof modifier_keeper_of_the_light_bright_speed
+	readonly modifier_keeper_of_the_light_bright_speed_dc: typeof modifier_keeper_of_the_light_bright_speed_dc
 	readonly modifier_keeper_of_the_light_illuminate: typeof modifier_keeper_of_the_light_illuminate
 	readonly modifier_keeper_of_the_light_mana_leak: typeof modifier_keeper_of_the_light_mana_leak
 	readonly modifier_keeper_of_the_light_mana_magnifier: typeof modifier_keeper_of_the_light_mana_magnifier
 	readonly modifier_keeper_of_the_light_mana_magnifier_boost: typeof modifier_keeper_of_the_light_mana_magnifier_boost
 	readonly modifier_keeper_of_the_light_radiant_bind: typeof modifier_keeper_of_the_light_radiant_bind
+	readonly modifier_keeper_of_the_light_radiant_bind_dc_tracker: typeof modifier_keeper_of_the_light_radiant_bind_dc_tracker
 	readonly modifier_keeper_of_the_light_recall: typeof modifier_keeper_of_the_light_recall
 	readonly modifier_keeper_of_the_light_recall_movespeed: typeof modifier_keeper_of_the_light_recall_movespeed
 	readonly modifier_keeper_of_the_light_special_reserve: typeof modifier_keeper_of_the_light_special_reserve
@@ -3171,8 +4617,10 @@ declare const Dota2SDK: {
 	readonly modifier_kunkka_torrent_storm: typeof modifier_kunkka_torrent_storm
 	readonly modifier_kunkka_torrent_thinker: typeof modifier_kunkka_torrent_thinker
 	readonly modifier_kunkka_x_marks_the_spot: typeof modifier_kunkka_x_marks_the_spot
+	readonly modifier_kunkka_x_marks_the_spot_dc: typeof modifier_kunkka_x_marks_the_spot_dc
 	readonly modifier_kunkka_x_marks_the_spot_marker: typeof modifier_kunkka_x_marks_the_spot_marker
 	readonly modifier_kunkka_x_marks_the_spot_thinker: typeof modifier_kunkka_x_marks_the_spot_thinker
+	readonly modifier_kunkka_x_marks_the_spot_thinker_dc: typeof modifier_kunkka_x_marks_the_spot_thinker_dc
 	readonly modifier_largo_amphibian_rhapsody_ambient_buff: typeof modifier_largo_amphibian_rhapsody_ambient_buff
 	readonly modifier_largo_amphibian_rhapsody_self: typeof modifier_largo_amphibian_rhapsody_self
 	readonly modifier_largo_amphibian_rhapsody_self_tracker: typeof modifier_largo_amphibian_rhapsody_self_tracker
@@ -3182,6 +4630,9 @@ declare const Dota2SDK: {
 	readonly modifier_largo_catchy_lick_rune: typeof modifier_largo_catchy_lick_rune
 	readonly modifier_largo_croak_of_genius_buff: typeof modifier_largo_croak_of_genius_buff
 	readonly modifier_largo_croak_of_genius_debuff: typeof modifier_largo_croak_of_genius_debuff
+	readonly modifier_largo_dc_catchy_lick_collateral: typeof modifier_largo_dc_catchy_lick_collateral
+	readonly modifier_largo_dc_catchy_lick_drag: typeof modifier_largo_dc_catchy_lick_drag
+	readonly modifier_largo_dc_catchy_lick_intrinsic: typeof modifier_largo_dc_catchy_lick_intrinsic
 	readonly modifier_largo_encore: typeof modifier_largo_encore
 	readonly modifier_largo_frogling: typeof modifier_largo_frogling
 	readonly modifier_largo_frogling_band2_frogling: typeof modifier_largo_frogling_band2_frogling
@@ -3201,10 +4652,16 @@ declare const Dota2SDK: {
 	readonly modifier_legion_commander_duel_aura: typeof modifier_legion_commander_duel_aura
 	readonly modifier_legion_commander_duel_aura_effect: typeof modifier_legion_commander_duel_aura_effect
 	readonly modifier_legion_commander_duel_damage_boost: typeof modifier_legion_commander_duel_damage_boost
+	readonly modifier_legion_commander_gladiators_unite: typeof modifier_legion_commander_gladiators_unite
+	readonly modifier_legion_commander_gladiators_unite_bonus_damage: typeof modifier_legion_commander_gladiators_unite_bonus_damage
+	readonly modifier_legion_commander_gladiators_unite_kill_tracker: typeof modifier_legion_commander_gladiators_unite_kill_tracker
+	readonly modifier_legion_commander_gladiators_unite_permanent_bonus_damage: typeof modifier_legion_commander_gladiators_unite_permanent_bonus_damage
+	readonly modifier_legion_commander_gladiators_unite_thinker: typeof modifier_legion_commander_gladiators_unite_thinker
 	readonly modifier_legion_commander_intimidate: typeof modifier_legion_commander_intimidate
 	readonly modifier_legion_commander_intimidate_damage_reduction: typeof modifier_legion_commander_intimidate_damage_reduction
 	readonly modifier_legion_commander_intimidate_slow: typeof modifier_legion_commander_intimidate_slow
 	readonly modifier_legion_commander_moment_of_courage: typeof modifier_legion_commander_moment_of_courage
+	readonly modifier_legion_commander_moment_of_courage_dc: typeof modifier_legion_commander_moment_of_courage_dc
 	readonly modifier_legion_commander_moment_of_courage_lifesteal: typeof modifier_legion_commander_moment_of_courage_lifesteal
 	readonly modifier_legion_commander_outfight_them: typeof modifier_legion_commander_outfight_them
 	readonly modifier_legion_commander_outfight_them_aura_marker: typeof modifier_legion_commander_outfight_them_aura_marker
@@ -3258,6 +4715,7 @@ declare const Dota2SDK: {
 	readonly modifier_life_stealer_unfettered: typeof modifier_life_stealer_unfettered
 	readonly modifier_lina_combustion: typeof modifier_lina_combustion
 	readonly modifier_lina_crit_debuff: typeof modifier_lina_crit_debuff
+	readonly modifier_lina_dragon_slave_dc_dancing_dragon: typeof modifier_lina_dragon_slave_dc_dancing_dragon
 	readonly modifier_lina_fiery_soul: typeof modifier_lina_fiery_soul
 	readonly modifier_lina_flame_cloak: typeof modifier_lina_flame_cloak
 	readonly modifier_lina_laguna_blade: typeof modifier_lina_laguna_blade
@@ -3367,11 +4825,18 @@ declare const Dota2SDK: {
 	readonly modifier_mana_draught_regeneration: typeof modifier_mana_draught_regeneration
 	readonly modifier_manta: typeof modifier_manta
 	readonly modifier_manta_phase: typeof modifier_manta_phase
+	readonly modifier_marci_bodyguard_dc_escort: typeof modifier_marci_bodyguard_dc_escort
+	readonly modifier_marci_bodyguard_dc_escort_aura: typeof modifier_marci_bodyguard_dc_escort_aura
 	readonly modifier_marci_bodyguard_self: typeof modifier_marci_bodyguard_self
 	readonly modifier_marci_bodyguarded: typeof modifier_marci_bodyguarded
 	readonly modifier_marci_companion_run_ally_movespeed: typeof modifier_marci_companion_run_ally_movespeed
 	readonly modifier_marci_companion_run_intrinsic: typeof modifier_marci_companion_run_intrinsic
 	readonly modifier_marci_dispose_debuff: typeof modifier_marci_dispose_debuff
+	readonly modifier_marci_grapple_dc_held: typeof modifier_marci_grapple_dc_held
+	readonly modifier_marci_grapple_dc_holding: typeof modifier_marci_grapple_dc_holding
+	readonly modifier_marci_grapple_dc_throw_impact: typeof modifier_marci_grapple_dc_throw_impact
+	readonly modifier_marci_grapple_dc_thrown: typeof modifier_marci_grapple_dc_thrown
+	readonly modifier_marci_grapple_dc_visual_toss: typeof modifier_marci_grapple_dc_visual_toss
 	readonly modifier_marci_grapple_victim_motion: typeof modifier_marci_grapple_victim_motion
 	readonly modifier_marci_guardian_buff: typeof modifier_marci_guardian_buff
 	readonly modifier_marci_lunge_arc: typeof modifier_marci_lunge_arc
@@ -3388,32 +4853,58 @@ declare const Dota2SDK: {
 	readonly modifier_marci_unleash_flurry_pulse_debuff: typeof modifier_marci_unleash_flurry_pulse_debuff
 	readonly modifier_marci_unleash_pulse_silence: typeof modifier_marci_unleash_pulse_silence
 	readonly modifier_mars_arena_kill_buff: typeof modifier_mars_arena_kill_buff
+	readonly modifier_mars_arena_kill_buff_dc: typeof modifier_mars_arena_kill_buff_dc
 	readonly modifier_mars_arena_of_blood: typeof modifier_mars_arena_of_blood
 	readonly modifier_mars_arena_of_blood_animation: typeof modifier_mars_arena_of_blood_animation
 	readonly modifier_mars_arena_of_blood_animation_aura: typeof modifier_mars_arena_of_blood_animation_aura
+	readonly modifier_mars_arena_of_blood_animation_aura_dc: typeof modifier_mars_arena_of_blood_animation_aura_dc
+	readonly modifier_mars_arena_of_blood_animation_dc: typeof modifier_mars_arena_of_blood_animation_dc
 	readonly modifier_mars_arena_of_blood_buff: typeof modifier_mars_arena_of_blood_buff
 	readonly modifier_mars_arena_of_blood_buff_aura: typeof modifier_mars_arena_of_blood_buff_aura
+	readonly modifier_mars_arena_of_blood_buff_aura_dc: typeof modifier_mars_arena_of_blood_buff_aura_dc
+	readonly modifier_mars_arena_of_blood_buff_dc: typeof modifier_mars_arena_of_blood_buff_dc
+	readonly modifier_mars_arena_of_blood_dc: typeof modifier_mars_arena_of_blood_dc
 	readonly modifier_mars_arena_of_blood_leash: typeof modifier_mars_arena_of_blood_leash
+	readonly modifier_mars_arena_of_blood_leash_dc: typeof modifier_mars_arena_of_blood_leash_dc
 	readonly modifier_mars_arena_of_blood_marker: typeof modifier_mars_arena_of_blood_marker
+	readonly modifier_mars_arena_of_blood_marker_dc: typeof modifier_mars_arena_of_blood_marker_dc
 	readonly modifier_mars_arena_of_blood_self_leash: typeof modifier_mars_arena_of_blood_self_leash
+	readonly modifier_mars_arena_of_blood_self_leash_dc: typeof modifier_mars_arena_of_blood_self_leash_dc
 	readonly modifier_mars_arena_of_blood_spear: typeof modifier_mars_arena_of_blood_spear
+	readonly modifier_mars_arena_of_blood_spear_dc: typeof modifier_mars_arena_of_blood_spear_dc
 	readonly modifier_mars_arena_of_blood_thinker: typeof modifier_mars_arena_of_blood_thinker
+	readonly modifier_mars_arena_of_blood_thinker_dc: typeof modifier_mars_arena_of_blood_thinker_dc
 	readonly modifier_mars_arena_of_blood_vision_obstruction: typeof modifier_mars_arena_of_blood_vision_obstruction
 	readonly modifier_mars_arena_of_blood_vision_obstruction_aura: typeof modifier_mars_arena_of_blood_vision_obstruction_aura
+	readonly modifier_mars_arena_of_blood_vision_obstruction_aura_dc: typeof modifier_mars_arena_of_blood_vision_obstruction_aura_dc
+	readonly modifier_mars_arena_of_blood_vision_obstruction_dc: typeof modifier_mars_arena_of_blood_vision_obstruction_dc
 	readonly modifier_mars_bulwark: typeof modifier_mars_bulwark
 	readonly modifier_mars_bulwark_active: typeof modifier_mars_bulwark_active
+	readonly modifier_mars_bulwark_active_dc: typeof modifier_mars_bulwark_active_dc
+	readonly modifier_mars_bulwark_dc: typeof modifier_mars_bulwark_dc
 	readonly modifier_mars_bulwark_soldier_bonus: typeof modifier_mars_bulwark_soldier_bonus
+	readonly modifier_mars_bulwark_soldier_bonus_dc: typeof modifier_mars_bulwark_soldier_bonus_dc
 	readonly modifier_mars_bulwark_soldier_thinker: typeof modifier_mars_bulwark_soldier_thinker
+	readonly modifier_mars_bulwark_soldier_thinker_dc: typeof modifier_mars_bulwark_soldier_thinker_dc
 	readonly modifier_mars_dauntless: typeof modifier_mars_dauntless
+	readonly modifier_mars_dauntless_dc: typeof modifier_mars_dauntless_dc
 	readonly modifier_mars_dauntless_effect: typeof modifier_mars_dauntless_effect
+	readonly modifier_mars_dauntless_effect_dc: typeof modifier_mars_dauntless_effect_dc
 	readonly modifier_mars_gods_rebuke_crit: typeof modifier_mars_gods_rebuke_crit
+	readonly modifier_mars_gods_rebuke_crit_dc: typeof modifier_mars_gods_rebuke_crit_dc
 	readonly modifier_mars_gods_rebuke_slow: typeof modifier_mars_gods_rebuke_slow
+	readonly modifier_mars_gods_rebuke_slow_dc: typeof modifier_mars_gods_rebuke_slow_dc
 	readonly modifier_mars_immovable: typeof modifier_mars_immovable
 	readonly modifier_mars_scepter_damage: typeof modifier_mars_scepter_damage
+	readonly modifier_mars_scepter_damage_dc: typeof modifier_mars_scepter_damage_dc
 	readonly modifier_mars_scepter_damage_slow: typeof modifier_mars_scepter_damage_slow
+	readonly modifier_mars_scepter_damage_slow_dc: typeof modifier_mars_scepter_damage_slow_dc
 	readonly modifier_mars_scepter_damage_tracker: typeof modifier_mars_scepter_damage_tracker
+	readonly modifier_mars_scepter_damage_tracker_dc: typeof modifier_mars_scepter_damage_tracker_dc
 	readonly modifier_mars_spear_impale: typeof modifier_mars_spear_impale
+	readonly modifier_mars_spear_impale_dc: typeof modifier_mars_spear_impale_dc
 	readonly modifier_mars_spear_stun: typeof modifier_mars_spear_stun
+	readonly modifier_mars_spear_stun_dc: typeof modifier_mars_spear_stun_dc
 	readonly modifier_mechanical_arm_counter: typeof modifier_mechanical_arm_counter
 	readonly modifier_medusa_cold_blooded: typeof modifier_medusa_cold_blooded
 	readonly modifier_medusa_fixed_movespeed: typeof modifier_medusa_fixed_movespeed
@@ -3468,6 +4959,7 @@ declare const Dota2SDK: {
 	readonly modifier_miniboss_unyielding_shield: typeof modifier_miniboss_unyielding_shield
 	readonly modifier_minotaur_horn_immune: typeof modifier_minotaur_horn_immune
 	readonly modifier_mirana_celestial_quiver: typeof modifier_mirana_celestial_quiver
+	readonly modifier_mirana_celestial_quiver_dc: typeof modifier_mirana_celestial_quiver_dc
 	readonly modifier_mirana_leap: typeof modifier_mirana_leap
 	readonly modifier_mirana_leap_buff: typeof modifier_mirana_leap_buff
 	readonly modifier_mirana_leap_charge_counter: typeof modifier_mirana_leap_charge_counter
@@ -3564,8 +5056,10 @@ declare const Dota2SDK: {
 	readonly modifier_muerta_pierce_the_veil_transform: typeof modifier_muerta_pierce_the_veil_transform
 	readonly modifier_muerta_release_event: typeof modifier_muerta_release_event
 	readonly modifier_muerta_release_event_remove_gravestone: typeof modifier_muerta_release_event_remove_gravestone
+	readonly modifier_muerta_spectral_blast_ethereal: typeof modifier_muerta_spectral_blast_ethereal
 	readonly modifier_muerta_spectral_slug_ethereal: typeof modifier_muerta_spectral_slug_ethereal
 	readonly modifier_muerta_supernatural: typeof modifier_muerta_supernatural
+	readonly modifier_muerta_supernatural_dc: typeof modifier_muerta_supernatural_dc
 	readonly modifier_muerta_the_calling_aura_hp_regen: typeof modifier_muerta_the_calling_aura_hp_regen
 	readonly modifier_muerta_the_calling_aura_slow: typeof modifier_muerta_the_calling_aura_slow
 	readonly modifier_muerta_the_calling_healing_thinker: typeof modifier_muerta_the_calling_healing_thinker
@@ -3753,26 +5247,46 @@ declare const Dota2SDK: {
 	readonly modifier_oracle_clairvoyant_cure: typeof modifier_oracle_clairvoyant_cure
 	readonly modifier_oracle_clairvoyant_curse: typeof modifier_oracle_clairvoyant_curse
 	readonly modifier_oracle_diviners_deck_death: typeof modifier_oracle_diviners_deck_death
+	readonly modifier_oracle_diviners_deck_death_dc: typeof modifier_oracle_diviners_deck_death_dc
 	readonly modifier_oracle_diviners_deck_death_next: typeof modifier_oracle_diviners_deck_death_next
+	readonly modifier_oracle_diviners_deck_death_next_dc: typeof modifier_oracle_diviners_deck_death_next_dc
 	readonly modifier_oracle_diviners_deck_intrinsic: typeof modifier_oracle_diviners_deck_intrinsic
+	readonly modifier_oracle_diviners_deck_intrinsic_dc: typeof modifier_oracle_diviners_deck_intrinsic_dc
 	readonly modifier_oracle_diviners_deck_the_fool: typeof modifier_oracle_diviners_deck_the_fool
+	readonly modifier_oracle_diviners_deck_the_fool_dc: typeof modifier_oracle_diviners_deck_the_fool_dc
 	readonly modifier_oracle_diviners_deck_the_fool_next: typeof modifier_oracle_diviners_deck_the_fool_next
+	readonly modifier_oracle_diviners_deck_the_fool_next_dc: typeof modifier_oracle_diviners_deck_the_fool_next_dc
 	readonly modifier_oracle_diviners_deck_the_lovers: typeof modifier_oracle_diviners_deck_the_lovers
+	readonly modifier_oracle_diviners_deck_the_lovers_dc: typeof modifier_oracle_diviners_deck_the_lovers_dc
 	readonly modifier_oracle_diviners_deck_the_lovers_next: typeof modifier_oracle_diviners_deck_the_lovers_next
+	readonly modifier_oracle_diviners_deck_the_lovers_next_dc: typeof modifier_oracle_diviners_deck_the_lovers_next_dc
 	readonly modifier_oracle_diviners_deck_the_tower: typeof modifier_oracle_diviners_deck_the_tower
+	readonly modifier_oracle_diviners_deck_the_tower_dc: typeof modifier_oracle_diviners_deck_the_tower_dc
 	readonly modifier_oracle_diviners_deck_the_tower_next: typeof modifier_oracle_diviners_deck_the_tower_next
+	readonly modifier_oracle_diviners_deck_the_tower_next_dc: typeof modifier_oracle_diviners_deck_the_tower_next_dc
 	readonly modifier_oracle_diviners_deck_the_world: typeof modifier_oracle_diviners_deck_the_world
+	readonly modifier_oracle_diviners_deck_the_world_dc: typeof modifier_oracle_diviners_deck_the_world_dc
 	readonly modifier_oracle_diviners_deck_the_world_next: typeof modifier_oracle_diviners_deck_the_world_next
+	readonly modifier_oracle_diviners_deck_the_world_next_dc: typeof modifier_oracle_diviners_deck_the_world_next_dc
 	readonly modifier_oracle_false_promise: typeof modifier_oracle_false_promise
+	readonly modifier_oracle_false_promise_dc: typeof modifier_oracle_false_promise_dc
 	readonly modifier_oracle_false_promise_timer: typeof modifier_oracle_false_promise_timer
+	readonly modifier_oracle_false_promise_timer_dc: typeof modifier_oracle_false_promise_timer_dc
 	readonly modifier_oracle_fates_edict: typeof modifier_oracle_fates_edict
+	readonly modifier_oracle_fates_edict_dc: typeof modifier_oracle_fates_edict_dc
 	readonly modifier_oracle_fortunes_end_channel_target: typeof modifier_oracle_fortunes_end_channel_target
+	readonly modifier_oracle_fortunes_end_channel_target_dc: typeof modifier_oracle_fortunes_end_channel_target_dc
 	readonly modifier_oracle_fortunes_end_purge: typeof modifier_oracle_fortunes_end_purge
+	readonly modifier_oracle_fortunes_end_purge_dc: typeof modifier_oracle_fortunes_end_purge_dc
 	readonly modifier_oracle_fortunes_end_purge_repeatedly: typeof modifier_oracle_fortunes_end_purge_repeatedly
+	readonly modifier_oracle_fortunes_end_purge_repeatedly_dc: typeof modifier_oracle_fortunes_end_purge_repeatedly_dc
 	readonly modifier_oracle_prognosticate: typeof modifier_oracle_prognosticate
 	readonly modifier_oracle_purifying_flames: typeof modifier_oracle_purifying_flames
+	readonly modifier_oracle_purifying_flames_dc: typeof modifier_oracle_purifying_flames_dc
 	readonly modifier_oracle_rain_of_destiny: typeof modifier_oracle_rain_of_destiny
 	readonly modifier_oracle_rain_of_destiny_aura: typeof modifier_oracle_rain_of_destiny_aura
+	readonly modifier_oracle_rain_of_destiny_aura_dc: typeof modifier_oracle_rain_of_destiny_aura_dc
+	readonly modifier_oracle_rain_of_destiny_dc: typeof modifier_oracle_rain_of_destiny_dc
 	readonly modifier_orb_of_corrosion_debuff: typeof modifier_orb_of_corrosion_debuff
 	readonly modifier_orb_of_destruction_debuff: typeof modifier_orb_of_destruction_debuff
 	readonly modifier_orb_of_frost_debuff: typeof modifier_orb_of_frost_debuff
@@ -3854,6 +5368,7 @@ declare const Dota2SDK: {
 	readonly modifier_phoenix_sun_ray_slow: typeof modifier_phoenix_sun_ray_slow
 	readonly modifier_phoenix_sun_ray_vision: typeof modifier_phoenix_sun_ray_vision
 	readonly modifier_phoenix_supernova_hiding: typeof modifier_phoenix_supernova_hiding
+	readonly modifier_pie_catapult_pie_launch_debuff: typeof modifier_pie_catapult_pie_launch_debuff
 	readonly modifier_pine_cone_acorn_shot_damage: typeof modifier_pine_cone_acorn_shot_damage
 	readonly modifier_pine_cone_acorn_shot_delay_thinker: typeof modifier_pine_cone_acorn_shot_delay_thinker
 	readonly modifier_pine_cone_acorn_shot_slow: typeof modifier_pine_cone_acorn_shot_slow
@@ -4145,11 +5660,16 @@ declare const Dota2SDK: {
 	readonly modifier_shredder_flamethrower_treefire_thinker: typeof modifier_shredder_flamethrower_treefire_thinker
 	readonly modifier_shredder_reactive_armor: typeof modifier_shredder_reactive_armor
 	readonly modifier_shredder_reactive_armor_bomb: typeof modifier_shredder_reactive_armor_bomb
+	readonly modifier_shredder_reactive_armor_dc: typeof modifier_shredder_reactive_armor_dc
+	readonly modifier_shredder_reactive_armor_dc_stack: typeof modifier_shredder_reactive_armor_dc_stack
 	readonly modifier_shredder_reactive_armor_stack: typeof modifier_shredder_reactive_armor_stack
 	readonly modifier_shredder_timber_chain: typeof modifier_shredder_timber_chain
+	readonly modifier_shredder_timber_chain_dc_ally: typeof modifier_shredder_timber_chain_dc_ally
+	readonly modifier_shredder_timber_chain_dc_ally_launch: typeof modifier_shredder_timber_chain_dc_ally_launch
 	readonly modifier_shredder_timberchain_splinter_slow: typeof modifier_shredder_timberchain_splinter_slow
 	readonly modifier_shredder_twisted_chakram: typeof modifier_shredder_twisted_chakram
 	readonly modifier_shredder_twisted_chakram_invulnerable: typeof modifier_shredder_twisted_chakram_invulnerable
+	readonly modifier_shredder_whirling_death_dc_attribute: typeof modifier_shredder_whirling_death_dc_attribute
 	readonly modifier_shredder_whirling_death_debuff: typeof modifier_shredder_whirling_death_debuff
 	readonly modifier_shukuchi_geminate_attack_mark: typeof modifier_shukuchi_geminate_attack_mark
 	readonly modifier_shukuchi_slow: typeof modifier_shukuchi_slow
@@ -4259,6 +5779,7 @@ declare const Dota2SDK: {
 	readonly modifier_sniper_assassinate_trigger: typeof modifier_sniper_assassinate_trigger
 	readonly modifier_sniper_concussive_grenade_slow: typeof modifier_sniper_concussive_grenade_slow
 	readonly modifier_sniper_headshot: typeof modifier_sniper_headshot
+	readonly modifier_sniper_headshot_dc: typeof modifier_sniper_headshot_dc
 	readonly modifier_sniper_headshot_slow: typeof modifier_sniper_headshot_slow
 	readonly modifier_sniper_keen_scope: typeof modifier_sniper_keen_scope
 	readonly modifier_sniper_shrapnel_charge_counter: typeof modifier_sniper_shrapnel_charge_counter
@@ -4328,7 +5849,9 @@ declare const Dota2SDK: {
 	readonly modifier_special_bonus_unique_treant_3: typeof modifier_special_bonus_unique_treant_3
 	readonly modifier_special_bonus_vision: typeof modifier_special_bonus_vision
 	readonly modifier_special_mars_spear_burning_trail_burn: typeof modifier_special_mars_spear_burning_trail_burn
+	readonly modifier_special_mars_spear_burning_trail_burn_dc: typeof modifier_special_mars_spear_burning_trail_burn_dc
 	readonly modifier_special_mars_spear_burning_trail_thinker: typeof modifier_special_mars_spear_burning_trail_thinker
+	readonly modifier_special_mars_spear_burning_trail_thinker_dc: typeof modifier_special_mars_spear_burning_trail_thinker_dc
 	readonly modifier_specialists_array: typeof modifier_specialists_array
 	readonly modifier_specialists_array_procdamage: typeof modifier_specialists_array_procdamage
 	readonly modifier_spectre_arcana: typeof modifier_spectre_arcana
@@ -4359,7 +5882,10 @@ declare const Dota2SDK: {
 	readonly modifier_spirit_breaker_bull_rush_linger: typeof modifier_spirit_breaker_bull_rush_linger
 	readonly modifier_spirit_breaker_bulldoze: typeof modifier_spirit_breaker_bulldoze
 	readonly modifier_spirit_breaker_bulls_hit_debuff: typeof modifier_spirit_breaker_bulls_hit_debuff
+	readonly modifier_spirit_breaker_bulls_hit_debuff_dc: typeof modifier_spirit_breaker_bulls_hit_debuff_dc
 	readonly modifier_spirit_breaker_charge_of_darkness: typeof modifier_spirit_breaker_charge_of_darkness
+	readonly modifier_spirit_breaker_charge_of_darkness_dc: typeof modifier_spirit_breaker_charge_of_darkness_dc
+	readonly modifier_spirit_breaker_charge_of_darkness_debuff_immune_dc: typeof modifier_spirit_breaker_charge_of_darkness_debuff_immune_dc
 	readonly modifier_spirit_breaker_charge_of_darkness_target: typeof modifier_spirit_breaker_charge_of_darkness_target
 	readonly modifier_spirit_breaker_charge_of_darkness_untargetable: typeof modifier_spirit_breaker_charge_of_darkness_untargetable
 	readonly modifier_spirit_breaker_charge_of_darkness_vision: typeof modifier_spirit_breaker_charge_of_darkness_vision
@@ -4368,7 +5894,10 @@ declare const Dota2SDK: {
 	readonly modifier_spirit_breaker_greater_bash: typeof modifier_spirit_breaker_greater_bash
 	readonly modifier_spirit_breaker_greater_bash_break: typeof modifier_spirit_breaker_greater_bash_break
 	readonly modifier_spirit_breaker_greater_bash_cascading_bashes: typeof modifier_spirit_breaker_greater_bash_cascading_bashes
+	readonly modifier_spirit_breaker_greater_bash_cascading_bashes_dc: typeof modifier_spirit_breaker_greater_bash_cascading_bashes_dc
 	readonly modifier_spirit_breaker_greater_bash_cascading_bashes_tracker: typeof modifier_spirit_breaker_greater_bash_cascading_bashes_tracker
+	readonly modifier_spirit_breaker_greater_bash_cascading_bashes_tracker_dc: typeof modifier_spirit_breaker_greater_bash_cascading_bashes_tracker_dc
+	readonly modifier_spirit_breaker_greater_bash_dc: typeof modifier_spirit_breaker_greater_bash_dc
 	readonly modifier_spirit_breaker_greater_bash_speed: typeof modifier_spirit_breaker_greater_bash_speed
 	readonly modifier_spirit_breaker_guaranteed_bash: typeof modifier_spirit_breaker_guaranteed_bash
 	readonly modifier_spirit_breaker_herd_mentality: typeof modifier_spirit_breaker_herd_mentality
@@ -4400,6 +5929,7 @@ declare const Dota2SDK: {
 	readonly modifier_storm_spirit_static_remnant_thinker: typeof modifier_storm_spirit_static_remnant_thinker
 	readonly modifier_stunned: typeof modifier_stunned
 	readonly modifier_stygian_desolator_buff: typeof modifier_stygian_desolator_buff
+	readonly modifier_sven_automaton_cleaving_strike_slow: typeof modifier_sven_automaton_cleaving_strike_slow
 	readonly modifier_sven_gods_strength: typeof modifier_sven_gods_strength
 	readonly modifier_sven_great_cleave: typeof modifier_sven_great_cleave
 	readonly modifier_sven_stormbolt_hide: typeof modifier_sven_stormbolt_hide
@@ -4419,11 +5949,14 @@ declare const Dota2SDK: {
 	readonly modifier_techies_land_mine_burn: typeof modifier_techies_land_mine_burn
 	readonly modifier_techies_land_mines_charge_counter: typeof modifier_techies_land_mines_charge_counter
 	readonly modifier_techies_minefield_sign_aura: typeof modifier_techies_minefield_sign_aura
+	readonly modifier_techies_minefield_sign_dc: typeof modifier_techies_minefield_sign_dc
+	readonly modifier_techies_minefield_sign_dc_aura: typeof modifier_techies_minefield_sign_dc_aura
 	readonly modifier_techies_minefield_sign_scepter: typeof modifier_techies_minefield_sign_scepter
 	readonly modifier_techies_minefield_sign_scepter_aura: typeof modifier_techies_minefield_sign_scepter_aura
 	readonly modifier_techies_minefield_sign_thinker: typeof modifier_techies_minefield_sign_thinker
 	readonly modifier_techies_mutually_assured_destruction: typeof modifier_techies_mutually_assured_destruction
 	readonly modifier_techies_reactive_tazer: typeof modifier_techies_reactive_tazer
+	readonly modifier_techies_reactive_tazer_dc: typeof modifier_techies_reactive_tazer_dc
 	readonly modifier_techies_reactive_tazer_disarmed: typeof modifier_techies_reactive_tazer_disarmed
 	readonly modifier_techies_remote_mine: typeof modifier_techies_remote_mine
 	readonly modifier_techies_snare_trap: typeof modifier_techies_snare_trap
@@ -4636,11 +6169,13 @@ declare const Dota2SDK: {
 	readonly modifier_upheaval_urn_reincarnation: typeof modifier_upheaval_urn_reincarnation
 	readonly modifier_urn_upheaval: typeof modifier_urn_upheaval
 	readonly modifier_ursa_bear_down: typeof modifier_ursa_bear_down
+	readonly modifier_ursa_cub_dc: typeof modifier_ursa_cub_dc
 	readonly modifier_ursa_earthshock: typeof modifier_ursa_earthshock
 	readonly modifier_ursa_earthshock_move: typeof modifier_ursa_earthshock_move
 	readonly modifier_ursa_enrage: typeof modifier_ursa_enrage
 	readonly modifier_ursa_fury_swipes: typeof modifier_ursa_fury_swipes
 	readonly modifier_ursa_fury_swipes_damage_increase: typeof modifier_ursa_fury_swipes_damage_increase
+	readonly modifier_ursa_fury_swipes_dc: typeof modifier_ursa_fury_swipes_dc
 	readonly modifier_ursa_increase_damage: typeof modifier_ursa_increase_damage
 	readonly modifier_ursa_maul: typeof modifier_ursa_maul
 	readonly modifier_ursa_overpower: typeof modifier_ursa_overpower
@@ -4677,6 +6212,7 @@ declare const Dota2SDK: {
 	readonly modifier_venomancer_poison_sting_ward: typeof modifier_venomancer_poison_sting_ward
 	readonly modifier_venomancer_sepsis: typeof modifier_venomancer_sepsis
 	readonly modifier_venomancer_snakebite: typeof modifier_venomancer_snakebite
+	readonly modifier_venomancer_snakekiss: typeof modifier_venomancer_snakekiss
 	readonly modifier_venomancer_venomous_gale: typeof modifier_venomancer_venomous_gale
 	readonly modifier_venomancer_ward_counter: typeof modifier_venomancer_ward_counter
 	readonly modifier_viper_corrosive_skin: typeof modifier_viper_corrosive_skin
@@ -4718,10 +6254,14 @@ declare const Dota2SDK: {
 	readonly modifier_visage_talent_base_damage: typeof modifier_visage_talent_base_damage
 	readonly modifier_void_spirit_aether_remnant_creep_damage: typeof modifier_void_spirit_aether_remnant_creep_damage
 	readonly modifier_void_spirit_aether_remnant_pull: typeof modifier_void_spirit_aether_remnant_pull
+	readonly modifier_void_spirit_aether_remnant_pull_dc: typeof modifier_void_spirit_aether_remnant_pull_dc
 	readonly modifier_void_spirit_aether_remnant_thinker: typeof modifier_void_spirit_aether_remnant_thinker
+	readonly modifier_void_spirit_aether_remnant_thinker_dc: typeof modifier_void_spirit_aether_remnant_thinker_dc
 	readonly modifier_void_spirit_aether_remnant_unit: typeof modifier_void_spirit_aether_remnant_unit
+	readonly modifier_void_spirit_aether_remnant_unit_dc: typeof modifier_void_spirit_aether_remnant_unit_dc
 	readonly modifier_void_spirit_aether_remnant_unit_truesight: typeof modifier_void_spirit_aether_remnant_unit_truesight
 	readonly modifier_void_spirit_aether_remnant_watch_thinker: typeof modifier_void_spirit_aether_remnant_watch_thinker
+	readonly modifier_void_spirit_aether_remnant_watch_thinker_dc: typeof modifier_void_spirit_aether_remnant_watch_thinker_dc
 	readonly modifier_void_spirit_astral_step_caster: typeof modifier_void_spirit_astral_step_caster
 	readonly modifier_void_spirit_astral_step_charge_counter: typeof modifier_void_spirit_astral_step_charge_counter
 	readonly modifier_void_spirit_astral_step_debuff: typeof modifier_void_spirit_astral_step_debuff
@@ -4729,8 +6269,11 @@ declare const Dota2SDK: {
 	readonly modifier_void_spirit_dissimilate_invis: typeof modifier_void_spirit_dissimilate_invis
 	readonly modifier_void_spirit_dissimilate_phase: typeof modifier_void_spirit_dissimilate_phase
 	readonly modifier_void_spirit_intrinsic_edge: typeof modifier_void_spirit_intrinsic_edge
+	readonly modifier_void_spirit_intrinsic_edge_dc: typeof modifier_void_spirit_intrinsic_edge_dc
+	readonly modifier_void_spirit_resonant_pulse_astral_mark_dc: typeof modifier_void_spirit_resonant_pulse_astral_mark_dc
 	readonly modifier_void_spirit_resonant_pulse_physical_buff: typeof modifier_void_spirit_resonant_pulse_physical_buff
 	readonly modifier_void_spirit_resonant_pulse_ring: typeof modifier_void_spirit_resonant_pulse_ring
+	readonly modifier_void_spirit_resonant_pulse_ring_dc: typeof modifier_void_spirit_resonant_pulse_ring_dc
 	readonly modifier_void_spirit_symmetry: typeof modifier_void_spirit_symmetry
 	readonly modifier_voodoo_restoration_aura: typeof modifier_voodoo_restoration_aura
 	readonly modifier_voodoo_restoration_heal: typeof modifier_voodoo_restoration_heal
@@ -4773,21 +6316,37 @@ declare const Dota2SDK: {
 	readonly modifier_wind_waker: typeof modifier_wind_waker
 	readonly modifier_windrunner_arcana: typeof modifier_windrunner_arcana
 	readonly modifier_windrunner_arcana_kill_effect: typeof modifier_windrunner_arcana_kill_effect
+	readonly modifier_windrunner_bladed_fletchettes_damage_dc: typeof modifier_windrunner_bladed_fletchettes_damage_dc
 	readonly modifier_windrunner_easy_breezy: typeof modifier_windrunner_easy_breezy
 	readonly modifier_windrunner_focusfire: typeof modifier_windrunner_focusfire
+	readonly modifier_windrunner_focusfire_dc: typeof modifier_windrunner_focusfire_dc
 	readonly modifier_windrunner_gale_force: typeof modifier_windrunner_gale_force
 	readonly modifier_windrunner_gale_force_aura: typeof modifier_windrunner_gale_force_aura
+	readonly modifier_windrunner_gale_force_aura_dc: typeof modifier_windrunner_gale_force_aura_dc
+	readonly modifier_windrunner_gale_force_dc: typeof modifier_windrunner_gale_force_dc
 	readonly modifier_windrunner_powershot_slow: typeof modifier_windrunner_powershot_slow
+	readonly modifier_windrunner_powershot_slow_dc: typeof modifier_windrunner_powershot_slow_dc
 	readonly modifier_windrunner_shackle_shot: typeof modifier_windrunner_shackle_shot
+	readonly modifier_windrunner_shackle_shot_dc: typeof modifier_windrunner_shackle_shot_dc
+	readonly modifier_windrunner_shackleshot_damage_amp_dc: typeof modifier_windrunner_shackleshot_damage_amp_dc
 	readonly modifier_windrunner_shackleshot_self_damage_buff: typeof modifier_windrunner_shackleshot_self_damage_buff
+	readonly modifier_windrunner_shackleshot_self_damage_buff_dc: typeof modifier_windrunner_shackleshot_self_damage_buff_dc
 	readonly modifier_windrunner_tailwind: typeof modifier_windrunner_tailwind
 	readonly modifier_windrunner_tailwind_counter: typeof modifier_windrunner_tailwind_counter
+	readonly modifier_windrunner_tailwind_counter_dc: typeof modifier_windrunner_tailwind_counter_dc
+	readonly modifier_windrunner_tailwind_dc: typeof modifier_windrunner_tailwind_dc
 	readonly modifier_windrunner_tailwind_intrinsic: typeof modifier_windrunner_tailwind_intrinsic
+	readonly modifier_windrunner_tailwind_intrinsic_dc: typeof modifier_windrunner_tailwind_intrinsic_dc
 	readonly modifier_windrunner_whirlwind: typeof modifier_windrunner_whirlwind
+	readonly modifier_windrunner_whirlwind_dc: typeof modifier_windrunner_whirlwind_dc
 	readonly modifier_windrunner_windrun: typeof modifier_windrunner_windrun
 	readonly modifier_windrunner_windrun_charge_counter: typeof modifier_windrunner_windrun_charge_counter
+	readonly modifier_windrunner_windrun_charge_counter_dc: typeof modifier_windrunner_windrun_charge_counter_dc
+	readonly modifier_windrunner_windrun_dc: typeof modifier_windrunner_windrun_dc
 	readonly modifier_windrunner_windrun_invis: typeof modifier_windrunner_windrun_invis
+	readonly modifier_windrunner_windrun_invis_dc: typeof modifier_windrunner_windrun_invis_dc
 	readonly modifier_windrunner_windrun_invis_thinker: typeof modifier_windrunner_windrun_invis_thinker
+	readonly modifier_windrunner_windrun_invis_thinker_dc: typeof modifier_windrunner_windrun_invis_thinker_dc
 	readonly modifier_winter_wyvern_accelerated_learning: typeof modifier_winter_wyvern_accelerated_learning
 	readonly modifier_winter_wyvern_arctic_burn_flight: typeof modifier_winter_wyvern_arctic_burn_flight
 	readonly modifier_winter_wyvern_arctic_burn_slow: typeof modifier_winter_wyvern_arctic_burn_slow
@@ -4871,8 +6430,10 @@ declare const Dota2SDK: {
 	readonly muerta_ofrenda_destroy: typeof muerta_ofrenda_destroy
 	readonly muerta_parting_shot: typeof muerta_parting_shot
 	readonly muerta_pierce_the_veil: typeof muerta_pierce_the_veil
+	readonly muerta_spectral_blast: typeof muerta_spectral_blast
 	readonly muerta_spectral_slug: typeof muerta_spectral_slug
 	readonly muerta_supernatural: typeof muerta_supernatural
+	readonly muerta_supernatural_dc: typeof muerta_supernatural_dc
 	readonly muerta_the_calling: typeof muerta_the_calling
 	readonly naga_siren_crit: typeof naga_siren_crit
 	readonly naga_siren_deluge: typeof naga_siren_deluge
@@ -4912,9 +6473,13 @@ declare const Dota2SDK: {
 	readonly night_stalker_night_reign: typeof night_stalker_night_reign
 	readonly night_stalker_void: typeof night_stalker_void
 	readonly night_stalker_void_intrinsic: typeof night_stalker_void_intrinsic
+	readonly no_health_bar: typeof no_health_bar
+	readonly npc_dota_axe_automaton: typeof npc_dota_axe_automaton
 	readonly npc_dota_base_blocker: typeof npc_dota_base_blocker
 	readonly npc_dota_beastmaster_boar: typeof npc_dota_beastmaster_boar
 	readonly npc_dota_beastmaster_hawk: typeof npc_dota_beastmaster_hawk
+	readonly npc_dota_boss_aghanim: typeof npc_dota_boss_aghanim
+	readonly npc_dota_boss_cogliacci: typeof npc_dota_boss_cogliacci
 	readonly npc_dota_brewmaster_earth: typeof npc_dota_brewmaster_earth
 	readonly npc_dota_brewmaster_fire: typeof npc_dota_brewmaster_fire
 	readonly npc_dota_brewmaster_storm: typeof npc_dota_brewmaster_storm
@@ -4923,9 +6488,62 @@ declare const Dota2SDK: {
 	readonly npc_dota_broodmother_web: typeof npc_dota_broodmother_web
 	readonly npc_dota_clinkz_skeleton_archer: typeof npc_dota_clinkz_skeleton_archer
 	readonly npc_dota_companion: typeof npc_dota_companion
+	readonly npc_dota_creature_dc: typeof npc_dota_creature_dc
+	readonly npc_dota_creature_dc_boss: typeof npc_dota_creature_dc_boss
 	readonly npc_dota_creep_neutral: typeof npc_dota_creep_neutral
+	readonly npc_dota_custom_game_announcer_cogliacci: typeof npc_dota_custom_game_announcer_cogliacci
+	readonly npc_dota_dark_carnival_balloon: typeof npc_dota_dark_carnival_balloon
+	readonly npc_dota_dark_carnival_bashy: typeof npc_dota_dark_carnival_bashy
+	readonly npc_dota_dark_carnival_broodmother: typeof npc_dota_dark_carnival_broodmother
+	readonly npc_dota_dark_carnival_bubble_frog: typeof npc_dota_dark_carnival_bubble_frog
+	readonly npc_dota_dark_carnival_channel_outpost: typeof npc_dota_dark_carnival_channel_outpost
+	readonly npc_dota_dark_carnival_cosmic_jelly: typeof npc_dota_dark_carnival_cosmic_jelly
+	readonly npc_dota_dark_carnival_death_prophet: typeof npc_dota_dark_carnival_death_prophet
+	readonly npc_dota_dark_carnival_faceless_void: typeof npc_dota_dark_carnival_faceless_void
+	readonly npc_dota_dark_carnival_frog_mystic: typeof npc_dota_dark_carnival_frog_mystic
+	readonly npc_dota_dark_carnival_frog_shaman: typeof npc_dota_dark_carnival_frog_shaman
+	readonly npc_dota_dark_carnival_funhouse_event_npc_augment_smith: typeof npc_dota_dark_carnival_funhouse_event_npc_augment_smith
+	readonly npc_dota_dark_carnival_funhouse_event_npc_augment_tuner: typeof npc_dota_dark_carnival_funhouse_event_npc_augment_tuner
+	readonly npc_dota_dark_carnival_funhouse_event_npc_bashy: typeof npc_dota_dark_carnival_funhouse_event_npc_bashy
+	readonly npc_dota_dark_carnival_funhouse_event_npc_ditto: typeof npc_dota_dark_carnival_funhouse_event_npc_ditto
+	readonly npc_dota_dark_carnival_funhouse_event_npc_door_prize: typeof npc_dota_dark_carnival_funhouse_event_npc_door_prize
+	readonly npc_dota_dark_carnival_funhouse_event_npc_doozy: typeof npc_dota_dark_carnival_funhouse_event_npc_doozy
+	readonly npc_dota_dark_carnival_funhouse_event_npc_egg_keeper: typeof npc_dota_dark_carnival_funhouse_event_npc_egg_keeper
+	readonly npc_dota_dark_carnival_funhouse_event_npc_funhouse_shopkeeper: typeof npc_dota_dark_carnival_funhouse_event_npc_funhouse_shopkeeper
+	readonly npc_dota_dark_carnival_funhouse_event_npc_life_broker: typeof npc_dota_dark_carnival_funhouse_event_npc_life_broker
+	readonly npc_dota_dark_carnival_funhouse_event_npc_ogre_magi: typeof npc_dota_dark_carnival_funhouse_event_npc_ogre_magi
+	readonly npc_dota_dark_carnival_funhouse_event_npc_oracle_tarot: typeof npc_dota_dark_carnival_funhouse_event_npc_oracle_tarot
+	readonly npc_dota_dark_carnival_funhouse_event_npc_rubick: typeof npc_dota_dark_carnival_funhouse_event_npc_rubick
+	readonly npc_dota_dark_carnival_funhouse_event_npc_scrappy: typeof npc_dota_dark_carnival_funhouse_event_npc_scrappy
+	readonly npc_dota_dark_carnival_funhouse_event_npc_scroll_dealer: typeof npc_dota_dark_carnival_funhouse_event_npc_scroll_dealer
+	readonly npc_dota_dark_carnival_funhouse_event_npc_souvenir_dealer: typeof npc_dota_dark_carnival_funhouse_event_npc_souvenir_dealer
+	readonly npc_dota_dark_carnival_funhouse_event_npc_splashy: typeof npc_dota_dark_carnival_funhouse_event_npc_splashy
+	readonly npc_dota_dark_carnival_funhouse_event_npc_tonko: typeof npc_dota_dark_carnival_funhouse_event_npc_tonko
+	readonly npc_dota_dark_carnival_funhouse_event_npc_tubby: typeof npc_dota_dark_carnival_funhouse_event_npc_tubby
+	readonly npc_dota_dark_carnival_funhouse_event_npc_zappy: typeof npc_dota_dark_carnival_funhouse_event_npc_zappy
+	readonly npc_dota_dark_carnival_gaoler: typeof npc_dota_dark_carnival_gaoler
+	readonly npc_dota_dark_carnival_monkey_king: typeof npc_dota_dark_carnival_monkey_king
+	readonly npc_dota_dark_carnival_nyx_assassin: typeof npc_dota_dark_carnival_nyx_assassin
+	readonly npc_dota_dark_carnival_primal_beast: typeof npc_dota_dark_carnival_primal_beast
+	readonly npc_dota_dark_carnival_retrieval_object: typeof npc_dota_dark_carnival_retrieval_object
+	readonly npc_dota_dark_carnival_ringmaster_box: typeof npc_dota_dark_carnival_ringmaster_box
+	readonly npc_dota_dark_carnival_smashy: typeof npc_dota_dark_carnival_smashy
+	readonly npc_dota_dark_carnival_splitting_horror: typeof npc_dota_dark_carnival_splitting_horror
+	readonly npc_dota_dark_carnival_stun_frog: typeof npc_dota_dark_carnival_stun_frog
+	readonly npc_dota_dark_carnival_submerge_frog: typeof npc_dota_dark_carnival_submerge_frog
+	readonly npc_dota_dark_carnival_sven_automaton_warcry_shield: typeof npc_dota_dark_carnival_sven_automaton_warcry_shield
+	readonly npc_dota_dark_carnival_tendril_of_beyond: typeof npc_dota_dark_carnival_tendril_of_beyond
+	readonly npc_dota_dark_carnival_undead_ogre_seal: typeof npc_dota_dark_carnival_undead_ogre_seal
+	readonly npc_dota_dark_carnival_undead_tusk: typeof npc_dota_dark_carnival_undead_tusk
+	readonly npc_dota_dark_carnival_undying_clown: typeof npc_dota_dark_carnival_undying_clown
+	readonly npc_dota_dark_carnival_undying_clown_zombie: typeof npc_dota_dark_carnival_undying_clown_zombie
+	readonly npc_dota_dark_carnival_whoopie_clown: typeof npc_dota_dark_carnival_whoopie_clown
 	readonly npc_dota_dark_willow_creature: typeof npc_dota_dark_willow_creature
 	readonly npc_dota_elder_titan_ancestral_spirit: typeof npc_dota_elder_titan_ancestral_spirit
+	readonly npc_dota_exploding_mech_donkey: typeof npc_dota_exploding_mech_donkey
+	readonly npc_dota_giant_melee_clown: typeof npc_dota_giant_melee_clown
+	readonly npc_dota_giga_melee_clown: typeof npc_dota_giga_melee_clown
+	readonly npc_dota_giga_melee_frog: typeof npc_dota_giga_melee_frog
 	readonly npc_dota_hero_abaddon: typeof npc_dota_hero_abaddon
 	readonly npc_dota_hero_abyssal_underlord: typeof npc_dota_hero_abyssal_underlord
 	readonly npc_dota_hero_alchemist: typeof npc_dota_hero_alchemist
@@ -5055,14 +6673,27 @@ declare const Dota2SDK: {
 	readonly npc_dota_hero_zuus: typeof npc_dota_hero_zuus
 	readonly npc_dota_ignis_fatuus: typeof npc_dota_ignis_fatuus
 	readonly npc_dota_invoker_forged_spirit: typeof npc_dota_invoker_forged_spirit
+	readonly npc_dota_jester_archer: typeof npc_dota_jester_archer
+	readonly npc_dota_lich_automaton: typeof npc_dota_lich_automaton
 	readonly npc_dota_lich_ice_spire: typeof npc_dota_lich_ice_spire
+	readonly npc_dota_life_stealer_automaton: typeof npc_dota_life_stealer_automaton
+	readonly npc_dota_morphling_automaton: typeof npc_dota_morphling_automaton
+	readonly npc_dota_pie_catapult: typeof npc_dota_pie_catapult
+	readonly npc_dota_pugna_automaton: typeof npc_dota_pugna_automaton
+	readonly npc_dota_ranged_clown: typeof npc_dota_ranged_clown
+	readonly npc_dota_ranged_clown_flamethrower: typeof npc_dota_ranged_clown_flamethrower
 	readonly npc_dota_shadowshaman_serpentward: typeof npc_dota_shadowshaman_serpentward
+	readonly npc_dota_side_gunner: typeof npc_dota_side_gunner
+	readonly npc_dota_snail_trebuchet: typeof npc_dota_snail_trebuchet
+	readonly npc_dota_sven_automaton: typeof npc_dota_sven_automaton
 	readonly npc_dota_techies_minefield_sign: typeof npc_dota_techies_minefield_sign
 	readonly npc_dota_templar_assassin_psionic_trap: typeof npc_dota_templar_assassin_psionic_trap
+	readonly npc_dota_tidehunter_automaton: typeof npc_dota_tidehunter_automaton
 	readonly npc_dota_treant_eyes: typeof npc_dota_treant_eyes
 	readonly npc_dota_unit_roshans_banner: typeof npc_dota_unit_roshans_banner
 	readonly npc_dota_unit_tidehunter_anchor: typeof npc_dota_unit_tidehunter_anchor
 	readonly npc_dota_unit_undying_tombstone: typeof npc_dota_unit_undying_tombstone
+	readonly npc_dota_unit_undying_zombie_torso_dc: typeof npc_dota_unit_undying_zombie_torso_dc
 	readonly npc_dota_venomancer_plagueward: typeof npc_dota_venomancer_plagueward
 	readonly npc_dota_visage_familiar: typeof npc_dota_visage_familiar
 	readonly npc_dota_warlock_golem: typeof npc_dota_warlock_golem
@@ -5105,12 +6736,18 @@ declare const Dota2SDK: {
 	readonly omniknight_repel: typeof omniknight_repel
 	readonly oracle_clairvoyant_cure: typeof oracle_clairvoyant_cure
 	readonly oracle_clairvoyant_curse: typeof oracle_clairvoyant_curse
+	readonly oracle_diviners_deck_dc: typeof oracle_diviners_deck_dc
 	readonly oracle_false_promise: typeof oracle_false_promise
+	readonly oracle_false_promise_dc: typeof oracle_false_promise_dc
 	readonly oracle_fates_edict: typeof oracle_fates_edict
+	readonly oracle_fates_edict_dc: typeof oracle_fates_edict_dc
 	readonly oracle_fortunes_end: typeof oracle_fortunes_end
+	readonly oracle_fortunes_end_dc: typeof oracle_fortunes_end_dc
 	readonly oracle_prognosticate: typeof oracle_prognosticate
 	readonly oracle_purifying_flames: typeof oracle_purifying_flames
+	readonly oracle_purifying_flames_dc: typeof oracle_purifying_flames_dc
 	readonly oracle_rain_of_destiny: typeof oracle_rain_of_destiny
+	readonly oracle_rain_of_destiny_dc: typeof oracle_rain_of_destiny_dc
 	readonly pangolier_fortune_favors_the_bold: typeof pangolier_fortune_favors_the_bold
 	readonly pangolier_gyroshell: typeof pangolier_gyroshell
 	readonly pangolier_gyroshell_stop: typeof pangolier_gyroshell_stop
@@ -5140,6 +6777,7 @@ declare const Dota2SDK: {
 	readonly phoenix_sun_ray_stop: typeof phoenix_sun_ray_stop
 	readonly phoenix_sun_ray_toggle_move: typeof phoenix_sun_ray_toggle_move
 	readonly phoenix_supernova: typeof phoenix_supernova
+	readonly pie_catapult_pie_launch: typeof pie_catapult_pie_launch
 	readonly plus_guild_banner: typeof plus_guild_banner
 	readonly plus_high_five: typeof plus_high_five
 	readonly polar_furbolg_ursa_warrior_thunder_clap: typeof polar_furbolg_ursa_warrior_thunder_clap
@@ -5152,6 +6790,7 @@ declare const Dota2SDK: {
 	readonly primal_beast_rock_throw: typeof primal_beast_rock_throw
 	readonly primal_beast_trample: typeof primal_beast_trample
 	readonly primal_beast_uproar: typeof primal_beast_uproar
+	readonly provides_fow_position: typeof provides_fow_position
 	readonly puck_dream_coil: typeof puck_dream_coil
 	readonly puck_ethereal_jaunt: typeof puck_ethereal_jaunt
 	readonly puck_illusory_orb: typeof puck_illusory_orb
@@ -5176,6 +6815,7 @@ declare const Dota2SDK: {
 	readonly queenofpain_shadow_strike: typeof queenofpain_shadow_strike
 	readonly queenofpain_sonic_wave: typeof queenofpain_sonic_wave
 	readonly queenofpain_succubus: typeof queenofpain_succubus
+	readonly ranged_clown_attack: typeof ranged_clown_attack
 	readonly rattletrap_armor_power: typeof rattletrap_armor_power
 	readonly rattletrap_battery_assault: typeof rattletrap_battery_assault
 	readonly rattletrap_hookshot: typeof rattletrap_hookshot
@@ -5251,6 +6891,9 @@ declare const Dota2SDK: {
 	readonly satyr_hellcaller_unholy_aura: typeof satyr_hellcaller_unholy_aura
 	readonly satyr_soulstealer_mana_burn: typeof satyr_soulstealer_mana_burn
 	readonly satyr_trickster_purge: typeof satyr_trickster_purge
+	readonly seasonal_dark_carnival_balloon: typeof seasonal_dark_carnival_balloon
+	readonly seasonal_dark_carnival_firework: typeof seasonal_dark_carnival_firework
+	readonly seasonal_dark_carnival_pie: typeof seasonal_dark_carnival_pie
 	readonly seasonal_decorate_tree: typeof seasonal_decorate_tree
 	readonly seasonal_diretide2020_high_five: typeof seasonal_diretide2020_high_five
 	readonly seasonal_festive_firework: typeof seasonal_festive_firework
@@ -5301,11 +6944,14 @@ declare const Dota2SDK: {
 	readonly shredder_exposure_therapy: typeof shredder_exposure_therapy
 	readonly shredder_flamethrower: typeof shredder_flamethrower
 	readonly shredder_reactive_armor: typeof shredder_reactive_armor
+	readonly shredder_reactive_armor_dc: typeof shredder_reactive_armor_dc
 	readonly shredder_return_chakram: typeof shredder_return_chakram
 	readonly shredder_return_chakram_2: typeof shredder_return_chakram_2
 	readonly shredder_timber_chain: typeof shredder_timber_chain
+	readonly shredder_timber_chain_dc: typeof shredder_timber_chain_dc
 	readonly shredder_twisted_chakram: typeof shredder_twisted_chakram
 	readonly shredder_whirling_death: typeof shredder_whirling_death
+	readonly shredder_whirling_death_dc: typeof shredder_whirling_death_dc
 	readonly silencer_brain_drain: typeof silencer_brain_drain
 	readonly silencer_curse_of_the_silent: typeof silencer_curse_of_the_silent
 	readonly silencer_glaives_of_wisdom: typeof silencer_glaives_of_wisdom
@@ -5339,6 +6985,7 @@ declare const Dota2SDK: {
 	readonly slark_pounce: typeof slark_pounce
 	readonly slark_saltwater_shiv: typeof slark_saltwater_shiv
 	readonly slark_shadow_dance: typeof slark_shadow_dance
+	readonly snail_trebuchet_rock_cluster: typeof snail_trebuchet_rock_cluster
 	readonly snapfire_boomstick: typeof snapfire_boomstick
 	readonly snapfire_buckshot: typeof snapfire_buckshot
 	readonly snapfire_firesnap_cookie: typeof snapfire_firesnap_cookie
@@ -5348,11 +6995,14 @@ declare const Dota2SDK: {
 	readonly snapfire_scatterblast: typeof snapfire_scatterblast
 	readonly snapfire_spit_creep: typeof snapfire_spit_creep
 	readonly sniper_assassinate: typeof sniper_assassinate
+	readonly sniper_assassinate_dc: typeof sniper_assassinate_dc
 	readonly sniper_concussive_grenade: typeof sniper_concussive_grenade
 	readonly sniper_headshot: typeof sniper_headshot
+	readonly sniper_headshot_dc: typeof sniper_headshot_dc
 	readonly sniper_keen_scope: typeof sniper_keen_scope
 	readonly sniper_shrapnel: typeof sniper_shrapnel
 	readonly sniper_take_aim: typeof sniper_take_aim
+	readonly sniper_take_aim_dc: typeof sniper_take_aim_dc
 	readonly spawnlord_aura: typeof spawnlord_aura
 	readonly spawnlord_master_bash: typeof spawnlord_master_bash
 	readonly spawnlord_master_freeze: typeof spawnlord_master_freeze
@@ -5367,11 +7017,14 @@ declare const Dota2SDK: {
 	readonly spectre_spectral_dagger: typeof spectre_spectral_dagger
 	readonly spirit_breaker_bulldoze: typeof spirit_breaker_bulldoze
 	readonly spirit_breaker_charge_of_darkness: typeof spirit_breaker_charge_of_darkness
+	readonly spirit_breaker_charge_of_darkness_dc: typeof spirit_breaker_charge_of_darkness_dc
 	readonly spirit_breaker_empowering_haste: typeof spirit_breaker_empowering_haste
 	readonly spirit_breaker_greater_bash: typeof spirit_breaker_greater_bash
+	readonly spirit_breaker_greater_bash_dc: typeof spirit_breaker_greater_bash_dc
 	readonly spirit_breaker_herd_mentality: typeof spirit_breaker_herd_mentality
 	readonly spirit_breaker_knockback_amp: typeof spirit_breaker_knockback_amp
 	readonly spirit_breaker_nether_strike: typeof spirit_breaker_nether_strike
+	readonly spirit_breaker_nether_strike_dc: typeof spirit_breaker_nether_strike_dc
 	readonly spirit_breaker_planar_pocket: typeof spirit_breaker_planar_pocket
 	readonly storm_spirit_ball_lightning: typeof storm_spirit_ball_lightning
 	readonly storm_spirit_electric_rave: typeof storm_spirit_electric_rave
@@ -5388,9 +7041,12 @@ declare const Dota2SDK: {
 	readonly techies_focused_detonate: typeof techies_focused_detonate
 	readonly techies_land_mines: typeof techies_land_mines
 	readonly techies_minefield_sign: typeof techies_minefield_sign
+	readonly techies_minefield_sign_dc: typeof techies_minefield_sign_dc
 	readonly techies_mutually_assured_destruction: typeof techies_mutually_assured_destruction
 	readonly techies_reactive_tazer: typeof techies_reactive_tazer
+	readonly techies_reactive_tazer_dc: typeof techies_reactive_tazer_dc
 	readonly techies_reactive_tazer_stop: typeof techies_reactive_tazer_stop
+	readonly techies_reactive_tazer_stop_dc: typeof techies_reactive_tazer_stop_dc
 	readonly techies_remote_mines: typeof techies_remote_mines
 	readonly techies_remote_mines_self_detonate: typeof techies_remote_mines_self_detonate
 	readonly techies_spoons_stash: typeof techies_spoons_stash
@@ -5442,6 +7098,7 @@ declare const Dota2SDK: {
 	readonly tiny_toss_tree: typeof tiny_toss_tree
 	readonly tiny_tree_channel: typeof tiny_tree_channel
 	readonly tiny_tree_grab: typeof tiny_tree_grab
+	readonly trap_unselectable: typeof trap_unselectable
 	readonly treant_eyes_in_the_forest: typeof treant_eyes_in_the_forest
 	readonly treant_innate_attack_damage: typeof treant_innate_attack_damage
 	readonly treant_leech_seed: typeof treant_leech_seed
@@ -5480,10 +7137,15 @@ declare const Dota2SDK: {
 	readonly undying_tombstone_unit_grab: typeof undying_tombstone_unit_grab
 	readonly undying_tombstone_zombie_aura: typeof undying_tombstone_zombie_aura
 	readonly undying_tombstone_zombie_deathstrike: typeof undying_tombstone_zombie_deathstrike
+	readonly unicycle_race_bananas: typeof unicycle_race_bananas
+	readonly unicycle_race_slow_down: typeof unicycle_race_slow_down
+	readonly unicycle_race_speed_boost: typeof unicycle_race_speed_boost
+	readonly unicycle_race_summon_unicycle: typeof unicycle_race_summon_unicycle
 	readonly ursa_bear_down: typeof ursa_bear_down
 	readonly ursa_earthshock: typeof ursa_earthshock
 	readonly ursa_enrage: typeof ursa_enrage
 	readonly ursa_fury_swipes: typeof ursa_fury_swipes
+	readonly ursa_fury_swipes_dc: typeof ursa_fury_swipes_dc
 	readonly ursa_maul: typeof ursa_maul
 	readonly ursa_overpower: typeof ursa_overpower
 	readonly vengefulspirit_command_aura: typeof vengefulspirit_command_aura
@@ -5500,6 +7162,7 @@ declare const Dota2SDK: {
 	readonly venomancer_poison_sting: typeof venomancer_poison_sting
 	readonly venomancer_sepsis: typeof venomancer_sepsis
 	readonly venomancer_snakebite: typeof venomancer_snakebite
+	readonly venomancer_snakekiss: typeof venomancer_snakekiss
 	readonly venomancer_venomous_gale: typeof venomancer_venomous_gale
 	readonly viper_corrosive_skin: typeof viper_corrosive_skin
 	readonly viper_nethertoxin: typeof viper_nethertoxin
@@ -5516,10 +7179,13 @@ declare const Dota2SDK: {
 	readonly visage_summon_familiars: typeof visage_summon_familiars
 	readonly visage_summon_familiars_stone_form: typeof visage_summon_familiars_stone_form
 	readonly void_spirit_aether_remnant: typeof void_spirit_aether_remnant
+	readonly void_spirit_aether_remnant_dc: typeof void_spirit_aether_remnant_dc
 	readonly void_spirit_astral_step: typeof void_spirit_astral_step
 	readonly void_spirit_dissimilate: typeof void_spirit_dissimilate
 	readonly void_spirit_intrinsic_edge: typeof void_spirit_intrinsic_edge
+	readonly void_spirit_intrinsic_edge_dc: typeof void_spirit_intrinsic_edge_dc
 	readonly void_spirit_resonant_pulse: typeof void_spirit_resonant_pulse
+	readonly void_spirit_resonant_pulse_dc: typeof void_spirit_resonant_pulse_dc
 	readonly void_spirit_symmetry: typeof void_spirit_symmetry
 	readonly warlock_black_grimoire: typeof warlock_black_grimoire
 	readonly warlock_eldritch_summoning: typeof warlock_eldritch_summoning
@@ -5541,10 +7207,17 @@ declare const Dota2SDK: {
 	readonly windrunner_easy_breezy: typeof windrunner_easy_breezy
 	readonly windrunner_focusfire: typeof windrunner_focusfire
 	readonly windrunner_focusfire_cancel: typeof windrunner_focusfire_cancel
+	readonly windrunner_focusfire_cancel_dc: typeof windrunner_focusfire_cancel_dc
+	readonly windrunner_focusfire_dc: typeof windrunner_focusfire_dc
 	readonly windrunner_gale_force: typeof windrunner_gale_force
+	readonly windrunner_gale_force_dc: typeof windrunner_gale_force_dc
 	readonly windrunner_powershot: typeof windrunner_powershot
+	readonly windrunner_powershot_dc: typeof windrunner_powershot_dc
 	readonly windrunner_shackleshot: typeof windrunner_shackleshot
+	readonly windrunner_shackleshot_dc: typeof windrunner_shackleshot_dc
+	readonly windrunner_tailwind_dc: typeof windrunner_tailwind_dc
 	readonly windrunner_windrun: typeof windrunner_windrun
+	readonly windrunner_windrun_dc: typeof windrunner_windrun_dc
 	readonly winter_wyvern_arctic_burn: typeof winter_wyvern_arctic_burn
 	readonly winter_wyvern_cold_embrace: typeof winter_wyvern_cold_embrace
 	readonly winter_wyvern_dragon_sight: typeof winter_wyvern_dragon_sight

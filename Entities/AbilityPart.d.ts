@@ -1,0 +1,49 @@
+// AUTO-GENERATED - do not edit.
+/**
+ * One of an ability's effects that hurts on terms of its own: its blow, its ticks and the units it
+ * stops at are its own, all else is the ability's (`Of`). The daggers Cogliacci throws as he rides
+ * are one. A threat seen through a particle or a projectile declared as the part
+ * (`IParticleRoles.Part`, `ProjectilePart`) carries it as its `Threat.Ability`.
+ */
+declare abstract class AbilityPart<T extends Ability = Ability> implements IThreatAbility {
+	/** The ability whose effect it is. */
+	public readonly Of: T
+	public get Index(): number
+	public get Name(): string
+	public get DamageType(): DAMAGE_TYPES
+	public get HitUnitState(): bigint
+	public get CanHitSpellImmuneEnemy(): boolean
+	public get IsAttack(): boolean
+	public get MovesTarget(): boolean
+	public get LingersFor(): number
+	public get CollisionFlags(): CollisionFlag
+	public get CollisionTeam(): CollisionTeam
+	public get FlatFront(): boolean
+	public get FrontLead(): number
+	public get TriggersSpellBlock(): boolean
+	public get Radius(): number
+	public get SplashRadius(): number
+	public get WaveSpan(): number
+	public HasTargetFlags(flag: DOTA_UNIT_TARGET_FLAGS): boolean
+	public ReachesAt(target: Unit, time: number): boolean
+	public TargetsAt(target: Unit, time: number): boolean
+	public MayAimAt(target: Unit): boolean
+	public BreakRangeOf(target: Unit): number
+	public StatesOnAt(target: Unit, time: number): bigint
+	public DispelledBy(dispel: SPELL_DISPELLABLE_TYPES): boolean
+	/** Its blow at `target` before any amplification or reduction; 0 for a part that only ticks. */
+	public abstract GetRawDamage(target: Unit, context?: IDamageContext): number
+	/** Its blow at `target` as the ability's damage lands (`Ability.DamageOf`), as its own type. */
+	public GetDamage(target: Unit, context?: IDamageContext): number
+	/** Fills `out` with the ticks it lays (`Ability.DamageOverTime`); none by default. */
+	public DamageOverTime(_out: DamageTicks, _level: number, _target?: Unit): boolean
+	/** Fills `out` with a second rule of its ticks (`Ability.BesideOverTime`); none by default. */
+	public BesideOverTime(_out: DamageTicks, _level: number): boolean
+	/** Seconds after it lands that its ticks reach `target` (`Ability.ReachesAfter`); at once by default. */
+	public ReachesAfter(_target: Unit): number
+	public DamageUntil(target: Unit, seconds: number, landsAt?: number, strength?: ATTACK_DAMAGE_STRENGTH, shields?: ShieldLedger): number
+	public FieldDamageUntil(target: Unit, since: number, until: number, strength?: ATTACK_DAMAGE_STRENGTH, shields?: ShieldLedger, type?: DAMAGE_TYPES, hits?: DamageHits): number
+	public FieldDamageEndsAt(target: Unit, since: number, strength?: ATTACK_DAMAGE_STRENGTH, shields?: ShieldLedger): number
+	public NextFieldTickAt(target: Unit, since: number, from?: number): number
+	public FieldLagAt(since: number, at: number): number
+}

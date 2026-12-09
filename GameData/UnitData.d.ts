@@ -161,6 +161,14 @@ declare class UnitData {
 	/** Whether the data's `HasInventory` is a number other than 0; true without the key. */
 	public readonly HasInventory: boolean
 	/**
+	 * Whether the data's `DisableDamageDisplay` is a number other than 0: the game shows no damage
+	 * numbers on the unit, a prop or a dummy rather than a fighter - Dark Carnival's vases, crates
+	 * and barrels, Cogliacci's daggers and bounce balls, the Gaoler's lamp. False without the key.
+	 * @example
+	 * const fighter = unit.IsEnemy(hero) && !unit.UnitData.DisableDamageDisplay
+	 */
+	public readonly DisableDamageDisplay: boolean
+	/**
 	 * Whether the unit is a creep of the jungle's camps: its data marks it a neutral unit type
 	 * (`IsNeutralUnitType`) and builds it on the neutral creep class - not an event's neutral
 	 * unit, a Diretide greevil, nor Roshan.
@@ -202,6 +210,11 @@ declare class UnitData {
 	 * empty slot, a name starting with `special_` and one holding `hidden` are left out.
 	 */
 	public readonly Abilities: Map<string, boolean>
+	/**
+	 * The hero's talents: the abilities of the data's slots from `AbilityTalentStart` on, 10 by
+	 * `npc_dota_hero_base`, up to the first empty one. Empty for a unit without the key.
+	 */
+	public readonly Talents: Set<string>
 	/**
 	 * The hero's facets in the order of its data's `Facets` block, deprecated ones included:
 	 * `Hero.HeroFacet` names the one at the hero's facet key less one. Empty without the block.
