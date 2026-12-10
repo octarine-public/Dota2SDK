@@ -33,6 +33,8 @@ declare class item_armlet extends Item {
 	public get ToggleCooldown(): number
 	/** Strength Unholy Strength adds at its full: `unholy_bonus_strength`. */
 	public get UnholyStrength(): number
+	/** Armor Unholy Strength adds once its strength is all in (`UnholyArmorOn`): `unholy_bonus_armor`. */
+	public get UnholyArmor(): number
 	/** Health a second Unholy Strength drains from its bearer while it is on. */
 	public get UnholyDrain(): number
 	public get TexturePath(): string
@@ -58,6 +60,22 @@ declare class item_armlet extends Item {
 	 * armlet.UnholyStrengthAt(0.25) // 8.33: two steps of 25 / 6
 	 */
 	public UnholyStrengthAt(elapsed: number): number
+	/**
+	 * Whether Unholy Strength's armor is on `elapsed` seconds after it came on: all of it with the
+	 * last step of its strength (`UnholyRamp`), none before; its damage is there from the start,
+	 * and the off takes both at once.
+	 * @example
+	 * item_armlet.UnholyArmorOn(0.5) // false
+	 */
+	public static UnholyArmorOn(elapsed: number): boolean
+	/**
+	 * How many times heavier a physical blow lands on `owner` without Unholy Strength's armor than
+	 * with it, by `owner`'s armor now: above 1 - a blow landing while the strength comes in, right
+	 * after the armlet went off and on, is that much over one read with the armor on.
+	 * @example
+	 * const early = blow * armlet.UnholyArmorWorth(hero)
+	 */
+	public UnholyArmorWorth(owner: Unit): number
 	/**
 	 * Health Unholy Strength adds to its bearer's current health `elapsed` seconds after it came
 	 * on: `HealthGainPerStrength` for its strength then, whole points or not - its maximum takes

@@ -1965,12 +1965,12 @@ declare class Unit extends Entity {
 	 */
 	public HealthAt(time: number, except?: Unit, incoming?: ATTACK_DAMAGE_STRENGTH): number
 	/**
-	 * The next swings within `horizon` seconds of the units attacking this one, into `out`
-	 * (cleared first): each unit alive and seen that swung at it (`LastSwingTarget`) within two of
-	 * its attack intervals and did not cancel that swing (`LastSwingCancelled`), a first swing
-	 * counting from its attack point on, swings again at its rate, each landing `LastSwingPoint`
-	 * and its projectile's flight after it starts, twice for a unit that attacks twice
-	 * (`AttackRepeater`). The swing in progress is in `IncomingDamage`, other units in `FirstSwings`.
+	 * The next swings within `horizon` seconds of the units attacking this one, into `out` (cleared
+	 * first): each unit alive and seen that swung at it (`LastSwingTarget`) within two attack
+	 * intervals without cancelling, a first swing from its attack point on, then at its rate, each
+	 * landing `LastSwingPoint` and its projectile's flight after it starts, twice for an
+	 * `AttackRepeater`. An unseen unit whose blows keep landing (`SwingLanded`) swings an attack
+	 * interval after its last. The swing in progress is in `IncomingDamage`, others in `FirstSwings`.
 	 * @param strength The roll, the highest by default: damage as `GetSwingDamage` gives it, with
 	 * the hits landing before counted.
 	 * @returns `out`, each swing with its stun (`IncomingDamageEntry.Stuns`) and the soonest it may
@@ -1982,10 +1982,10 @@ declare class Unit extends Entity {
 	/**
 	 * The first blows within `horizon` seconds the enemies of this unit not attacking it may land,
 	 * at the roll `strength` (the highest by default), into `out` (cleared first): one for each
-	 * alive, seen and able to hit it that is not in `NextSwings`, at the soonest it may land
-	 * (`IncomingDamageEntry.LandsAt`), any later time as likely. Its swing starts once its attack
-	 * is ready and it has turned to this one or walked into reach, and lands after its
-	 * `QuickestSwingPoint` and its projectile's flight.
+	 * alive, seen or marked where it stands hidden (`IsMarked`), and able to hit it that is not in
+	 * `NextSwings`, at the soonest it may land (`IncomingDamageEntry.LandsAt`), any later time as
+	 * likely. Its swing starts once its attack is ready and it has turned to this one or walked
+	 * into reach, and lands after its `QuickestSwingPoint` and its projectile's flight.
 	 * @example
 	 * const blows = hero.FirstSwings(1)
 	 * const soonest = blows.reduce((at, blow) => Math.min(at, blow.LandsAt), Infinity)
@@ -2020,6 +2020,12 @@ declare class Unit extends Entity {
 	 * `LastSwingStart`, `LastSwingPoint`, and the quickest one `QuickestSwingPoint` reads.
 	 */
 	public SwingBegan(target: number, point: number): void
+	/**
+	 * Notes a blow of this unit's that landed on `target` now with the unit unseen, no swing of it
+	 * shown: the swing counts as begun its attack point and its projectile's flight ago, and
+	 * `NextSwings` foresees its next ones while such blows keep landing.
+	 */
+	public SwingLanded(target: Unit): void
 	/**
 	 * Seconds its quickest swing takes to its attack point at its haste now - its attack animations
 	 * differ, a swing not begun plays any of them, each its point shortened by the haste
