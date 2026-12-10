@@ -207,6 +207,13 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public get EvadesAttacks(): boolean
 	/**
+	 * The share of its effect a cast of it at its own caster gives him, against a cast at another
+	 * unit: all of it by default; Solar Crest's `self_efficacy` percent.
+	 * @example
+	 * const ally = crest.SelfEfficacy < 1
+	 */
+	public get SelfEfficacy(): number
+	/**
 	 * Whether a cast of it at nothing guards the units of its caster's side within its `AOERadius`
 	 * too, not its caster alone: its states, its barrier and the damage it keeps off go on each.
 	 * Pipe of Insight, Guardian Angel, Warcry. Read off the class's prototype; false for most.
