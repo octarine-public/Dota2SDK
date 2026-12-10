@@ -46,6 +46,11 @@ interface CDarkCarnival {
 	get Blessings(): readonly DarkCarnivalBlessing[]
 	/** The heroes the event is played with. */
 	get Heroes(): readonly DarkCarnivalHero[]
+	/**
+	 * The rounds of a run from the starting room on, indexed by
+	 * `DOTADarkCarnivalGameMode.RoundNumber`.
+	 */
+	get Rounds(): readonly DarkCarnivalRound[]
 	/** The heroes that are picked only once bought. */
 	get HeroUnlocks(): readonly DarkCarnivalHeroUnlock[]
 	/** The blessings the account has active. */
@@ -157,7 +162,8 @@ interface CDarkCarnival {
 	 */
 	BuyShopItem(slot: number, component: number): boolean
 	/**
-	 * Buys recipe `index` of `DarkCarnivalPlayerData.Recipes`, which builds its item. False when
+	 * Buys recipe `index` of `DarkCarnivalPlayerData.Recipes`, which builds its item, as the
+	 * shop's own button does: by the recipe alone, named by no slot or component. False when
 	 * there is no such recipe.
 	 */
 	BuyRecipe(index: number): boolean

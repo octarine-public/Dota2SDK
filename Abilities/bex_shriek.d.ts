@@ -1,7 +1,7 @@
 // AUTO-GENERATED - do not edit.
 /**
- * Shriek: a channel in which Bex shrieks `projectile_count` waves the way he faces, each a radius
- * growing from `projectile_width_start` to `projectile_width_end` (radii, not widths), flying at
+ * Shriek: a channel in which Bex shrieks `projectile_count` waves the way he faces, each a circle
+ * whose radius grows from `projectile_width_start` to `projectile_width_end`, flying at
  * `projectile_speed` as far as the cast range, `damage` to each enemy it passes. Any other cast
  * ends it. In The Howling Mass the waves go round Bex as far as `radial_blast_radius`
  * (`IsRadial`), cast at nothing with no channel (`AbilityBehaviorMask`).

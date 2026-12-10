@@ -224,6 +224,7 @@ declare const Dota2SDK: {
 	readonly DarkCarnivalRetrievalObjective: typeof DarkCarnivalRetrievalObjective
 	readonly DarkCarnivalRollingGlobe: typeof DarkCarnivalRollingGlobe
 	readonly DarkCarnivalRollingGlobeBall: typeof DarkCarnivalRollingGlobeBall
+	readonly DarkCarnivalRound: typeof DarkCarnivalRound
 	readonly DarkCarnivalRoundProgress: typeof DarkCarnivalRoundProgress
 	readonly DarkCarnivalSDK: typeof DarkCarnivalSDK
 	readonly DarkCarnivalShopItem: typeof DarkCarnivalShopItem
