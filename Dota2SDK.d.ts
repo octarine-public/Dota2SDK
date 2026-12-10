@@ -199,6 +199,19 @@ declare const Dota2SDK: {
 	readonly DarkCarnivalCapturePointObjective: typeof DarkCarnivalCapturePointObjective
 	readonly DarkCarnivalChannelObjective: typeof DarkCarnivalChannelObjective
 	readonly DarkCarnivalCombatArena: typeof DarkCarnivalCombatArena
+	/**
+	 * An arrow the game shows the local player of a Dark Carnival match to say where to go next
+	 * (`DarkCarnivalSDK.DirectionHints`): at a spot, or at a unit when it names one.
+	 * @example
+	 * const hint = DarkCarnivalSDK.DirectionHints[0]
+	 * if (hint !== undefined && hero.Distance2D(hint.Position) > 300) {
+	 * 	hero.MoveTo(hint.Position)
+	 * }
+	 */
+	readonly DarkCarnivalDirectionHint: {
+		new (): DarkCarnivalDirectionHint
+		readonly prototype: DarkCarnivalDirectionHint
+	}
 	readonly DarkCarnivalEscortObjective: typeof DarkCarnivalEscortObjective
 	readonly DarkCarnivalEventNPC: typeof DarkCarnivalEventNPC
 	readonly DarkCarnivalEventOption: typeof DarkCarnivalEventOption

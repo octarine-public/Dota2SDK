@@ -40,6 +40,11 @@ interface CDarkCarnival {
 	 * shows none.
 	 */
 	get AirlockArrow(): Nullable<Vector3>
+	/**
+	 * The arrows the game shows the local player to say where to go next, newest last: through a
+	 * corridor, to a room's way out or to what a room asks of the party; empty while it shows none.
+	 */
+	get DirectionHints(): readonly DarkCarnivalDirectionHint[]
 	/** The local player's state in the match; `undefined` outside one. */
 	get LocalPlayerData(): Nullable<DarkCarnivalPlayerData>
 	/** Every node of the blessing tree. */
