@@ -184,7 +184,8 @@ declare class AbilityData {
 	public readonly SecretShop: boolean
 	/**
 	 * On a recipe, the ways to build its item (`ItemRequirements`): each a list of the item names
-	 * it takes, kept as written, `item_blink*` with its star. Empty when absent.
+	 * it takes, kept as written, `item_blink*` with its star, without the empty name a trailing `;`
+	 * leaves (Octarine Core's). Empty when absent.
 	 */
 	public readonly ItemRequirements: string[][]
 	/**

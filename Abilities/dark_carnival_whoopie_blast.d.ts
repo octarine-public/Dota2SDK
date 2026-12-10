@@ -1,3 +1,7 @@
 // AUTO-GENERATED - do not edit.
-declare class dark_carnival_whoopie_blast extends Ability {
+/**
+ * {@link ranged_clown_attack} with its own values and projectile; the caster leaps away
+ * `leap_distance` as he shoots.
+ */
+declare class dark_carnival_whoopie_blast extends ranged_clown_attack {
 }

@@ -1,3 +1,4 @@
 // AUTO-GENERATED - do not edit.
-declare class dark_carnival_morphling_automaton_agi_waveform extends Ability {
+/** {@link dark_carnival_morphling_automaton_str_waveform} with its own values. */
+declare class dark_carnival_morphling_automaton_agi_waveform extends dark_carnival_morphling_automaton_str_waveform {
 }
