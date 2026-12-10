@@ -12,8 +12,8 @@ declare const WASM: {
 
 /**
  * The X and Y the height maps (`.vhcg`) cover: the map's, joined with the ground of the maps its
- * spawn groups place into the world. Read again as the map loads and as each spawn group comes and
- * goes.
+ * spawn groups place into the world. Read again as the map loads and on the first data update after
+ * spawn groups come or go.
  */
 interface CHeightMap {
 	/** The corner with the lowest X and Y; a copy. */

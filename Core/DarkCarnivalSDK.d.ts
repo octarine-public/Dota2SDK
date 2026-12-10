@@ -51,6 +51,18 @@ interface CDarkCarnival {
 	 * `DOTADarkCarnivalGameMode.RoundNumber`.
 	 */
 	get Rounds(): readonly DarkCarnivalRound[]
+	/**
+	 * The weight a reroll of the shop gives an item the player cannot afford, as a share of the
+	 * weight of one it can, from the game mode's data (`m_flNotAffordableRerollWeightMultiplier`).
+	 */
+	get NotAffordableRerollWeight(): number
+	/**
+	 * What a reroll of the shop after round `round` costs by the game mode's data when the player
+	 * has bought `rerolls` before it (`DarkCarnivalPlayerData.RerollsPurchased`): the round's
+	 * `RerollBaseCost`, plus `m_nRerollEscalatingCost` per reroll and `m_nRerollQuadraticCost` per
+	 * reroll squared. The player's own discounts are not in it.
+	 */
+	RerollCost(round: number, rerolls: number): number
 	/** The heroes that are picked only once bought. */
 	get HeroUnlocks(): readonly DarkCarnivalHeroUnlock[]
 	/** The blessings the account has active. */
