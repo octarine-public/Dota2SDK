@@ -233,6 +233,11 @@ declare class AbilityData {
 	 */
 	public readonly ItemIsNeutralActiveDrop: boolean
 	/**
+	 * Whether the data's `ItemIsNeutralPassiveDrop` is 1; false when absent. A Dark Carnival relic:
+	 * it goes to its holder's relics, not to an inventory slot.
+	 */
+	public readonly ItemIsNeutralPassiveDrop: boolean
+	/**
 	 * The tier of the neutral items pool the item stands in now (`scripts/npc/neutral_items.txt`),
 	 * from 1; 0 for an item no tier holds - a shop's item, or a neutral one the pool no longer has.
 	 */
