@@ -81,7 +81,8 @@ interface CTopBarPlayer {
 	Measured(kind: PlayerRect): Nullable<Rectangle>
 	/**
 	 * Where `dota_hud_top_bar.css` puts this part of the slot, for while the game lays nothing
-	 * out to measure. Undefined for a part the stylesheet leaves to whatever is around it, and
+	 * out to measure, at the scale the slot itself is laid out at: the window's, times any
+	 * `ui-scale` the top bar carries. Undefined for a part the stylesheet leaves to whatever is around it, and
 	 * while the slot itself is out of layout.
 	 */
 	Designed(kind: PlayerRect): Nullable<Rectangle>

@@ -7,6 +7,15 @@
  */
 interface CLowerHUD extends CHUDSection {
 	/**
+	 * How large the game lays the lower HUD out against its 1080p design: the window's scale times
+	 * any `ui-scale` the lower HUD carries, read off the portrait's height. The window's own scale
+	 * while the portrait takes part in no layout. A size measured in the 1080p layout, such as
+	 * how far a hotkey's box stands over its slot, times this is that size on screen.
+	 * @example
+	 * const rise = HOTKEY_RISE * GUIInfo.LowerHUD.Scale
+	 */
+	get Scale(): number
+	/**
 	 * The area the lower HUD actually covers — the union of the panels the game is laying out,
 	 * so it shrinks when a unit has no talent tree and grows when it gains extra abilities.
 	 */

@@ -1,12 +1,13 @@
 // AUTO-GENERATED - do not edit.
 /**
- * The Dark Carnival's difficulties a search can ask for, as flags: several can be asked for at once
- * (`DarkCarnivalSDK.FindMatch`).
+ * The Dark Carnival's named difficulties, as the level a match is played at
+ * (`GameRules.CustomGameDifficulty`). A search asks for a set of levels as a mask
+ * (`DarkCarnivalSDK.DifficultyMask`).
  */
 declare const enum EDarkCarnivalDifficulty {
-	Clown = 2,
-	Joker = 4,
-	Jester = 8,
-	Harlequin = 16,
-	PuppetKing = 32
+	Clown = 1,
+	Joker = 2,
+	Jester = 3,
+	Harlequin = 4,
+	PuppetKing = 5
 }

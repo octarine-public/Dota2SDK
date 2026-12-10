@@ -2417,6 +2417,7 @@ declare const Dota2SDK: {
 	readonly modifier_bex_eldritch_grasp: typeof modifier_bex_eldritch_grasp
 	readonly modifier_bex_eldritch_grasp_latch: typeof modifier_bex_eldritch_grasp_latch
 	readonly modifier_bex_howling_mass: typeof modifier_bex_howling_mass
+	readonly modifier_bex_tendril_behavior: typeof modifier_bex_tendril_behavior
 	readonly modifier_bex_unstoppable_madness_dc: typeof modifier_bex_unstoppable_madness_dc
 	readonly modifier_big_thunder_lizard_frenzy: typeof modifier_big_thunder_lizard_frenzy
 	readonly modifier_big_thunder_lizard_slam: typeof modifier_big_thunder_lizard_slam

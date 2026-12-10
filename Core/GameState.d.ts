@@ -174,6 +174,16 @@ interface CDotaGameState extends CGameState {
 	 * coach voice of restricted players is played. Off by default.
 	 */
 	SetVoiceBanBypass(enabled: boolean): void
+	/**
+	 * Asks the game server for its status report, the `status` console command's, without printing
+	 * it: every client's ping, packet loss and connection state arrive as the `ServerStatusReceived`
+	 * event of `Source2SDK.NativeEvents`, about a round trip later. Ignored while not connected,
+	 * within a second of the last request and while that one is unanswered, for up to 5 seconds.
+	 * @example
+	 * Source2SDK.NativeEvents.on("ServerStatusReceived", players => show(players))
+	 * GameState.RequestServerStatus()
+	 */
+	RequestServerStatus(): void
 	GetLatency(flow?: Flow): number
 	GetAvgLatency(flow?: Flow): number
 	/**

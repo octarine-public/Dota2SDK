@@ -72,15 +72,27 @@ interface CDarkCarnival {
 	CanPickHero(heroName: string): boolean
 	/** Whether the account bought `unlock`'s hero. */
 	IsBought(unlock: DarkCarnivalHeroUnlock): boolean
-	/** The difficulties the client's play menu has picked for the next search. */
-	get Difficulties(): EDarkCarnivalDifficulty
 	/**
-	 * Starts finding a Dark Carnival match at `difficulties`, by default those the client's play
-	 * menu has picked; `MatchFindingAnswered` brings the Game Coordinator's answer.
-	 * @example
-	 * DarkCarnivalSDK.FindMatch(EDarkCarnivalDifficulty.Clown | EDarkCarnivalDifficulty.Joker)
+	 * The difficulties the client's play menu has picked for the next search, as a mask of
+	 * {@link DifficultyMask}s; 0n while none is picked.
 	 */
-	FindMatch(difficulties?: EDarkCarnivalDifficulty): void
+	get Difficulties(): bigint
+	/**
+	 * The bit of the difficulty `level` (`EDarkCarnivalDifficulty`, `GameRules.CustomGameDifficulty`)
+	 * in a mask of difficulties, for a level from 1 to 128: `1n << (level - 1)`.
+	 * @example
+	 * DarkCarnivalSDK.FindMatch(
+	 * 	DarkCarnivalSDK.DifficultyMask(EDarkCarnivalDifficulty.Clown) |
+	 * 		DarkCarnivalSDK.DifficultyMask(EDarkCarnivalDifficulty.Joker)
+	 * )
+	 */
+	DifficultyMask(level: number): bigint
+	/**
+	 * Starts finding a Dark Carnival match at the difficulties of the mask `difficulties`, by
+	 * default those the client's play menu has picked; `MatchFindingAnswered` brings the Game
+	 * Coordinator's answer.
+	 */
+	FindMatch(difficulties?: bigint): void
 	/**
 	 * Asks Octarine's statistics how every hero does in Dark Carnival runs at `difficulty`
 	 * (`GameRules.CustomGameDifficulty`), -1 for every difficulty: its runs, win rate and pick rate,

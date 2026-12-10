@@ -40,9 +40,10 @@ interface CMatchmaking {
 	get CanLeaveSafely(): boolean
 	/**
 	 * Starts finding a match of `matchType` in `gameMode`, at the custom game difficulties of the
-	 * `difficulties` mask where the mode has them; `MatchFindingAnswered` brings the answer.
+	 * mask `difficulties` where the mode has them: bit `level - 1` for each level, up to 128.
+	 * `MatchFindingAnswered` brings the answer.
 	 */
-	StartFindingMatch(matchType: MatchType, gameMode: DOTAGameMode, difficulties?: number): void
+	StartFindingMatch(matchType: MatchType, gameMode: DOTAGameMode, difficulties?: bigint): void
 	/** Stops the party's search. */
 	StopFindingMatch(): void
 	/** Accepts the match found for the party, as the client's accept button does. */
