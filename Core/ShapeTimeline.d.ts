@@ -108,7 +108,8 @@ declare class SampledShapeTimeline implements IShapeTimeline {
  * A trapezoid whose far edge runs from `Start` along its axis at `Speed`: a breath or a wave
  * that widens as it goes. `ShapeAt` returns the stretch it has covered, so a target counts as
  * hit once the front has passed it; `ActiveAt` returns the front alone, one tick of travel
- * thick.
+ * thick. `Passes` is false for fronts that keep coming, a fan of projectiles streamed through a
+ * channel (`Ability.ChannelStreams`).
  */
 declare class SpreadingShapeTimeline implements IShapeTimeline {
 	/**
@@ -119,8 +120,8 @@ declare class SpreadingShapeTimeline implements IShapeTimeline {
 	public readonly Start: number
 	/** Units per second the far edge runs at along the trapezoid's axis. */
 	public readonly Speed: number
-	public readonly Passes = true
-	/** A far edge running along `Path` from `Start` at `Speed`, widening as the trapezoid does. */
+	public readonly Passes: boolean
+	/** A far edge running along `Path` from `Start` at `Speed`, widening as the trapezoid does; `Passes` is on by default. */
 	constructor(
 	/**
 	 * The whole area the front sweeps: `StartRadius` to either side at its `Start`, `EndRadius`
@@ -128,7 +129,7 @@ declare class SpreadingShapeTimeline implements IShapeTimeline {
 	 */
 	Path: Trapezoid2D, Start: number, 
 	/** Units per second the far edge runs at along the trapezoid's axis. */
-	Speed: number)
+	Speed: number, Passes?: boolean)
 	public get End(): number
 	public ShapeAt(time: number): Nullable<IShape2D>
 	public ActiveAt(time: number): Nullable<IShape2D>

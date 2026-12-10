@@ -392,6 +392,13 @@ declare class Ability extends Entity implements IPredictionProfile {
 	/** Units out of the caster the edge of a wave spreading out of him (`SpreadsFromCaster`) sets out at. */
 	public get WaveLead(): number
 	/**
+	 * Whether its channel looses its effect all through from its start, one projectile after
+	 * another, rather than once as it ends: Bubble Cannon's bubbles. Its cast threat then goes off
+	 * as the channel starts and stands until it ends, a front setting out every moment and hitting
+	 * a unit again and again; the projectiles it shows add to it instead of replacing it.
+	 */
+	public get ChannelStreams(): boolean
+	/**
 	 * Whether it is cast at a unit with no shape its caster's facing places (a hex, a Laguna Blade,
 	 * a Lightning Bolt that strikes the unit nearest its spot): aimed at the unit its caster faces,
 	 * it lands on that unit wherever it goes. A vector cast at a unit too, such as Walrus Kick: the
@@ -1324,7 +1331,8 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * The shape the placement in `output` covers over time, from the profile: a line as a
 	 * capsule with a running front, a cone as a trapezoid that widens as its front runs, a
 	 * circle and an area as discs, a vector cast as a rectangle from the cast point along its
-	 * direction. A cone with no speed of its own appears whole.
+	 * direction. A cone with no speed of its own appears whole. The front of a channel that streams
+	 * (`ChannelStreams`) does not pass a unit it hits: more come after it.
 	 */
 	public GetShapeTimeline(input: PredictionInput, output: PredictionOutput): IShapeTimeline
 	/** Changes the prediction's input before the core runs; nothing by default. */
