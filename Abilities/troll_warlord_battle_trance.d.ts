@@ -9,6 +9,8 @@ declare class troll_warlord_battle_trance extends Ability implements IBuff {
 	public get StatesOnCaster(): boolean
 	/** Troll's health goes no lower than 1 in the trance (`MIN_HEALTH`). */
 	public get KeepsAlive(): boolean
+	/** The trance's attack speed and lifesteal carry Troll's attacks into a fight. */
+	public get IsCombatBuff(): boolean
 	/**
 	 * Its cast lays a basic dispel on Troll - a strong one with `strong_dispel`; the basic one read
 	 * off the class, before any unit carries it.

@@ -156,7 +156,9 @@ declare class Ability extends Entity implements IPredictionProfile {
 	public get AppliesUnitState(): bigint
 	/**
 	 * Whether the states `AppliesUnitState` names go on its caster rather than on a target:
-	 * Supernova's egg, Phantasm's invulnerability, Omnislash's immunity. False for most.
+	 * Supernova's egg, Phantasm's invulnerability, Omnislash's immunity. False for most. A class
+	 * whose hit lays states on its target beside a guard of its caster's names both apart
+	 * (`HitUnitState`, `GuardUnitState`): Snowball's stun and Tusk's invulnerability in it.
 	 */
 	public get StatesOnCaster(): boolean
 	/**
@@ -260,6 +262,12 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * attacker immune to debuffs is not disarmed. Read off the class's prototype; none for most.
 	 */
 	public get DisarmsAttackers(): boolean
+	/**
+	 * Whether a cast of it makes the unit it lies on strike back at whoever damages it, by chance
+	 * on each blow, for its `GuardDuration`: the blow lands all the same - Mjollnir's Static Charge.
+	 * Read off the class's prototype; none for most.
+	 */
+	public get StrikesAttackers(): boolean
 	/**
 	 * Whether a cast of it keeps the unit it lands on alive for its `GuardDuration`: a least health
 	 * of 1 its modifier declares (`MODIFIER_PROPERTY_MIN_HEALTH`) - Shallow Grave, Battle Trance;
@@ -405,6 +413,13 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * a unit again and again; the projectiles it shows add to it instead of replacing it.
 	 */
 	public get ChannelStreams(): boolean
+	/**
+	 * Whether its effect lands as its channel ends, as most channels' do. Not one whose effect
+	 * lands as its cast point ends, its channel only keeping hold of what it took (Roshan's grab),
+	 * nor one whose channel is a tether its modifier tells (`ThreatTether`): its channel raises no
+	 * cast threat of its own.
+	 */
+	public get ChannelLands(): boolean
 	/**
 	 * Whether it is cast at a unit with no shape its caster's facing places (a hex, a Laguna Blade,
 	 * a Lightning Bolt that strikes the unit nearest its spot): aimed at the unit its caster faces,
@@ -1243,8 +1258,9 @@ declare class Ability extends Entity implements IPredictionProfile {
 	public GetCastTimeline(target: Unit | Vector3, options?: ICastTimelineOptions, out?: CastTimeline): CastTimeline
 	/**
 	 * Whether the ability can be cast at the game time `time`: levelled and usable, off cooldown
-	 * and with a charge by then, enough mana by the owner's regeneration, and no stun, hex,
-	 * silence or root known to last past it that the ability does not ignore.
+	 * and with a charge by then, enough mana by the owner's regeneration (enough health now for
+	 * an owner that pays mana costs in it), and no stun, hex, silence or root known to last past
+	 * it that the ability does not ignore.
 	 */
 	public CanBeCastedAt(time: number): boolean
 	/**
@@ -1301,6 +1317,11 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * point: cast range to its edge and `CastRangeBuffer` past it. Farther, the cast breaks off.
 	 */
 	public BreakRangeOf(target: IPredictionTarget): number
+	/**
+	 * The farthest `target`'s middle may get from the caster's while a tether of the ability holds
+	 * it (`ThreatTether`); farther, the tether breaks. `BreakRangeOf` by default.
+	 */
+	public TetherRangeOf(target: IPredictionTarget): number
 	/**
 	 * Whether the effect goes through invulnerability: a unit in a cyclone or a split still takes
 	 * it. By the data, its target flags (`DOTA_UNIT_TARGET_FLAG_INVULNERABLE`); a class whose area
@@ -1727,6 +1748,13 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public get IsLifestealBuff(): boolean
 	/**
+	 * Whether its cast ends the cooldowns of its caster's abilities and items, as Refresher Orb's
+	 * Reset Cooldowns does: worth casting once what it ends is on cooldown. False for most.
+	 * @example
+	 * const again = refresher.ResetsCooldowns && ultimate.Cooldown > 0
+	 */
+	public get ResetsCooldowns(): boolean
+	/**
 	 * The attack range the buff it lays on its caster adds while it lasts - Elder Dragon Form's
 	 * dragon attacks from range: how much farther the caster reaches once it is cast. None for most.
 	 * @example
@@ -1820,8 +1848,9 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public IsHealthRestore(): this is IHealthRestore<Unit>
 	/**
-	 * `baseManaCost` as its owner pays it: cut by the owner's magic resistance for an owner that
-	 * pays mana costs in health, unchanged otherwise and with no owner.
+	 * `baseManaCost` as its owner pays it: for an owner that pays mana costs in health, times what
+	 * its modifier multiplies them by (`Unit.ManaCostToHPFactor`) and cut by its magic resistance;
+	 * unchanged otherwise and with no owner.
 	 */
 	public GetHealthCost(baseManaCost: number): number
 	/**

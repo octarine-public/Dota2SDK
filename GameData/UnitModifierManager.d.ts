@@ -134,9 +134,15 @@ interface UnitModifierManager {
 	get HealingDisabledUntil(): number
 	/**
 	 * Whether a modifier on the unit turns its mana costs into health costs
-	 * (`CONVERT_MANA_COST_TO_HEALTH_COST`): Huskar's Blood Magic.
+	 * (`CONVERT_MANA_COST_TO_HEALTH_COST`): Huskar's Blood Magic, the Dark Carnival's Nothl Spear.
 	 */
 	get IsConvertManaCostToHPCost(): boolean
+	/**
+	 * What a mana cost is multiplied by as the unit pays it in health
+	 * (`CONVERT_MANA_COST_TO_HEALTH_COST`), before its magic resistance: 1 for Blood Magic, 1.5
+	 * for the Nothl Spear; 0 for a unit that pays in mana.
+	 */
+	get ManaCostToHPFactor(): number
 	/**
 	 * Whether the unit's attacks on `target` deal magical damage instead of physical
 	 * (`PROCATTACK_CONVERT_PHYSICAL_TO_MAGICAL`): Muerta's Pierce the Veil.

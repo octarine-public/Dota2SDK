@@ -515,6 +515,12 @@ declare class Modifier {
 	 */
 	public get BlockLossPerHit(): number
 	/**
+	 * Whether the block its class declares (`MODIFIER_PROPERTY_TOTAL_CONSTANT_BLOCK`) is its
+	 * parent's mana, each blow it takes spending mana as a cast does: Gorgon's Gem's. False by
+	 * default.
+	 */
+	public get BarrierOfMana(): boolean
+	/**
 	 * The damage the modifier deals its parent from now until game time `time` while it keeps
 	 * damaging it (`IsDamageOverTime`): the ticks it lays (`DamageOverTime`) from its
 	 * `CreationTime` to its end, each through the parent's shields as the ones before left them.

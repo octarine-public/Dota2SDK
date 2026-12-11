@@ -1,7 +1,4 @@
 // AUTO-GENERATED - do not edit.
-declare class shredder_chakram_2 extends Ability implements INuke {
-	public IsNuke(): this is INuke
-	public GetBaseAOERadiusForLevel(level: number): number
-	public GetBaseSpeedForLevel(level: number): number
-	public GetBaseDamageForLevel(level: number): number
+/** The second saw Aghanim's Scepter gives Timbersaw: the first one's twin, its own spin. */
+declare class shredder_chakram_2 extends shredder_chakram {
 }

@@ -8,6 +8,8 @@
 declare class storm_spirit_overload extends Ability implements IBuff {
 	public readonly BuffModifierName = "modifier_storm_spirit_electric_rave"
 	public GetBaseAOERadiusForLevel(level: number): number
+	/** Electric Rave's cooldown with the Shard (`shard_cooldown`): the passive has none. */
+	public GetMaxCooldownForLevel(level: number): number
 	/**
 	 * With the Shard a cast at nothing that takes no cast point, not a passive: the game gives
 	 * `NO_TARGET | IMMEDIATE` then.

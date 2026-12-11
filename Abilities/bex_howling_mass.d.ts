@@ -9,6 +9,17 @@ declare class bex_howling_mass extends Ability {
 	public GetBaseAOERadiusForLevel(level: number): number
 	/** The transformation before the mass rolls: `transform_duration`. */
 	public GetBaseActivationDelayForLevel(level: number): number
+	/** Seconds between two burns of the mass: the first server tick more than `damage_tick_rate` on. */
+	public get BurnEvery(): number
+	/** The madness each burn builds on an enemy (`bex_madness`): `madness_per_second` over `damage_tick_rate`. */
+	public get MadnessPerBurn(): number
 	/** Whether Bex rolls as the mass now. */
 	public get IsRolling(): boolean
+	/**
+	 * The mass burns the enemies within `damage_radius` of Bex while he rolls:
+	 * `damage_per_second` over each `damage_tick_rate`, on Bex's own clock whoever walks in - the
+	 * first on the server tick after the transformation ends, each next on the first one more than
+	 * `damage_tick_rate` after the last (`DamageTicks.PastBy`); none after a unit walks out.
+	 */
+	public DamageOverTime(out: DamageTicks, level: number): boolean
 }

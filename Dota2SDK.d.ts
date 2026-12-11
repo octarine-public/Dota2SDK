@@ -183,6 +183,14 @@ declare const Dota2SDK: {
 		 * or within `dealtWithin` after it.
 		 */
 		DueBy(first: number, interval: number, time: number): number
+		/**
+		 * Seconds to the first server tick more than `seconds` on: when a think run every server tick
+		 * acts that waits for more than `seconds` to pass - 0.25 s on the 8th tick, 0.5 s on the 16th.
+		 * @example
+		 * // the mass burns anew once `damage_tick_rate` has passed since its last burn
+		 * out.Interval = DamageTicks.PastBy(rate)
+		 */
+		PastBy(seconds: number): number
 	}
 	/**
 	 * A Dark Carnival affix as its data describes it (`DarkCarnivalSDK.GetAffix`): what it changes and
@@ -2451,9 +2459,66 @@ declare const Dota2SDK: {
 	readonly modifier_beastmaster_wild_axes: typeof modifier_beastmaster_wild_axes
 	readonly modifier_beastmaster_wild_axes_intrinsic: typeof modifier_beastmaster_wild_axes_intrinsic
 	readonly modifier_berserker_troll_break: typeof modifier_berserker_troll_break
+	/** On a horror of Cosmic Horrors for its life: its bites deal magical damage. */
+	readonly modifier_bex_cosmic_horror_behavior: {
+		new (...args: ConstructorParameters<typeof Modifier>): modifier_bex_cosmic_horror_behavior
+		readonly prototype: modifier_bex_cosmic_horror_behavior
+	}
 	readonly modifier_bex_eldritch_grasp: typeof modifier_bex_eldritch_grasp
 	readonly modifier_bex_eldritch_grasp_latch: typeof modifier_bex_eldritch_grasp_latch
+	/** On an enemy Eldritch Grasp pulls in, till it arrives: the pull's damage lands then. */
+	readonly modifier_bex_eldritch_grasp_pull: {
+		new (...args: ConstructorParameters<typeof Modifier>): modifier_bex_eldritch_grasp_pull
+		readonly prototype: modifier_bex_eldritch_grasp_pull
+	}
+	/**
+	 * On an enemy Bex swallowed (Engorge): stunned, invulnerable and out of the game inside him till
+	 * he spits it out, which deals it the spell's damage (`bex_engorge.DamageOverTime`).
+	 */
+	readonly modifier_bex_engorge_victim: {
+		new (...args: ConstructorParameters<typeof Modifier>): modifier_bex_engorge_victim
+		readonly prototype: modifier_bex_engorge_victim
+	}
 	readonly modifier_bex_howling_mass: typeof modifier_bex_howling_mass
+	/**
+	 * On a unit Bex's Madness drove mad, for `debuff_duration`: muted and silenced, it attacks an
+	 * ally by it or, with none, itself (`bex_madness`).
+	 */
+	readonly modifier_bex_madness_debuff: {
+		new (...args: ConstructorParameters<typeof Modifier>): modifier_bex_madness_debuff
+		readonly prototype: modifier_bex_madness_debuff
+	}
+	/**
+	 * On a mad unit for each attack it has launched that has not landed yet, from the launch on: the
+	 * attack's blow is still to come (`bex_madness.SelfHit`).
+	 */
+	readonly modifier_bex_madness_debuff_attack_logic: {
+		new (...args: ConstructorParameters<typeof Modifier>): modifier_bex_madness_debuff_attack_logic
+		readonly prototype: modifier_bex_madness_debuff_attack_logic
+	}
+	/** Bex's Madness on Bex himself: what his madness does to the enemies it is built on. */
+	readonly modifier_bex_madness_intrinsic: {
+		new (...args: ConstructorParameters<typeof Modifier>): modifier_bex_madness_intrinsic
+		readonly prototype: modifier_bex_madness_intrinsic
+	}
+	/**
+	 * On an enemy Bex built madness on: its stacks are the madness, which drives it mad at
+	 * `max_madness` (`modifier_bex_madness_debuff`) and wears off when nothing adds to it.
+	 */
+	readonly modifier_bex_madness_tracker: {
+		new (...args: ConstructorParameters<typeof Modifier>): modifier_bex_madness_tracker
+		readonly prototype: modifier_bex_madness_tracker
+	}
+	/** On Bex while he channels Shriek: it shrieks the waves, the way he faces. */
+	readonly modifier_bex_shriek: {
+		new (...args: ConstructorParameters<typeof Modifier>): modifier_bex_shriek
+		readonly prototype: modifier_bex_shriek
+	}
+	/** On Bex while he shrieks in The Howling Mass: the waves go round him. */
+	readonly modifier_bex_shriek_radial: {
+		new (...args: ConstructorParameters<typeof Modifier>): modifier_bex_shriek_radial
+		readonly prototype: modifier_bex_shriek_radial
+	}
 	readonly modifier_bex_tendril_behavior: typeof modifier_bex_tendril_behavior
 	readonly modifier_bex_unstoppable_madness_dc: typeof modifier_bex_unstoppable_madness_dc
 	readonly modifier_big_thunder_lizard_frenzy: typeof modifier_big_thunder_lizard_frenzy

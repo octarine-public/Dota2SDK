@@ -185,6 +185,11 @@ declare class Threat {
 	/** Whether the hold of the effect is already on `Target` and only its ending blow remains. */
 	public HoldApplied: boolean
 	/**
+	 * The one unit a tether holds (`ThreatTether`): the effect gets to it alone, while it stays in
+	 * the area, and to no other unit. None for the rest.
+	 */
+	public Tethered?: IPredictionTarget
+	/**
 	 * Game time the effect first covered anything, kept while its shape is laid anew (`Relay`): the
 	 * moment a field (`Lingers`) came on, which its ticks count from - Scorched Earth's a second
 	 * apart from the cast, wherever Doom has walked since.
@@ -287,7 +292,7 @@ declare class Threat {
 	 * Whether the effect landing at the game time `time` gets to `unit` at all
 	 * (`IThreatAbility.ReachesAt`). A spell block takes only an effect bound to the unit that bears
 	 * it (`BoundTo`): the area one bound to another unit lays round it goes past a block
-	 * (`IThreatAbility.TargetsAt`).
+	 * (`IThreatAbility.TargetsAt`). A tether gets to the unit it holds alone (`Tethered`).
 	 */
 	public ReachesAt(unit: IPredictionTarget, time: number): boolean
 	/**
@@ -332,7 +337,8 @@ declare class Threat {
 	/**
 	 * Whether a unit of hull `hull` standing at `position` is inside anything the threat covers
 	 * over its whole life: the full path of a projectile, the area of a landing effect; for an
-	 * effect still being aimed, the effect aimed at `unit`.
+	 * effect still being aimed, the effect aimed at `unit`. A tether covers nothing for a unit it
+	 * does not hold (`Tethered`).
 	 */
 	public Covers(position: Vector3, hull?: number, unit?: IPredictionTarget): boolean
 	/**

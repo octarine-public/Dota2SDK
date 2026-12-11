@@ -804,6 +804,12 @@ declare class Unit extends Entity {
 	 * `IsAttackImpaired` let such a unit act.
 	 */
 	public get ActsInvulnerable(): boolean
+	/**
+	 * Whether the unit attacks though invulnerable: one that acts so (`ActsInvulnerable`), or Storm
+	 * Spirit in Ball Lightning, whom the ball carries while he attacks and turns to his target.
+	 * `IsAttackImpaired` lets such a unit attack.
+	 */
+	public get AttacksInvulnerable(): boolean
 	/** Whether the unit is Arc Warden's Tempest Double; once marked, it stays one for its life. */
 	public get IsTempestDouble(): boolean
 	/**
@@ -938,7 +944,7 @@ declare class Unit extends Entity {
 	public get IsAttackReady(): boolean
 	/**
 	 * Whether the unit cannot attack however long it waits: invulnerable but for
-	 * `ActsInvulnerable`, disarmed, ignoring move and attack orders, or with no attack at all
+	 * `AttacksInvulnerable`, disarmed, ignoring move and attack orders, or with no attack at all
 	 * (`DOTA_UNIT_CAP_NO_ATTACK`, a Proximity Mine's).
 	 */
 	public get IsAttackImpaired(): boolean
@@ -1035,6 +1041,23 @@ declare class Unit extends Entity {
 	public get ManaPercent(): number
 	/** `Mana` as a fraction of `MaxMana`, 1 when full; 0 when `MaxMana` is 0. */
 	public get ManaPercentDecimal(): number
+	/**
+	 * What the unit's barriers against every kind of damage can still take off blows, as they
+	 * stand: Aphotic Shield's pool, the mana Gorgon's Gem spends (`UnitModifierManager.GetBarrier`).
+	 */
+	public get Barrier(): number
+	/**
+	 * The part of `Barrier` that is the unit's mana (`Modifier.BarrierOfMana`): a mana cost spends
+	 * it as a blow does. 0 without such a barrier.
+	 */
+	public get ManaBarrier(): number
+	/** `HP` with `Barrier` on top: the damage after its armor and resistances the unit takes before it dies. */
+	public get EffectiveHP(): number
+	/**
+	 * `MaxHP` with the most `Barrier` holds: a barrier of mana when the mana is full, any other as
+	 * it stands. `EffectiveHP` over it is the share of health and barrier the unit has left.
+	 */
+	public get EffectiveMaxHP(): number
 	/** The unit's minimap icon from its unit data (`UnitData.MinimapIcon`). */
 	public get MinimapIcon(): string
 	/** The size of the unit's minimap icon from its unit data; -1 when the data gives none. */
@@ -1336,9 +1359,15 @@ declare class Unit extends Entity {
 	/** The name of the hero's facet; always empty on a unit that is no `Hero`. */
 	public get HeroFacet(): string
 	/**
-	 * Whether a modifier on the unit turns its mana costs into health costs: Huskar's Blood Magic.
+	 * Whether a modifier on the unit turns its mana costs into health costs: Huskar's Blood Magic,
+	 * the Dark Carnival's Nothl Spear.
 	 */
 	public get IsConvertManaCostToHPCost(): boolean
+	/**
+	 * What a mana cost is multiplied by as the unit pays it in health, before its magic resistance
+	 * (`Ability.GetHealthCost`); 0 for a unit that pays in mana.
+	 */
+	public get ManaCostToHPFactor(): number
 	/**
 	 * Whether a modifier on the unit avoids damage outright (`MODIFIER_PROPERTY_AVOID_DAMAGE`):
 	 * Borrowed Time, Refraction. `GetAttackDamage` gives 0 on such a target.
@@ -2286,11 +2315,13 @@ declare class Unit extends Entity {
 	public ResponseTime(response: Ability, at?: Unit | Vector3): number
 	/**
 	 * The nearest spot no threat in the store covers that the unit can walk to before the earliest
-	 * of `threats` lands, with when the walk has to start. The walk goes round blocked cells at the
-	 * speed the unit is expected to have (`WalkDistance`), its turn counted; the spot keeps half a
-	 * grid cell clear of the edge of a threat in time. It leaves a field it stands in
-	 * (`Threat.Lingers`: Macropyre, Rot) at once. `undefined` with no spot in time, or when every
-	 * threat is bound to the unit (`Threat.BoundTo`).
+	 * of `threats` lands, with when the walk has to start: round blocked cells at its expected speed
+	 * (`WalkDistance`), its turn counted, half a grid cell clear of a threat's edge in time. It
+	 * leaves at once a field it stands in (`Threat.Lingers`: Macropyre, Rot) and an area laid over
+	 * it with no end the game tells. With no spot clear of the threats' whole paths it takes the
+	 * nearest one none harms once it is there and none crosses on the way, the walk due at once.
+	 * @returns `undefined` with no such spot either, or when every threat is bound to the unit
+	 * (`Threat.BoundTo`).
 	 * @param threats `Threats` by default; leave out a field the unit is to stay in.
 	 * @param speedUp A buff that quickens the unit (`Ability.SpeedsUp`: Phase Boots): the walk
 	 * starts once it is up (`ResponseTime`), at the speed it gives, its cast in `Escape.Travel`.
@@ -2301,6 +2332,17 @@ declare class Unit extends Entity {
 	 * }
 	 */
 	public Escape(threats?: readonly Threat[], speedUp?: Ability): Nullable<Escape>
+	/**
+	 * Whether a walk set off now to `position` at the unit's speed still gets it clear: no threat
+	 * harms it there from its arrival until `horizon` seconds from now, and none crosses the
+	 * straight walk - the test `Escape` puts a spot to when none is clear of the threats' whole
+	 * paths. A spot an escape took on an earlier tick holds while this does.
+	 * @example
+	 * if (!hero.StaysClear(spot)) {
+	 * 	escape = hero.Escape()
+	 * }
+	 */
+	public StaysClear(position: Vector3, horizon?: number): boolean
 	/**
 	 * Where a cast of `ability` that moves the unit (a blink, a push, a dash: `Ability.MotionOn`)
 	 * sets it down clear of `threats` before the earliest it escapes lands, with when to cast: a

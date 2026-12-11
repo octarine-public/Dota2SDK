@@ -8,5 +8,7 @@ declare class bex_engorge extends Ability implements INuke {
 	public IsNuke(): this is INuke
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseDamageForLevel(level: number): number
+	/** The swallowed take `engorge_damage` as Bex spits them out, `engorge_duration` after. */
+	public DamageOverTime(out: DamageTicks, level: number): boolean
 	public get AppliesUnitState(): bigint
 }

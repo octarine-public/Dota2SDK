@@ -47,6 +47,13 @@ declare class COrderPolicy {
 	 */
 	public Guard(unit: Unit, ability: Nullable<Ability>, upAt: number, until: number): void
 	/**
+	 * Whether the guard a script put up on `unit` by `ability` still has to hold at the game time
+	 * `now` (`Guard`): what would end it early is to wait.
+	 * @example
+	 * const wait = OrderPolicy.Guarding(tusk, snowball)
+	 */
+	public Guarding(unit: Unit, ability: Ability, now?: number): boolean
+	/**
 	 * Whether the player's `order` would end a guard a script put up on one of its units, at the
 	 * game time `now` (`Guard`).
 	 */

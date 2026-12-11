@@ -1,5 +1,14 @@
 // AUTO-GENERATED - do not edit.
 /**
+ * A stat an affix changes on the hero carrying the item it sits on (`DarkCarnivalAffix.HeroStats`),
+ * named as an item's tooltip names it (`IAbilityStat`) where an item gives it, and otherwise
+ * `spell_amp`, `outgoing_damage`, `incoming_damage` or `shop_discount`.
+ */
+interface IAffixStat extends IAbilityStat {
+	/** How much it gives at the level asked for; negative where it takes. */
+	readonly Amount: number
+}
+/**
  * A Dark Carnival affix as its data describes it (`DarkCarnivalSDK.GetAffix`): what it changes and
  * the gold the shop asks for it on top of the item it comes on.
  */
@@ -35,4 +44,14 @@ interface DarkCarnivalAffix {
 	 * does something else.
 	 */
 	ItemActiveBonus(level: number): number
+	/**
+	 * The stats it changes on the hero at `level`, as an event NPC's affix does (Zappy's spell
+	 * amplification, Tiny's growth, Splashy's attributes); empty for an affix that changes an
+	 * ability or an item instead. The same array for each level.
+	 * @example
+	 * for (const stat of affix.HeroStats(1)) {
+	 * 	console.log(stat.Name, stat.Percentage, stat.Amount)
+	 * }
+	 */
+	HeroStats(level: number): readonly IAffixStat[]
 }

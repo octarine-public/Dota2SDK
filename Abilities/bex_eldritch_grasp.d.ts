@@ -17,6 +17,15 @@ declare class bex_eldritch_grasp extends Ability {
 	public get PullToRange(): number
 	/** Speed of the pull: `pull_speed`. */
 	public GetBaseSpeedForLevel(level: number): number
+	/**
+	 * The latch burns an enemy `latch_tick_count` times over `duration`, `damage_per_second` in
+	 * all, the first `latch_first_tick_delay` after it lands. One more tick as the grasp ends is
+	 * the pull's `pull_damage`: an enemy farther than `tentacle_pull_to_range` takes it as it
+	 * arrives (`PullTime`).
+	 */
+	public DamageOverTime(out: DamageTicks, level: number): boolean
+	/** Seconds the pull takes to bring a unit `distance` from where it ends to `tentacle_pull_to_range` of it. */
+	public PullTime(distance: number): number
 	/** Whether `unit` grasps now - the grasp of this ability's owner on it, till the pull. */
 	public Grasps(unit: Unit): boolean
 }

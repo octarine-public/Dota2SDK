@@ -43,9 +43,9 @@ declare class StaticShapeTimeline implements IShapeTimeline {
 /**
  * A capsule whose front runs along `Path` at `Speed`, setting out at `Start`: a hook, an arrow, a
  * wave. `ShapeAt` returns the stretch already travelled, so a target is covered once the front
- * has passed it, and `ActiveAt` the head alone. Without a `Speed` the whole path lands at
- * `Start`: a fissure, an earth splitter. `Passes` is false for a head that keeps harming whatever
- * is under it as it rolls, a meteor.
+ * has passed it, and `ActiveAt` the head alone: the front, or the stretch `HeadLength` long
+ * behind it. Without a `Speed` the whole path lands at `Start`: a fissure, an earth splitter.
+ * `Passes` is false for a head that keeps harming whatever is under it as it rolls, a meteor.
  */
 declare class TravellingShapeTimeline implements IShapeTimeline {
 	/** The capsule the front runs along from its `Start` to its `End`, `Radius` either side. */
@@ -60,6 +60,12 @@ declare class TravellingShapeTimeline implements IShapeTimeline {
 	 * has no round ends, so nothing behind where the wave started counts as covered.
 	 */
 	public readonly Flat: boolean
+	/**
+	 * How far behind the front the head still harms, as a hook whose whole head strikes; zero
+	 * for a head that is the front alone. The head runs on past the end of the path until
+	 * its back gets there.
+	 */
+	public readonly HeadLength: number
 	/** A front along `Path` from `Start` at `Speed`; `Passes` is on, `Flat` off by default. */
 	constructor(
 	/** The capsule the front runs along from its `Start` to its `End`, `Radius` either side. */
@@ -71,7 +77,13 @@ declare class TravellingShapeTimeline implements IShapeTimeline {
 	 * the line across the path at the front, one tick of travel thick, and the swept stretch
 	 * has no round ends, so nothing behind where the wave started counts as covered.
 	 */
-	Flat?: boolean)
+	Flat?: boolean, 
+	/**
+	 * How far behind the front the head still harms, as a hook whose whole head strikes; zero
+	 * for a head that is the front alone. The head runs on past the end of the path until
+	 * its back gets there.
+	 */
+	HeadLength?: number)
 	public get End(): number
 	public ShapeAt(time: number): Nullable<IShape2D>
 	public ActiveAt(time: number): Nullable<IShape2D>

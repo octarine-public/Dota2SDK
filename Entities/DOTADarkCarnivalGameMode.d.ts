@@ -53,4 +53,10 @@ declare class DOTADarkCarnivalGameMode extends DOTABaseGameMode {
 	public get AffixManager(): Nullable<DarkCarnivalAffixManager>
 	/** {@link PlayerData} of `playerID`; `undefined` when there is none. */
 	public GetPlayerData(playerID: number): Nullable<DarkCarnivalPlayerData>
+	/**
+	 * The relic of class `class_` among `playerID`'s relics; `undefined` without one.
+	 * @example
+	 * const rotor = gameMode.GetRelicByClass(hero.PlayerID, item_dark_carnival_relic_raging_rotor)
+	 */
+	public GetRelicByClass<T extends Item>(playerID: number, class_: Constructor<T>): Nullable<T>
 }

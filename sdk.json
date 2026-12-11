@@ -4,10 +4,10 @@
 	"dir": "Dota2SDK",
 	"layers": {
 		"shared-sdk": "3a246a0",
-		"source2-sdk": "5353e6a",
-		"menu-sdk": "6c29721",
-		"dota2-sdk": "a0e1eff"
+		"source2-sdk": "9316c45",
+		"menu-sdk": "a6aedd0",
+		"dota2-sdk": "9648059"
 	},
-	"files": 7428,
-	"treeHash": "sha256:e806456f8e09d8fbf8f2bb99f0806603ee098768725e6b05f370ea4e9fd6a9da"
+	"files": 7437,
+	"treeHash": "sha256:8627129b5f231b86acd5d8b7c461f26b35abaa63a4e7aacc069d436cf9054e40"
 }

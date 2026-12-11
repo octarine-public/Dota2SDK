@@ -5,6 +5,8 @@
  * charges, its purchase and sale, and the inventory orders.
  */
 declare class Item extends Ability {
+	/** The share of its cost an item gives back when sold ({@link SellItem}), the engine's rule. */
+	public static readonly SellShare = 0.5
 	/**
 	 * Game time in seconds (`GameState.RawGameTime`) the item can be used from; 0 when none is set.
 	 * While it lies ahead the item is muted ({@link IsMuted}) and its `Cooldown` lasts at least

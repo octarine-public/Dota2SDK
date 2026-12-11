@@ -10,4 +10,6 @@ declare class muerta_pierce_the_veil extends Ability implements IBuff {
 	public GuardsDamageOf(type: DAMAGE_TYPES): boolean
 	/** The form comes once she has transformed: `transform_duration` after the cast. */
 	public get StateDelay(): number
+	/** Her spirit form's magical attacks serve a fight she starts. */
+	public get IsCombatBuff(): boolean
 }
