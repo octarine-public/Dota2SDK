@@ -2584,6 +2584,7 @@ declare const Dota2SDK: {
 	readonly modifier_bounty_hunter_wind_walk_fade: typeof modifier_bounty_hunter_wind_walk_fade
 	readonly modifier_bounty_hunter_wind_walk_slow: typeof modifier_bounty_hunter_wind_walk_slow
 	readonly modifier_break: typeof modifier_break
+	readonly modifier_breakable_container: typeof modifier_breakable_container
 	readonly modifier_brewmaster_bottoms_up_passive: typeof modifier_brewmaster_bottoms_up_passive
 	readonly modifier_brewmaster_brew_up: typeof modifier_brewmaster_brew_up
 	readonly modifier_brewmaster_cinder_brew: typeof modifier_brewmaster_cinder_brew

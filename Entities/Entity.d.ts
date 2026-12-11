@@ -100,6 +100,11 @@ declare class Entity implements INativeEntity {
 	 */
 	public HierarchyAttachName: number
 	/**
+	 * The material group the server shows the entity's model in, as the hash of its name it
+	 * sends, the way {@link HierarchyAttachName} is; 0 for the model's default group.
+	 */
+	public MaterialGroup: number
+	/**
 	 * Names of the model's attachments, in the model's order; empty until the model has loaded.
 	 * Every entity of the same model shares the array: do not modify it.
 	 */

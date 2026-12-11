@@ -345,6 +345,8 @@ declare class AbilityData {
 	public readonly IsBreakable: boolean
 	/** Whether the item may go to the backpack: `AllowedInBackpack` 1 in its data, or absent. */
 	public readonly AllowedInBackpack: boolean
+	/** The name of the ability or item, the key it has in `globalStorage`. */
+	public get Name(): string
 	/** Whether the static `AbilityData.ShouldBeDrawable` holds its name. */
 	public get ShouldBeDrawable(): boolean
 	/**
