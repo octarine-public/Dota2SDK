@@ -3,8 +3,9 @@
  * A drop of the rolling globe sideshow (`DarkCarnivalSDK.RollingGlobeDrops`): a thinker that falls
  * straight down but for the gusts, which carry every drop but a bomb at its own share of their
  * speed. A hero on a ball catches it within `catch_radius` once it is down to `catch_height`
- * (`dark_carnival_rolling_globe_arena`); a bomb is not caught and blows up right under where it
- * was dropped.
+ * (`dark_carnival_rolling_globe_arena`), and on after it lands, for as long as it lies on the
+ * arena: it stays until it is caught, a gust blows it off or the round ends. A bomb is not caught
+ * and blows up right under where it was dropped.
  * @example
  * const arena = EntityManager.GetEntitiesByClass(dark_carnival_rolling_globe_arena)[0]
  * for (const drop of DarkCarnivalSDK.RollingGlobeDrops) {
