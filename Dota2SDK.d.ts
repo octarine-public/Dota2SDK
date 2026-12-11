@@ -237,6 +237,27 @@ declare const Dota2SDK: {
 	readonly DarkCarnivalRetrievalObjective: typeof DarkCarnivalRetrievalObjective
 	readonly DarkCarnivalRollingGlobe: typeof DarkCarnivalRollingGlobe
 	readonly DarkCarnivalRollingGlobeBall: typeof DarkCarnivalRollingGlobeBall
+	/**
+	 * A drop of the rolling globe sideshow (`DarkCarnivalSDK.RollingGlobeDrops`): a thinker that falls
+	 * straight down but for the gusts, which carry every drop but a bomb at its own share of their
+	 * speed. A hero on a ball catches it within `catch_radius` once it is down to `catch_height`
+	 * (`dark_carnival_rolling_globe_arena`); a bomb is not caught and blows up right under where it
+	 * was dropped.
+	 * @example
+	 * const arena = EntityManager.GetEntitiesByClass(dark_carnival_rolling_globe_arena)[0]
+	 * for (const drop of DarkCarnivalSDK.RollingGlobeDrops) {
+	 * 	if (arena !== undefined && drop.Kind === EDarkCarnivalRollingGlobeDrop.Coin) {
+	 * 		console.log(drop.PositionAt(drop.ReachesAt(arena.CatchHeight)))
+	 * 	}
+	 * }
+	 */
+	readonly DarkCarnivalRollingGlobeDrop: {
+		new (): DarkCarnivalRollingGlobeDrop
+		readonly prototype: DarkCarnivalRollingGlobeDrop
+		/** The share of its drawn wind scale a tome or a life drifts at: the server's own. */
+		readonly HeavyDrift: 0.5
+	}
+	readonly DarkCarnivalRollingGlobeWind: typeof DarkCarnivalRollingGlobeWind
 	readonly DarkCarnivalRound: typeof DarkCarnivalRound
 	readonly DarkCarnivalRoundProgress: typeof DarkCarnivalRoundProgress
 	readonly DarkCarnivalSDK: typeof DarkCarnivalSDK
@@ -266,6 +287,7 @@ declare const Dota2SDK: {
 	readonly EDarkCarnivalLevelPurchase: typeof EDarkCarnivalLevelPurchase
 	readonly EDarkCarnivalMysteryBoxPrize: typeof EDarkCarnivalMysteryBoxPrize
 	readonly EDarkCarnivalOptionalObjectiveState: typeof EDarkCarnivalOptionalObjectiveState
+	readonly EDarkCarnivalRollingGlobeDrop: typeof EDarkCarnivalRollingGlobeDrop
 	readonly EDarkCarnivalStageObjective: typeof EDarkCarnivalStageObjective
 	readonly EEscapeSpot: typeof EEscapeSpot
 	readonly EEvent: typeof EEvent

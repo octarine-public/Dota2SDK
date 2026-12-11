@@ -45,6 +45,22 @@ interface CDarkCarnival {
 	 * corridor, to a room's way out or to what a room asks of the party; empty while it shows none.
 	 */
 	get DirectionHints(): readonly DarkCarnivalDirectionHint[]
+	/**
+	 * The drops falling on the arena of the rolling globe sideshow while it runs, oldest first;
+	 * empty at any other time.
+	 * @example
+	 * const bombs = DarkCarnivalSDK.RollingGlobeDrops.filter(
+	 * 	drop => drop.Kind === EDarkCarnivalRollingGlobeDrop.Bomb
+	 * )
+	 */
+	get RollingGlobeDrops(): readonly DarkCarnivalRollingGlobeDrop[]
+	/**
+	 * The gust blowing over the arena of the rolling globe sideshow; `undefined` while none blows.
+	 * @example
+	 * const wind = DarkCarnivalSDK.RollingGlobeWind
+	 * const push = wind?.VelocityAt(GameState.RawGameTime)
+	 */
+	get RollingGlobeWind(): Nullable<DarkCarnivalRollingGlobeWind>
 	/** The local player's state in the match; `undefined` outside one. */
 	get LocalPlayerData(): Nullable<DarkCarnivalPlayerData>
 	/** Every node of the blessing tree. */
