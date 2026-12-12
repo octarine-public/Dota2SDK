@@ -808,6 +808,20 @@ interface NativeEventsMap {
 	/** The players whose units the changer dresses in the loadouts they share, the whole set each time it changes */
 	ChangerSharedPlayersChanged: [playerIDs: number[]]
 	/**
+	 * The items the changer has equipped, the whole set each time it changes, by class and slot;
+	 * empty while the changer is off or its inventory is not built yet. Also raised as the scripts
+	 * start.
+	 */
+	ChangerEquippedItemsChanged: [items: ChangerEquippedItem[]]
+	/**
+	 * The terrain the map shows, by definition (the loadout's, the default terrain's while nothing
+	 * is equipped, or the one `ChangerSDK.SetTerrain` picked while the changer's inventory is not
+	 * in), and whether that inventory is in, with the terrains the game has. Raised whenever the
+	 * terrain or the inventory's state changes, an equip in the armory included, and as the scripts
+	 * start. The map's ground follows the terrain at once; its lights and sky from its next load.
+	 */
+	ChangerTerrainChanged: [terrains: ChangerTerrain[], terrain: number, active: boolean]
+	/**
 	 * The players' table of a status report the server sent, one row per client it holds, as the
 	 * `status` console command asks for it.
 	 */
@@ -822,6 +836,35 @@ interface NativeEventsMap {
 	 * and whether the game sent them rather than the scripts.
 	 */
 	OrdersSent: [time: number, orders: WireOrder[], fromGame: boolean]
+}
+
+/** A terrain the game has (`ChangerTerrainChanged`): the default one and those that replace the map. */
+interface ChangerTerrain {
+	/** The terrain's definition index. */
+	readonly definition: number
+	/** The terrain's name in items_game, in English. */
+	readonly name: string
+	/** Path of the terrain's inventory picture; "" when it names none. */
+	readonly image: string
+	/** The terrain the slot holds with nothing equipped: the map's own ground. */
+	readonly isDefault: boolean
+	/** A season's terrain, the ones Dota Plus hands out by the season. */
+	readonly seasonal: boolean
+}
+
+/** An item the changer has on a loadout slot (`ChangerEquippedItemsChanged`). */
+interface ChangerEquippedItem {
+	/** The item's definition index. */
+	readonly definition: number
+	/**
+	 * Whose loadout the slot is on: a hero ID, or 1000 for the slots the account fills for every
+	 * hero (courier, wards).
+	 */
+	readonly classID: number
+	/** The slot of the class's loadout. */
+	readonly slot: number
+	/** The item's name in items_game, in English; "" for a definition it lacks. */
+	readonly name: string
 }
 
 /** A row of the server's status report (`ServerStatusReceived`). */

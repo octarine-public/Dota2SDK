@@ -7,4 +7,10 @@ declare class DarkCarnivalMysteryBox extends DarkCarnivalEventRound {
 	public readonly CoinsFound: number
 	/** The gold each player found, by player ID. */
 	public readonly GoldFound: number[]
+	/**
+	 * Whether the game still waits for the heroes on the arena's plates
+	 * (`DarkCarnivalSDK.MysteryBoxPlates`) while the round is set up; once they all stand there,
+	 * it moves them in among the boxes and shows the shuffle.
+	 */
+	public get IsWaiting(): boolean
 }

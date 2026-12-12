@@ -184,6 +184,13 @@ interface CDotaGameState extends CGameState {
 	 * GameState.RequestServerStatus()
 	 */
 	RequestServerStatus(): void
+	/** Makes the game take the account for a Dota Plus subscriber, or puts its own status back. */
+	SetDotaPlus(enabled: boolean): void
+	/**
+	 * Asks the game coordinator to claim `quantity` of an event's action, a tutorial reward for one.
+	 * Nothing is sent before the coordinator has answered a ping.
+	 */
+	ClaimEventAction(eventID: number, actionID: number, quantity?: number): void
 	GetLatency(flow?: Flow): number
 	GetAvgLatency(flow?: Flow): number
 	/**

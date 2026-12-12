@@ -13,7 +13,10 @@ declare class largo_amphibian_rhapsody extends Ability {
 	public readonly SongStartTime: number
 	/** Whether a song was strummed in the current rhapsody. */
 	public readonly FirstSongPlayed: boolean
-	/** Whether the rhapsody on takes `ability` off Largo's bar, a song in its place. */
+	/**
+	 * Whether the rhapsody on takes `ability` off Largo's bar, a song in its place: Catchy Lick,
+	 * Frogstomp or Croak of Genius, a mode's own version of one (`largo_dc_catchy_lick`) included.
+	 */
 	public Swaps(ability: Ability): boolean
 	/** The radius round Largo his songs take, the rhapsody's own. */
 	public GetBaseAOERadiusForLevel(level: number): number

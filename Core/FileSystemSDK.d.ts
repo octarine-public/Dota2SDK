@@ -20,6 +20,12 @@ declare class CFileSystem {
 	public RemoveRedirectList(handle: number): void
 	/** Turns the redirects of every list on or off. */
 	public EnableRedirects(enable: boolean): void
+	/**
+	 * Mounts the VPK at `path`, a file of a script's resources, in front of the game's files: a
+	 * redirect can then name a file inside it by its path there. It stays mounted until the game
+	 * closes. Answers whether it is mounted; false on a host that cannot mount one.
+	 */
+	public MountPack(path: string): boolean
 }
 /** The redirects of the game's file reads. */
 declare const FileSystemSDK: CFileSystem

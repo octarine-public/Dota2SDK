@@ -17,6 +17,37 @@ interface CChanger {
 	 */
 	SetEmblemAttackEffect(definition: number): void
 	/**
+	 * Takes the changer's item off the loadout slot `slot` of the class `classID`, as the native
+	 * event `ChangerEquippedItemsChanged` names them, and puts back the account's own item it
+	 * replaced, the slot's default where there was none. The game's loadout and the heroes in the
+	 * match follow at once, and the event comes again without the item.
+	 * @example
+	 * Source2SDK.NativeEvents.on("ChangerEquippedItemsChanged", items => {
+	 * 	const courier = items.find(item => item.classID === 1000)
+	 * 	if (courier !== undefined) {
+	 * 		ChangerSDK.UnequipItem(courier.classID, courier.slot)
+	 * 	}
+	 * })
+	 */
+	UnequipItem(classID: number, slot: number): void
+	/** {@link UnequipItem} for every item the changer has equipped. */
+	UnequipAllItems(): void
+	/**
+	 * Equips the changer's copy of the terrain `definition`, as the native event
+	 * `ChangerTerrainChanged` lists them, on the account's terrain slot and takes off what the slot
+	 * held; 0 or the default terrain's definition leaves the slot to its default. The armory and
+	 * the map's ground follow at once. While the changer's inventory is not in, the map shows the
+	 * terrain without the slot changing, until an equip in the armory.
+	 * @example
+	 * Source2SDK.NativeEvents.on("ChangerTerrainChanged", (terrains, terrain) => {
+	 * 	const desert = terrains.find(info => info.name === "Desert Terrain")
+	 * 	if (desert !== undefined && terrain !== desert.definition) {
+	 * 		ChangerSDK.SetTerrain(desert.definition)
+	 * 	}
+	 * })
+	 */
+	SetTerrain(definition: number): void
+	/**
 	 * Unlocks every style the changer's items earn with progress, as an arcana's style unlocks
 	 * once its counter reaches the unlock's value; the counters keep counting. Off by default.
 	 */

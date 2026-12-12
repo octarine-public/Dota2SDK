@@ -36,6 +36,25 @@ interface CDarkCarnival {
 	 */
 	get PressurePlates(): readonly Entity[]
 	/**
+	 * The pressure plates of the battle sideshow's arena (`DarkCarnivalPlayerBattleArena`), a
+	 * subset of `PressurePlates`: one at each corner of the arena, where each hero steps while the
+	 * round is set up.
+	 */
+	get BattleArenaPlates(): readonly Entity[]
+	/**
+	 * The pressure plates of the mystery box sideshow's arena (`DarkCarnivalMysteryBox`), a subset
+	 * of `PressurePlates`: the four rows of plates around its boxes, found from where the arena's
+	 * map placed its plate triggers. Empty until the client has loaded that map.
+	 */
+	get MysteryBoxPlates(): readonly Entity[]
+	/**
+	 * Whether `unit` holds an item it took from a hero of `team`: each clown the final boss's boxes
+	 * let out (`dark_carnival_cogliacci_the_box_summons`) carries a copy of what it took, while the
+	 * hero's own item stays muted (`Item.IsMuted`) under
+	 * `modifier_dark_carnival_cogliacci_stolen_items` until that clown dies.
+	 */
+	Steals(unit: Unit, team: Team): boolean
+	/**
 	 * Where the arrow to the room's way out points once the way opens; `undefined` while the game
 	 * shows none.
 	 */
@@ -61,6 +80,43 @@ interface CDarkCarnival {
 	 * const push = wind?.VelocityAt(GameState.RawGameTime)
 	 */
 	get RollingGlobeWind(): Nullable<DarkCarnivalRollingGlobeWind>
+	/**
+	 * What flies along the ropes of the tightrope sideshow while it runs, oldest first; empty at
+	 * any other time.
+	 * @example
+	 * const pickups = DarkCarnivalSDK.TightRopeObjects.filter(
+	 * 	object => object.Kind !== EDarkCarnivalTightRopeObject.Dagger
+	 * )
+	 */
+	get TightRopeObjects(): readonly DarkCarnivalTightRopeObject[]
+	/**
+	 * The coins, tomes and the life lying on the track of the unicycle race sideshow while it
+	 * runs: thinkers under `modifier_dark_carnival_unicycle_race_drop`, picked up within
+	 * `DarkCarnivalUnicycleRace.PickupRadius`. The client cannot tell them apart before one is
+	 * picked up; empty at any other time.
+	 * @example
+	 * const near = DarkCarnivalSDK.UnicycleRaceLoot.filter(drop => drop.Distance2D(hero) < 500)
+	 */
+	get UnicycleRaceLoot(): readonly Entity[]
+	/**
+	 * The bananas lying on the track of the unicycle race sideshow while it runs: a rider within
+	 * `DarkCarnivalUnicycleRace.BananaRadius` of one slips and is stunned. Empty at any other time.
+	 */
+	get UnicycleRaceBananas(): readonly Entity[]
+	/**
+	 * The bananas riders toss onto the track of the unicycle race sideshow (`unicycle_race_bananas`):
+	 * thinkers under `modifier_dark_carnival_unicycle_race_banana`, where each comes down. A rider
+	 * within `DarkCarnivalUnicycleRace.TossedBananaRadius` of one slips and is stunned. Empty at any
+	 * other time.
+	 */
+	get UnicycleRaceTossedBananas(): readonly Entity[]
+	/**
+	 * The unicycles of the unicycle race sideshow while it runs (`npc_dota_ringmaster_unicycle`,
+	 * under `modifier_dark_carnival_unicycle_race_unicycle`): they wait on the start spots while the
+	 * round is set up, and a hero who walks onto one mounts it; a ridden one moves with its rider.
+	 * Empty at any other time.
+	 */
+	get UnicycleRaceUnicycles(): readonly Entity[]
 	/** The local player's state in the match; `undefined` outside one. */
 	get LocalPlayerData(): Nullable<DarkCarnivalPlayerData>
 	/** Every node of the blessing tree. */

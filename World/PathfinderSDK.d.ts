@@ -71,19 +71,30 @@ interface CPathfinder {
 	/** The map's currents that speed a walker going their way, as the game showed them this match. */
 	readonly PathSpeed: PathSpeedMap
 	/**
-	 * Milliseconds `FindPath` spent this game tick, for a caller to keep its searches within a
-	 * budget (`ICastTimelineOptions.searchBudget`).
+	 * Milliseconds `FindPath` and `ShortestPath` spent this game tick, for a caller to keep its
+	 * searches within a budget (`ICastTimelineOptions.searchBudget`).
 	 */
 	get TickSearchTime(): number
 	/**
-	 * The cheapest walkable route from `from` to `to`, its corners as world points with terrain
-	 * height; `undefined` when no line of cells the walker can stand in joins them, other units
-	 * aside (`NavGrid.Connected`). A goal inside an obstacle is moved to the nearest passable cell
-	 * within three cells.
+	 * The route the server walks a unit ordered from `from` to `to`, its corners as world points
+	 * with terrain height; `undefined` when no line of cells the walker can stand in joins them,
+	 * other units aside (`NavGrid.Connected`). A goal inside an obstacle is moved to the nearest
+	 * passable cell within three cells. The route is the walk, not the shortest way: the way back
+	 * may run elsewhere (`ShortestPath`).
 	 * @example
 	 * const path = PathfinderSDK.FindPath(hero.Position, target, { unit: hero })
 	 */
 	FindPath(from: Vector3, to: Vector3, options?: IPathOptions): Nullable<Path>
+	/**
+	 * The shortest way a walker has between `from` and `to`, the same from either end: straight
+	 * where every cell between lets it through, else turning at the corners of the cells that do
+	 * not. `undefined` when it does not get there within `options.maxDistance`; a goal inside an
+	 * obstacle is moved as `FindPath` moves it. Meant for ways of some dozens of cells: the work
+	 * grows with the square of the corners near the way.
+	 * @example
+	 * const way = PathfinderSDK.ShortestPath(hero.Position, spot, { unit: hero, maxDistance: 1200 })
+	 */
+	ShortestPath(from: Vector3, to: Vector3, options?: IPathOptions): Nullable<Path>
 	/**
 	 * Every cell reachable from `from` within `time` seconds at `speed`, with arrival times; a cell
 	 * counts as reached when any point of it is in reach (`ReachableRegion.Budget`).

@@ -49,7 +49,10 @@ interface CCameraSDK {
 	 */
 	get Angles(): QAngle
 	set Angles(value: QAngle)
-	/** The view's field of view; -1 before there is a view. */
+	/**
+	 * The view's horizontal field of view in degrees at the window's aspect, as the engine renders
+	 * it; -1 before there is a view.
+	 */
 	get FoV(): number
 	/** The camera's distance; -1 without a camera or while none is set. Setting it zooms. */
 	get Distance(): number

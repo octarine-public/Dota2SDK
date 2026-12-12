@@ -277,6 +277,19 @@ declare const Dota2SDK: {
 	readonly DarkCarnivalStartingRoom: typeof DarkCarnivalStartingRoom
 	readonly DarkCarnivalStashedItem: typeof DarkCarnivalStashedItem
 	readonly DarkCarnivalTightRope: typeof DarkCarnivalTightRope
+	/**
+	 * Something flying along a rope of the tightrope sideshow (`DarkCarnivalSDK.TightRopeObjects`):
+	 * a dagger or a pickup, thrown from one end of a rope (`DarkCarnivalTightRope.Ropes`) toward the
+	 * other as a linear projectile.
+	 * @example
+	 * const daggers = DarkCarnivalSDK.TightRopeObjects.filter(
+	 * 	object => object.Kind === EDarkCarnivalTightRopeObject.Dagger
+	 * )
+	 */
+	readonly DarkCarnivalTightRopeObject: {
+		new (): DarkCarnivalTightRopeObject
+		readonly prototype: DarkCarnivalTightRopeObject
+	}
 	readonly DarkCarnivalTightRopeSegment: typeof DarkCarnivalTightRopeSegment
 	readonly DarkCarnivalUnicycleRace: typeof DarkCarnivalUnicycleRace
 	readonly DataTeamPlayer: typeof DataTeamPlayer
@@ -291,6 +304,7 @@ declare const Dota2SDK: {
 	readonly EDOTASpecialBonusOperation: typeof EDOTASpecialBonusOperation
 	readonly EDOTASpecialBonusStats: typeof EDOTASpecialBonusStats
 	readonly EDarkCarnivalBlessingsSave: typeof EDarkCarnivalBlessingsSave
+	readonly EDarkCarnivalCannonballTarget: typeof EDarkCarnivalCannonballTarget
 	readonly EDarkCarnivalDifficulty: typeof EDarkCarnivalDifficulty
 	readonly EDarkCarnivalEventNPCResponseResult: typeof EDarkCarnivalEventNPCResponseResult
 	readonly EDarkCarnivalHeroUnlock: typeof EDarkCarnivalHeroUnlock
@@ -299,6 +313,8 @@ declare const Dota2SDK: {
 	readonly EDarkCarnivalOptionalObjectiveState: typeof EDarkCarnivalOptionalObjectiveState
 	readonly EDarkCarnivalRollingGlobeDrop: typeof EDarkCarnivalRollingGlobeDrop
 	readonly EDarkCarnivalStageObjective: typeof EDarkCarnivalStageObjective
+	readonly EDarkCarnivalTightRopeObject: typeof EDarkCarnivalTightRopeObject
+	readonly EDarkCarnivalTightRopeWalk: typeof EDarkCarnivalTightRopeWalk
 	readonly EEscapeSpot: typeof EEscapeSpot
 	readonly EEvent: typeof EEvent
 	readonly EFontName: typeof EFontName
@@ -362,6 +378,7 @@ declare const Dota2SDK: {
 	GetPositionHeight(loc: Vector2 | Vector3): number
 	readonly GridNav: typeof GridNav
 	readonly GridNavCellFlags: typeof GridNavCellFlags
+	readonly GuiseTrees: typeof GuiseTrees
 	readonly HUDPanel: typeof HUDPanel
 	readonly HallOfFame: typeof HallOfFame
 	readonly HeightMap: typeof HeightMap
@@ -2886,7 +2903,7 @@ declare const Dota2SDK: {
 	readonly modifier_dark_carnival_elite_chest_opened: typeof modifier_dark_carnival_elite_chest_opened
 	readonly modifier_dark_carnival_elite_clumsy: typeof modifier_dark_carnival_elite_clumsy
 	readonly modifier_dark_carnival_elite_clumsy_net: typeof modifier_dark_carnival_elite_clumsy_net
-	readonly modifier_dark_carnival_elite_clumsy_net_incoming: typeof modifier_dark_carnival_elite_clumsy_net_incoming
+	readonly modifier_dark_carnival_elite_clumsy_net_thinker: typeof modifier_dark_carnival_elite_clumsy_net_thinker
 	readonly modifier_dark_carnival_elite_decay: typeof modifier_dark_carnival_elite_decay
 	readonly modifier_dark_carnival_elite_decay_aura: typeof modifier_dark_carnival_elite_decay_aura
 	readonly modifier_dark_carnival_elite_decay_recovery: typeof modifier_dark_carnival_elite_decay_recovery

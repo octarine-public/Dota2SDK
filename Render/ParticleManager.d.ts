@@ -55,6 +55,34 @@ interface IDrawLineOptions {
 	/** Goes to the line particle beside `Alpha` and `Width`; 0 by default. */
 	Mode2D?: number
 }
+/** How `ParticlesSDK.DrawBand` draws its band; every field may be left out. */
+interface IDrawBandOptions {
+	/** Color of the band, its alpha as the opacity; opaque aqua by default. */
+	Color?: Color
+	/** Half the width of the band at its start, in world units; 50 by default. */
+	Width?: number
+	/** Half the width of the band at its end; as at its start by default. */
+	WidthEnd?: number
+	/** Units above the ground the band lies at; 18 by default, the height a `DrawLine` lies at. */
+	Height?: number
+	/**
+	 * Whether the band lightens the ground instead of being blended over it: each of the red, green
+	 * and blue of what is behind it is raised to that of `Color` times its opacity, and left as
+	 * it is where it is brighter already. Bands that lie over one another then look as one, with no
+	 * seam where they meet (what a shape filled with several bands needs), at the price of showing
+	 * little on ground brighter than the color. Off by default. Changing it makes the particle anew.
+	 */
+	Lighten?: boolean
+}
+/** How `ParticlesSDK.DrawPolyline` and `DrawGroundLine` draw their line; every field may be left out. */
+interface IDrawPolylineOptions {
+	/** Color of the line, its alpha as the opacity; opaque aqua by default. */
+	Color?: Color
+	/** Half the width of the line in world units; 1.5 by default, as the edge of `DrawCircle`. */
+	Width?: number
+	/** Units above the ground the line lies at; 18 by default, the height a `DrawLine` lies at. */
+	Height?: number
+}
 /** Where `ParticlesSDK.DrawLineToTarget` puts the ends of its line; every field may be left out. */
 interface IDrawLineTargetOptions {
 	/** Not read: the line is always attached with `PATTACH_ABSORIGIN`. */
@@ -168,6 +196,8 @@ declare class ParticlesSDK implements IParticleOwner {
 	 * game fails to make it, and all of them leave when the match ends.
 	 */
 	public readonly AllParticles: Map<any, Particle>
+	/** How many points one `DrawPolyline` particle takes: a particle's control points past its look. */
+	public static readonly PolylinePoints = 60
 	/** A manager with no particles. It stays in `Instances` for good: make one and keep it. */
 	constructor()
 	/**
@@ -195,6 +225,34 @@ declare class ParticlesSDK implements IParticleOwner {
 	 * or updated in place. An entity end stands for its position at the time of the call.
 	 */
 	public DrawLine(key: any, entity: Entity, endPosition: Entity | Vector3, options?: IDrawLineOptions): Particle
+	/**
+	 * A filled band on the ground from `start` to `end`, its sides straight from the one width to
+	 * the other - a rectangle, a trapezoid or, with no width at an end, a triangle; it follows the
+	 * ground along its length, lies level across its width and is hidden behind what stands in
+	 * front of it. Made on `entity` under `key` or updated in place.
+	 * @example
+	 * particles.DrawBand("lane", hero, from, to, { Color: new Color(90, 200, 255, 60), Width: 120 })
+	 */
+	public DrawBand(key: any, entity: Entity, start: Vector3, end: Vector3, options?: IDrawBandOptions): Particle
+	/**
+	 * A straight line on the ground from `start` to `end`, looking as a `DrawPolyline` through the
+	 * two does but moved in place: for a line whose ends change often. It follows the ground along
+	 * its length and is hidden behind what stands in front of it. Made on `entity` under `key` or
+	 * updated in place.
+	 * @example
+	 * particles.DrawGroundLine("aim", hero, hero.Position, target, { Color: Color.Yellow })
+	 */
+	public DrawGroundLine(key: any, entity: Entity, start: Vector3, end: Vector3, options?: IDrawPolylineOptions): Particle
+	/**
+	 * Straight segments through the first `count` of `points`, at most {@link PolylinePoints}, laid
+	 * on the ground and hidden behind what stands in front of them; made on `entity` under `key`.
+	 * The points are read when the particle is made: a call with other points makes it anew (the
+	 * line it was stays drawn until the new one is), and one with the same points only sets its
+	 * look.
+	 * @example
+	 * particles.DrawPolyline("path", hero, path, { Color: Color.Yellow })
+	 */
+	public DrawPolyline(key: any, entity: Entity, points: readonly Vector3[], options?: IDrawPolylineOptions, count?: number): Particle
 	/**
 	 * The game's range-finder line from `entity` to `endPosition`, made on `entity` under `key` or
 	 * updated in place.

@@ -101,6 +101,13 @@ declare class Particle {
 	 */
 	public Restart(): void
 	/**
+	 * Makes the effect again with the control points the particle holds, as {@link Restart} does,
+	 * but leaves the old effect in the game until the new one is made: no frame goes by with
+	 * neither drawn. {@link IsValid} is false in between. A particle whose effect is not in the
+	 * game is restarted as `Restart` does.
+	 */
+	public Renew(): void
+	/**
 	 * Removes the effect from the game, empties {@link ControlPoints} and takes the particle out
 	 * of {@link Parent}'s `AllParticles`; an effect the game is still making is removed as soon
 	 * as it is made. With `immediate` off the game lets the effect play out instead of cutting
