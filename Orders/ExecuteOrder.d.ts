@@ -646,6 +646,14 @@ declare class ExecuteOrder {
 	/** The enemy unit a cast at a point or at nothing is meant for (`aimAt`); none if not given. */
 	public get AimAt(): Nullable<Unit>
 	/**
+	 * Whether the humanizer sends it without moving its cursor: a purchase, a cast at nothing, a
+	 * stop, or the player's own given by a key or the HUD where their cursor was not (the courier's
+	 * delivery key). A script that blocks the player's orders while it steers a unit lets these go.
+	 * @example
+	 * EventsSDK.on("PrepareUnitOrders", order => !blocking || order.Cursorless)
+	 */
+	public get Cursorless(): boolean
+	/**
 	 * A sent cast's deadline in game time: by then the game must show it took (its cast point,
 	 * channel or cooldown begun, a swing's projectile gone) or it is `EOrderStage.Lost`. It moves
 	 * later while the game holds the cast behind a swing of its unit (`Swings`). `Infinity` for an
