@@ -800,8 +800,8 @@ declare class Unit extends Entity {
 	public get IsFountainInvulnerable(): boolean
 	/**
 	 * Whether the unit moves and attacks though invulnerable: in its fountain
-	 * (`IsFountainInvulnerable`), or as the soul of Dazzle's Nothl Projection. `CanMove` and
-	 * `IsAttackImpaired` let such a unit act.
+	 * (`IsFountainInvulnerable`), as the soul of Dazzle's Nothl Projection, or revived in Dark
+	 * Carnival while its protection lasts. `CanMove` and `IsAttackImpaired` let such a unit act.
 	 */
 	public get ActsInvulnerable(): boolean
 	/**
