@@ -73,6 +73,11 @@ interface CDarkCarnival {
 	 */
 	get Rounds(): readonly DarkCarnivalRound[]
 	/**
+	 * The encounter whose `ID` is `id`, as `DOTADarkCarnivalGameMode.EncounterID` gives it;
+	 * `undefined` for an ID the game's encounter data does not hold.
+	 */
+	EncounterByID(id: number): Nullable<DarkCarnivalEncounter>
+	/**
 	 * The weight a reroll of the shop gives an item the player cannot afford, as a share of the
 	 * weight of one it can, from the game mode's data (`m_flNotAffordableRerollWeightMultiplier`).
 	 */

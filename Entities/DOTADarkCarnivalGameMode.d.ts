@@ -9,8 +9,8 @@ declare class DOTADarkCarnivalGameMode extends DOTABaseGameMode {
 	/** The round the party is on, from 1; 0 before the first. */
 	public readonly RoundNumber: number
 	/**
-	 * The ID of the round's encounter in the game's `scripts/dark_carnival_game_mode_encounters.vdata`;
-	 * -1 before the first.
+	 * The ID of the round's encounter, which `DarkCarnivalSDK.EncounterByID` gives; -1 before the
+	 * first.
 	 */
 	public readonly EncounterID: number
 	/** The handle of the match's affix manager. */

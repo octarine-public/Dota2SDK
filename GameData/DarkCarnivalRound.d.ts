@@ -20,6 +20,10 @@ declare class DarkCarnivalRound {
 	public readonly ShopMaxItemCost: number
 	/** What the first reroll of the shop after it costs. */
 	public readonly RerollBaseCost: number
+	/** The encounters the game picks one of when it starts, as its data lists them. */
+	public readonly Encounters: readonly DarkCarnivalEncounter[]
+	/** Whether it goes on in the room of the round before it, as a boss's second phase does. */
+	public readonly ContinuesPreviousRoom: boolean
 	/** Whether the shopkeeper waits in the airlock after it. */
 	public get HasShop(): boolean
 }

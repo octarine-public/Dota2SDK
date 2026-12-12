@@ -220,6 +220,7 @@ declare const Dota2SDK: {
 		new (): DarkCarnivalDirectionHint
 		readonly prototype: DarkCarnivalDirectionHint
 	}
+	readonly DarkCarnivalEncounter: typeof DarkCarnivalEncounter
 	readonly DarkCarnivalEscortObjective: typeof DarkCarnivalEscortObjective
 	readonly DarkCarnivalEventNPC: typeof DarkCarnivalEventNPC
 	readonly DarkCarnivalEventOption: typeof DarkCarnivalEventOption
