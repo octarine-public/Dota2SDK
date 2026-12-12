@@ -6,4 +6,7 @@
 declare class dark_carnival_morphling_automaton_venomancer_venomous_gale extends Ability {
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number
+	public GetBaseDamageForLevel(level: number): number
+	/** `tick_damage` every `tick_interval` for `duration` on the units the gale strikes. */
+	public DamageOverTime(out: DamageTicks, level: number): boolean
 }

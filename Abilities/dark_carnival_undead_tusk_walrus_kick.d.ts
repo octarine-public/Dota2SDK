@@ -5,4 +5,6 @@
  */
 declare class dark_carnival_undead_tusk_walrus_kick extends Ability {
 	public GetBaseAOERadiusForLevel(level: number): number
+	/** `damage_pct` percent of its attack damage. */
+	public GetRawDamage(): number
 }

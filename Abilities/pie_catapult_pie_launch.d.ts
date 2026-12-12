@@ -8,4 +8,6 @@ declare class pie_catapult_pie_launch extends Ability {
 	public get SkillShotType(): ESkillShotType
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number
+	/** `attack_damage_pct` percent of its attack damage. */
+	public GetRawDamage(): number
 }

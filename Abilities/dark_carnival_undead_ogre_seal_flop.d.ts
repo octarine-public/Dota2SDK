@@ -9,5 +9,5 @@ declare class dark_carnival_undead_ogre_seal_flop extends Ability {
 	/** Its first hop comes down next to the seal: the cast threatens the ground round it. */
 	public get SkillShotType(): ESkillShotType
 	public GetBaseAOERadiusForLevel(level: number): number
-	public GetRawDamage(_target: Unit): number
+	public GetRawDamage(): number
 }

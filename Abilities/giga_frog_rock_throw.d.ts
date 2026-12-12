@@ -18,5 +18,5 @@ declare class giga_frog_rock_throw extends Ability {
 	/** The rock's flight to the farthest point is the slowest it flies. */
 	public GetBaseSpeedForLevel(level: number): number
 	/** `attack_damage_pct` percent of the frog's attack damage. */
-	public GetRawDamage(_target: Unit): number
+	public GetRawDamage(): number
 }

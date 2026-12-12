@@ -7,4 +7,6 @@
 declare class dark_carnival_undying_clown_decay extends Ability {
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseActivationDelayForLevel(level: number): number
+	/** `attack_damage_pct` percent of its attack damage. */
+	public GetRawDamage(): number
 }

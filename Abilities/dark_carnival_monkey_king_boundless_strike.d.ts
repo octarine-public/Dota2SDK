@@ -7,4 +7,5 @@
 declare class dark_carnival_monkey_king_boundless_strike extends Ability {
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseActivationDelayForLevel(level: number): number
+	public GetBaseDamageForLevel(level: number): number
 }

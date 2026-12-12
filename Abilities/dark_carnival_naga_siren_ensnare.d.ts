@@ -14,4 +14,6 @@ declare class dark_carnival_naga_siren_ensnare extends Ability {
 	public get SplashRadius(): number
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number
+	/** `attack_damage_pct` percent of its attack damage. */
+	public GetRawDamage(): number
 }

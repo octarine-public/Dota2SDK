@@ -11,4 +11,6 @@ declare class dark_carnival_primal_beast_boss_onslaught extends Ability {
 	/** As far as the charge runs: `charge_speed` for `charge_duration`. */
 	public GetBaseRangeForLevel(level: number): number
 	public GetBaseAOERadiusForLevel(level: number): number
+	/** `knockback_damage_pct` percent of his attack damage. */
+	public GetRawDamage(): number
 }

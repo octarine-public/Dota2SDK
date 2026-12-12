@@ -18,5 +18,5 @@ declare class frog_emerge extends Ability {
 	 */
 	public LeapTime(from: Vector3, to: Vector3, level?: number): number
 	/** `damage_pct` percent of the frog's attack damage. */
-	public GetRawDamage(_target: Unit): number
+	public GetRawDamage(): number
 }

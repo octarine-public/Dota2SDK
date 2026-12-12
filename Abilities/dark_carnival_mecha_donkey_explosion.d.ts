@@ -7,4 +7,5 @@
 declare class dark_carnival_mecha_donkey_explosion extends Ability {
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseActivationDelayForLevel(level: number): number
+	public GetBaseDamageForLevel(level: number): number
 }

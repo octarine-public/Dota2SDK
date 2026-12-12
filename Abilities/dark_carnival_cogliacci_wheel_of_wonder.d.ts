@@ -16,4 +16,5 @@ declare class dark_carnival_cogliacci_wheel_of_wonder extends Ability {
 	public get SkillShotType(): ESkillShotType
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number
+	public GetBaseDamageForLevel(level: number): number
 }

@@ -7,4 +7,5 @@ declare class dark_carnival_aghanim_spear extends Ability {
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number
 	public GetBaseRangeForLevel(level: number): number
+	public GetBaseDamageForLevel(level: number): number
 }

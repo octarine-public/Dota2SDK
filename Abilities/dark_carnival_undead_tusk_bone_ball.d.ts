@@ -8,4 +8,6 @@ declare class dark_carnival_undead_tusk_bone_ball extends Ability {
 	public GetBaseActivationDelayForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number
 	public GetBaseAOERadiusForLevel(level: number): number
+	/** `damage_pct` percent of its attack damage. */
+	public GetRawDamage(): number
 }

@@ -8,4 +8,7 @@ declare class dark_carnival_morphling_automaton_snapfire_scatterblast extends Ab
 	public get EndRadius(): number
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number
+	public GetBaseDamageForLevel(level: number): number
+	/** `damage`, and `point_blank_dmg_bonus_pct` percent more on a unit within `point_blank_range` of him. */
+	public GetRawDamage(target: Unit): number
 }

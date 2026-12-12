@@ -6,4 +6,6 @@
  */
 declare class snail_trebuchet_rock_cluster extends Ability {
 	public GetBaseAOERadiusForLevel(level: number): number
+	/** `attack_damage_pct` percent of its attack damage. */
+	public GetRawDamage(): number
 }

@@ -5,4 +5,6 @@
  */
 declare class sandstinger_stinger extends Ability {
 	public GetBaseAOERadiusForLevel(level: number): number
+	/** `attack_damage_pct` percent of its attack damage. */
+	public GetRawDamage(): number
 }

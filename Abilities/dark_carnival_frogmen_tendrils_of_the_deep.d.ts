@@ -9,4 +9,6 @@ declare class dark_carnival_frogmen_tendrils_of_the_deep extends Ability {
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number
 	public GetBaseRangeForLevel(level: number): number
+	/** `attack_damage_pct` percent of its attack damage. */
+	public GetRawDamage(): number
 }

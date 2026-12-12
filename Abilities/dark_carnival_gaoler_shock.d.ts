@@ -6,4 +6,6 @@
  */
 declare class dark_carnival_gaoler_shock extends Ability {
 	public GetBaseAOERadiusForLevel(level: number): number
+	/** `attack_damage_pct` percent of its attack damage. */
+	public GetRawDamage(): number
 }
