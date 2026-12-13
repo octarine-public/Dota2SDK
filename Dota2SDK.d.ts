@@ -686,6 +686,7 @@ declare const Dota2SDK: {
 	readonly bex_shriek: typeof bex_shriek
 	readonly bex_shriek_stop: typeof bex_shriek_stop
 	readonly bex_tendril: typeof bex_tendril
+	readonly bex_tendril_strike: typeof bex_tendril_strike
 	readonly bex_unstoppable_madness_dc: typeof bex_unstoppable_madness_dc
 	readonly big_thunder_lizard_frenzy: typeof big_thunder_lizard_frenzy
 	readonly big_thunder_lizard_slam: typeof big_thunder_lizard_slam
@@ -1109,6 +1110,8 @@ declare const Dota2SDK: {
 	readonly earthshaker_enchant_totem: typeof earthshaker_enchant_totem
 	readonly earthshaker_fissure: typeof earthshaker_fissure
 	readonly earthshaker_slugger: typeof earthshaker_slugger
+	readonly eimermole_miners_aura: typeof eimermole_miners_aura
+	readonly eimermole_miners_slam: typeof eimermole_miners_slam
 	readonly elder_titan_ancestral_spirit: typeof elder_titan_ancestral_spirit
 	readonly elder_titan_earth_splitter: typeof elder_titan_earth_splitter
 	readonly elder_titan_echo_stomp: typeof elder_titan_echo_stomp
@@ -6950,6 +6953,7 @@ declare const Dota2SDK: {
 	readonly npc_dota_templar_assassin_psionic_trap: typeof npc_dota_templar_assassin_psionic_trap
 	readonly npc_dota_tidehunter_automaton: typeof npc_dota_tidehunter_automaton
 	readonly npc_dota_treant_eyes: typeof npc_dota_treant_eyes
+	readonly npc_dota_unit_bex_cosmic_horror: typeof npc_dota_unit_bex_cosmic_horror
 	readonly npc_dota_unit_roshans_banner: typeof npc_dota_unit_roshans_banner
 	readonly npc_dota_unit_tidehunter_anchor: typeof npc_dota_unit_tidehunter_anchor
 	readonly npc_dota_unit_undying_tombstone: typeof npc_dota_unit_undying_tombstone
@@ -6976,6 +6980,7 @@ declare const Dota2SDK: {
 	readonly obsidian_destroyer_objurgation: typeof obsidian_destroyer_objurgation
 	readonly obsidian_destroyer_ominous_discernment: typeof obsidian_destroyer_ominous_discernment
 	readonly obsidian_destroyer_sanity_eclipse: typeof obsidian_destroyer_sanity_eclipse
+	readonly odobenus_blight: typeof odobenus_blight
 	readonly ogre_bruiser_ogre_smash: typeof ogre_bruiser_ogre_smash
 	readonly ogre_magi_bloodlust: typeof ogre_magi_bloodlust
 	readonly ogre_magi_dumb_luck: typeof ogre_magi_dumb_luck
@@ -7075,6 +7080,7 @@ declare const Dota2SDK: {
 	readonly queenofpain_shadow_strike: typeof queenofpain_shadow_strike
 	readonly queenofpain_sonic_wave: typeof queenofpain_sonic_wave
 	readonly queenofpain_succubus: typeof queenofpain_succubus
+	readonly radigull_eggstremism: typeof radigull_eggstremism
 	readonly ranged_clown_attack: typeof ranged_clown_attack
 	readonly rattletrap_armor_power: typeof rattletrap_armor_power
 	readonly rattletrap_battery_assault: typeof rattletrap_battery_assault
