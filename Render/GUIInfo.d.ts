@@ -38,6 +38,8 @@ interface CGUIInfo {
 	 * that puts one into a socket.
 	 */
 	get DarkCarnivalAffixes(): CDarkCarnivalAffixes
+	/** The dialog of the Dark Carnival event NPC the player talks to, with a card per option. */
+	get DarkCarnivalEventDialog(): CDarkCarnivalEventDialog
 	/**
 	 * The same section as {@link CGUIInfo.OpenShop}.
 	 * @deprecated the game lays out one shop — read {@link CGUIInfo.OpenShop}.
