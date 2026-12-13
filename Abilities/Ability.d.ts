@@ -370,6 +370,8 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * than its caster takes names them.
 	 */
 	public get HitUnitState(): bigint
+	/** Whether the caster runs to a marked target until it hits or a push interrupts the charge. */
+	public get ChargesTarget(): boolean
 	/**
 	 * Game time the effect lands on `unit`, which a modifier of its cast marks for it
 	 * (`ThreatModifierMark`); `Infinity` for an ability that marks none.
@@ -1306,6 +1308,14 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * keep it off: it lands and deals its damage, only its states do not (`StatesOnAt`).
 	 */
 	public ReachesAt(target: Unit, time: number): boolean
+	/**
+	 * Whether the effect landing at the game time `time` gets to `target` in a debuff immunity,
+	 * though its debuff does not take (`ReachesAt`: a spell immunity and a spell block still keep
+	 * it off), the target not invulnerable then. In the fog only an effect that would take on it
+	 * once the immunity is over counts: one that needs the target seen stays out of it. The hit
+	 * check of a prediction with `IPredictOptions.ThroughDebuffImmunity`.
+	 */
+	public ReachesThroughDebuffImmunityAt(target: Unit, time: number): boolean
 	/**
 	 * How far past its cast range a unit cast at may get while the cast point runs before the cast
 	 * breaks off, the caster then walking after it: `AbilityCastRangeBuffer` in the data, 250 for

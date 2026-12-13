@@ -440,6 +440,12 @@ declare class Modifier {
 	 */
 	public get DamageOnOwnAttack(): number
 	/**
+	 * Fraction of maximum health spent launching an attack at `target`, after current magic
+	 * resistance. `cast` is the attack ability its parent's last swing cast by hand
+	 * (`Unit.LastSwingAbility`): that one pays with its autocast off.
+	 */
+	public AttackHealthCost(_target: Unit, _cast?: Ability): number
+	/**
 	 * Whether the damage it keeps dealing its parent never kills it - it sets its parent's health,
 	 * 1 at least (`DamageTicks.SetsHealth`): the rum's hangover. None by default.
 	 */

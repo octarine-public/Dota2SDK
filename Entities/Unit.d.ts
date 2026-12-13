@@ -12,6 +12,14 @@ declare class Unit extends Entity {
 	 */
 	public static IsNpcVisibleState(state: bigint[], entId: number): boolean
 	/**
+	 * Seconds of regeneration a unit's regeneration think pays at once, and the seconds between
+	 * two thinks. In one the server sets `BaseHPRegen` anew, adds that much of it to a counter it
+	 * does not send and moves the counter's whole part, rounded down, to the health, the rest left
+	 * to the next think; a negative one takes the health no lower than 1. Between two thinks the
+	 * health does not regenerate. A number of the server's own code: no data of the game has it.
+	 */
+	public static readonly RegenThinkInterval = 0.1
+	/**
 	 * Health the unit regenerates a second, as the server last sent it. `HPRegen` is the rate the
 	 * SDK predicts health with.
 	 */
@@ -342,6 +350,11 @@ declare class Unit extends Entity {
 	 * until it swings again, `FirstSwings` its next one.
 	 */
 	public LastSwingCancelled: boolean
+	/**
+	 * The attack ability its last swing cast (`ExecuteOrder.Swings`: an orb cast by hand), kept
+	 * after the swing ends; `undefined` for a plain swing, and for one this client did not order.
+	 */
+	public LastSwingAbility: Nullable<Ability>
 	/**
 	 * The last game time the enemy team caught sight of the unit: the game re-sends a unit's
 	 * modifiers on the tick a team it was hidden from starts seeing it, and on no other - it
@@ -2031,6 +2044,22 @@ declare class Unit extends Entity {
 	 */
 	public OwnAttackHits(horizon: number, out?: IncomingDamageEntry[]): IncomingDamageEntry[]
 	/**
+	 * Fraction of maximum health spent per attack at current magic resistance (Burning Spears).
+	 * Fills `out`, cleared first, with release ticks over the next `horizon` seconds. A swing
+	 * counts when its point reaches the next attack time within a tick; a cancelled one pays
+	 * nothing. The cost may show a tick before release and leaves at least 1 HP. Returns 0 with no
+	 * paying attack in that interval. An attack ability cast by hand (`LastSwingAbility`) pays for
+	 * the swing that cast it alone: `out` holds that release, or nothing once it left.
+	 */
+	public OwnAttackCosts(horizon: number, out: number[]): number
+	/**
+	 * Game time of the tick an attack due at `due` leaves in, its attack point `point` seconds: the
+	 * server begins the swing in the first tick the point fits ahead of `due`, and the attack
+	 * leaves in the first tick past that point. `LastAttackTime` plus `SecondsPerAttack` is the
+	 * next one's `due`.
+	 */
+	public static AttackLeavesAt(due: number, point: number): number
+	/**
 	 * Game times the attacks on this unit land within `horizon` seconds, in order, into `out`,
 	 * cleared first: those on their way (`IncomingDamage`) and the next swings (`NextSwings`).
 	 */
@@ -2046,9 +2075,10 @@ declare class Unit extends Entity {
 	/**
 	 * Notes a swing this unit began now at the unit with the index `target`, its attack point played
 	 * in `point` seconds (the animation's cast point; 0 unknown): `LastSwingTarget`,
-	 * `LastSwingStart`, `LastSwingPoint`, and the quickest one `QuickestSwingPoint` reads.
+	 * `LastSwingStart`, `LastSwingPoint`, and the quickest one `QuickestSwingPoint` reads. `cast` is
+	 * the attack ability the swing casts, when an order cast it (`LastSwingAbility`).
 	 */
-	public SwingBegan(target: number, point: number): void
+	public SwingBegan(target: number, point: number, cast?: Ability): void
 	/**
 	 * Notes a blow of this unit's that landed on `target` now with the unit unseen, no swing of it
 	 * shown: the swing counts as begun its attack point and its projectile's flight ago, and

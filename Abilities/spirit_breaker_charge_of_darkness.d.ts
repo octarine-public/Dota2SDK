@@ -1,5 +1,6 @@
 // AUTO-GENERATED - do not edit.
 declare class spirit_breaker_charge_of_darkness extends Ability {
+	public get ChargesTarget(): boolean
 	public get AppliesUnitState(): bigint
 	/**
 	 * Game time in seconds the ability last made a particle, as a charge does when it begins; 0

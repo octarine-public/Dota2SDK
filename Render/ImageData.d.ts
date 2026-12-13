@@ -173,8 +173,9 @@ declare namespace ImageData {
 	/**
 	 * Path of the picture of the unit `unitName`, told by its name: a hero's (`GetHeroTexture`), a
 	 * bear's, a courier's (`team` Radiant by default), a tower's, `Icons.roshan_halloween_angry` for
-	 * `npc_dota_roshan`, the spell icon for a psionic trap, one picture per side for lane creeps and
-	 * one per kind for eidolons, Shadow Shaman wards and Warlock golems, else `GetCreepTexture`.
+	 * `npc_dota_roshan`, the spell icon for a psionic trap and for a Cosmic Horror of Bex, one picture
+	 * per side for lane creeps and one per kind for eidolons, Shadow Shaman wards and Warlock golems,
+	 * else `GetCreepTexture`.
 	 * `small` reaches heroes, couriers, towers and lane creeps. Never empty, even for "".
 	 */
 	function GetUnitTexture(unitName: string, small?: boolean, team?: Team): string

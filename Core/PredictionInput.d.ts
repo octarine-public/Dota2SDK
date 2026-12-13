@@ -56,6 +56,16 @@ interface IPredictOptions {
 	 * which `Dodge` places it; `PredictionTuning.DodgeReaction` by default.
 	 */
 	readonly DodgeReaction?: number
+	/**
+	 * Count the target as hit while it is immune to debuffs if the effect still gets to it
+	 * (`IPredictionHooks.ReachesThroughDebuffImmunityAt`): its debuff does not take, its damage
+	 * lands. For a cast the caller lets go into a BKB. Only the target counts so, not the units
+	 * around it; off by default.
+	 * @example
+	 * // Lay the area into the enemy's BKB for its damage
+	 * const output = ability.Predict(enemy, { ThroughDebuffImmunity: true })
+	 */
+	readonly ThroughDebuffImmunity?: boolean
 }
 /**
  * The hooks the core calls back on the ability while it predicts; `Ability` implements them
@@ -66,6 +76,11 @@ interface IPredictionHooks {
 	Timeline(target: IPredictionTarget | Vector3, out: CastTimeline, options?: ICastTimelineOptions): CastTimeline
 	/** Whether the effect landing at the game time `time` affects `target`. */
 	CanHitAt(target: IPredictionTarget, time: number): boolean
+	/**
+	 * Whether the effect landing at the game time `time` gets to `target` in a debuff immunity,
+	 * though its debuff does not take; read with `IPredictOptions.ThroughDebuffImmunity` only.
+	 */
+	ReachesThroughDebuffImmunityAt(target: IPredictionTarget, time: number): boolean
 	/** Seconds the effect needs from `from` to `to`; the projectile flight by default. */
 	GetTravelTime(from: Vector3, to: Vector3): number
 	/** The shape the placement in `output` covers over time. */
@@ -164,6 +179,11 @@ declare class PredictionInput {
 	/** Seconds the target walks on after the circle is laid; the tuning's when none is given. */
 	public DodgeReaction: Nullable<number>
 	/**
+	 * Whether the target counts as hit in a debuff immunity the effect still gets to
+	 * (`IPredictOptions.ThroughDebuffImmunity`). Off by default.
+	 */
+	public ThroughDebuffImmunity: boolean
+	/**
 	 * Where the cast starts when not from the caster (`IPredictOptions.SourcePosition`); invalid
 	 * when not given, and `Source` then reads the caster's position.
 	 */
@@ -239,4 +259,10 @@ declare class PredictionInput {
 	public static FromAbility(ability: IPredictionProfile, caster: IPredictionTarget, target: Nullable<IPredictionTarget | Vector3>, candidates: readonly IPredictionTarget[], obstacles: readonly IPredictionTarget[], options: IPredictOptions, out?: PredictionInput): PredictionInput
 	/** Where the cast starts from: the source position when given, the caster otherwise. */
 	public get Source(): Vector3
+	/**
+	 * Whether the effect landing at the game time `time` counts as hitting `unit`: it affects it
+	 * (`IPredictionHooks.CanHitAt`), or it is the target and gets to it in a debuff immunity
+	 * with `ThroughDebuffImmunity` on. Every hit check of the core and its strategies goes here.
+	 */
+	public HitsAt(unit: IPredictionTarget, time: number): boolean
 }

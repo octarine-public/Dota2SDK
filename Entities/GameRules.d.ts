@@ -68,6 +68,12 @@ declare class CGameRules extends Entity {
 	/** When the current {@link HeroPickState} is due to end, as the server sends it. */
 	public readonly HeroPickStateTransitionTime: number
 	/**
+	 * The players the server lets pick or ban a hero now, the bit of a player's id set for each;
+	 * `0n` until it sends one, and while it hands out no turns. In the draft of All Pick a player
+	 * holds its bit while it has no hero and its team has a pick left in the phase.
+	 */
+	public readonly PlayerIDsInControl: bigint
+	/**
 	 * Game time in seconds (`RawGameTime`) Radiant's next glyph charge comes back;
 	 * {@link GlyphCooldownRadiant} is the seconds left.
 	 */
