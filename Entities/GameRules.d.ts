@@ -227,8 +227,9 @@ declare class CGameRules extends Entity {
 	 */
 	public get IsNight(): boolean
 	/**
-	 * Whether hero selection is in its ban phase. Known for All Pick and All Draft
-	 * ({@link AllDraftPhase} 0) and Turbo (`TurboHeroPickRules.Phase`); false in any other mode and
+	 * Whether hero selection is in its ban phase. Known for All Draft ({@link AllDraftPhase} 0), for
+	 * All Pick while it runs that draft (`DOTA_HEROPICK_STATE_ALL_DRAFT_SELECT`; a lobby's All Pick
+	 * selects with no bans) and for Turbo (`TurboHeroPickRules.Phase`); false in any other mode and
 	 * outside `DOTA_GAMERULES_STATE_HERO_SELECTION`.
 	 */
 	public get IsBanPhase(): boolean
