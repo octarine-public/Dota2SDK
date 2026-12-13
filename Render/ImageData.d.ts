@@ -99,6 +99,7 @@ declare namespace ImageData {
 		icon_svg_tower: string
 		icon_svg_courier: string
 		icon_svg_lock: string
+		icon_svg_report: string
 		icon_svg_roashan: string
 		icon_svg_weather_effects: string
 		icon_svg_health: string

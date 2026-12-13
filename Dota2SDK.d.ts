@@ -71,6 +71,27 @@ declare const Dota2SDK: {
 	readonly CFileSystem: typeof CFileSystem
 	readonly CGameManager: typeof CGameManager
 	readonly CGameRules: typeof CGameRules
+	/**
+	 * The row of script icons that continues the game's own buttons of the screen's top left corner
+	 * (dashboard, settings, scoreboard): each icon stands after the rightmost game button on screen
+	 * and after the shown icons before it, at the row's own step, so a button the game adds or
+	 * hides moves the icons and never ends up under one. In hero selection the row follows the
+	 * buttons the game lays out there instead. Where the game shows no button at all (the
+	 * dashboard, a game that hides its HUD) the row starts at a fixed place of that corner.
+	 * @example
+	 * const icon = HudBarIcons.Add(10)
+	 * EventsSDK.on("Draw2D", () => {
+	 * 	icon.Shown = state.value
+	 * 	const rect = icon.Rect
+	 * 	if (icon.Shown && rect !== undefined) {
+	 * 		RendererSDK.Image(path, rect.pos1, -1, rect.Size)
+	 * 	}
+	 * })
+	 */
+	readonly CHudBarIcons: {
+		new (): CHudBarIcons
+		readonly prototype: CHudBarIcons
+	}
 	readonly CHumanizer: typeof CHumanizer
 	/**
 	 * The account's matchmaking as the Game Coordinator keeps it: the party's search, the found match
@@ -384,6 +405,15 @@ declare const Dota2SDK: {
 	readonly HeightMap: typeof HeightMap
 	readonly Hero: typeof Hero
 	readonly HitChance: typeof HitChance
+	/**
+	 * An icon's place in the row a script continues after the game's own buttons of the screen's
+	 * top left corner, handed out by {@link CHudBarIcons.Add}.
+	 */
+	readonly HudBarIcon: {
+		new (): HudBarIcon
+		readonly prototype: HudBarIcon
+	}
+	readonly HudBarIcons: typeof HudBarIcons
 	readonly Humanizer: typeof Humanizer
 	readonly ImageData: typeof ImageData
 	readonly IncomingDamage: typeof IncomingDamage
