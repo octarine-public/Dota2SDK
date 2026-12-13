@@ -25,6 +25,13 @@ interface CDarkCarnival {
 	BlessingLevel: number
 	/** The event's currency the account has to buy blessing levels and heroes with. */
 	Currency: number
+	/**
+	 * Whether the server the client is connected to runs Dark Carnival, its `dark_carnival` addon:
+	 * known from the server info, before any entity of the match, and false in the dashboard.
+	 * @example
+	 * if (GameState.IsConnected && !DarkCarnivalSDK.IsRunning) return
+	 */
+	get IsRunning(): boolean
 	/** The game mode of the Dark Carnival match the client is in; `undefined` outside one. */
 	get GameMode(): Nullable<DOTADarkCarnivalGameMode>
 	/**
