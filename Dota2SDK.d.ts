@@ -15,8 +15,46 @@ declare const Dota2SDK: {
 	readonly AttackDamageType: typeof AttackDamageType
 	readonly Attributes: typeof Attributes
 	readonly Barrack: typeof Barrack
+	/** What a blocker does for a tick, as `BlockSession.OrderOf` gives it. */
+	readonly BlockOrder: {
+		new (): BlockOrder
+		readonly prototype: BlockOrder
+	}
+	/**
+	 * A body block of one target by the units given to it each tick: one gets in front of the target
+	 * and holds it, the others stand beside that one, or round the target once they are enough to
+	 * leave it no way out. It gives no orders: the script reads `OrderOf` and gives them.
+	 * @example
+	 * session.Update(
+	 * 	blockers,
+	 * 	ExecuteOrder.EstimateDispatchDelay(enemy) + GameState.InputLag + GameState.TickInterval
+	 * )
+	 * const order = session.OrderOf(blockers[0])
+	 * if (order !== undefined && (order.Timed ? order.Now : order.Action === EBlockAction.Move)) {
+	 * 	blockers[0].MoveTo(order.Point)
+	 * }
+	 */
+	readonly BlockSession: {
+		new (): BlockSession
+		readonly prototype: BlockSession
+	}
+	/** Coefficients the body block reads. */
+	readonly BlockTuning: {
+		new (): BlockTuning
+		readonly prototype: BlockTuning
+	}
+	readonly BodyBlockSDK: typeof BodyBlockSDK
 	readonly BrawlActive: typeof BrawlActive
 	readonly Building: typeof Building
+	/**
+	 * How ground units get in each other's way and how to block one with others: the distances the
+	 * game holds between two units, its waits, and a `BlockSession` that places blockers round a
+	 * target. Use the `BodyBlockSDK` instance.
+	 */
+	readonly CBodyBlock: {
+		new (): CBodyBlock
+		readonly prototype: CBodyBlock
+	}
 	readonly CCameraBounds: typeof CCameraBounds
 	readonly CChamsOverrides: typeof CChamsOverrides
 	/**
@@ -72,11 +110,11 @@ declare const Dota2SDK: {
 	readonly CGameManager: typeof CGameManager
 	readonly CGameRules: typeof CGameRules
 	/**
-	 * The row of script icons that continues the game's own buttons of the screen's top left corner
-	 * (dashboard, settings, scoreboard): each icon stands after the rightmost game button on screen
-	 * and after the shown icons before it, at the row's own step, so a button the game adds or
-	 * hides moves the icons and never ends up under one. In hero selection the row follows the
-	 * buttons the game lays out there instead. Where the game shows no button at all (the
+	 * Script icons follow the rightmost visible game button at the top left of the screen.
+	 * The row keeps its spacing as the game adds or hides buttons, so icons stay clear of
+	 * the dashboard, settings and scoreboard buttons. In hero selection the row follows the
+	 * buttons the game lays out there instead. In Dark Carnival the row sits between the
+	 * ascension badge and the objectives, clear of the portraits. Where the game shows no button (the
 	 * dashboard, a game that hides its HUD) the row starts at a fixed place of that corner.
 	 * @example
 	 * const icon = HudBarIcons.Add(10)
@@ -321,6 +359,7 @@ declare const Dota2SDK: {
 	readonly DotaSafeMode: typeof DotaSafeMode
 	readonly EAbilitySlot: typeof EAbilitySlot
 	readonly EBlinkType: typeof EBlinkType
+	readonly EBlockAction: typeof EBlockAction
 	readonly EChamsOverride: typeof EChamsOverride
 	readonly EDOTASpecialBonusOperation: typeof EDOTASpecialBonusOperation
 	readonly EDOTASpecialBonusStats: typeof EDOTASpecialBonusStats

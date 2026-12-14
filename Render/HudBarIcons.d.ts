@@ -19,11 +19,11 @@ interface HudBarIcon {
 	get Rect(): Nullable<Rectangle>
 }
 /**
- * The row of script icons that continues the game's own buttons of the screen's top left corner
- * (dashboard, settings, scoreboard): each icon stands after the rightmost game button on screen
- * and after the shown icons before it, at the row's own step, so a button the game adds or
- * hides moves the icons and never ends up under one. In hero selection the row follows the
- * buttons the game lays out there instead. Where the game shows no button at all (the
+ * Script icons follow the rightmost visible game button at the top left of the screen.
+ * The row keeps its spacing as the game adds or hides buttons, so icons stay clear of
+ * the dashboard, settings and scoreboard buttons. In hero selection the row follows the
+ * buttons the game lays out there instead. In Dark Carnival the row sits between the
+ * ascension badge and the objectives, clear of the portraits. Where the game shows no button (the
  * dashboard, a game that hides its HUD) the row starts at a fixed place of that corner.
  * @example
  * const icon = HudBarIcons.Add(10)
