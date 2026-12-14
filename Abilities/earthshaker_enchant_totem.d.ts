@@ -2,7 +2,8 @@
 declare class earthshaker_enchant_totem extends Ability implements INuke {
 	/**
 	 * Whether `modifier_earthshaker_enchant_totem` is on its owner, the empowered strike ready: its
-	 * damage is then the owner's physical attack, otherwise Aftershock's magical blow.
+	 * damage is then the owner's physical attack, otherwise Aftershock's magical blow. While he is
+	 * in the air of the Scepter leap it is the blow of the Aftershock he lands with all the same.
 	 */
 	public HasModifier: boolean
 	/**
