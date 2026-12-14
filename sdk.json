@@ -3,9 +3,9 @@
 	"game": "dota2",
 	"dir": "Dota2SDK",
 	"layers": {
-		"shared-sdk": "55e9b3a",
-		"source2-sdk": "4bb5509",
-		"menu-sdk": "4f906e3",
+		"shared-sdk": "0254395",
+		"source2-sdk": "176cc17",
+		"menu-sdk": "a3aa851",
 		"dota2-sdk": "7e7a62b"
 	},
 	"files": 7454,
