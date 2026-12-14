@@ -631,6 +631,11 @@ declare class Ability extends Entity implements IPredictionProfile {
 	public get CanBeUsable(): boolean
 	/** The unit that carries it; `undefined` while none is known. */
 	public get Owner(): Nullable<Unit>
+	/**
+	 * Its owner's ability whose data lists it among the abilities that ability lays
+	 * (`AbilityData.SubAbilityNames`): The Howling Mass for Engorge. `undefined` for most.
+	 */
+	public get ParentAbility(): Nullable<Ability>
 	/** Whether its owner holds Aghanim's Shard; false with no owner. */
 	public get OwnerHasShard(): boolean
 	/** Whether its owner holds Aghanim's Scepter; false with no owner. */
@@ -961,6 +966,12 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * for most - a radius may count units round the target (Soul Rip) and hit no one.
 	 */
 	public get HitsAroundTarget(): boolean
+	/**
+	 * Whether the area a cast of it lays round its caster goes where he goes for as long as it
+	 * lasts, so it hits whoever he reaches in that time rather than who stood within its `Radius`
+	 * at the cast: The Howling Mass. False for most.
+	 */
+	public get AreaMovesWithCaster(): boolean
 	/**
 	 * The radius round the unit it is cast at within which its effect lands on its caster's other
 	 * enemies too, the moment it lands on that unit: its `Radius` when the game's data calls the

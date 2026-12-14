@@ -13,6 +13,7 @@ declare class bex_howling_mass extends Ability {
 	public get BurnEvery(): number
 	/** The madness each burn builds on an enemy (`bex_madness`): `madness_per_second` over `damage_tick_rate`. */
 	public get MadnessPerBurn(): number
+	public get AreaMovesWithCaster(): boolean
 	/** Whether Bex rolls as the mass now. */
 	public get IsRolling(): boolean
 	/**
