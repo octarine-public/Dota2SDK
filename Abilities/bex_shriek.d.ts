@@ -16,6 +16,29 @@ declare class bex_shriek extends Ability implements INuke {
 	 * cooldown at once, his channel untouched.
 	 */
 	public get AbilityBehaviorMask(): DOTA_ABILITY_BEHAVIOR
+	/**
+	 * Whether he shrieks now: a channel, or `modifier_bex_shriek` on him. The game shows no channel
+	 * of it and shrieks the waves while that modifier lasts. A walk keeps the waves going; another
+	 * cast ends them.
+	 */
+	public get IsChanneling(): boolean
+	/**
+	 * Degrees a second Bex turns while he shrieks: `turn_rate`. A move order turns him toward its
+	 * point that slowly, and the waves follow his facing.
+	 */
+	public get TurnRate(): number
+	/** Seconds of shrieking left: what remains of `modifier_bex_shriek` on Bex, 0 while he is silent. */
+	public get ShriekLeft(): number
+	/**
+	 * The widest angle, in radians, off Bex's facing at which the waves still touch a unit of hull
+	 * `hull` standing `distance` from him: the cone their growing circles sweep, or close to him
+	 * the first circle round his mouth. The cast range is not counted: `WaveFlight` toward the
+	 * unit tells whether the waves get that far.
+	 * @example
+	 * const off = Math.abs(angleToEnemy - bex.RotationRad)
+	 * const struck = Math.min(off, Math.PI * 2 - off) <= shriek.CoverAngle(distance, enemy.HullRadius)
+	 */
+	public CoverAngle(distance: number, hull: number): number
 	/** Whether the waves go round Bex: he is in The Howling Mass. */
 	public get IsRadial(): boolean
 	public GetBaseAOERadiusForLevel(level: number): number

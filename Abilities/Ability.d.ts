@@ -453,6 +453,12 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public ThreatLead(distance: number, hull?: number): number
 	/**
+	 * Whether a modifier it puts on times its effect (its end, or the unit it marks) rather than its
+	 * cast point: the giant clown's Melee Smash lands as its thinker runs out. Such a cast reaches
+	 * `PredictionSDK.Threats` while it winds up, though its data gives no cast point.
+	 */
+	public get TimedByModifier(): boolean
+	/**
 	 * Whether a linear projectile of the ability flying at `speed` carries its landing to its end,
 	 * hitting nothing on its way: a landing's (`SkillShotType` Circle) - Ghostship's ship,
 	 * Flamebreak's flask. A bolt that hits as it goes does not.

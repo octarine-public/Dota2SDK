@@ -13,7 +13,11 @@ type IDotaRenderer = CRenderer & {
 	WorldToScreenCustom(position: Vector2 | Vector3, cameraPosition: Vector2 | Vector3, cameraDistance?: number, cameraAngles?: QAngle, windowSize?: Vector2): Nullable<Vector2>
 	/** Projects a screen position onto a camera given explicitly rather than the live one. */
 	ScreenToWorldCustom(screen: Vector2, cameraPosition: Vector2 | Vector3, cameraDistance?: number, cameraAngles?: QAngle, windowSize?: Vector2): Vector3
-	/** Projects several screen positions onto the camera's far plane in one native call. */
+	/**
+	 * The world points the game's own cursor pick meets under several screen positions (shares of
+	 * the window) through a camera given explicitly, in one native call; not valid (`IsValid`)
+	 * where the ray meets no part of the map.
+	 */
 	ScreenToWorldFar(screens: Vector2[], cameraPosition: Vector2 | Vector3, cameraDistance?: number, cameraAngles?: QAngle, windowSize?: Vector2, fov?: number): Vector3[]
 }
 /**

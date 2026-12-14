@@ -91,7 +91,8 @@ declare class ExecuteOrder {
 	 * The unit the humanizer's camera stays centred on while `HoldOrders` is above 0, as with the
 	 * key that centres the camera on a hero held down, so orders near the unit never wait for a
 	 * pan; a point it shows where a click lands is clicked where it is, one outside that part
-	 * still moves it. None, or the unit dead or gone: the camera moves for each order's target.
+	 * still moves it, as does a unit it cannot click without a pan. None, or the unit dead or
+	 * gone: the camera moves for each order's target.
 	 * @example
 	 * ExecuteOrder.HoldOrders++
 	 * ExecuteOrder.HoldOrdersCamera = hero

@@ -40,7 +40,8 @@ interface CCameraSDK {
 	readonly DefaultAngles: QAngle
 	/**
 	 * The ground the humanizer's camera shows: the world points under the four corners of the
-	 * screen. Updated only while the humanizer runs; empty until it has placed its camera.
+	 * screen, or the level of the ground it looks at where a corner shows no part of the map.
+	 * Updated only while the humanizer runs; empty until it has placed its camera.
 	 */
 	readonly Polygon: WorldPolygon
 	/**
