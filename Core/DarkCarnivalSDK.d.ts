@@ -194,6 +194,17 @@ interface CDarkCarnival {
 	 */
 	DifficultyMask(level: number): bigint
 	/**
+	 * The difficulties the account has not unlocked yet, as a mask of {@link DifficultyMask}s: the
+	 * play menu's difficulty buttons the game greys out. 0n while the play menu is not built. The
+	 * Game Coordinator refuses a search that asks for one of them
+	 * (`EStartFindingMatchResult.DifficultyNotUnlocked`). Main thread only.
+	 * @example
+	 * void MainThread.Queue(() =>
+	 * 	DarkCarnivalSDK.FindMatch(picked & ~DarkCarnivalSDK.LockedDifficulties)
+	 * )
+	 */
+	get LockedDifficulties(): bigint
+	/**
 	 * Starts finding a Dark Carnival match at the difficulties of the mask `difficulties`, by
 	 * default those the client's play menu has picked; `MatchFindingAnswered` brings the Game
 	 * Coordinator's answer.

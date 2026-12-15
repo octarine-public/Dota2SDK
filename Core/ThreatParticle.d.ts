@@ -36,6 +36,12 @@ interface IParticleRoles<T extends Ability = Ability> {
 	 * covers its spot from then, no flight and no delay before it.
 	 */
 	readonly Lands?: boolean
+	/**
+	 * Control point whose x is the radius the particle shows: one showing another radius than the
+	 * ability's `AOERadius` belongs to another ability sharing the particle - the Morphling boss
+	 * marks his Culling Blade and his Adaptive Strike with the same marker.
+	 */
+	readonly Radius?: number
 	/** Whether the particle reports the launch of a projectile the server does not announce separately. */
 	readonly Flight?: boolean
 	/** Whether the flight's particle keeps reporting its position as it changes direction. */

@@ -77,5 +77,69 @@ interface CDarkCarnivalShop extends CHUDSection {
 	 * thread only.
 	 */
 	get RerollPrice(): Nullable<number>
+	/**
+	 * The panel of the card {@link CDarkCarnivalShop.Slot} measures, for a script's own panels to
+	 * go under. Undefined while the shop is shut or shows no such card. Main thread only.
+	 * @example
+	 * const card = GUIInfo.DarkCarnivalShop.SlotPanel(0)
+	 * const note = card?.FindChild("my_note") ?? card?.CreateChild("Label", "my_note")
+	 */
+	SlotPanel(slot: number): Nullable<Panel>
+	/**
+	 * The panel of the row {@link CDarkCarnivalShop.Row} measures. Undefined while the shop is shut
+	 * or shows no such row. Main thread only.
+	 */
+	RowPanel(slot: number, row: number): Nullable<Panel>
+	/**
+	 * The panel of the card {@link CDarkCarnivalShop.Recipe} measures. Undefined while the shop is
+	 * shut or shows no such recipe. Main thread only.
+	 */
+	RecipePanel(index: number): Nullable<Panel>
+	/**
+	 * The panel of the card {@link CDarkCarnivalShop.EnchantmentScroll} measures. Undefined while
+	 * the shop is shut or shows no such scroll. Main thread only.
+	 */
+	EnchantmentScrollPanel(index: number): Nullable<Panel>
+	/**
+	 * The panel of the card {@link CDarkCarnivalShop.LimitedTimeOffer} measures. Undefined while
+	 * the shop is shut or shows no such offer. Main thread only.
+	 */
+	LimitedTimeOfferPanel(index: number): Nullable<Panel>
+	/** The panel of the card that sells a life. Undefined while the shop is shut. Main thread only. */
+	get LifePanel(): Nullable<Panel>
+	/**
+	 * The panel of {@link CDarkCarnivalShop.Frame}, for a script's own panels to go over the
+	 * shop. Undefined while the shop is shut. Main thread only.
+	 */
+	get FramePanel(): Nullable<Panel>
+	/**
+	 * The bar under the cards that holds the gold and the reroll button, as tall as their box: a
+	 * script's own panels added to it sit beside them. Undefined while the shop is shut. Main
+	 * thread only.
+	 * @example
+	 * const bar = GUIInfo.DarkCarnivalShop.BarPanel
+	 * const note = bar?.FindChild("my_note") ?? bar?.CreateChild("Label", "my_note")
+	 */
+	get BarPanel(): Nullable<Panel>
+	/**
+	 * The line of the card `card` ({@link CDarkCarnivalShop.SlotPanel},
+	 * {@link CDarkCarnivalShop.RowPanel} and the rest) that shows its price, the gold label and
+	 * its coin in a row: a script's own panels added to it sit beside the price. For a whole
+	 * item's card it is the line of the whole item's total. Undefined for a card that shows no
+	 * price. Main thread only.
+	 * @example
+	 * const line = shop.PriceLine(card)
+	 * const note = line?.FindChild("my_note") ?? line?.CreateChild("Label", "my_note")
+	 */
+	PriceLine(card: Panel): Nullable<Panel>
+	/**
+	 * Whether the card `card` hangs a tag over its top edge, as it does its discount tag: what a
+	 * script adds to the card may reach past that edge too, clear of the card's text. False for a
+	 * whole item's card and for the cards that show no such tag. Main thread only.
+	 * @example
+	 * const tag = shop.HangsTag(card) ? card.CreateChild("Panel", "my_tag") : undefined
+	 * tag?.SetStyle("horizontal-align: left; vertical-align: top; margin-top: -8px;")
+	 */
+	HangsTag(card: Panel): boolean
 	DebugDraw(): void
 }
