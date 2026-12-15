@@ -102,6 +102,15 @@ declare class UnitPrediction {
 	 * history.
 	 */
 	public PositionAt(ticksAgo: number, out?: Vector3): Nullable<Vector3>
+	/**
+	 * How far in a straight line the unit is, by its latest networked position, from where it stood
+	 * `seconds` before it; from the oldest position kept when the history, which starts anew at a
+	 * jump, is shorter, and 0 with none before the latest.
+	 * @example
+	 * // the way the hero went over the last quarter of a second
+	 * const went = hero.Prediction.WentIn(0.25)
+	 */
+	public WentIn(seconds: number): number
 	/** Server tick of the sample `ticksAgo` back, `-1` beyond the history. */
 	public TickAt(ticksAgo: number): number
 	/**
@@ -145,6 +154,11 @@ declare class UnitPrediction {
 	 * a hold until `heldUntil` keep it, it walks at its expected speed (`WalkDistance`) any way.
 	 */
 	public ReachBetween(from: number, to: number, heldUntil: number): number
+	/**
+	 * How far the motions the unit is in or expected to go through carry it from the game time
+	 * `from` to `to`; 0 while none does.
+	 */
+	public CarriedBetween(from: number, to: number): number
 	/**
 	 * Every cell the unit can reach within `delay` seconds, the turn it has to make first
 	 * included: the set of places an enemy can be by then. A motion under way carries the unit

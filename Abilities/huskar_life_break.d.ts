@@ -17,5 +17,10 @@ declare class huskar_life_break extends Ability implements INuke {
 	public GetBaseSpeedForLevel(level: number): number
 	/** `health_damage` of the target's health as it lands (`HealthOf`). */
 	public GetRawDamage(target: Unit, context?: IDamageContext): number
+	/**
+	 * The tracking projectile launched this tick from where `caster` stands, with no particle and no
+	 * source: the one that carries its charge; none when no such is found.
+	 */
+	public ChargeProjectile(caster: Unit): Nullable<TrackingProjectile>
 	public get AppliesUnitState(): bigint
 }

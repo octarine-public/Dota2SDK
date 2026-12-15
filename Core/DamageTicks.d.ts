@@ -86,11 +86,16 @@ interface DamageTicks {
 	 */
 	PhaseKept: boolean
 	/**
-	 * Whether a tick strikes a unit only as it walks: the lowest roll counts none, the others
-	 * each tick as though the unit walks all along (`OfMoveSpeed`).
+	 * Whether a tick strikes a unit only as it moves, by the way it went since the tick before
+	 * (`OfMoveSpeed`): the lowest roll counts only the way a motion carries it
+	 * (`Unit.CarriedBetween`), the others the farthest it can go, walking whenever nothing holds
+	 * it (`Unit.ReachBetween`).
 	 */
 	WhileMoving: boolean
-	/** Raw damage each tick adds per unit of the target's move speed (`WhileMoving`). */
+	/**
+	 * Raw damage each tick adds per unit of speed the target goes at over the `Interval` before it
+	 * (`WhileMoving`).
+	 */
 	OfMoveSpeed: number
 	/**
 	 * Whether each tick strikes by chance (`Ability.TickChance`): the lowest roll counts only the

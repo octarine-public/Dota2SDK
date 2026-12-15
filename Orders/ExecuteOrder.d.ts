@@ -506,7 +506,7 @@ declare class ExecuteOrder {
 	 * already sent;
 	 * `replaces`, in the place of its owner's waiting orders that share a unit with it, when both
 	 * need the cursor and each ranks lower, or as high and of its type but no cast
-	 * (`EOrderDrop.Replaced`);
+	 * (`EOrderDrop.Replaced`), never for an order queued after what its units do;
 	 * `merges`, a walk or an attack whose units join a waiting order of its owner that merges too
 	 * and is the same click (`MergedInto`);
 	 * `keepsCast`, it waits while it would cut a cast or a channel of its units short, a cast still
@@ -519,7 +519,10 @@ declare class ExecuteOrder {
 	 * `byCursor`, a cast at a point the player's cursor picks, such as a blink on a held key: given
 	 * within `CursorReach` of the ground under it, it goes as a script's walk there does
 	 * (`AtCursor`) - the humanizer's cursor follows the player's for it, wherever on the screen
-	 * that is
+	 * that is;
+	 * `after`, the order of its giver a `queue`d one follows - a walk, then the attack-move queued
+	 * behind it: the units of another such pair that is the same two clicks ride both
+	 * (`Follows`), where a queued order with none rides nothing
 	 * @example
 	 * const order = ExecuteOrder.PrepareOrder({
 	 * 	orderType: dotaunitorder_t.DOTA_UNIT_ORDER_MOVE_TO_POSITION,
@@ -550,6 +553,7 @@ declare class ExecuteOrder {
 		aimAt?: Unit
 		computed?: boolean
 		byCursor?: boolean
+		after?: ExecuteOrder
 	}): ExecuteOrder
 	/**
 	 * Buys the local player's hero back: a script's order given to no unit, as `PrepareOrder` gives
@@ -600,6 +604,7 @@ declare class ExecuteOrder {
 		aimAt?: Unit
 		computed?: boolean
 		byCursor?: boolean
+		after?: ExecuteOrder
 	}): ExecuteOrder
 	/**
 	 * Whether the order takes its units off what they do now: a walk, an attack, a stop or a hold,
@@ -613,6 +618,16 @@ declare class ExecuteOrder {
 	 * }
 	 */
 	public get Interrupts(): boolean
+	/**
+	 * The order it is queued behind, as its giver named it (`after`) - the one that order's units
+	 * rode, when they rode one (`MergedInto`); none for an order that named none. Two queued orders
+	 * that are one click are the same click only behind the same order (`SameClick`): the units of
+	 * the second then ride the first, as their walk before it rode its walk.
+	 * @example
+	 * const walk = ExecuteOrder.PrepareOrder({ ...move, merges: true }),
+	 * 	fight = ExecuteOrder.PrepareOrder({ ...attackMove, merges: true, queue: true, after: walk })
+	 */
+	public get Follows(): Nullable<ExecuteOrder>
 	/**
 	 * Where the order is on its way to the game: queued until it is sent or dropped; one whose units
 	 * rode another order (`merges`) is where that order is.

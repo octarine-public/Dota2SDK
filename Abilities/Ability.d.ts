@@ -209,6 +209,12 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public get EvadesAttacks(): boolean
 	/**
+	 * Whether a cast of it at a point has its caster parry the attacks of enemy heroes that come
+	 * from in front of where it is cast, for its `GuardDuration`: none of their damage is taken,
+	 * and its caster faces that way at once - Shodo Sai. Read off the class's prototype; none for most.
+	 */
+	public get ParriesAttacks(): boolean
+	/**
 	 * The share of its effect a cast of it at its own caster gives him, against a cast at another
 	 * unit: all of it by default; Solar Crest's `self_efficacy` percent.
 	 * @example

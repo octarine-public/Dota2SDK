@@ -1910,6 +1910,14 @@ declare class Unit extends Entity {
 	 */
 	public ReachBetween(from: number, to: number): number
 	/**
+	 * How far the motions this unit is in or expected to go through carry it from the game time
+	 * `from` to `to`: a leap, a push, a pull; 0 while it only walks.
+	 * @example
+	 * // the way a leap under way takes the hero through Rupture's next quarter of a second
+	 * const carried = hero.CarriedBetween(now, now + 0.25)
+	 */
+	public CarriedBetween(from: number, to: number): number
+	/**
 	 * The route this unit would walk to `to`, with its own hull, flight and collision state.
 	 * @example
 	 * const path = hero.FindPath(InputManager.CursorOnWorld)
