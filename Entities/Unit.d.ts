@@ -1872,8 +1872,8 @@ declare class Unit extends Entity {
 	 * `to`, its position by default: whole ticks, landing on the first tick from which the rest of
 	 * its way fits into one more step. The way, height and all, ends where its run over the ground
 	 * comes within `ProjectileCollisionSize`; 0 from inside it. A field that changes projectile
-	 * speed (`ProjectileSpeedFactor`) counts over the stretch it covers, `Infinity` when it leaves
-	 * no speed.
+	 * speed (`ProjectileSpeedFactor`) counts over the stretch it covers; `Infinity` when it leaves
+	 * no speed, and for a projectile that has none.
 	 * @example
 	 * const flight = creep.ProjectileFlightTime(hero, hero.Position, hero.AttackProjectileSpeed)
 	 */
