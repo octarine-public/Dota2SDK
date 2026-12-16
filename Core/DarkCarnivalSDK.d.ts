@@ -243,6 +243,18 @@ interface CDarkCarnival {
 	 */
 	get BlessingsPage(): Nullable<Panel>
 	/**
+	 * Reads into `out` the blessings the blessings page shows as taken: the player's edits, which the
+	 * page sends to the Game Coordinator only as it closes, so they can differ from
+	 * {@link ActiveBlessings}. False while the page is not on screen. Main thread only.
+	 */
+	ReadPageBlessings(out: Set<DarkCarnivalBlessing>): boolean
+	/**
+	 * Sets the blessings page to `blessings` as the player's clicks do: it clears its tree, takes
+	 * them in order, each after the ones its path needs, and saves them as it closes. False while
+	 * the page is not on screen. Main thread only.
+	 */
+	TakeOnPage(blessings: readonly DarkCarnivalBlessing[]): boolean
+	/**
 	 * The cards of the hero selection grid a Dark Carnival match picks from, by the hero each
 	 * shows: the panel over the hero's image a script's own panels go under. Empty while the grid
 	 * is not built. The same map comes back until the cards change. Main thread only.
