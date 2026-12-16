@@ -536,14 +536,16 @@ declare const Dota2SDK: {
 	/** Declares the particles the class's projectile flies as, so a projectile the game announces is matched to it. */
 	ProjectileParticle(...paths: string[]): (constructor: Constructor<IThreatAbility>) => void
 	/**
-	 * A disc round `Center` that strikes `Count` times, every `Interval` from `Start`, `Radius` wide at
-	 * its first strike and `Step` wider at each after: the Gaoler's Shock. A unit a strike reaches is
-	 * struck again by each after it (`Passes` is off). `ShapeAt` gives the disc of the strike due next,
-	 * `ActiveAt` a strike's disc within half a tick of it.
+	 * A disc that strikes `Count` times, every `Interval` from `Start`: round `Center` and `Radius`
+	 * wide at its first strike, `Shift` farther along and `Step` wider at each after. The Gaoler's
+	 * Shock widens where it stands; the undead seal's Flop comes down farther along its way at each
+	 * hop. A unit a strike reaches is struck again by each after it that reaches it (`Passes` is off).
+	 * `ShapeAt` gives the disc of the strike due next, `ActiveAt` a strike's disc within half a tick
+	 * of it.
 	 */
 	readonly PulseShapeTimeline: {
 		new (
-	/** Where the strikes are centred. */
+	/** Where the first strike is centred. */
 	Center: Vector2, 
 	/** How far out the first strike reaches. */
 	Radius: number, 
@@ -552,7 +554,9 @@ declare const Dota2SDK: {
 	/** Seconds between two strikes. */
 	Interval: number, 
 	/** How many strikes there are. */
-	Count: number): PulseShapeTimeline
+	Count: number, 
+	/** How far the centre of each strike lies from the one before it; none by default. */
+	Shift?: Vector2): PulseShapeTimeline
 		readonly prototype: PulseShapeTimeline
 	}
 	readonly QuickBuySlot: typeof QuickBuySlot
