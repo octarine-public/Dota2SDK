@@ -289,6 +289,14 @@ interface CDarkCarnival {
 	 * there is no such recipe.
 	 */
 	BuyRecipe(index: number): boolean
+	/**
+	 * Buys the recipe of slot `slot`'s item (`DarkCarnivalPlayerData.ShopItems`) once no component
+	 * of it is left to buy, as the card's own button does: by the item, named by no slot or
+	 * component. A slot rolled with every component already in the inventory shows its recipe
+	 * there and nowhere in `DarkCarnivalPlayerData.Recipes`. False when the item is bought, takes
+	 * no recipe, or a component is still for sale.
+	 */
+	BuyShopItemRecipe(slot: number): boolean
 	/** Rolls new items into the local player's shop for `DarkCarnivalPlayerData.RerollCost`. */
 	RerollShop(): void
 	/** Pins slot `slot` of the local player's shop, or unpins a pinned one. */

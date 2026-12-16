@@ -5,6 +5,8 @@
  * `PredictionSDK.Threats` as that circle round the unit he faces.
  */
 declare class dark_carnival_primal_beast_pulverize extends Ability {
+	/** Each slam stuns the units it strikes for `ministun`. */
+	public get AppliesUnitState(): bigint
 	public GetBaseChannelTimeForLevel(level: number): number
 	public GetBaseAOERadiusForLevel(level: number): number
 	/**

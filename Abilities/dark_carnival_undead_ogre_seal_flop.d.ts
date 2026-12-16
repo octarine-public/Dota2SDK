@@ -7,6 +7,8 @@
  * on flat ground. 41 casts in the Dark Carnival came down 0.43 to 0.47 s apart, 425 and 825 ahead.
  */
 declare class dark_carnival_undead_ogre_seal_flop extends Ability {
+	/** Each hop that strikes stuns the units it lands on for `stun_duration`. */
+	public get AppliesUnitState(): bigint
 	/** Its hops run from the seal along its facing, wherever the point it was cast at lies. */
 	public get SkillShotType(): ESkillShotType
 	public GetBaseAOERadiusForLevel(level: number): number

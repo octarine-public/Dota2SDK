@@ -5,6 +5,8 @@
  * that circle from the swing's start.
  */
 declare class giant_clown_melee_smash extends Ability {
+	/** The smash stuns the units it lands on for `stun_duration`. */
+	public get AppliesUnitState(): bigint
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetRawDamage(): number
 }

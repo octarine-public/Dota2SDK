@@ -5,6 +5,12 @@
  * `PredictionSDK.Threats` as that sector while he winds it up.
  */
 declare class dark_carnival_sven_automaton_cleaving_strike extends Ability {
+	/** The units it strikes are knocked back, stunned while they fly. */
+	public get AppliesUnitState(): bigint
+	/** It knocks the units it strikes back `knockback_distance`. */
+	public get MovesTarget(): boolean
+	/** The knockback lasts `knockback_duration`. */
+	public MovesTargetFor(): number
 	public get SectorAngle(): number
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseDamageForLevel(level: number): number

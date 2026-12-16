@@ -6,6 +6,8 @@
  * spot the net flies at.
  */
 declare class dark_carnival_naga_siren_ensnare extends Ability {
+	/** The net roots the units it lands on for `root_duration`. */
+	public get AppliesUnitState(): bigint
 	public get SkillShotType(): ESkillShotType
 	/**
 	 * The net flies at a unit the game puts at the point, and lands on the units within `radius`

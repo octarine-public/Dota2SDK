@@ -7,6 +7,8 @@
  * throw up, then where the marker shows it, landing as the flight ends.
  */
 declare class giga_frog_rock_throw extends Ability {
+	/** The rock stuns the units it lands on for `stun_duration`. */
+	public get AppliesUnitState(): bigint
 	/** It lands as a circle on the point it is thrown at, not along the frog's facing. */
 	public get SkillShotType(): ESkillShotType
 	public GetBaseAOERadiusForLevel(level: number): number

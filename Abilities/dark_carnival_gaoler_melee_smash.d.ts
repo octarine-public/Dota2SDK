@@ -5,6 +5,8 @@
  * that circle from the swing's start.
  */
 declare class dark_carnival_gaoler_melee_smash extends Ability {
+	/** The blow stuns the units it lands on for `stun_duration`. */
+	public get AppliesUnitState(): bigint
 	public GetBaseAOERadiusForLevel(level: number): number
 	/** `attack_damage_pct` percent of his attack damage. */
 	public GetRawDamage(): number

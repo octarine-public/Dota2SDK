@@ -5,6 +5,8 @@
  * throw, round the spot the game marks for it.
  */
 declare class dark_carnival_frog_mystic_bubble_lob extends Ability {
+	/** The bubble stuns the units it lands on for `stun_duration`. */
+	public get AppliesUnitState(): bigint
 	public GetBaseAOERadiusForLevel(level: number): number
 	/** The bubble lands `air_time` after the throw; its spot marker carries no duration. */
 	public GetBaseActivationDelayForLevel(level: number): number

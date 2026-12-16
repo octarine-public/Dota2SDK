@@ -6,6 +6,8 @@
  * point on and through the leap.
  */
 declare class frog_emerge extends Ability {
+	/** The leap stuns the units it lands on for `stun_duration`. */
+	public get AppliesUnitState(): bigint
 	/** It lands as a circle on the point it is cast at, wherever the frog faces. */
 	public get SkillShotType(): ESkillShotType
 	public GetBaseAOERadiusForLevel(level: number): number

@@ -7,6 +7,8 @@
  * the ball faces, and each fire as the circle round its thinker until it goes out.
  */
 declare class dark_carnival_cogliacci_bounce_attack extends Ability {
+	/** A ball stuns the units it lands on for `impact_stun_duration`; its fire stuns no one. */
+	public get AppliesUnitState(): bigint
 	/** The balls land where their markers show, not where he faces: his cast lays none of them. */
 	public get SkillShotType(): ESkillShotType
 	/** A ball turns over once each `seconds_per_rotation` as it goes. */
