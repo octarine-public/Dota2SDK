@@ -1782,6 +1782,14 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public get IsLifestealBuff(): boolean
 	/**
+	 * The share of its caster's spell damage the buff it lays heals back, on top of the spell
+	 * lifesteal the caster has already, while it lasts (`GetAppliedDuration`): Bloodstone's
+	 * Bloodpact. None for most.
+	 * @example
+	 * const healed = bloodstone.SpellLifestealGain * nuke.GetRawDamage(target)
+	 */
+	public get SpellLifestealGain(): number
+	/**
 	 * Whether its cast ends the cooldowns of its caster's abilities and items, as Refresher Orb's
 	 * Reset Cooldowns does: worth casting once what it ends is on cooldown. False for most.
 	 * @example
