@@ -370,6 +370,12 @@ declare class AbilityData {
 	 * }
 	 */
 	public get Stats(): ReadonlyMap<string, IAbilityStat>
+	/**
+	 * The bonuses of the item under properties the game takes the largest of instead of adding up:
+	 * Yasha's movement speed beside Manta's, a second pair of boots. Empty where neither the item's
+	 * class nor a class it extends declares any.
+	 */
+	public get UniqueBonuses(): readonly IUniqueBonus[]
 	/** Whether its `AbilityValues` hold the value `name`. */
 	public HasSpecialValue(name: string): boolean
 	/**
