@@ -7460,6 +7460,7 @@ declare const Dota2SDK: {
 	readonly tiny_toss_tree: typeof tiny_toss_tree
 	readonly tiny_tree_channel: typeof tiny_tree_channel
 	readonly tiny_tree_grab: typeof tiny_tree_grab
+	readonly tornado_tempest: typeof tornado_tempest
 	readonly trap_unselectable: typeof trap_unselectable
 	readonly treant_eyes_in_the_forest: typeof treant_eyes_in_the_forest
 	readonly treant_innate_attack_damage: typeof treant_innate_attack_damage

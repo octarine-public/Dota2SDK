@@ -2081,6 +2081,23 @@ declare class Unit extends Entity {
 	 */
 	public TriggeredBlows(horizon: number, out?: IncomingDamageEntry[]): IncomingDamageEntry[]
 	/**
+	 * The blows this unit's cleave deals `victim` within `horizon` seconds, added to `out`: one at
+	 * each point of its melee swings at another enemy (`OwnSwingPoints`) while `victim` stands in
+	 * the cleave, physical, no block of a hit - `percent` of what its attack takes off `victim`, a
+	 * bonus it has only against the unit it swings at (Quelling Blade's at a creep) left out. A swing
+	 * not begun may land sooner (`IncomingDamageEntry.EarliestAt`); one past its point is due now
+	 * until its attack is out (`LastAttackTime`). None from an illusion or at a building.
+	 * @param inflictor The ability the game names for the cleave.
+	 * @param startWidth The cleave's reach to each side at this unit, `endWidth` that `distance`
+	 * ahead of it toward the unit it swings at (`CleaveReaches`).
+	 * @param swings How many of its swings from now cleave: 1 for a cleave its next attack spends.
+	 * @param from Game time from which a swing it begins cleaves: a cooldown's end.
+	 * @param beside The cleave's reach round the unit it swings at too, 0 for none.
+	 * @example
+	 * sven.CleaveBlows(hero, 1, out, greatCleave, 90, 150, 360, 700)
+	 */
+	public CleaveBlows(victim: Unit, horizon: number, out: IncomingDamageEntry[], inflictor: Ability, percent: number, startWidth: number, endWidth: number, distance: number, swings?: number, from?: number, beside?: number): void
+	/**
 	 * Notes a swing this unit began now at the unit with the index `target`, its attack point played
 	 * in `point` seconds (the animation's cast point; 0 unknown): `LastSwingTarget`,
 	 * `LastSwingStart`, `LastSwingPoint`, and the quickest one `QuickestSwingPoint` reads. `cast` is
