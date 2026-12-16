@@ -1654,8 +1654,9 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public CanHit(target: Unit | Vector3): boolean
 	/**
-	 * Whether it can be cast now as far as the ability goes: usable (`CanBeUsable`) and ready
-	 * (`IsReady`); a cast as an attack also needs its owner able to attack. Stuns, silences and
+	 * Whether it can be cast now as far as the ability goes: usable (`CanBeUsable`), ready
+	 * (`IsReady`) and its owner's casts not refused (`Unit.IsCastRefused`); a cast as an attack
+	 * also needs its owner able to attack. Stuns, silences and
 	 * the like are not checked (`CanBeCastedAt` checks them). `bonusMana` cannot make it true:
 	 * with too little mana `IsReady` already answers false.
 	 */

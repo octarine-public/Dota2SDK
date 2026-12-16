@@ -203,7 +203,8 @@ declare class Item extends Ability {
 	public ItemUnlock(): ExecuteOrder | undefined
 	/**
 	 * Whether the item can be cast now as far as it and its owner go: {@link CanBeUsable}, a
-	 * charge left when it {@link RequiresCharges}, levelled, its owner not muted,
+	 * charge left when it {@link RequiresCharges}, levelled, its owner not muted nor refused
+	 * (`Unit.IsCastRefused`),
 	 * `IsManaEnough(bonusMana)` and off cooldown. A stun or hex on the owner is not checked:
 	 * `CanBeCastedAt` checks both.
 	 */

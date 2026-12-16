@@ -809,6 +809,11 @@ declare class Unit extends Entity {
 	 * `modifier_vengefulspirit_hybrid_special`.
 	 */
 	public get CanUseAllItems(): boolean
+	/**
+	 * Whether the game turns the unit's casts away whatever its states, so no ability or item of
+	 * it `CanBeCasted`: the Dark Carnival's airlock (`modifier_dark_carnival_airlock_immunity`).
+	 */
+	public get IsCastRefused(): boolean
 	/** Whether the fountain makes the unit invulnerable (`modifier_fountain_invulnerability`). */
 	public get IsFountainInvulnerable(): boolean
 	/**
