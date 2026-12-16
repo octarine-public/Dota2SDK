@@ -376,6 +376,11 @@ declare class AbilityData {
 	 * class nor a class it extends declares any.
 	 */
 	public get UniqueBonuses(): readonly IUniqueBonus[]
+	/**
+	 * The upgrade the item gives its holder, Aghanim's Scepter's or Shard's, for good or for some
+	 * rounds; `undefined` where neither the item's class nor a class it extends declares one.
+	 */
+	public get Upgrade(): Nullable<IItemUpgrade>
 	/** Whether its `AbilityValues` hold the value `name`. */
 	public HasSpecialValue(name: string): boolean
 	/**

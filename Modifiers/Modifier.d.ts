@@ -55,12 +55,16 @@ declare class Modifier {
 	 */
 	public static HasVisibleForEnemies(buffs: Modifier[]): boolean
 	/**
-	 * Whether one of `buffs` is an Aghanim's Scepter's: its name starts with
-	 * `modifier_item_ultimate_scepter` or `modifier_wisp_tether_scepter`. `Unit.HasScepter` counts
-	 * it.
+	 * Whether one of `buffs` gives Aghanim's Scepter: its name starts with
+	 * `modifier_item_ultimate_scepter` or `modifier_wisp_tether_scepter`, or its class declares
+	 * `MODIFIER_PROPERTY_IS_SCEPTER`, as a Tome of Aghanim's does. `Unit.HasScepter` counts it.
 	 */
 	public static HasScepterBuff(buffs: Modifier[]): boolean
-	/** Whether one of `buffs` is `modifier_item_aghanims_shard`, which `Unit.HasShard` follows. */
+	/**
+	 * Whether one of `buffs` gives Aghanim's Shard: `modifier_item_aghanims_shard`, or a modifier
+	 * whose class declares `MODIFIER_PROPERTY_IS_SHARD`, as the Dark Carnival's Scroll of Aghanim's
+	 * does. `Unit.HasShard` follows it.
+	 */
 	public static HasShardBuff(buffs: Modifier[]): boolean
 	/** Whether none of `unit`'s modifiers keeps it from being healed (`DebuffHeal`). */
 	public static CanBeHealed(unit: Unit): boolean
