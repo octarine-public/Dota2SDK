@@ -4,7 +4,7 @@
  * bounce in a marker laid as the one before lands; with `new_behavior` 0 a ball then rolls on at
  * `roll_speed` within `roll_radius`; where a ball lands it leaves fire. It reaches
  * `PredictionSDK.Threats` as each marker's circle until its ball lands, each roll along the way
- * the ball faces, and each fire as the circle round its thinker until it goes out.
+ * the ball faces, and each fire as the circle its particle shows until it goes out.
  */
 declare class dark_carnival_cogliacci_bounce_attack extends Ability {
 	/** A ball stuns the units it lands on for `impact_stun_duration`; its fire stuns no one. */
