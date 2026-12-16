@@ -26,6 +26,12 @@ interface CDarkCarnival {
 	/** The event's currency the account has to buy blessing levels and heroes with. */
 	Currency: number
 	/**
+	 * The highest difficulty the account has unlocked: one above the ascension level its wins
+	 * reached, the event's `event_game_difficulty_unlock_action`. Past `PuppetKing` every level
+	 * is one of Insanity. 1 until the progress came.
+	 */
+	HighestDifficulty: number
+	/**
 	 * Whether the server the client is connected to runs Dark Carnival, its `dark_carnival` addon:
 	 * known from the server info, before any entity of the match, and false in the dashboard.
 	 * @example
@@ -199,14 +205,18 @@ interface CDarkCarnival {
 	 */
 	DifficultyMask(level: number): bigint
 	/**
-	 * The difficulties the account has not unlocked yet, as a mask of {@link DifficultyMask}s: the
-	 * play menu's difficulty buttons the game greys out. 0n while the play menu is not built. The
-	 * Game Coordinator refuses a search that asks for one of them
-	 * (`EStartFindingMatchResult.DifficultyNotUnlocked`). Main thread only.
+	 * The difficulties from `level` to the highest a search can ask for, as a mask of
+	 * {@link DifficultyMask}s: `DifficultiesFrom(EDarkCarnivalDifficulty.Insanity)` is every
+	 * level of Insanity.
+	 */
+	DifficultiesFrom(level: number): bigint
+	/**
+	 * The difficulties the account has not unlocked yet, those above {@link HighestDifficulty}, as
+	 * a mask of {@link DifficultyMask}s; 0n until the progress came ({@link Refresh}). The Game
+	 * Coordinator refuses a search that asks for one of them
+	 * (`EStartFindingMatchResult.DifficultyNotUnlocked`).
 	 * @example
-	 * void MainThread.Queue(() =>
-	 * 	DarkCarnivalSDK.FindMatch(picked & ~DarkCarnivalSDK.LockedDifficulties)
-	 * )
+	 * DarkCarnivalSDK.FindMatch(picked & ~DarkCarnivalSDK.LockedDifficulties)
 	 */
 	get LockedDifficulties(): bigint
 	/**
