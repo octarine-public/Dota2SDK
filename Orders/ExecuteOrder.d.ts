@@ -204,8 +204,8 @@ declare class ExecuteOrder {
 	 * (`EOrderPriority.Escape`) keeps none. It holds for clicks at the cursor (`CursorBound`) too,
 	 * not for orders that go raw (`unsafeMode`). `CastPauseMax` 0 for none.
 	 * @example
-	 * ExecuteOrder.CastPauseMin = 0.1
-	 * ExecuteOrder.CastPauseMax = 0.3
+	 * ExecuteOrder.CastPauseMin = 0
+	 * ExecuteOrder.CastPauseMax = 0.2
 	 */
 	public static CastPauseMin: number
 	/** The upper bound of `CastPauseMin`'s pause, in seconds. */

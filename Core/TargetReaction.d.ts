@@ -22,7 +22,7 @@ declare class UnitReaction {
  * Escapes and the player's own orders do not wait; the player's make their hero the one in hand.
  * It holds for clicks at the cursor with the humanizer off too (`ExecuteOrder.CursorBound`).
  * @example
- * TargetReaction.Set(0.2, 0.3, 0.2, 0.3)
+ * TargetReaction.Set(0, 0.15, 0, 0.15)
  */
 declare class CTargetReaction {
 	/** The upper bound, in seconds, of the reaction to a hero come into sight. */
