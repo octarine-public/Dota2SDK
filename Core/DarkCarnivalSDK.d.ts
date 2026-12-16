@@ -146,6 +146,11 @@ interface CDarkCarnival {
 	 */
 	get NotAffordableRerollWeight(): number
 	/**
+	 * How many seconds a revived hero stays invulnerable, from the game mode's data
+	 * (`m_flPlayerRespawnInvulnerabilityTime`).
+	 */
+	get RespawnInvulnerabilityTime(): number
+	/**
 	 * What a reroll of the shop after round `round` costs by the game mode's data when the player
 	 * has bought `rerolls` before it (`DarkCarnivalPlayerData.RerollsPurchased`): the round's
 	 * `RerollBaseCost`, plus `m_nRerollEscalatingCost` per reroll and `m_nRerollQuadraticCost` per
