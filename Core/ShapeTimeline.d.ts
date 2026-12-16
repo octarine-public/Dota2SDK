@@ -170,3 +170,27 @@ interface WaveShapeTimeline extends IShapeTimeline {
 	ActiveAt(time: number): Nullable<IShape2D>
 	ReachTime(position: Vector3, hull: number): number
 }
+/**
+ * A disc round `Center` that strikes `Count` times, every `Interval` from `Start`, `Radius` wide at
+ * its first strike and `Step` wider at each after: the Gaoler's Shock. A unit a strike reaches is
+ * struck again by each after it (`Passes` is off). `ShapeAt` gives the disc of the strike due next,
+ * `ActiveAt` a strike's disc within half a tick of it.
+ */
+interface PulseShapeTimeline extends IShapeTimeline {
+	/** Where the strikes are centred. */
+	readonly Center: Vector2
+	/** How far out the first strike reaches. */
+	readonly Radius: number
+	/** How much farther out each strike reaches than the one before it. */
+	readonly Step: number
+	readonly Start: number
+	/** Seconds between two strikes. */
+	readonly Interval: number
+	/** How many strikes there are. */
+	readonly Count: number
+	readonly Passes: false
+	get End(): number
+	ShapeAt(time: number): Nullable<IShape2D>
+	ActiveAt(time: number): Nullable<IShape2D>
+	ReachTime(position: Vector3, hull: number): number
+}

@@ -45,6 +45,12 @@ declare class DamageHits {
 	 * `whole` after it broken first.
 	 */
 	public Add(time: number, raw: number, dealt: number, whole?: number): void
+	/**
+	 * A hit as `Add` notes one, dealt through `ability` of the damage `type` whatever `From`
+	 * names: a blow added on another's hit (`Unit.AddedToBlowOf`), the hits after it named as
+	 * before.
+	 */
+	public AddAs(ability: Ability, type: DAMAGE_TYPES, time: number, raw: number, dealt: number, whole?: number): void
 	/** Puts the hits in the order they land. */
 	public Sort(): void
 }

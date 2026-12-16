@@ -6,6 +6,8 @@
  */
 declare class dark_carnival_frog_mystic_bubble_lob extends Ability {
 	public GetBaseAOERadiusForLevel(level: number): number
+	/** The bubble lands `air_time` after the throw; its spot marker carries no duration. */
+	public GetBaseActivationDelayForLevel(level: number): number
 	/** `damage_pct` percent of its attack damage. */
 	public GetRawDamage(): number
 }

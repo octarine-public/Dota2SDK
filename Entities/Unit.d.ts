@@ -2430,7 +2430,7 @@ declare class Unit extends Entity {
 	 * const creeps = hero.TargetsInReach(strike).filter(unit => unit.IsCreep)
 	 */
 	public TargetsInReach(ability: Ability): readonly Unit[]
-	/** Mana at the game time `time` by the current regeneration, at most the maximum. */
+	/** Mana at the game time `time` by the current regeneration, from none to the maximum. */
 	public ManaAt(time: number): number
 	/**
 	 * Game time the unit can move without losing an attack: the attack point of the animation

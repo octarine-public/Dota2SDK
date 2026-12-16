@@ -233,6 +233,11 @@ interface CDarkCarnival {
 	 */
 	get BlessingsHeroCards(): ReadonlyMap<number, Panel>
 	/**
+	 * The Dark Carnival's blessings page in the dashboard, which a script's own panels beside the
+	 * tree go under; undefined while the page is not built. Main thread only.
+	 */
+	get BlessingsPage(): Nullable<Panel>
+	/**
 	 * The cards of the hero selection grid a Dark Carnival match picks from, by the hero each
 	 * shows: the panel over the hero's image a script's own panels go under. Empty while the grid
 	 * is not built. The same map comes back until the cards change. Main thread only.
@@ -303,6 +308,29 @@ interface CDarkCarnival {
 	 * socket does.
 	 */
 	MoveAffix(affix: Item, item: Item, socket: number): void
+	/**
+	 * Whether item `name` is an Augment Upgrader, one of the game mode's
+	 * `m_LimitedTimeOfferAugmentUpgraders` a limited-time offer sells: used on a socketed affix
+	 * ({@link UseSocketTool}), it raises the affix's level.
+	 */
+	IsAugmentUpgrader(name: string): boolean
+	/**
+	 * Whether item `name` is an Augment Cleanser, one of the game mode's
+	 * `m_LimitedTimeOfferAugmentCleansers` a limited-time offer sells: used on a socketed affix
+	 * ({@link UseSocketTool}), it takes off the eldritch affix the affix carries beside its own
+	 * (`item_dark_carnival_affix.EldritchAffixID`), and destroys an eldritch affix of its own
+	 * (`DarkCarnivalAffix.IsEldritch`).
+	 */
+	IsAugmentCleanser(name: string): boolean
+	/**
+	 * Uses `tool`, an Augment Extractor, Upgrader, Duplicator or Cleanser waiting in
+	 * `DarkCarnivalAffixManager.StashedItems`, on the affix in socket `socket` of `item`, the
+	 * socket's index in `DarkCarnivalItemSockets.AffixHandles`, as dropping the tool on the socket
+	 * does.
+	 * @example
+	 * DarkCarnivalSDK.UseSocketTool(upgrader, blink, 0)
+	 */
+	UseSocketTool(tool: Item, item: Item, socket: number): void
 	/**
 	 * Takes option `option` of `npc`, its index in the local player's
 	 * `DarkCarnivalEventNPC.GetPlayerOptions`; the answer comes as `DarkCarnivalEventNPCResponded`.

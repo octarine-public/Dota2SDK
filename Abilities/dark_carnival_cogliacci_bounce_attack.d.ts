@@ -1,11 +1,10 @@
 // AUTO-GENERATED - do not edit.
 /**
- * Cogliacci's Bounce Attack: he throws balls that land within `impact_radius` of a marker the game
- * shows until the ball lands, at a moment it does not tell, and each bounce lands in a marker laid
- * as the one before lands. With `new_behavior` 0 a ball then rolls on at `roll_speed`, striking
- * the enemies within `roll_radius` as it rolls over them; otherwise it bounces out of the arena.
- * Each marker reaches `PredictionSDK.Threats` as that circle, standing until the ball lands in it,
- * and each rolling ball as its roll along the way it faces.
+ * Cogliacci's Bounce Attack: balls land within `impact_radius` of markers the game shows, each
+ * bounce in a marker laid as the one before lands; with `new_behavior` 0 a ball then rolls on at
+ * `roll_speed` within `roll_radius`; where a ball lands it leaves fire. It reaches
+ * `PredictionSDK.Threats` as each marker's circle until its ball lands, each roll along the way
+ * the ball faces, and each fire as the circle round its thinker until it goes out.
  */
 declare class dark_carnival_cogliacci_bounce_attack extends Ability {
 	/** The balls land where their markers show, not where he faces: his cast lays none of them. */

@@ -52,6 +52,11 @@ interface IParticleRoles<T extends Ability = Ability> {
 	 */
 	readonly Aura?: boolean
 	/**
+	 * Whether the particle is a tether holding the unit at `TargetEntity` to its caster while it
+	 * lasts (`TetherSign`): the Dark Carnival's Spirit Siphon, whose link no modifier on the unit shows.
+	 */
+	readonly Tether?: boolean
+	/**
 	 * The part of the ability's effects the particle shows, for one that hurts on terms of its own
 	 * (`AbilityPart`): the cloud Cogliacci leaves beside his ride.
 	 */

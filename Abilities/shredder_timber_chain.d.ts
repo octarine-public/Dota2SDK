@@ -13,6 +13,11 @@ declare class shredder_timber_chain extends Ability implements INuke {
 	public GetBaseDamageForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number
 	/**
+	 * The chain is cast at the tree whose pull takes Timbersaw past the target (`ChainTree`); with
+	 * none, it comes back having hit no one, so such a cast cannot hit.
+	 */
+	public ModifyOutput(output: PredictionOutput): void
+	/**
 	 * The tree a chain cast at it latches whose pull takes Timbersaw within the chain's radius of
 	 * `position` on his way; of such, the one nearest `position`, where he lands, or none. Cast at
 	 * another tree, the chain may latch one before it on its line: the tree returned is the one

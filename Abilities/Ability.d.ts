@@ -1033,8 +1033,9 @@ declare class Ability extends Entity implements IPredictionProfile {
 	/** Always 0: no class overrides it. A modifier's stacks are `Modifier.StackCount`. */
 	public get StackCount(): number
 	/**
-	 * Speed of what it sends out, in units a second: its owner's attack projectile speed for a
-	 * cast as an attack, else what its class names (`GetBaseSpeedForLevel`); 0 for most.
+	 * Speed of what it sends out, in units a second: for a cast as an attack its owner's attack
+	 * projectile speed, 0 when the owner is melee and its blow lands with no flight, else what its
+	 * class names (`GetBaseSpeedForLevel`); 0 for most.
 	 */
 	public get Speed(): number
 	/** How long its effect lasts: a Pit of Malice stands 12 s, whatever it roots a unit for. */
@@ -1429,10 +1430,10 @@ declare class Ability extends Entity implements IPredictionProfile {
 	/**
 	 * Predicts and casts when the ability can be cast now and the prediction is good enough:
 	 * `HitChance` at least `MinHitChance`, the shape covering at least `MinTargets` units, a cast
-	 * at a unit only at one it may aim at (`CanTarget`). Returns the prediction when the order
-	 * went out, `undefined` when not. Called again before the cast point, it sends no new order:
-	 * it predicts afresh and takes the cast back with a stop order once the target has left what
-	 * the cast covers, so a caller that calls it every tick guards its own casts.
+	 * at a unit only at one it may aim at (`CanTarget`), a shapeless one such as Acorn Shot at the
+	 * unit when it may. Returns the prediction when the order went out, `undefined` when not.
+	 * Called again before the cast point, it sends no new order: it predicts afresh and takes the
+	 * cast back once the target has left what the cast covers, so a caller may call it every tick.
 	 * @example
 	 * if (hook.CastPredicted(enemy, { MinHitChance: EHitChance.High }) !== undefined) {
 	 * 	return

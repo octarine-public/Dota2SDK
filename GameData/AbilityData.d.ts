@@ -212,6 +212,11 @@ declare class AbilityData {
 	 */
 	public readonly AffixPool: string
 	/**
+	 * The game mode modifier a Dark Carnival eldritch affix weakens the hero through, its data's
+	 * `EldritchModifier`: `eldritch_augment_move_speed`; empty when absent.
+	 */
+	public readonly EldritchModifier: string
+	/**
 	 * The gold its data's `AbilityGoldCost` names for each level, as a Dark Carnival affix's price;
 	 * empty when absent.
 	 */

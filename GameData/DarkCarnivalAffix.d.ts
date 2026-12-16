@@ -34,6 +34,8 @@ interface DarkCarnivalAffix {
 	 * a multiple of it.
 	 */
 	GoldCost(level: number): number
+	/** The highest level the shop sells it at: one for each gold cost `GoldCost` reads. */
+	get MaxLevel(): number
 	/**
 	 * The percentage the stats of the item it sits on grow by at `level`; 0 for an affix that
 	 * does something else.
@@ -47,7 +49,10 @@ interface DarkCarnivalAffix {
 	/**
 	 * The stats it changes on the hero at `level`, as an event NPC's affix does (Zappy's spell
 	 * amplification, Tiny's growth, Splashy's attributes); empty for an affix that changes an
-	 * ability or an item instead. The same array for each level.
+	 * ability or an item instead. An eldritch affix takes what its game mode modifier
+	 * (`AbilityData.EldritchModifier`) does: the modifier's amounts at level 1, and the amounts it
+	 * names per rarity more at each level after - an all-stats eldritch of level 1 takes 2 of each
+	 * attribute in the game, the base amount alone. The same array for each level.
 	 * @example
 	 * for (const stat of affix.HeroStats(1)) {
 	 * 	console.log(stat.Name, stat.Percentage, stat.Amount)

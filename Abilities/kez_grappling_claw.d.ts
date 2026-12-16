@@ -6,4 +6,11 @@
 declare class kez_grappling_claw extends Ability {
 	/** The claw flies at `projectile_speed`. */
 	public GetBaseSpeedForLevel(level: number): number
+	/** The claw pulls Kez to the unit it takes (`MovesOnto`). */
+	public get MovesCaster(): boolean
+	/**
+	 * Kez's pull from `from` to the unit at `toward`: once the claw has flown there, at
+	 * `grapple_speed`, stopping `land_distance` short of it.
+	 */
+	public MotionOn(target: Unit, from: Vector3, toward: Vector3, landsAt: number): Nullable<Motion>
 }

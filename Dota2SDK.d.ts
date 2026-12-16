@@ -535,6 +535,26 @@ declare const Dota2SDK: {
 	readonly ProjectileManager: typeof ProjectileManager
 	/** Declares the particles the class's projectile flies as, so a projectile the game announces is matched to it. */
 	ProjectileParticle(...paths: string[]): (constructor: Constructor<IThreatAbility>) => void
+	/**
+	 * A disc round `Center` that strikes `Count` times, every `Interval` from `Start`, `Radius` wide at
+	 * its first strike and `Step` wider at each after: the Gaoler's Shock. A unit a strike reaches is
+	 * struck again by each after it (`Passes` is off). `ShapeAt` gives the disc of the strike due next,
+	 * `ActiveAt` a strike's disc within half a tick of it.
+	 */
+	readonly PulseShapeTimeline: {
+		new (
+	/** Where the strikes are centred. */
+	Center: Vector2, 
+	/** How far out the first strike reaches. */
+	Radius: number, 
+	/** How much farther out each strike reaches than the one before it. */
+	Step: number, Start: number, 
+	/** Seconds between two strikes. */
+	Interval: number, 
+	/** How many strikes there are. */
+	Count: number): PulseShapeTimeline
+		readonly prototype: PulseShapeTimeline
+	}
 	readonly QuickBuySlot: typeof QuickBuySlot
 	readonly RagdollManager: typeof RagdollManager
 	readonly ReachableRegion: typeof ReachableRegion
@@ -586,7 +606,8 @@ declare const Dota2SDK: {
 	/**
 	 * Declares the modifiers a cast of the class puts on its caster or on a unit it spawned, whose
 	 * end is when its effect lands: Supernova's egg bursts as `modifier_phoenix_sun` runs out, Hoof
-	 * Stomp lands as Centaur's windup does.
+	 * Stomp lands as Centaur's windup does. One the game gives no duration, which goes as its effect
+	 * lands, ends the class's `ActivationDelay` after it is put on: Bubble Lob's spot marker.
 	 */
 	ThreatModifierEnd(...names: string[]): (constructor: Constructor<IThreatAbility>) => void
 	/** Declares the particle a cast of the class shows and the roles of its control points. */

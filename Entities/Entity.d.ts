@@ -125,8 +125,9 @@ declare class Entity implements INativeEntity {
 	 */
 	public Team: Team
 	/**
-	 * The entity's life state; `LIFE_DEAD` until the server sends one. A kill or a buyback the game
-	 * reports as an event sets it as well. Each change fires `LifeStateChanged`.
+	 * The entity's life state; `LIFE_DEAD` until the server sends one. A buyback the game reports as
+	 * an event sets it as well, and so does a reported kill while the entity is out of sight. Each
+	 * change fires `LifeStateChanged`.
 	 */
 	public LifeState: LifeState
 	/**
