@@ -1,8 +1,8 @@
 // AUTO-GENERATED - do not edit.
 /**
  * What may keep a unit alive through what is on it and on its way (`Unit.DiesAt`): an instant heal
- * landing at a moment, an invulnerability standing over a stretch, an attack immunity standing
- * over a stretch, a least health standing over a stretch, a dispel landing at a moment.
+ * landing at a moment, an invulnerability, an attack immunity, an invisibility or a least health
+ * standing over a stretch, a dispel landing at a moment.
  * @example
  * const up = hero.ResponseTime(greaves)
  * const saved =
@@ -32,6 +32,14 @@ interface IRescue {
 	readonly AttacksOffFrom?: number
 	/** Game time the attack immunity from `AttacksOffFrom` ends; none stands unless it is later. */
 	readonly AttacksOffUntil?: number
+	/**
+	 * The game times an invisibility the attackers do not see through stands from and till
+	 * (Glimmer Cape once faded): the swings letting go of their blow in it are given up, the
+	 * projectiles already flying land (`IncomingDamageEntry.ReleasesAt`).
+	 */
+	readonly UnseenFrom?: number
+	/** Game time the invisibility from `UnseenFrom` ends; none stands unless it is later. */
+	readonly UnseenUntil?: number
 	/**
 	 * The game times a least health stands from and till (`Ability.KeepsAlive`: Shallow Grave):
 	 * the blows and the ticks land, but the unit's health goes no lower than 1 meanwhile.

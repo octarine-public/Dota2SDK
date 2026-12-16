@@ -176,8 +176,8 @@ declare class Ability extends Entity implements IPredictionProfile {
 	public get GuardUnitState(): bigint
 	/**
 	 * Seconds the states that keep harm off `target` (`GuardUnitState`) last on it - or its damage
-	 * kept off (`GuardsDamage`): as long as the cast holds it (`GetAppliedDuration`) by default;
-	 * Nightmare's `nightmare_invuln_time`.
+	 * kept off (`GuardsDamage`), the invisibility it brings (`IsInvisibility`): as long as the cast
+	 * holds it (`GetAppliedDuration`) by default; Nightmare's `nightmare_invuln_time`.
 	 */
 	public GuardDuration(target: Unit): number
 	/**

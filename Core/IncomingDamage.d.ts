@@ -67,6 +67,11 @@ declare class IncomingDamageEntry {
 	 * apart so.
 	 */
 	public Inflictor: number
+	/**
+	 * Game time a swing lets go of its blow: its attack point, which a target faded out of the
+	 * attacker's sight by then escapes (`IRescue.UnseenFrom`). -Infinity for a blow on its way.
+	 */
+	public ReleasesAt: number
 	/** The game time it may land at the soonest (`EarliestAt`), `LandsAt` unless told. */
 	public get Soonest(): number
 	/**
@@ -112,6 +117,12 @@ declare class IncomingDamage {
 	 * attack immunity standing over that stretch keeps off.
 	 */
 	public AttacksBetween(from: number, to: number, strength?: ATTACK_DAMAGE_STRENGTH): number
+	/**
+	 * The attacks landing by the game time `to` that `rescue` keeps off, at the roll `strength`,
+	 * each counted once: those landing while its attack immunity stands (`AttacksOffFrom`) and the
+	 * swings letting go of their blow while its invisibility stands (`UnseenFrom`).
+	 */
+	public AttacksKeptOff(rescue: IRescue, to: number, strength?: ATTACK_DAMAGE_STRENGTH): number
 	/**
 	 * Registers a blow at its lowest, highest and average roll, an attack's or not; a swing from
 	 * the same source still waiting for its projectile is replaced.
