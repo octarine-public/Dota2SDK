@@ -14,7 +14,7 @@ declare class dark_carnival_morphling_automaton_tidal_wave extends Ability {
 	public GetBaseDamageForLevel(level: number): number
 	/** A wave strikes as its front passes, along its whole width. */
 	public get FlatFront(): boolean
-	/** Half of `wave_depth`: how far ahead of the point the game reports a wave strikes. */
+	/** `wave_depth`: how far ahead of the point the game reports a wave still catches a unit. */
 	public get FrontLead(): number
 	/** Its channel only sends the waves, each a threat of its own. */
 	public get ChannelLands(): boolean
