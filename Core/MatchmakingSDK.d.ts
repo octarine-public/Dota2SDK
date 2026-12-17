@@ -23,6 +23,12 @@ interface CMatchmaking {
 	/** Whether the account answered the match waiting for its players to accept. */
 	get HasAnswered(): boolean
 	/**
+	 * Whether the Game Coordinator runs another version of the game than this client, which has
+	 * to restart before it plays again: the game raised `gc_mismatched_version`, or the coordinator
+	 * named its version since the SDK loaded and `steam.inf` holds another.
+	 */
+	get IsClientOutOfDate(): boolean
+	/**
 	 * Seconds left of the account's matchmaking cooldown, while the Game Coordinator refuses its
 	 * searches; 0 when the account may search.
 	 */
