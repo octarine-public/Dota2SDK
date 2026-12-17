@@ -17,6 +17,11 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * -1 until the server sends one.
 	 */
 	public readonly MaxLevelOverride: number
+	/**
+	 * Hero levels between upgrades the server sets for it, which `LevelsBetweenUpgrades` takes
+	 * over its data's unless it is -1; -1 until the server sends one.
+	 */
+	public readonly LevelsBetweenUpgradesOverride: number
 	/** Whether the server has it activated; one that is not cannot be used (`CanBeUsable`). */
 	public readonly IsActivated: boolean
 	/**
@@ -857,16 +862,18 @@ declare class Ability extends Entity implements IPredictionProfile {
 	/** Whether it is an item: its name starts with `item_`. */
 	public get IsItem(): boolean
 	/**
-	 * Hero levels between two of its upgrades: its data's, else 6 for an ultimate and 2 for
-	 * another.
+	 * Hero levels between two of its upgrades: `LevelsBetweenUpgradesOverride` when the server
+	 * sets one, else its data's, which is 6 for an ultimate and 2 for another where the data names
+	 * none.
 	 */
 	public get LevelsBetweenUpgrades(): number
 	/**
-	 * Hero level its next point needs: `RequiredLevel` for the first, `LevelsBetweenUpgrades` more
-	 * for each it has, as Panorama's `Abilities.GetHeroLevelRequiredToUpgrade` gives it; `Infinity`
-	 * at `MaxLevel`. Not a talent's (`IsTalent`): the row of the talent tree it sits in sets that,
-	 * and its data does not hold the row. The server may still refuse the point: the Dark Carnival
-	 * takes none before the door prize and no talent at all.
+	 * Hero level its next point needs, as Panorama's `Abilities.GetHeroLevelRequiredToUpgrade`
+	 * gives it: `RequiredLevel`, then `LevelsBetweenUpgrades` more for each level it has, less, in
+	 * a custom game or an event, the levels the server adds to a basic or ultimate one over its
+	 * data's top level - the Dark Carnival's fourth ultimate level comes at 18. `Infinity` at
+	 * `MaxLevel` and for a hidden one; not a talent's (`IsTalent`), whose talent row sets it. The
+	 * server may still refuse the point: the Dark Carnival takes none before the door prize.
 	 * @example
 	 * const learnable = hero.AbilityPoints > 0 && hero.Level >= ability.HeroLevelToUpgrade
 	 */
