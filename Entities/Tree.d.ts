@@ -1,7 +1,8 @@
 // AUTO-GENERATED - do not edit.
 /**
  * One of the map's trees. The server sends none: the SDK builds them from the map's files when a
- * layer of trees is shown (`WorldLayerVisibilityChanged`), and deletes them when it is hidden.
+ * layer of trees is shown (`WorldLayerVisibilityChanged`), and deletes them when it is hidden;
+ * the trees of each map a spawn group places come and go with the map.
  */
 declare class Tree extends Entity {
 	public readonly Index: number
@@ -12,8 +13,8 @@ declare class Tree extends Entity {
 	 */
 	public static TreeActiveMask: bigint[]
 	/**
-	 * The tree's ID in the map's tree data: its bit in {@link TreeActiveMask}, and what an order
-	 * at the tree names it by.
+	 * The tree's ID in the map's tree data, after the trees of the maps placed before its own: its
+	 * bit in {@link TreeActiveMask}, and what an order at the tree names it by.
 	 */
 	public BinaryID: number
 	/**

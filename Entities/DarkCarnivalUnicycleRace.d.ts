@@ -4,8 +4,8 @@
  * itself up to {@link MaxSpeed}; a move order only steers it, at {@link TurnRateAt}: by the game's
  * code half way from `turn_rate_min` to `turn_rate_max` standing, `turn_rate_max` at full speed and
  * half that under the speed boost (a lobby race measured 110, 120 and 130 degrees a second at 0,
- * 250 and 400 up). The boost lifts the speed to {@link BoostedSpeed}, the brake takes
- * {@link BrakeDeceleration} off. A wall stops it dead. The laps run along {@link Track}.
+ * 250 and 400 up). A step into ground the server's grid blocks throws the rider back
+ * `knockback_distance`. The laps run along {@link Track}.
  */
 declare class DarkCarnivalUnicycleRace extends DarkCarnivalEventRound {
 	/** Each player's race score, by player ID. */
