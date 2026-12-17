@@ -142,6 +142,11 @@ declare class Item extends Ability {
 	 */
 	public get SaleRemainingTime(): number
 	/**
+	 * Whether `unit` already holds what eating the item gives, so eating another gives it nothing:
+	 * true for a Moon Shard once its buff is on the unit. False for an item no one eats.
+	 */
+	public IsConsumedBy(_unit: Unit): boolean
+	/**
 	 * Whether the item waits for its {@link EnableTime}, still ahead, before it can be used. It is
 	 * the item's own; a mute on the unit is `Unit.IsMuted`.
 	 */

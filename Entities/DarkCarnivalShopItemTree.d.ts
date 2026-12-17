@@ -22,7 +22,9 @@ declare class DarkCarnivalShopItemTree {
 	/**
 	 * Every component the item's recipe takes, in the recipe's order: {@link Components} and the
 	 * ones the player had when the slot rolled. The shop's card shows a row for each, in this
-	 * order. Empty for an item no recipe builds.
+	 * order; of a recipe with several ways it is the first that takes every one of
+	 * {@link Components}, and the card may show another (`CDarkCarnivalShop.RecipeRow` finds the
+	 * recipe's row whichever it shows). Empty for an item no recipe builds.
 	 */
 	public readonly RecipeComponents: readonly string[]
 	/**

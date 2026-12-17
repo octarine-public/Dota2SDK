@@ -377,6 +377,11 @@ declare class AbilityData {
 	 */
 	public get UniqueBonuses(): readonly IUniqueBonus[]
 	/**
+	 * How long the units it summons live (`summon_duration`), as a Necronomicon's; 0 for what
+	 * summons none.
+	 */
+	public get SummonDuration(): number
+	/**
 	 * The upgrade the item gives its holder, Aghanim's Scepter's or Shard's, for good or for some
 	 * rounds; `undefined` where neither the item's class nor a class it extends declares one.
 	 */

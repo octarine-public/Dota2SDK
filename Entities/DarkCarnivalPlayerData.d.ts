@@ -62,6 +62,11 @@ declare class DarkCarnivalPlayerData {
 	public readonly IsShopOpen: boolean
 	/** The handle of the event NPC the player talks to; talking to the shopkeeper does not set it. */
 	public readonly ActiveEventNPCHandle: number
+	/**
+	 * The handles of the items the player bought since the last round started, sold ones included;
+	 * they sell back for what they cost (`m_vecItemsInSellback`) until the next round starts.
+	 */
+	public readonly ItemsInSellback: readonly number[]
 	/** Whether the player pinned slot `index` of {@link ShopItems}. */
 	public IsShopItemLocked(index: number): boolean
 	/** The event NPC {@link ActiveEventNPCHandle} names; `undefined` while it names none. */

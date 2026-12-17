@@ -35,6 +35,8 @@ declare class Modifier {
 	 * kept as they come and go: a Death Ward, each Serpent Ward, March of the Machines.
 	 */
 	public static readonly DamagersAround: Modifier[]
+	/** Name of the buff an eaten Aghanim's Shard leaves on its hero. */
+	public static readonly ShardModifierName = "modifier_item_aghanims_shard"
 	/** Names of the modifiers that keep their bearer from being healed (`Unit.CanBeHealed`). */
 	public static readonly DebuffHeal: string[]
 	/**
@@ -241,6 +243,17 @@ declare class Modifier {
 	 * block left.
 	 */
 	public get StackCount(): number
+	/**
+	 * How many more rounds the modifier lasts where a mode counts them down, as the Dark
+	 * Carnival's Tome and Scroll of Aghanim's do; `Infinity` for one no round ends.
+	 */
+	public get RoundsLeft(): number
+	/**
+	 * Whether the modifier gives its parent the upgrade `property` names, Aghanim's Scepter's
+	 * (`MODIFIER_PROPERTY_IS_SCEPTER`) or Shard's (`MODIFIER_PROPERTY_IS_SHARD`): by the name of an
+	 * item's buff, or because its class declares the property, as a Tome of Aghanim's does.
+	 */
+	public GrantsUpgrade(property: EModifierfunction): boolean
 	/** A mark its class sets: `false` by default, Linken's Sphere's while it is off cooldown. */
 	public get ForceVisible(): boolean
 	/**

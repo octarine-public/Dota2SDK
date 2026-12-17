@@ -1012,6 +1012,14 @@ declare class Unit extends Entity {
 	 */
 	public get HasShard(): boolean
 	/**
+	 * How many more rounds the unit keeps the upgrade `property` names (Aghanim's Scepter's or
+	 * Shard's) from a buff no item it carries gives: `Infinity` for good, as an eaten Shard's, the
+	 * rounds a Dark Carnival Tome or Scroll of Aghanim's has left, 0 without one.
+	 * @example
+	 * const covered = hero.UpgradeRoundsLeft(EModifierfunction.MODIFIER_PROPERTY_IS_SCEPTER)
+	 */
+	public UpgradeRoundsLeft(property: EModifierfunction): number
+	/**
 	 * Whether the unit has Aghanim's Scepter: a scepter buff or the item in its inventory
 	 * (`HasScepterModifier`), or a stolen one (`HasStolenScepter`). `HasScepterChanged` is emitted
 	 * when a change of its modifiers or items changes it.
@@ -2376,10 +2384,10 @@ declare class Unit extends Entity {
 	/**
 	 * The nearest spot no threat in the store covers that the unit can walk to before the earliest
 	 * of `threats` lands, with when the walk has to start: round blocked cells at its expected speed
-	 * (`WalkDistance`), its turn counted, half a grid cell clear of a threat's edge in time. It
-	 * leaves at once a field it stands in (`Threat.Lingers`: Macropyre, Rot) and an area laid over
-	 * it with no end the game tells. With no spot clear of the threats' whole paths it takes the
-	 * nearest one none harms once it is there and none crosses on the way, the walk due at once.
+	 * (`WalkDistance`), turn counted, half a grid cell clear of a threat's edge. It leaves at once a
+	 * field it stands in (`Threat.Lingers`) and an area with no end the game tells. Failing that,
+	 * the nearest none crosses on the way and none harms for `PredictionSDK.Tuning.ThreatHorizon`
+	 * after the unit gets there, else for that long from now, the walk due at once.
 	 * @returns `undefined` with no such spot either, or when every threat is bound to the unit
 	 * (`Threat.BoundTo`).
 	 * @param threats `Threats` by default; leave out a field the unit is to stay in.

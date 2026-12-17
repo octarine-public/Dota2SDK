@@ -91,6 +91,12 @@ interface CDarkCarnivalShop extends CHUDSection {
 	 */
 	RowPanel(slot: number, row: number): Nullable<Panel>
 	/**
+	 * The row of the card of slot `slot` that sells the item's recipe; -1 while the shop is shut,
+	 * for no such card, and for a recipe that costs no gold (the card shows no row for it). Main
+	 * thread only.
+	 */
+	RecipeRow(slot: number): number
+	/**
 	 * The panel of the card {@link CDarkCarnivalShop.Recipe} measures. Undefined while the shop is
 	 * shut or shows no such recipe. Main thread only.
 	 */

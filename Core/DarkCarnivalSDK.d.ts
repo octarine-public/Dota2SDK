@@ -105,12 +105,20 @@ interface CDarkCarnival {
 	/**
 	 * The coins, tomes and the life lying on the track of the unicycle race sideshow while it
 	 * runs: thinkers under `modifier_dark_carnival_unicycle_race_drop`, picked up within
-	 * `DarkCarnivalUnicycleRace.PickupRadius`. The client cannot tell them apart before one is
-	 * picked up; empty at any other time.
+	 * `DarkCarnivalUnicycleRace.PickupRadius`; {@link UnicycleRaceDropKind} tells which is which.
+	 * Empty at any other time.
 	 * @example
 	 * const near = DarkCarnivalSDK.UnicycleRaceLoot.filter(drop => drop.Distance2D(hero) < 500)
 	 */
 	get UnicycleRaceLoot(): readonly Entity[]
+	/**
+	 * What a drop of {@link UnicycleRaceLoot} is; `undefined` until the client has its particle.
+	 * @example
+	 * const worth = DarkCarnivalSDK.UnicycleRaceLoot.filter(
+	 * 	drop => DarkCarnivalSDK.UnicycleRaceDropKind(drop) !== EDarkCarnivalUnicycleRaceDrop.Coin
+	 * )
+	 */
+	UnicycleRaceDropKind(drop: Entity): Nullable<EDarkCarnivalUnicycleRaceDrop>
 	/**
 	 * The bananas lying on the track of the unicycle race sideshow while it runs: a rider within
 	 * `DarkCarnivalUnicycleRace.BananaRadius` of one slips and is stunned. Empty at any other time.
@@ -151,6 +159,17 @@ interface CDarkCarnival {
 	 * weight of one it can, from the game mode's data (`m_flNotAffordableRerollWeightMultiplier`).
 	 */
 	get NotAffordableRerollWeight(): number
+	/**
+	 * The longest the airlock's countdown runs while `off` heroes of the party are off its plates,
+	 * in seconds, from the game mode's data (`m_vecAirlockButtonTimerDurations`): 0 once all of
+	 * them stand, Infinity while too many are off for it to start.
+	 */
+	AirlockCountdown(off: number): number
+	/**
+	 * Seconds left on the airlock's countdown when the game starts warning of it, from the game
+	 * mode's data (`m_nAirlockButtonTimerWarningSeconds`).
+	 */
+	get AirlockCountdownWarning(): number
 	/**
 	 * How many seconds a revived hero stays invulnerable, from the game mode's data
 	 * (`m_flPlayerRespawnInvulnerabilityTime`).

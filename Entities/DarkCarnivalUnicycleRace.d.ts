@@ -1,9 +1,11 @@
 // AUTO-GENERATED - do not edit.
 /**
  * The unicycle race sideshow of a Dark Carnival match. A mounted hero's unicycle runs on by
- * itself, speeding up by {@link Acceleration} to {@link MaxSpeed}; a move order only steers it
- * toward the point, at up to {@link TurnRate} degrees a second. A wall stops it dead. The laps run
- * along {@link Track}.
+ * itself up to {@link MaxSpeed}; a move order only steers it, at {@link TurnRateAt}: by the game's
+ * code half way from `turn_rate_min` to `turn_rate_max` standing, `turn_rate_max` at full speed and
+ * half that under the speed boost (a lobby race measured 110, 120 and 130 degrees a second at 0,
+ * 250 and 400 up). The boost lifts the speed to {@link BoostedSpeed}, the brake takes
+ * {@link BrakeDeceleration} off. A wall stops it dead. The laps run along {@link Track}.
  */
 declare class DarkCarnivalUnicycleRace extends DarkCarnivalEventRound {
 	/** Each player's race score, by player ID. */
@@ -27,8 +29,19 @@ declare class DarkCarnivalUnicycleRace extends DarkCarnivalEventRound {
 	public get BoostedSpeed(): number
 	/** How fast a unicycle speeds up, per second. */
 	public get Acceleration(): number
+	/** How fast a unicycle speeds up, per second, while its rider's speed boost lasts. */
+	public get BoostedAcceleration(): number
+	/** How fast the brake (`unicycle_race_slow_down`) slows a unicycle, per second. */
+	public get BrakeDeceleration(): number
 	/** The fastest a unicycle turns toward its move order, in degrees per second. */
 	public get TurnRate(): number
+	/**
+	 * How fast a unicycle going `speed` turns toward its move order, in degrees per second, with
+	 * its rider's speed boost on or off.
+	 * @example
+	 * const radius = speed / Math.degreesToRadian(race.TurnRateAt(speed, false))
+	 */
+	public TurnRateAt(speed: number, boosted: boolean): number
 	/** How near a drop a rider picks it up. */
 	public get PickupRadius(): number
 	/**

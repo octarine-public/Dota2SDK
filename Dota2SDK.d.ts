@@ -375,6 +375,7 @@ declare const Dota2SDK: {
 	readonly EDarkCarnivalStageObjective: typeof EDarkCarnivalStageObjective
 	readonly EDarkCarnivalTightRopeObject: typeof EDarkCarnivalTightRopeObject
 	readonly EDarkCarnivalTightRopeWalk: typeof EDarkCarnivalTightRopeWalk
+	readonly EDarkCarnivalUnicycleRaceDrop: typeof EDarkCarnivalUnicycleRaceDrop
 	readonly EEscapeSpot: typeof EEscapeSpot
 	readonly EEvent: typeof EEvent
 	readonly EFontName: typeof EFontName
