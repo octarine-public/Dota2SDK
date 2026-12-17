@@ -8,6 +8,8 @@
 interface ThreatSign {
 	/** The threat the sign keeps up to date, and invalidates once its effect is off. */
 	readonly Threat: Threat
+	/** Whether the cast streams its effect: the effects it shows on the way add to it, not replace it. */
+	get Streams(): boolean
 	/** Follows the game at the game time `now`; false once there is nothing left to follow. */
 	Update(_now: number): boolean
 	/** The cast phase, channel or particle behind the sign ended; `cancel` when that alone means the effect is off. */
