@@ -2595,9 +2595,10 @@ declare class Unit extends Entity {
 	 */
 	public VectorTargetPosition(ability: Ability, direction: Vector3, target?: Nullable<Entity | number>, queue?: boolean, showEffects?: boolean): ExecuteOrder
 	/**
-	 * Casts the vector-targeted `ability` from `position` (a point, or a unit and its point)
-	 * toward `direction`: the direction's order, then the cast's, which it returns. The cast does
-	 * not take the place of its own direction while both wait in the queue.
+	 * Casts the vector-targeted `ability` from `position` toward `direction`: the direction's
+	 * order, then the cast's, which it returns. From a unit, an ability that targets units is cast
+	 * at the unit (Dead Shot, Rebound), any other at the unit's point. The cast does not take the
+	 * place of its own direction while both wait in the queue.
 	 * @example
 	 * hero.CastVectorTargetPosition(iceWall, enemy, enemy.Position.Extend2D(hero.Position, -300))
 	 */
