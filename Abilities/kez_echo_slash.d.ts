@@ -23,7 +23,7 @@ declare class kez_echo_slash extends Ability implements INuke {
 	 * (`katana_swap_bonus_damage` percent, while `modifier_kez_switch_weapons_flutter_katana` is
 	 * on): the first strike spends it.
 	 */
-	public TickBonus(target: Unit): number
+	public TickBonus(target: Unit, strength?: ATTACK_DAMAGE_STRENGTH): number
 	/** The slash covers its line at once. */
 	public get SkillShotType(): ESkillShotType
 	/** The slash strikes along the way Kez faces: he is turned to his target before it is cast. */

@@ -1603,7 +1603,7 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * target takes of it: none by default - Sticky Napalm's stacks on the target for Batrider's, an
 	 * arrow's share of the attack for Clinkz's Burning Barrage.
 	 */
-	public TickBonus(_target: Unit): number
+	public TickBonus(_target: Unit, _strength?: ATTACK_DAMAGE_STRENGTH): number
 	/**
 	 * Chance, from 0 to 1, that tick number `tick` (0 for the first) of its damage over time
 	 * strikes `target` where it stands, for ticks that land at random (`DamageTicks.Random`): 1 by
