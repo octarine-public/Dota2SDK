@@ -35,11 +35,6 @@ declare class phoenix_icarus_dive extends Ability {
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 	public TickChance(target: Unit, _tick: number): number
 	public ReachesAfter(target: Unit): number
-	/**
-	 * Seconds after the dive starts that it first touches `target`, cast toward it: Phoenix runs an
-	 * ellipse `dash_length` long and `dash_width` wide from where he stands and back over
-	 * `dive_duration` (the server's `UpdateHorizontalMotion`), touching a unit within `hit_radius`
-	 * and its hull; `Infinity` for none.
-	 */
+	/** Seconds until the outbound arc aimed through the target first touches its hull, or Infinity if out of reach. */
 	public TouchesAt(target: Unit): number
 }

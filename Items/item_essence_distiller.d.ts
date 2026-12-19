@@ -5,8 +5,7 @@ declare class item_essence_distiller extends Item {
 	/**
 	 * At an enemy the soul deals its damage only as it ticks, the Urn's: `soul_damage_amount` each
 	 * second for `duration`, the first a second after it lands, the last as it ends. The second is
-	 * the server's own, not in the data. Cast on the ground it waits for an enemy to come near -
-	 * not counted.
+	 * the server's own, not in the data. The ground thinker predicts the first enemy entering its latch range.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 }

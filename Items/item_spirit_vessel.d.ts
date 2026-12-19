@@ -4,5 +4,5 @@ declare class item_spirit_vessel extends item_urn_of_shadows implements IHealthR
 	/**
 	 * The Urn's ticks, each `enemy_hp_drain` percent of the unit's health at it more.
 	 */
-	public DamageOverTime(out: DamageTicks, level: number): boolean
+	public DamageOverTime(out: DamageTicks, level: number, target?: Unit): boolean
 }
