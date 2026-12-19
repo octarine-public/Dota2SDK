@@ -1,7 +1,19 @@
 // AUTO-GENERATED - do not edit.
 declare class muerta_dead_shot extends Ability implements INuke {
+	/** The shot is aimed off an enemy or a tree to ricochet through the most: see `DeadShotStrategy`. */
+	public get PredictionStrategy(): IPredictionStrategy
 	public get ProjectileAttachment(): string
 	public get AbilityImmunityType(): SPELL_IMMUNITY_TYPES
+	/**
+	 * Whether the ricochet flies on through the heroes it hits, `scepter_pierces` with Aghanim's
+	 * Scepter; without it the ricochet stops at the first hero.
+	 */
+	public get Pierces(): boolean
+	/**
+	 * How far the ricochet flies from what the shot struck: `ricochet_distance_multiplier` times
+	 * the cast range.
+	 */
+	public get RicochetDistance(): number
 	/** Radius of the ricocheting shot as it sets off, in units: `ricochet_radius_start`. */
 	public get RicochetRadiusStart(): number
 	/**
@@ -25,13 +37,8 @@ declare class muerta_dead_shot extends Ability implements INuke {
 	 */
 	public GetEndRadiusByPoints(start: Vector3, end: Vector3, bulletSpeed?: number): number
 	/**
-	 * How far the ricochet off a unit or a tree at `start` carries the shot at least: as far as the
-	 * shot flew from Muerta to it, though the data's `ricochet_distance_multiplier` gives more.
-	 */
-	public RicochetReach(start: Vector3): number
-	/**
 	 * The living tree within the shot's cast range of Muerta nearest `position` whose ricochet
-	 * reaches it (`RicochetReach`) - map trees and temporary ones alike; none without one.
+	 * reaches it (`RicochetDistance`) - map trees and temporary ones alike; none without one.
 	 * @example
 	 * const tree = shot.RicochetTree(enemy.Position)
 	 */

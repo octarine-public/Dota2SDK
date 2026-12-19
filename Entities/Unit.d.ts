@@ -2604,6 +2604,13 @@ declare class Unit extends Entity {
 	 */
 	public CastVectorTargetPosition(ability: Ability, position: Vector3 | Unit, direction: Vector3, queue?: boolean, showEffects?: boolean): ExecuteOrder
 	/**
+	 * Casts the vector-targeted `ability` at `tree` toward `direction`: the direction's order, then
+	 * the cast at the tree, which it returns - Dead Shot struck off a tree.
+	 * @example
+	 * hero.CastVectorTargetTree(deadShot, tree, enemy.Position)
+	 */
+	public CastVectorTargetTree(ability: Ability, tree: Tree | TempTree, direction: Vector3, queue?: boolean, showEffects?: boolean): ExecuteOrder
+	/**
 	 * Orders the unit to lock `item` against combining, or to lift the lock with `state` false:
 	 * `ItemSetCombineLock` with no queue.
 	 */

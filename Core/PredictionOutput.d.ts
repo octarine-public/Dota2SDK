@@ -11,6 +11,13 @@
 declare class PredictionOutput {
 	/** The unit the prediction aimed at, when it aimed at one. */
 	public Target: Nullable<IPredictionTarget>
+	/**
+	 * The unit the cast is given at when it is another than `Target`: Dead Shot struck off a creep
+	 * for its ricochet to take the target. `undefined` for a cast at the target or a point.
+	 */
+	public CastUnit: Nullable<IPredictionTarget>
+	/** The tree the cast is given at: Dead Shot struck off one for its ricochet to take the target. */
+	public CastTree: Nullable<Tree | TempTree>
 	/** Where to cast: the point of a point cast, the centre of a circle, the unit's position for a unit target. */
 	public readonly CastPosition: Vector3
 	/** Where the target is expected to be when the effect lands. */
