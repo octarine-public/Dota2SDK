@@ -8,4 +8,5 @@ declare class modifier_lycan_pack_hunter_marked extends Modifier implements IDeb
 	public readonly DebuffModifierName: string
 	public get IsPurgable(): boolean
 	public IsDebuff(): this is IDebuff
+	public GetTexturePath(): string
 }

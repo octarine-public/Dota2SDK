@@ -20,6 +20,8 @@ interface CMatchmaking {
 	 * players to accept, `RUN` while it is played, `POSTGAME` after; `undefined` without one.
 	 */
 	get LobbyState(): Nullable<DOTALobbyState>
+	/** Whether the current lobby is an event match, including while it waits for players to accept. */
+	get IsEventMatch(): boolean
 	/** Whether the account answered the match waiting for its players to accept. */
 	get HasAnswered(): boolean
 	/**
