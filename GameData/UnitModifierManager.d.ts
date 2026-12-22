@@ -18,6 +18,13 @@ interface UnitModifierManager {
 	/** Whether the attack its procs are read for has not begun (`IModifierParams.Ahead`), set alike. */
 	SwingAhead: boolean
 	/**
+	 * Game time the swing its procs are read for starts, set by `Unit.GetSwingDamage` alike: an
+	 * ability riding the swing may be off cooldown by then. 0 with no swing read, or an unknown start.
+	 */
+	SwingStart: number
+	/** The roll the swing is read at, set alike, for a proc that rolls damage of its own. */
+	SwingRoll: ATTACK_DAMAGE_STRENGTH
+	/**
 	 * Whether the unit's shields take nothing off a blow read now (`GetDamageBlock` past its
 	 * resistances): set by `Unit.GetSwingDamage` for a reckoning that spends them blow by blow
 	 * itself (`ShieldLedger`), none otherwise.

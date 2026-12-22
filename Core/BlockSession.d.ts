@@ -98,7 +98,10 @@ interface BlockSession {
 	Still: number
 	/** Units a second the target covers, averaged over `BlockTuning.CourseMemory` seconds. */
 	Pace: number
-	/** Whether the blockers stand round the target so that it has no way out (`CBodyBlock.Seals`). */
+	/**
+	 * Whether the blockers stand round the target so that it has no way out: it fits between no two
+	 * neighbours. All of them stand while it does, however the target pushes about inside.
+	 */
 	Sealed: boolean
 	/**
 	 * The point a target that stands is expected to walk away from, such as the hero that fights
@@ -131,6 +134,17 @@ interface BlockSession {
 	 * walks once the target steps.
 	 */
 	Update(blockers: readonly Unit[], latency: number): void
+	/**
+	 * Ticks between two moves of the blockers that are not in front, all of them together: few
+	 * while the one in front holds the target, whose legs each such move delays
+	 * (`BlockTuning.SideWeave`).
+	 * @example
+	 * if (now >= nextSideMoveAt) {
+	 * 	blocker.MoveTo(order.Point)
+	 * 	nextSideMoveAt = now + session.SideTicks * GameState.TickInterval
+	 * }
+	 */
+	get SideTicks(): number
 	/**
 	 * Whether the target is taken to stand for a reason of its own, not to wait on a blocker: it
 	 * stood when first seen, or has stood longer than a wait lasts. Its first step ends it.

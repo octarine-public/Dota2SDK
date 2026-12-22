@@ -43,12 +43,6 @@ interface CBodyBlock {
 	 */
 	LookWait(mover: IBlockBody, ahead: IBlockBody): number
 	/**
-	 * How wide, in units along `mover`'s way, the span is in which `ahead` both stands within
-	 * `LookReach` of `mover`'s next step of `step` units and is not yet passed by on the way round
-	 * it; 0 or less when `ahead` cannot hold `mover` by walking on.
-	 */
-	HoldBand(mover: IBlockBody, ahead: IBlockBody, step: number): number
-	/**
 	 * Whether `count` blockers standing evenly on a ring of `radius` round a target leave it no
 	 * way out: the gap between two neighbours is narrower than two `contact`s
 	 * (`Contact` of the target and a blocker).

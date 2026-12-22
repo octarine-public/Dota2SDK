@@ -79,18 +79,6 @@ interface BlockTuning {
 	 * hero's turn rate of 0.6 and more at a higher one.
 	 */
 	TurnOver: number
-	/** Ticks an order may take to act with the legs at their widest; 3 by default. */
-	LatencyFree: number
-	/**
-	 * Degrees a leg narrows for each tick an order takes beyond `LatencyFree`, down to half the
-	 * angle the blocker steps at once from; 6 by default. Orders that act late make legs of uneven
-	 * length, and the turn after a long one is a full turn.
-	 */
-	LegNarrow: number
-	/**
-	 * Degrees `TurnOver` narrows for each tick an order takes beyond `LatencyFree`; 7 by default.
-	 */
-	TurnNarrow: number
 	/**
 	 * Units inside the far edge of the look band (the look reach and one step of the target) the
 	 * blocker keeps: nearer than that its legs lean out. 4 by default.
@@ -123,10 +111,16 @@ interface BlockTuning {
 	CommitTicks: number
 	/**
 	 * Ticks of the target's walk the weave starts ahead of the look reach, on top of those an
-	 * order takes to act; 8 by default. The blocker in front stands that far before a target that
-	 * stands, so its first leg is given at the target's first step.
+	 * order takes to act; 8 by default.
 	 */
 	MeetTicks: number
+	/**
+	 * Ticks of the target's walk past the look reach, on top of those an order takes to act, the
+	 * blocker in front stands before a target that stands; 2 by default. Farther off it is on its
+	 * legs for certain when the target comes, but a target that sets off to the side gets by; at
+	 * the look reach itself the target's first step is already the way round it.
+	 */
+	PostTicks: number
 	/** The same for a target that does not come nearer; 2 by default. */
 	StandTicks: number
 	/** The same once the blocker weaves; 4 by default. */
@@ -137,13 +131,13 @@ interface BlockTuning {
 	 */
 	LegTicks: number
 	/**
-	 * Degrees off the target's way a leg is narrowed to at the least for the sake of its turn; 45
+	 * Degrees off the target's way a leg is narrowed to at the least for the sake of its turn; 60
 	 * by default.
 	 */
 	LegLeast: number
 	/**
 	 * Ticks of the target's walk left over when a turn made before the target is within the look
-	 * reach is done; 4 by default.
+	 * reach is done; 2 by default.
 	 */
 	HideTicks: number
 	/**
@@ -159,10 +153,35 @@ interface BlockTuning {
 	 */
 	IdleTicks: number
 	/**
-	 * Radians off the target's way, as seen from the target, within which the blocker weaves, 62
+	 * Radians off the target's way, as seen from the target, within which the blocker weaves, 70
 	 * degrees by default; beyond it the blocker has to get ahead first.
 	 */
 	LeanMost: number
+	/**
+	 * The same for a blocker that does not weave yet, 32 degrees by default: one drawing level with
+	 * the target cuts in once it is this far ahead, not into the target's side.
+	 */
+	LeanEnter: number
+	/**
+	 * Ticks between two moves of the blockers that are not in front, all of them together, while
+	 * the one in front weaves (`BlockSession.SideTicks`); 45 by default. Each such move takes the
+	 * cursor off the legs, and the turn after it lands late.
+	 */
+	SideWeave: number
+	/** The same while the blocker in front is on its way to its place; 20 by default. */
+	SideMeet: number
+	/**
+	 * Units ahead of a walking hero, along its drift (`DriftTime`), the second blocker waits at to
+	 * take the front over when the first loses it; 340 by default.
+	 */
+	StandbyLead: number
+	/** Units to the side of that way it waits at, clear of the first one's legs; 130 by default. */
+	StandbyWide: number
+	/**
+	 * Distance to a walking hero under which the blockers past the second stand where they are: a
+	 * move of theirs takes the cursor off the two that hold it; 1200 by default.
+	 */
+	SpareNear: number
 	/**
 	 * Ticks the blocker must have been stepping for a new path of the target to be taken as its
 	 * way, 2 by default: a path built while the blocker stood may lead round it.
@@ -217,6 +236,19 @@ interface BlockTuning {
 	 * default.
 	 */
 	Wide: number
+	/**
+	 * Seconds the drift of a hero is taken over, where it gets to for all its turns: a blocker that
+	 * is not in front of it yet cuts along the drift, not along each turn; 2.5 by default. A player
+	 * who weaves makes less way than he walks, and that is what a blocker no faster gains on him by.
+	 */
+	DriftTime: number
+	/** Share of its speed a hero drifts at least for the drift to count; 0.3 by default. */
+	DriftLeast: number
+	/**
+	 * Units past the look reach beyond which a hero's turn is not walked beside before its course
+	 * is known (`ShadowAim`); 20 by default.
+	 */
+	ShadowFar: number
 	/**
 	 * Units along the target's way within which a point to get ahead of it at is looked for; 1500
 	 * by default.

@@ -165,17 +165,18 @@ declare namespace ImageData {
 	/**
 	 * Path of the picture of the unit `name` under `panorama/images/heroes`, unchecked. A name that
 	 * starts with `npc_dota_lycan_wolf`, `npc_dota_unit_undying_zombie`,
-	 * `npc_dota_necronomicon_archer`, `npc_dota_necronomicon_warrior` or `npc_dota_visage_familiar`
-	 * gets that prefix's picture, `npc_dota_brewmaster_*` drops its trailing `_<level>`, and a golden
-	 * neutral `npc_dota_neutral_*_gold` gets the plain creep's picture (`*_split_doom` the `*_split`).
+	 * `npc_dota_necronomicon_archer`, `npc_dota_necronomicon_warrior`, `npc_dota_visage_familiar` or
+	 * `npc_dota_furion_treant` gets that prefix's picture, `npc_dota_brewmaster_*` drops its trailing
+	 * `_<level>`, and a golden neutral `npc_dota_neutral_*_gold` gets the plain creep's picture
+	 * (`*_split_doom` the `*_split`).
 	 */
 	function GetCreepTexture(name: string): string
 	/**
 	 * Path of the picture of the unit `unitName`, told by its name: a hero's (`GetHeroTexture`), a
 	 * bear's, a courier's (`team` Radiant by default), a tower's, `Icons.roshan_halloween_angry` for
-	 * `npc_dota_roshan`, the spell icon for a psionic trap and for a Cosmic Horror of Bex, one picture
-	 * per side for lane creeps and one per kind for eidolons, Shadow Shaman wards and Warlock golems,
-	 * else `GetCreepTexture`.
+	 * `npc_dota_roshan`, the spell icon for a psionic trap, a Cosmic Horror of Bex and Beastmaster's
+	 * Thunderhide, one picture per side for lane creeps and one per kind for eidolons of every level,
+	 * Shadow Shaman wards and Warlock golems, else `GetCreepTexture`.
 	 * `small` reaches heroes, couriers, towers and lane creeps. Never empty, even for "".
 	 */
 	function GetUnitTexture(unitName: string, small?: boolean, team?: Team): string

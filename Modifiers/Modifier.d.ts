@@ -497,6 +497,12 @@ declare class Modifier {
 	 */
 	public get CountsHits(): boolean
 	/**
+	 * How far past its attack range the parent may begin a swing now, casting an attack ability by
+	 * hand (`Unit.SwingReach`), as it declares `MODIFIER_PROPERTY_SWING_PROC`: Hammer of Purity's.
+	 * None by default.
+	 */
+	public get SwingReach(): number
+	/**
 	 * Seconds the parent's attack stuns `target` for as it lands, `hitsAhead` of the parent's hits
 	 * on it landing before (`IModifierParams.HitsAhead`): a bash. None by default.
 	 */

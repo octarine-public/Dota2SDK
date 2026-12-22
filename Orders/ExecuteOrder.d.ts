@@ -516,6 +516,8 @@ declare class ExecuteOrder {
 	 * (`TargetReaction`);
 	 * `computed`, a walk to a point the script worked out, which the humanizer spreads
 	 * (`MoveSpreadMin`);
+	 * `steers`, a walk of a unit the script leads step after step, as a body block does: the
+	 * cursor goes on to its point with no reaction first (`Steers`);
 	 * `byCursor`, a cast at a point the player's cursor picks, such as a blink on a held key: given
 	 * within `CursorReach` of the ground under it, it goes as a script's walk there does
 	 * (`AtCursor`) - the humanizer's cursor follows the player's for it, wherever on the screen
@@ -552,6 +554,7 @@ declare class ExecuteOrder {
 		merges?: boolean
 		aimAt?: Unit
 		computed?: boolean
+		steers?: boolean
 		byCursor?: boolean
 		after?: ExecuteOrder
 	}): ExecuteOrder
@@ -603,9 +606,17 @@ declare class ExecuteOrder {
 		merges?: boolean
 		aimAt?: Unit
 		computed?: boolean
+		steers?: boolean
 		byCursor?: boolean
 		after?: ExecuteOrder
 	}): ExecuteOrder
+	/**
+	 * Whether it is a walk of a unit its script leads step after step (`PrepareOrder`'s `steers`),
+	 * as a player leads a creep block: the humanizer's cursor goes on to its point with no reaction
+	 * before it (`cursorReactionMs`), other orders waiting or not. `HoldOrdersSteer` says the same
+	 * of every walk of a script that holds its orders.
+	 */
+	public get Steers(): boolean
 	/**
 	 * Whether the order takes its units off what they do now: a walk, an attack, a stop or a hold,
 	 * a pickup, an item given or dropped, a buyback, a cast at a target or a point, and a cast at

@@ -2140,10 +2140,12 @@ declare class Unit extends Entity {
 	 * @param started For a swing begun: a crit its animation shows is in already.
 	 * @param shielded False leaves the target's shields out (`UnitModifierManager.Unshielded`), for
 	 * a reckoning that spends them blow by blow (`ShieldLedger`).
+	 * @param startsAt Game time a swing not begun starts, for what rides it once off cooldown
+	 * (Hammer of Purity); 0 for unknown. A begun one's is `LastSwingStart`.
 	 * @example
 	 * const third = ursa.GetSwingDamage(hero, ATTACK_DAMAGE_STRENGTH.DAMAGE_MAX, 2)
 	 */
-	public GetSwingDamage(target: Unit, strength: ATTACK_DAMAGE_STRENGTH, hitsAhead: number, started?: boolean, shielded?: boolean): number
+	public GetSwingDamage(target: Unit, strength: ATTACK_DAMAGE_STRENGTH, hitsAhead: number, started?: boolean, shielded?: boolean, startsAt?: number): number
 	/**
 	 * The modifier on the unit that launches another attack after each one it launches at `target`
 	 * (`Modifier.AttackRepeatDelay`): Double Trouble's. `NextSwings` and the blows on their way
@@ -2152,6 +2154,11 @@ declare class Unit extends Entity {
 	 * const twice = jakiro.AttackRepeater(hero) !== undefined
 	 */
 	public AttackRepeater(target: Unit): Nullable<Modifier>
+	/**
+	 * How far past its attack range this unit may begin a swing now, casting an attack ability by
+	 * hand (`Modifier.SwingReach`): Hammer of Purity's; none for most units.
+	 */
+	public get SwingReach(): number
 	/** Whether what this unit's attacks deal or bring depends on its hits so far (`Modifier.CountsHits`). */
 	public get CountsHits(): boolean
 	/**
