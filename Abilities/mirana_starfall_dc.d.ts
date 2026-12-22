@@ -1,3 +1,4 @@
 // AUTO-GENERATED - do not edit.
-declare class mirana_starfall_dc extends Ability {
+/** The Dark Carnival's Starstorm: {@link mirana_starfall} under a name of its own. */
+declare class mirana_starfall_dc extends mirana_starfall {
 }

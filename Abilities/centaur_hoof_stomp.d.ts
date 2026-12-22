@@ -11,5 +11,6 @@ declare class centaur_hoof_stomp extends Ability {
 	/** The stomp lands once the windup is through. */
 	public GetBaseActivationDelayForLevel(level: number): number
 	public get AppliesUnitState(): bigint
+	public get WindupTime(): number
 	public get IsWindingUp(): boolean
 }

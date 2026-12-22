@@ -633,9 +633,15 @@ interface EventsMap {
 	/**
 	 * The Game Coordinator sent the account's Dark Carnival progress: asked for by
 	 * `DarkCarnivalSDK.Refresh` or by the game, or along with its answer to a change.
-	 * `DarkCarnivalSDK` holds the new blessing level, currency, active blessings and bought heroes.
+	 * `DarkCarnivalSDK` holds the new blessing level, currency, active blessings, bought heroes and
+	 * the heroes won with.
 	 */
 	DarkCarnivalProgressChanged: []
+	/**
+	 * The Game Coordinator sent the Dark Carnival antiques and souvenirs the account has collected:
+	 * asked for by `DarkCarnivalSDK.RefreshCollections` or by the game.
+	 */
+	DarkCarnivalCollectionsChanged: []
 	/**
 	 * The Game Coordinator answered a purchase of Dark Carnival blessing levels, the script's or the
 	 * game's: `level` is the blessing level it left.

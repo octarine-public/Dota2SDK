@@ -14,6 +14,9 @@ declare class dawnbreaker_solar_guardian extends Ability {
 	 * cast farther off this far from the nearest one, toward the point.
 	 */
 	public get MaxOffset(): number
+	public get LandingOffset(): number
+	/** She comes down where the cast lands, beside an allied hero (`LandingOffset`). */
+	public get MovesCaster(): boolean
 	/** The whole map: she lands beside an allied hero wherever it is (the data's cast range is 0). */
 	public get CastRange(): number
 }

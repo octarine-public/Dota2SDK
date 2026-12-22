@@ -50,6 +50,8 @@ declare class dawnbreaker_fire_wreath extends Ability {
 	 * }
 	 */
 	public SteerFor(at: Vector3, out: Vector3): Vector3
+	/** The spin, till the smash. */
+	public get WindupTime(): number
 	/** With the Shard: a walk order steers her spin, it does not end it. */
 	public get SteeredInWindup(): boolean
 	/** The radius of the smash, around its centre (`SmashAhead`). */

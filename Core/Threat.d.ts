@@ -327,6 +327,16 @@ declare class Threat {
 	/** The area that harms at the game time `time`, a projectile's head rather than its trail; `undefined` outside the threat's window. */
 	public ActiveAt(time: number): Nullable<IShape2D>
 	/**
+	 * Game time the effect as it is laid first harms a unit of hull `hull` standing at `position`
+	 * (`IShapeTimeline.ReachTime`), one gone by included; `Infinity` for a spot it never reaches. A
+	 * landing that is over the instant it comes has its time here, where asking for its area at that
+	 * very time (`ActiveAt`) misses it by the rounding of the game time. Of an effect that strikes
+	 * again and again, its first strike there no sooner than the game time `from`.
+	 * @example
+	 * const struck = threat.ReachesSpotAt(spot, hero.HullRadius) > GameState.RawGameTime
+	 */
+	public ReachesSpotAt(position: Vector3, hull?: number, from?: number): number
+	/**
 	 * Ends an effect with no end of its own at the later of its landing and the game time `now`,
 	 * so it leaves the store; the SDK calls it once nothing follows the effect any more. An effect
 	 * that has an end, or was settled before, stays as it is.

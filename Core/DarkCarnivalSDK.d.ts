@@ -1,11 +1,11 @@
 // AUTO-GENERATED - do not edit.
 /**
  * The account's Dark Carnival progress the Game Coordinator keeps between games: blessing level,
- * currency, active blessings and bought heroes, with the requests that change it. The blessing
- * tree, the costs and the event's heroes are the game's event data. In a match it reaches the game
- * mode and sends the local player's shop requests. Use the `DarkCarnivalSDK` instance. Octarine's
- * statistics count difficulty as the game's ascension level, from 0 (`AscensionName_0` is Clown),
- * one below the lobby's (match 9130425149: Joker, 2, ascension 1); the requests convert it.
+ * currency, active blessings, bought heroes and what its quests count, with the requests that
+ * change it. The blessing tree, the costs and the event's heroes are the game's event data. In a
+ * match it reaches the game mode and sends the local player's shop requests. Use the
+ * `DarkCarnivalSDK` instance. Octarine's statistics count difficulty as the game's ascension
+ * level, from 0 (Clown), one below the lobby's; the requests convert it.
  * @example
  * EventsSDK.on("DarkCarnivalProgressChanged", () => {
  * 	const levels = DarkCarnivalSDK.AffordableLevels
@@ -31,6 +31,11 @@ interface CDarkCarnival {
 	 * is one of Insanity. 1 until the progress came.
 	 */
 	HighestDifficulty: number
+	/**
+	 * Whether the collected antiques and souvenirs came since the scripts started
+	 * ({@link RefreshCollections}); until then none counts as collected.
+	 */
+	HasCollections: boolean
 	/**
 	 * Whether the server the client is connected to runs Dark Carnival, its `dark_carnival` addon:
 	 * known from the server info, before any entity of the match, and false in the dashboard.
@@ -209,6 +214,35 @@ interface CDarkCarnival {
 	/** Whether the account bought `unlock`'s hero. */
 	IsBought(unlock: DarkCarnivalHeroUnlock): boolean
 	/**
+	 * Whether the account has a win with the hero named `heroName` (`npc_dota_hero_kez`) that the
+	 * event's quest to win with every hero counts: one at {@link HeroWinDifficulty} or above. False
+	 * for every hero until the progress came ({@link Refresh}).
+	 */
+	HasWonWith(heroName: string): boolean
+	/**
+	 * The lowest difficulty (`GameRules.CustomGameDifficulty`) a win counts at for
+	 * {@link HasWonWith}.
+	 */
+	get HeroWinDifficulty(): number
+	/** The antiques the event's quest to build different ones counts. */
+	get Antiques(): readonly DarkCarnivalAntique[]
+	/** How many different {@link Antiques} that quest asks for. */
+	get AntiqueGoal(): number
+	/**
+	 * The item names of the souvenirs of every hero of the event, which its quest to collect them
+	 * all counts.
+	 */
+	get Souvenirs(): ReadonlySet<string>
+	/**
+	 * Whether the event's quests already count the antique or souvenir named `itemName` as the
+	 * account's. False for every one until the collections came ({@link RefreshCollections}).
+	 * @example
+	 * const left = DarkCarnivalSDK.Antiques.filter(
+	 * 	antique => !DarkCarnivalSDK.HasCollected(antique.Name)
+	 * )
+	 */
+	HasCollected(itemName: string): boolean
+	/**
 	 * The difficulties the client's play menu has picked for the next search, as a mask of
 	 * {@link DifficultyMask}s; 0n while none is picked.
 	 */
@@ -294,6 +328,11 @@ interface CDarkCarnival {
 	 * False while the account is not known yet.
 	 */
 	Refresh(): boolean
+	/**
+	 * Asks the Game Coordinator which antiques and souvenirs the account has collected;
+	 * `DarkCarnivalCollectionsChanged` fires as they come.
+	 */
+	RefreshCollections(): void
 	/**
 	 * Buys `count` blessing levels above {@link BlessingLevel}; the answer comes as
 	 * `DarkCarnivalLevelsPurchased`.

@@ -43,6 +43,7 @@ declare const Dota2SDK: {
 		new (): BlockTuning
 		readonly prototype: BlockTuning
 	}
+	readonly BlowsAround: typeof BlowsAround
 	readonly BodyBlockSDK: typeof BodyBlockSDK
 	readonly BrawlActive: typeof BrawlActive
 	readonly Building: typeof Building
@@ -87,11 +88,11 @@ declare const Dota2SDK: {
 	readonly CCustomHeroPickRules: typeof CCustomHeroPickRules
 	/**
 	 * The account's Dark Carnival progress the Game Coordinator keeps between games: blessing level,
-	 * currency, active blessings and bought heroes, with the requests that change it. The blessing
-	 * tree, the costs and the event's heroes are the game's event data. In a match it reaches the game
-	 * mode and sends the local player's shop requests. Use the `DarkCarnivalSDK` instance. Octarine's
-	 * statistics count difficulty as the game's ascension level, from 0 (`AscensionName_0` is Clown),
-	 * one below the lobby's (match 9130425149: Joker, 2, ascension 1); the requests convert it.
+	 * currency, active blessings, bought heroes and what its quests count, with the requests that
+	 * change it. The blessing tree, the costs and the event's heroes are the game's event data. In a
+	 * match it reaches the game mode and sends the local player's shop requests. Use the
+	 * `DarkCarnivalSDK` instance. Octarine's statistics count difficulty as the game's ascension
+	 * level, from 0 (Clown), one below the lobby's; the requests convert it.
 	 * @example
 	 * EventsSDK.on("DarkCarnivalProgressChanged", () => {
 	 * 	const levels = DarkCarnivalSDK.AffordableLevels
@@ -261,6 +262,7 @@ declare const Dota2SDK: {
 	}
 	readonly DarkCarnivalAffixManager: typeof DarkCarnivalAffixManager
 	readonly DarkCarnivalAirlock: typeof DarkCarnivalAirlock
+	readonly DarkCarnivalAntique: typeof DarkCarnivalAntique
 	readonly DarkCarnivalBlessing: typeof DarkCarnivalBlessing
 	readonly DarkCarnivalBonusChicken: typeof DarkCarnivalBonusChicken
 	readonly DarkCarnivalCapturePointObjective: typeof DarkCarnivalCapturePointObjective
@@ -578,6 +580,7 @@ declare const Dota2SDK: {
 	readonly SOType: typeof SOType
 	readonly SPELL_DISPELLABLE_TYPES: typeof SPELL_DISPELLABLE_TYPES
 	readonly SPELL_IMMUNITY_TYPES: typeof SPELL_IMMUNITY_TYPES
+	readonly SafeRoute: typeof SafeRoute
 	readonly SampledShapeTimeline: typeof SampledShapeTimeline
 	/**
 	 * Scales menu layout and fonts, and what scales with them (`GUIInfo.MenuScale`). Folded into the

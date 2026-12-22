@@ -414,6 +414,8 @@ declare class Modifier {
 	public get LeashAnchor(): Nullable<Vector3>
 	/** Distance from `LeashAnchor` the bearer cannot leave; zero for a modifier that is no leash. */
 	public get LeashRadius(): number
+	/** Units a second a move order carries its parent at while it holds it in the air, as one's own Wind Waker; 0 when it cannot be steered. */
+	public get SteerSpeed(): number
 	/** Whether its class counts the modifier a buff (`IBuff`); `false` by default. */
 	public IsBuff(): this is IBuff
 	/**
@@ -642,6 +644,17 @@ declare class Modifier {
 	 */
 	public NextDamageAroundAt(unit: Unit, from?: number): number
 	/**
+	 * Fills `out` with the blows a buff hurting the units round its bearer deals `unit`, at the
+	 * average roll. The unit need not stand within their reach: it is what a place there would cost
+	 * it. Returns whether any blow is left to come; `false` for a modifier whose blows keep no circle
+	 * round its bearer.
+	 * @param shields the unit's shields; as they stand when not given (`ShieldLedger`)
+	 * @example
+	 * // what standing by the shielded enemy costs a second
+	 * const cost = shield.BlowsAround(hero, blows) ? blows.Damage / blows.Interval : 0
+	 */
+	public BlowsAround(unit: Unit, out: BlowsAround, shields?: ShieldLedger): boolean
+	/**
 	 * Health regeneration a second it would give its parent with `health` of `maxHealth` and
 	 * `strength` - one whose regeneration its parent's health or strength sets: Berserker's
 	 * Blood's; 0 for one whose regeneration neither sets (`Unit.HealthRegenAt`).
@@ -681,6 +694,12 @@ declare class Modifier {
 	 * Bulldoze. Phantom Rush says no, as it is not known to.
 	 */
 	public get ChargeTakesInstant(): boolean
+	/**
+	 * Whether an order to move or attack given in the charge (`IsCharge`) ends it: Charge of
+	 * Darkness. Onslaught and Mortimer Kisses take such orders as steering instead.
+	 * `Unit.OrderBreaksCharge` asks it of the unit's modifiers.
+	 */
+	public get OrderEndsCharge(): boolean
 	/**
 	 * The unit states the modifier brings its parent, as its class declares them. `undefined` for
 	 * a class that declares nothing, whose states the prediction learns from the game

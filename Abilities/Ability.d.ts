@@ -371,6 +371,14 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public get MovesCaster(): boolean
 	/**
+	 * How far from an allied hero, its caster among them, a cast of it at a point comes down: the
+	 * game sets a point farther off this far from the nearest one, toward the point - Solar
+	 * Guardian, cast anywhere on the map. 0 for one that lands where it is aimed.
+	 * @example
+	 * const near = guardian.LandingOffset > 0 && ally.Distance2D(point) <= guardian.LandingOffset
+	 */
+	public get LandingOffset(): number
+	/**
 	 * Whether casting it dodges the tracking projectiles flying at its caster that the game lets be
 	 * dodged (`Threat.Disjointable`): a split, a blink. None for most.
 	 */
@@ -823,6 +831,14 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * const busy = stomp.IsInAbilityPhase || stomp.IsWindingUp
 	 */
 	public get IsWindingUp(): boolean
+	/**
+	 * Seconds its owner winds up after the cast point (`IsWindingUp`): the least a cast ordered now
+	 * keeps it from walking off beyond `CastPoint`, unless a walk steers it (`SteeredInWindup`) -
+	 * Starbreaker's spin. 0 for most.
+	 * @example
+	 * const held = spell.CastPoint + (spell.SteeredInWindup ? 0 : spell.WindupTime)
+	 */
+	public get WindupTime(): number
 	/**
 	 * Whether a walk order to its owner in its windup (`IsWindingUp`) steers the windup rather
 	 * than cutting it short: the owner walks on with it where ordered - Starbreaker with the Shard.

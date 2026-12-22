@@ -1154,6 +1154,15 @@ declare class Unit extends Entity {
 	 */
 	public get CastBreaksCharge(): boolean
 	/**
+	 * Whether the unit runs a charge an order to move or attack ends (`Modifier.OrderEndsCharge`):
+	 * Charge of Darkness. A script holds its orders while it runs.
+	 * @example
+	 * if (!hero.OrderBreaksCharge) {
+	 * 	hero.AttackTarget(target)
+	 * }
+	 */
+	public get OrderBreaksCharge(): boolean
+	/**
 	 * Whether a cast of a spell or an item ends the unit's invisibility: it is invisible and none
 	 * of its buffs keeps it so through a cast (`Modifier.KeepsInvisibilityOnCast`: Shadow Dance).
 	 * Even a Power Treads toggle ends Shadow Blade's.
@@ -1420,6 +1429,16 @@ declare class Unit extends Entity {
 	public LostUntil(capabilities: EUnitCapability): number
 	/** Game time the unit can be hit again; the moment itself already counts. */
 	public get InvulnerableUntil(): number
+	/**
+	 * The buff holding the unit in the air that a move order steers (`Modifier.SteerSpeed`), such
+	 * as its own Wind Waker; `undefined` while there is none.
+	 * @example
+	 * const lift = hero.SteeredBy
+	 * if (lift !== undefined) {
+	 * 	const reach = lift.SteerSpeed * lift.RemainingTime
+	 * }
+	 */
+	public get SteeredBy(): Nullable<Modifier>
 	/** Game time magic damage lands on the unit again. */
 	public get SpellImmuneUntil(): number
 	/** Game time debuffs stick to the unit again: what Black King Bar and its kin grant. */
@@ -2389,12 +2408,12 @@ declare class Unit extends Entity {
 	 */
 	public ResponseTime(response: Ability, at?: Unit | Vector3): number
 	/**
-	 * The nearest spot no threat in the store covers that the unit can walk to before the earliest
-	 * of `threats` lands, with when the walk has to start: round blocked cells at its expected speed
-	 * (`WalkDistance`), turn counted, half a grid cell clear of a threat's edge. It leaves at once a
-	 * field it stands in (`Threat.Lingers`) and an area with no end the game tells. Failing that,
-	 * the nearest none crosses on the way and none harms for `PredictionSDK.Tuning.ThreatHorizon`
-	 * after the unit gets there, else for that long from now, the walk due at once.
+	 * The nearest spot no threat covers that the unit can walk to unharmed before the earliest of
+	 * `threats` lands, with when the walk has to start: at its expected speed (`WalkDistance`), turn
+	 * counted, half a grid cell clear of a threat's edge. It leaves at once a field it stands in
+	 * (`Threat.Lingers`) and an area with no end the game tells. Failing that, the nearest none harms
+	 * for `PredictionSDK.Tuning.ThreatHorizon` after it gets there, else the one harmed the latest,
+	 * the walk due at once.
 	 * @returns `undefined` with no such spot either, or when every threat is bound to the unit
 	 * (`Threat.BoundTo`).
 	 * @param threats `Threats` by default; leave out a field the unit is to stay in.
@@ -2418,6 +2437,24 @@ declare class Unit extends Entity {
 	 * }
 	 */
 	public StaysClear(position: Vector3, horizon?: number): boolean
+	/**
+	 * The soonest way for the unit to come within `reach` of `goal` unharmed: round the threats on
+	 * their way, by the edge of one until it is over, or past one still to come. With none, the
+	 * soonest one at once through the fields that only hurt (`Threat.Lingers`) and out of them. It
+	 * searches the grid as far as the unit walks in `horizon` seconds; ask for it every few ticks,
+	 * not on each, and keep to it while `StaysClear` holds for `SafeRoute.Next`.
+	 * @param goal Where to: the target to attack.
+	 * @param reach How near to get, centre to centre: the attack range and both hulls.
+	 * @param stay Seconds to stand there unharmed, such as `AttackPoint`, before leaving again.
+	 * @returns The way to the nearest spot to the goal it gets to when it cannot come within reach;
+	 * `undefined` with no such way either, which `Escape` answers.
+	 * @example
+	 * const route = hero.SafeRoute(boss.Position, reach, hero.AttackPoint)
+	 * if (route?.Due) {
+	 * 	hero.MoveTo(route.Next)
+	 * }
+	 */
+	public SafeRoute(goal: Vector3, reach?: number, stay?: number, horizon?: number): Nullable<SafeRoute>
 	/**
 	 * Where a cast of `ability` that moves the unit (a blink, a push, a dash: `Ability.MotionOn`)
 	 * sets it down clear of `threats` before the earliest it escapes lands, with when to cast: a

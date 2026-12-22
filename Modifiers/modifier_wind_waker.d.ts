@@ -8,6 +8,8 @@ declare class modifier_wind_waker extends Modifier implements IBuff, IShield, ID
 	public IsBuff(): this is IBuff
 	public IsShield(): this is IShield
 	public IsDisable(): this is IDisable
+	/** The owner steers the cyclone it raised around itself (`tornado_speed`). */
+	public get SteerSpeed(): number
 	/** An enemy drops out of the cyclone hurt (`Ability.DamageOverTime`). */
 	public get IsDamageOverTime(): boolean
 	/**

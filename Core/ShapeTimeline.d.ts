@@ -11,6 +11,11 @@ interface IShapeTimeline {
 	readonly End: number
 	/** Whether the effect harms each unit once as it sweeps past, so a unit it has hurt is out of its way. */
 	readonly Passes: boolean
+	/**
+	 * Everything the effect covers over its whole life: the full path of a projectile, the ground
+	 * of every strike of one that comes down again and again.
+	 */
+	readonly Whole: Nullable<IShape2D>
 	/** The area covered at `time` seconds from now; `undefined` outside the window. */
 	ShapeAt(time: number): Nullable<IShape2D>
 	/**
@@ -21,9 +26,10 @@ interface IShapeTimeline {
 	/**
 	 * Seconds from now the effect first reaches a unit of hull `hull` standing at `position`:
 	 * when a projectile's head gets there, or when a shape that appears whole appears;
-	 * `Infinity` when it never does.
+	 * `Infinity` when it never does. Of a shape that strikes again and again
+	 * (`PulseShapeTimeline`), its first strike no sooner than `since`.
 	 */
-	ReachTime(position: Vector3, hull: number): number
+	ReachTime(position: Vector3, hull: number, since?: number): number
 }
 /** A shape that appears whole at `Start` and stays until `End`: a circle, an area around the caster, a cone that lands at once. */
 declare class StaticShapeTimeline implements IShapeTimeline {
@@ -36,6 +42,7 @@ declare class StaticShapeTimeline implements IShapeTimeline {
 	constructor(
 	/** The area covered, the same from `Start` to `End`. */
 	Shape: IShape2D, Start: number, End?: number)
+	public get Whole(): Nullable<IShape2D>
 	public ShapeAt(time: number): Nullable<IShape2D>
 	public ActiveAt(time: number): Nullable<IShape2D>
 	public ReachTime(position: Vector3, hull: number): number
@@ -85,6 +92,7 @@ declare class TravellingShapeTimeline implements IShapeTimeline {
 	 */
 	HeadLength?: number)
 	public get End(): number
+	public get Whole(): Nullable<IShape2D>
 	public ShapeAt(time: number): Nullable<IShape2D>
 	public ActiveAt(time: number): Nullable<IShape2D>
 	public ReachTime(position: Vector3, hull: number): number
@@ -112,6 +120,7 @@ declare class SampledShapeTimeline implements IShapeTimeline {
 	Times: readonly number[], 
 	/** How far the shape reaches round its centre, in units. */
 	Radius: number)
+	public get Whole(): Nullable<IShape2D>
 	public ShapeAt(time: number): Nullable<IShape2D>
 	public ActiveAt(time: number): Nullable<IShape2D>
 	public ReachTime(position: Vector3, hull: number): number
@@ -143,6 +152,7 @@ declare class SpreadingShapeTimeline implements IShapeTimeline {
 	/** Units per second the far edge runs at along the trapezoid's axis. */
 	Speed: number, Passes?: boolean)
 	public get End(): number
+	public get Whole(): Nullable<IShape2D>
 	public ShapeAt(time: number): Nullable<IShape2D>
 	public ActiveAt(time: number): Nullable<IShape2D>
 	public ReachTime(position: Vector3, hull: number): number
@@ -166,9 +176,15 @@ interface WaveShapeTimeline extends IShapeTimeline {
 	readonly Lead: number
 	readonly Passes: true
 	get End(): number
+	get Whole(): Nullable<IShape2D>
 	ShapeAt(time: number): Nullable<IShape2D>
 	ActiveAt(time: number): Nullable<IShape2D>
 	ReachTime(position: Vector3, hull: number): number
+}
+/** The discs of every strike of a pulse together (`PulseShapeTimeline`). */
+interface Strikes2D extends IShape2D {
+	Contains(point: Vector2): boolean
+	SignedDistance(point: Vector2): number
 }
 /**
  * A disc that strikes `Count` times, every `Interval` from `Start`: round `Center` and `Radius`
@@ -193,8 +209,9 @@ interface PulseShapeTimeline extends IShapeTimeline {
 	/** How far the centre of each strike lies from the one before it; none by default. */
 	readonly Shift: Vector2
 	readonly Passes: false
+	readonly Whole: Strikes2D
 	get End(): number
 	ShapeAt(time: number): Nullable<IShape2D>
 	ActiveAt(time: number): Nullable<IShape2D>
-	ReachTime(position: Vector3, hull: number): number
+	ReachTime(position: Vector3, hull: number, since?: number): number
 }
