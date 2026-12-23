@@ -652,6 +652,7 @@ declare const Dota2SDK: {
 	readonly WardObserver: typeof WardObserver
 	readonly WardSpawner: typeof WardSpawner
 	readonly WardTrueSight: typeof WardTrueSight
+	readonly WatcherPhase: typeof WatcherPhase
 	/**
 	 * A circle that spreads out of `Center` from `Start` at `Speed` to `Radius`: a wave round its
 	 * caster - Ravage's spikes, Poison Nova, Shiva's blast. Its edge sets out `Lead` units out and

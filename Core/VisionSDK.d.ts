@@ -11,9 +11,10 @@ interface IRevealer {
 /**
  * The fog of war of either team. Ours is the game's own (`IsPointVisible`). The enemy's is worked
  * out from the spots the map reveals to them and from their units whose place we know: those we
- * see now and, where we last saw them, those that cannot move. Each sees as far as its day or
- * night vision range and the terrain (`Terrain`) let it. Keeps `Unit.IsInEnemySight` of the
- * local team's units, emitting `UnitTeamVisibilityChanged` when it changes.
+ * see now and, where we last saw them, those that cannot move, the watchers they hold
+ * (`Lantern.HolderTeam`) among them. Each sees as far as its day or night vision range and the
+ * terrain (`Terrain`) let it. Keeps `Unit.IsInEnemySight` of the local team's units, emitting
+ * `UnitTeamVisibilityChanged` when it changes.
  * @example
  * if (VisionSDK.EnemySees(spot)) {
  * 	return
@@ -31,7 +32,7 @@ interface CVision {
 	Sees(viewer: Unit, point: Vector2 | Vector3): boolean
 	/**
 	 * The viewers of `team` whose place we know: alive units of the team with any vision, seen
-	 * now or never moving. Gathered once per game time.
+	 * now or never moving, and the watchers it holds. Gathered once per game time.
 	 */
 	Viewers(team: Team): readonly Unit[]
 	/**
