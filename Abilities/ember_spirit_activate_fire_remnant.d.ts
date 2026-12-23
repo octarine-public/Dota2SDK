@@ -17,6 +17,8 @@ declare class ember_spirit_activate_fire_remnant extends Ability {
 	public get AppliesUnitState(): bigint
 	/** The invulnerability is Ember's own on his dash. */
 	public get StatesOnCaster(): boolean
+	/** The dash ends at the remnant, wherever he is set down meanwhile. */
+	public get KeepsCourse(): boolean
 	/** Cast for its invulnerability, it goes at his remnant lying nearest him; none with none. */
 	public StatesSpotOf(caster: Unit): Nullable<Vector3>
 	/** He is invulnerable for his dash to his remnant lying nearest `target`, him. */

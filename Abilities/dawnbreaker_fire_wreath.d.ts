@@ -29,6 +29,21 @@ declare class dawnbreaker_fire_wreath extends Ability {
 	/** The smash lands once the spin is through. */
 	public GetBaseActivationDelayForLevel(level: number): number
 	public get AppliesUnitState(): bigint
+	/** The stun is the target's, though the guard is Dawnbreaker's own (`StatesOnCaster`). */
+	public get HitUnitState(): bigint
+	/**
+	 * With the Shard she is immune to debuffs while she spins; none without it. Read off the class,
+	 * with no owner at hand, it answers for one with the Shard.
+	 */
+	public get GuardUnitState(): bigint
+	/** The immunity is Dawnbreaker's own. */
+	public get StatesOnCaster(): boolean
+	/** She is immune as she begins to spin, the smash only at its end. */
+	public get StateDelay(): number
+	/** She is immune as long as she spins: `duration`. */
+	public GuardDuration(_target: Unit): number
+	/** Cast for the immunity, it goes the way she faces, with no turn before it. */
+	public StatesSpotOf(caster: Unit): Nullable<Vector3>
 	/**
 	 * How far ahead of where Dawnbreaker casts it the smash's centre lands: her walk in the spin
 	 * and the smash's distance from her.

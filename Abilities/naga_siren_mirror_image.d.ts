@@ -6,6 +6,11 @@
 declare class naga_siren_mirror_image extends Ability implements IBuff {
 	/** Its cast dodges the projectiles flying at its caster. */
 	public get Disjoints(): boolean
+	/** Hidden, she is invulnerable and out of the game: what lands then misses her. */
+	public get GuardUnitState(): bigint
+	/** The states are Naga Siren's own. */
+	public get StatesOnCaster(): boolean
+	public GuardDuration(_target: Unit): number
 	public readonly BuffModifierName = "modifier_naga_siren_mirror_image"
 	public IsBuff(): this is IBuff
 	/** Seconds Naga Siren stays hidden before she and her images appear: `invuln_duration`. */

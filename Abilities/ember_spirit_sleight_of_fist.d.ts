@@ -11,6 +11,8 @@ declare class ember_spirit_sleight_of_fist extends Ability implements INuke {
 	public get AppliesUnitState(): bigint
 	/** The invulnerability is Ember Spirit's own. */
 	public get StatesOnCaster(): boolean
+	/** He comes back where he cast it, wherever he is set down meanwhile. */
+	public get KeepsCourse(): boolean
 	/**
 	 * For Ember Spirit himself: an `attack_interval` for each unit he strikes cast at his spot
 	 * (`StatesSpotOf`), none without one; for another unit as the base says.

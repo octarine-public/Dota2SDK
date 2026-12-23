@@ -9,6 +9,8 @@ declare class riki_tricks_of_the_trade extends Ability {
 	public get Disjoints(): boolean
 	public GetBaseAOERadiusForLevel(level: number): number
 	public get AppliesUnitState(): bigint
+	/** He is out of the game with it: what asks for that alone, Glimpse, misses him too. */
+	public get GuardUnitState(): bigint
 	/** The invulnerability is Riki's own, not of the units he strikes. */
 	public get StatesOnCaster(): boolean
 	/**

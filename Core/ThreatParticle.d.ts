@@ -17,6 +17,12 @@ interface IParticleRoles<T extends Ability = Ability> {
 	 */
 	readonly LandsAfter?: string
 	/**
+	 * Control point whose x is the seconds till the effect lands on the unit in `TargetEntity`,
+	 * for a cast through with its unit by then, a spell block of its asked as it went off: Glimpse's
+	 * way back. No block up later takes it (`Threat.PastBlock`).
+	 */
+	readonly LandsIn?: number
+	/**
 	 * Whether the particle shows as the cast point begins, not as the effect goes off - Reverse
 	 * Polarity's, Finger of Death's, sent even while its caster is unseen: the effect goes off the
 	 * ability's `CastPoint` after it, at the spot of the unit in `Source`; a cast at a unit, along a

@@ -7,6 +7,8 @@
 declare class phoenix_supernova extends Ability {
 	public GetBaseAOERadiusForLevel(level: number): number
 	public get AppliesUnitState(): bigint
+	/** Hidden in it, Phoenix is out of the game: what asks for that alone, Glimpse, misses it too. */
+	public get GuardUnitState(): bigint
 	/** The invulnerability is Phoenix's own, in the egg. */
 	public get StatesOnCaster(): boolean
 	/** The burst stuns the enemies round the egg. */

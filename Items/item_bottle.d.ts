@@ -36,6 +36,8 @@ declare class item_bottle extends Item implements IManaRestore<Unit>, IHealthRes
 	public get SplitTexturePath(): string
 	/** As a stored Illusion rune splits its caster it is invulnerable: what lands on it then misses it. */
 	public get AppliesUnitState(): bigint
+	/** Split, its caster is out of the game too: what asks for that alone, Glimpse, misses it. */
+	public get GuardUnitState(): bigint
 	/** The invulnerability of the split is its caster's own. */
 	public get StatesOnCaster(): boolean
 	/** The split of a stored Illusion rune dodges the projectiles flying at its caster that can be dodged. */

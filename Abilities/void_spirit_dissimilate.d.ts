@@ -10,6 +10,8 @@ declare class void_spirit_dissimilate extends Ability implements INuke {
 	public GetBaseAOERadiusForLevel(level: number): number
 	/** While Void Spirit is dissimilated he is invulnerable and attacks miss him. */
 	public get AppliesUnitState(): bigint
+	/** He is out of the game with it: what asks for that alone, Glimpse, misses him too. */
+	public get GuardUnitState(): bigint
 	/** The states are Void Spirit's own. */
 	public get StatesOnCaster(): boolean
 }

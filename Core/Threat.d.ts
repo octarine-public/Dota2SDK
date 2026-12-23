@@ -178,6 +178,11 @@ declare class Threat {
 	 */
 	public FromPoint: boolean
 	/**
+	 * Whether the cast has met the spell block of its unit already and goes on to land on it: the way
+	 * back of Glimpse. A block up from then on does not take it.
+	 */
+	public PastBlock: boolean
+	/**
 	 * The projectiles launched in one wave with it, itself among them, in the order they were
 	 * (`IThreatAbility.WaveSpan`): a unit takes the one that reaches it first. None for the rest.
 	 */
@@ -298,7 +303,7 @@ declare class Threat {
 	/**
 	 * Whether a spell block of the unit it is bound to takes it: a cast of an ability that meets
 	 * one (`IThreatAbility.TriggersSpellBlock`), not a projectile launched from a point with no
-	 * unit throwing it (`FromPoint`).
+	 * unit throwing it (`FromPoint`), nor a cast past the block already (`PastBlock`).
 	 * @example
 	 * const blocked = threat.BoundTo(hero) && threat.TriggersSpellBlock && hero.SpellBlockAt(lands)
 	 */

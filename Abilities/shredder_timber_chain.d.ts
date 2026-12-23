@@ -18,6 +18,25 @@ declare class shredder_timber_chain extends Ability implements INuke {
 	 */
 	public ModifyOutput(output: PredictionOutput): void
 	/**
+	 * The chain on its way pulls him to its tree from wherever he is set down meanwhile. A return
+	 * landing once it pulls ends the pull: only its flight keeps the course (`GuardDuration`).
+	 */
+	public get KeepsCourse(): boolean
+	/** Cast to keep his course, it goes at the farthest tree it latches (`FarthestTree`). */
+	public StatesSpotOf(_caster: Unit): Nullable<Vector3>
+	/** Seconds the chain flies to the farthest tree it latches; 0 with none. */
+	public GuardDuration(target: Unit): number
+	/**
+	 * The farthest tree in range that a chain cast at it latches, no other before it on its line;
+	 * none without one.
+	 * @example
+	 * const tree = chain.FarthestTree()
+	 * if (tree !== undefined) {
+	 * 	chain.UseAbility(tree.Position)
+	 * }
+	 */
+	public FarthestTree(): Nullable<Tree | TempTree>
+	/**
 	 * The tree a chain cast at it latches whose pull takes Timbersaw within the chain's radius of
 	 * `position` on his way; of such, the one nearest `position`, where he lands, or none. Cast at
 	 * another tree, the chain may latch one before it on its line: the tree returned is the one

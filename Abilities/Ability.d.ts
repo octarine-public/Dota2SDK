@@ -180,6 +180,28 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public get GuardUnitState(): bigint
 	/**
+	 * The unit states that alone keep its effect off a unit as it lands, as a `modifierstate` mask,
+	 * for one that asks for them itself then: Glimpse sets an invulnerable unit back all the same,
+	 * one out of the game not. 0n for most: an invulnerability, an immunity it does not pierce.
+	 */
+	public get KeptOffBy(): bigint
+	/**
+	 * Whether its effect sets the unit it lands on down at once where it stood before: Glimpse. Its
+	 * way since is lost, unless a cast of its own keeps its course (`KeepsCourse`). None for most.
+	 */
+	public get SetsBack(): boolean
+	/**
+	 * Seconds after the cast goes off that a return (`SetsBack`) sets its unit down, the way back at
+	 * its longest: what a response has against it. 0 for the rest.
+	 */
+	public get ReturnTravel(): number
+	/**
+	 * Whether a cast of it takes its caster to a spot of its own whatever place he is set down at
+	 * meanwhile: a burrow's far end, a remnant, a mark. A return (`SetsBack`) landing on him within
+	 * its `GuardDuration` is undone. None for most.
+	 */
+	public get KeepsCourse(): boolean
+	/**
 	 * Seconds the states that keep harm off `target` (`GuardUnitState`) last on it - or its damage
 	 * kept off (`GuardsDamage`), the invisibility it brings (`IsInvisibility`): as long as the cast
 	 * holds it (`GetAppliedDuration`) by default; Nightmare's `nightmare_invuln_time`.

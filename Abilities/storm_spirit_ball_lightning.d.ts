@@ -17,6 +17,8 @@ declare class storm_spirit_ball_lightning extends Ability {
 	public get AppliesUnitState(): bigint
 	/** The invulnerability is Storm Spirit's own on his way. */
 	public get StatesOnCaster(): boolean
+	/** The ball ends where it was cast, wherever he is set down meanwhile. */
+	public get KeepsCourse(): boolean
 	/**
 	 * Cast for its invulnerability, it goes the way he faces with no turn before it: `GuardFlight`
 	 * of flight far, or as far as the mana pays for; none with no mana for a step.

@@ -1,14 +1,25 @@
 // AUTO-GENERATED - do not edit.
 /**
  * Glimpse: a hero sent back where it stood 4 seconds before - set down there once its travel ends,
- * free to act on its way.
+ * free to act on its way. A Linken's Sphere is asked as it is cast; as it lands only a unit out of
+ * the game or immune, to spells or to debuffs, stays where it is (`KeptOffBy`).
  */
 declare class disruptor_glimpse extends Ability {
+	/** The longest the way back takes, in seconds, however far: the game's own cap, not in the data. */
+	public static readonly LongestTravel = 1.8
 	/**
 	 * Once cast, its damage, its silence and the way back land on a unit that went into a cyclone
 	 * meanwhile; a unit already invulnerable it is not cast at.
 	 */
 	public get HitsInvulnerable(): boolean
+	public get KeptOffBy(): bigint
+	/** The unit goes back where it stood `backtrack_time` before. */
+	public get MovesTarget(): boolean
+	public get SetsBack(): boolean
+	/** That of a unit sent a long way back: a hero that walked on all the while. */
+	public get ReturnTravel(): number
+	/** Nor at a unit in one of the states that keep its landing off (`KeptOffBy`). */
+	public TargetsAt(target: Unit, time: number): boolean
 	/**
 	 * The damage a Glimpse surely deals: `min_damage` - more by `damage_to_distance_pct` of the
 	 * way the unit is sent back, up to `max_damage`, which its past positions would tell.

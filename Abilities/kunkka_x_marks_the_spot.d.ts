@@ -13,6 +13,12 @@ declare class kunkka_x_marks_the_spot extends Ability {
 	 * }
 	 */
 	public get Mark(): Nullable<modifier_kunkka_x_marks_the_spot>
+	/** A friend marked comes back to the mark by Return, wherever he is set down meanwhile. */
+	public get KeepsCourse(): boolean
+	/** Return, which sets the marked unit back at once. */
+	public get EndedBy(): Nullable<Ability>
+	/** The way back stands as long as the mark (`MovesTargetFor`). */
+	public GuardDuration(target: Unit): number
 	/** The marked unit is set back on the mark as it ends. */
 	public get MovesTarget(): boolean
 	/** The mark sets its unit back as it ends: `duration` on an enemy, `allied_duration` on an ally. */

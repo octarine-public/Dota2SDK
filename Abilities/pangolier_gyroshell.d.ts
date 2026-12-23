@@ -1,6 +1,14 @@
 // AUTO-GENERATED - do not edit.
 declare class pangolier_gyroshell extends Ability {
 	public get AppliesUnitState(): bigint
+	/** The stun is the target's, though the guard is Pangolier's own (`StatesOnCaster`). */
+	public get HitUnitState(): bigint
+	/** Rolling, Pangolier is immune to debuffs. */
+	public get GuardUnitState(): bigint
+	/** The immunity is Pangolier's own. */
+	public get StatesOnCaster(): boolean
+	/** He is immune as long as he rolls: `duration`. */
+	public GuardDuration(_target: Unit): number
 	/**
 	 * Whether its owner rolls now, in Rolling Thunder or in the Shard's Rollup: disarmed, he rolls
 	 * on the way he faces, and a walk order steers the roll.

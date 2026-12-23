@@ -9,6 +9,8 @@ declare class item_manta extends Item implements IBuff {
 	public IsBuff(): this is IBuff
 	/** As it splits its caster is invulnerable: what lands on it then misses it. */
 	public get AppliesUnitState(): bigint
+	/** Its caster is out of the game with it: what asks for that alone, Glimpse, misses it too. */
+	public get GuardUnitState(): bigint
 	/** The invulnerability is its caster's own. */
 	public get StatesOnCaster(): boolean
 	/** Its split dodges the projectiles flying at its caster that can be dodged. */
