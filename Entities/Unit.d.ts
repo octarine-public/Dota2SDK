@@ -385,6 +385,8 @@ declare class Unit extends Entity {
 	 * fountains and the like.
 	 */
 	public IsBuilding: boolean
+	/** Whether the unit is an observer or sentry ward (a `WardObserver`), which no projectile stops at. */
+	public readonly IsWard: boolean
 	/** Always true on a unit, false on other entities: tells a `Unit` without `instanceof`. */
 	public IsUnit: boolean
 	/** Not set by the SDK: always 0. */

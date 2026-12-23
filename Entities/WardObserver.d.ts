@@ -4,6 +4,8 @@
  * holds for both.
  */
 declare class WardObserver extends Unit {
+	/** Always `true`, for a sentry ward too. */
+	public readonly IsWard: boolean
 	/** A fixed 64, whatever the model. */
 	public get RingRadius(): number
 	/**

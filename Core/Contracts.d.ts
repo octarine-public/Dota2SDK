@@ -151,6 +151,8 @@ interface IPredictionTarget extends IMovingBody {
 	readonly IsCreep: boolean
 	/** Whether the unit is a building, which no projectile stops at. */
 	readonly IsBuilding: boolean
+	/** Whether the unit is an observer or sentry ward, which no projectile stops at. */
+	readonly IsWard: boolean
 	/**
 	 * Whether the game flags the unit a phantom: the prediction lets projectiles through it, and
 	 * threats never take a cast as aimed at it.

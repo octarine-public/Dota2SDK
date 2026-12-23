@@ -354,7 +354,7 @@ declare class Threat {
 	/**
 	 * How far along the straight walk from `from` to `to` a unit of hull `hull` first stands inside
 	 * what the effect covers over its whole life, as it is laid: 0 for a walk that begins inside,
-	 * `Infinity` for one clear of it all the way.
+	 * `Infinity` for one clear of it all the way, and for a walk or a shape that is not finite.
 	 * @example
 	 * const enters = hole.EntersAfter(hero.Position, spot, hero.HullRadius)
 	 * const stop = Number.isFinite(enters) ? hero.Position.Extend2D(spot, Math.max(enters - 50, 0)) : spot
