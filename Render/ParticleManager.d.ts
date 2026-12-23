@@ -296,7 +296,7 @@ declare class ParticlesSDK implements IParticleOwner {
 	 *
 	 * Attach it to an entity that is always networked, such as `LocalPlayer`: a particle on a
 	 * dormant entity is not drawn at all.
-	 * @param position Where the model stands (CP2).
+	 * @param position Where the model stands (CP0 and CP2).
 	 * @param scale The model's scale (CP3).
 	 * @param angles Which way the model faces (CP5), in degrees.
 	 * @param color Its tint (CP7).
@@ -329,8 +329,8 @@ declare class ParticlesSDK implements IParticleOwner {
 	 */
 	public SetConstrolPointsByKey(key: any, ...points: ControlPointParam[]): void
 	/**
-	 * Moves and turns a model stood by {@link DrawModel} (CP2 and CP5), leaving its scale and tint.
-	 * Write it from `Draw`: positions read in `PostDataUpdate` run behind the drawn ones, and
+	 * Moves and turns a model stood by {@link DrawModel} (CP0, CP2 and CP5), leaving its scale and
+	 * tint. Write it from `Draw`: positions read in `PostDataUpdate` run behind the drawn ones, and
 	 * writing those every tick steps the model back.
 	 */
 	public SetModelPlacementByKey(key: any, position: Vector3, angles: QAngle): void
