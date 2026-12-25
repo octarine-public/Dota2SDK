@@ -3,7 +3,8 @@
  * Amphibian Rhapsody: on, Largo's bar takes his three songs in the places of Catchy Lick,
  * Frogstomp and Croak of Genius (`Swaps`). The first song may be strummed at any time and starts
  * the rhythm (`SongStartTime`); after it a beat comes every `rhythm_interval`, and a song takes
- * only within half of `rhythm_grace_period` of a beat. One song per beat (`BeatPlayed`).
+ * only within half of `rhythm_grace_period` of a beat. A beat takes one song, two with Aghanim's
+ * Scepter (`SongsPerBeat`).
  */
 declare class largo_amphibian_rhapsody extends Ability {
 	/**
@@ -25,13 +26,21 @@ declare class largo_amphibian_rhapsody extends Ability {
 	/** Seconds wide a beat is: a strum within half of it either side takes. */
 	public get BeatGrace(): number
 	/**
+	 * How many songs a beat takes: one, two with Aghanim's Scepter (`double_song`). The second goes
+	 * right behind the first, in the next game tick: the server waits for it 0.07 seconds
+	 * (`dota_hero_largo_ultimate_double_song_wait_time`), less than the first one's answer takes to
+	 * come back, and a later one misses the beat and costs groove.
+	 */
+	public get SongsPerBeat(): number
+	/**
 	 * Seconds from the beat nearest to the game time `time`, negative before it; NaN while the
 	 * rhapsody is off or before its first song.
 	 */
 	public FromBeat(time: number): number
 	/**
-	 * Whether the beat whose window is open now already has its song: the server schedules no
-	 * next window until this one closes (`modifier_largo_amphibian_rhapsody_self.NextWindowAt`).
+	 * Whether the beat whose window is open now already has its song, the first of two too
+	 * (`SongsPerBeat`): the server schedules no next window until this one closes
+	 * (`modifier_largo_amphibian_rhapsody_self.NextWindowAt`).
 	 */
 	public get BeatPlayed(): boolean
 	/**
