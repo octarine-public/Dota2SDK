@@ -482,7 +482,7 @@ declare class Ability extends Entity implements IPredictionProfile {
 	/**
 	 * Seconds after a projectile of it that flies along a line struck a unit that it strikes the
 	 * unit again while it still covers it, each time for `JumpDamageShare(1)` of its blow: Illusory
-	 * Orb; `Infinity`, once, by default.
+	 * Orb; the next of a stream of them, Shriek's waves; `Infinity`, once, by default.
 	 */
 	public get PassStrikesEvery(): number
 	/**

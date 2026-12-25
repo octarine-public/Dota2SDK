@@ -4,7 +4,8 @@
  * whose radius grows from `projectile_width_start` to `projectile_width_end`, flying at
  * `projectile_speed` as far as the cast range, `damage` to each enemy it passes. Any other cast
  * ends it. In The Howling Mass the waves go round Bex as far as `radial_blast_radius`
- * (`IsRadial`), cast at nothing with no channel (`AbilityBehaviorMask`).
+ * (`IsRadial`), cast at nothing with no channel (`AbilityBehaviorMask`). Unseen, he is told by the
+ * particle of the channel: its waves are the threat (`GetParticleShapeTimeline`).
  */
 declare class bex_shriek extends Ability implements INuke {
 	/** How far ahead of Bex the waves leave him: his mouth. The ability's data does not say. */
@@ -46,6 +47,8 @@ declare class bex_shriek extends Ability implements INuke {
 	public GetBaseSpeedForLevel(level: number): number
 	/** Seconds between two waves: the shriek's length over one less than `projectile_count`. */
 	public get WaveEvery(): number
+	/** Each wave strikes on its own: the next `WaveEvery` after the one before it. */
+	public get PassStrikesEvery(): number
 	/** The madness each wave builds on an enemy it strikes (`bex_madness`): `madness`. */
 	public get MadnessPerWave(): number
 	/** One wave's damage: `damage`. */
