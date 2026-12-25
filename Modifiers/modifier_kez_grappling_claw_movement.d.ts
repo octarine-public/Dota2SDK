@@ -1,5 +1,7 @@
 // AUTO-GENERATED - do not edit.
 declare class modifier_kez_grappling_claw_movement extends Modifier {
+	/** The attack Kez lands on the unit his claw caught as the pull ends, `land_distance` twice short of it. */
+	public TriggeredBlows(victim: Unit, horizon: number, out: IncomingDamageEntry[]): void
 	/**
 	 * The grapple: Kez drawn straight to what his claw caught at `grapple_speed`, a step every tick
 	 * from the one after the modifier came - a tree to its middle, a unit to `land_distance` and

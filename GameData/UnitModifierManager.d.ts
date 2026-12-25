@@ -10,26 +10,25 @@ interface UnitModifierManager {
 	/** The unit whose modifiers these are. */
 	readonly Owner: Unit
 	/**
-	 * The unit's hits on the target landing before the attack its procs are read for
-	 * (`IModifierParams.HitsAhead`): set by `Unit.GetSwingDamage` for the length of its reading,
-	 * none otherwise.
-	 */
-	HitsAhead: number
-	/** Whether the attack its procs are read for has not begun (`IModifierParams.Ahead`), set alike. */
-	SwingAhead: boolean
-	/**
-	 * Game time the swing its procs are read for starts, set by `Unit.GetSwingDamage` alike: an
-	 * ability riding the swing may be off cooldown by then. 0 with no swing read, or an unknown start.
-	 */
-	SwingStart: number
-	/** The roll the swing is read at, set alike, for a proc that rolls damage of its own. */
-	SwingRoll: ATTACK_DAMAGE_STRENGTH
-	/**
 	 * Whether the unit's shields take nothing off a blow read now (`GetDamageBlock` past its
 	 * resistances): set by `Unit.GetSwingDamage` for a reckoning that spends them blow by blow
 	 * itself (`ShieldLedger`), none otherwise.
 	 */
 	Unshielded: boolean
+	/**
+	 * The unit's hits on the target landing before the attack its procs are read for
+	 * (`IModifierParams.HitsAhead`), while one is (`Unit.GetSwingDamage`); 0 otherwise.
+	 */
+	get HitsAhead(): number
+	/** Whether the attack its procs are read for has not begun (`IModifierParams.Ahead`), alike. */
+	get SwingAhead(): boolean
+	/**
+	 * Game time the attack its procs are read for starts, alike: an ability riding it may be off
+	 * cooldown by then (`Modifier.ProcsOn`). 0 with no attack read, or an unknown start.
+	 */
+	get SwingStart(): number
+	/** The roll the attack is read at, alike, for a proc that rolls damage of its own. */
+	get SwingRoll(): ATTACK_DAMAGE_STRENGTH
 	/**
 	 * The modifiers on the unit with a duration of their own (`Modifier.Duration` above 0), and so
 	 * an end (`Modifier.DieTime`), kept up to date as they come, change and go.
@@ -40,6 +39,11 @@ interface UnitModifierManager {
 	 * }
 	 */
 	get Timed(): readonly Modifier[]
+	/**
+	 * Whether the unit's attacks differ one from the next by a modifier on it (`Modifier.CountsHits`),
+	 * kept up to date as they come and go.
+	 */
+	get CountsHits(): boolean
 	/**
 	 * Attacks the unit makes a second: `Unit.AttackSpeed` / 100 / `Unit.BaseAttackTime`, or 1 over
 	 * the lowest fixed attack rate a modifier sets (`FIXED_ATTACK_RATE`).
@@ -270,9 +274,10 @@ interface UnitModifierManager {
 	 */
 	GetPredictiveArmor(target: Unit): number
 	/**
-	 * The factor on the unit's armor resistance against the attacks of `target`: 1 plus the sum of
-	 * `PHYSICAL_ARMOR_PIERCING_PERCENTAGE_TARGET` on the unit over 100, a piercing percent negative
-	 * (Clinkz's Infernal Shred). `Unit.GetEffectiveDamageResist` reads it on the attacked unit.
+	 * The factor on the unit's armor against the attacks of `target`, while that armor is above 0: 1
+	 * plus the sum of `PHYSICAL_ARMOR_PIERCING_PERCENTAGE_TARGET` on the unit over 100, a piercing
+	 * percent negative (Clinkz's Infernal Shred). `Unit.GetEffectiveDamageResist` reads it on the
+	 * attacked unit.
 	 */
 	GetPiercingArmor(target: Unit): number
 	/**
@@ -323,11 +328,12 @@ interface UnitModifierManager {
 	 * `PHYSICAL_CONSTANT_BLOCK` (Kraken Shell, Crimson Guard), or a melee hero's innate block when
 	 * larger, plus each `PHYSICAL_CONSTANT_BLOCK_BONUS`. 0 for a unit that is no hero, and for any
 	 * other damage type.
-	 * @param damageValue The roll: the innate block counts whole for the minimum (the default), at
-	 * the game mode's chance for the average, not at all for the maximum.
+	 * @param damageValue The roll: a block that comes on a chance counts whole for the minimum (the
+	 * default), at its chance for the average, not at all for the maximum (`Modifier.BlockShare`).
 	 * @param breaks For an attack that breaks the unit first (`IModifierParams.Breaks`).
+	 * @param source The attacker, for a block that tells heroes apart (Poor Man's Shield).
 	 */
-	GetPassiveDamageBlock(damageType: DAMAGE_TYPES, damageValue?: ATTACK_DAMAGE_STRENGTH, breaks?: boolean): number
+	GetPassiveDamageBlock(damageType: DAMAGE_TYPES, damageValue?: ATTACK_DAMAGE_STRENGTH, breaks?: boolean, source?: Unit): number
 	/**
 	 * The multiplier the unit's critical strikes put on its attack on `target`: the
 	 * `CRITICAL_STRIKE_BONUS` percents added up, over 100, no less than 1.
@@ -386,12 +392,11 @@ interface UnitModifierManager {
 	 */
 	GetProcAttackDamageBonus(target: Unit, damageType: DAMAGE_TYPES, rawDamageBase: number, withFeedback?: boolean): number
 	/**
-	 * What the unit's modifiers add to an attack of `baseDamage` on `target`: the bonus damage and
-	 * the base damage percent of `baseDamage` (`BASEDAMAGEOUTGOING_PERCENTAGE`; the bonus base damage,
-	 * `BASEATTACK_BONUSDAMAGE`, is in the white damage the game sends), then the share of the attack it deals - the outgoing damage of attacks
-	 * (`DAMAGEOUTGOING_PERCENTAGE`, added up with the SDK's own `PREATTACK_BONUS_DAMAGE_PERCENTAGE`)
-	 * times each multiplier (`DAMAGEOUTGOING_PERCENTAGE_MULTIPLICATIVE`). Without `baseDamage`, the
-	 * bonus over the minimum roll.
+	 * What the unit's modifiers add to an attack of `baseDamage` on `target`: the bonus damage and the
+	 * base damage percent of `baseDamage` (`BASEDAMAGEOUTGOING_PERCENTAGE`), then the share of it dealt -
+	 * the outgoing damage of attacks (`DAMAGEOUTGOING_PERCENTAGE`, `PREATTACK_BONUS_DAMAGE_PERCENTAGE`)
+	 * times each multiplier (`DAMAGEOUTGOING_PERCENTAGE_MULTIPLICATIVE`). An illusion takes no bonus
+	 * damage, the percent only when strong. Without `baseDamage`, the bonus over the minimum roll.
 	 */
 	GetPreAttackDamageBonus(baseDamage?: number, target?: Unit): number
 	/**

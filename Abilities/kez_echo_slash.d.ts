@@ -10,8 +10,9 @@ declare class kez_echo_slash extends Ability implements INuke {
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseCastRangeForLevel(level: number): number
 	public GetBaseActivationDelayForLevel(_level: number): number
-	public GetRawDamage(target: Unit): number
-	public GetDamage(target: Unit): number
+	/** The first strike, of Kez's attack at the roll `context` asks for, the lowest with none named. */
+	public GetRawDamage(target: Unit, context?: IDamageContext): number
+	public GetDamage(target: Unit, context?: IDamageContext): number
 	/**
 	 * The echoes after the first strike (Liquipedia): `katana_strikes` strikes in all,
 	 * `strike_interval` apart, each as the first (`TickBonus`), at a unit still in the line

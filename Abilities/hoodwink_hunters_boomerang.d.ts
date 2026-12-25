@@ -5,6 +5,14 @@
  * spell damage; its own damage lands on the mark.
  */
 declare class hoodwink_hunters_boomerang extends Ability implements INuke {
+	/** It flies at the unit it is thrown at wherever that goes. */
+	public get AimsAtUnit(): boolean
+	/**
+	 * Seconds until the boomerang, thrown at a unit `distance` away, first comes within `radius` of
+	 * it: `min_throw_duration` to `max_throw_duration` by the distance for the whole way, a curve that
+	 * swings `spread` to the side.
+	 */
+	public FlightTo(distance: number, hull: number): number
 	public IsNuke(): this is INuke
 	public get IsAmplifier(): boolean
 	/** A marked enemy takes `spell_amp` more spell damage: any cast's. */

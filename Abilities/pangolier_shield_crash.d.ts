@@ -9,6 +9,7 @@ declare class pangolier_shield_crash extends Ability implements INuke {
 	public IsNuke(): this is INuke
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseDamageForLevel(level: number): number
+	/** The hop, a server tick short of its duration: it takes its first step in the tick it begins. */
 	public GetBaseActivationDelayForLevel(level: number): number
 	/**
 	 * The hop lands its `Range` ahead, along his facing, and the crash goes off there - rolling,

@@ -1,4 +1,4 @@
 // AUTO-GENERATED - do not edit.
-declare class modifier_item_disperser extends Modifier {
-	public get IsPurgable(): boolean
+/** Disperser's Manabreak: Diffusal Blade's at its own values. */
+declare class modifier_item_disperser extends modifier_item_diffusal_blade {
 }

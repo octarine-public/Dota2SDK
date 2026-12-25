@@ -10,6 +10,11 @@ declare class tiny_toss extends Ability implements INuke {
 	public GetBaseAOERadiusForLevel(level: number): number
 	/** Toss damage plus the bonus Grow adds to it. */
 	public GetBaseDamageForLevel(level: number): number
+	/**
+	 * More by `toss_land_damage_pct` percent at every unit but the one thrown, which the Shard gives; a
+	 * unit within `GrabRadius` of a Tiny of our side is taken for the one he would throw.
+	 */
+	public GetRawDamage(target: Unit, context?: IDamageContext): number
 	/** The data calls its targets custom: a unit of either side to land on, an enemy hero too. */
 	public TargetTeamOf(): DOTA_UNIT_TARGET_TEAM
 	/** A hero or a creep. */

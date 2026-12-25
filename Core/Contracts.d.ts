@@ -158,6 +158,11 @@ interface IPredictionTarget extends IMovingBody {
 	 * threats never take a cast as aimed at it.
 	 */
 	readonly IsPhantom: boolean
+	/**
+	 * Whether the unit is invulnerable: a projectile flies through one that is neither a hero nor a
+	 * creep, as Io's spirits and Broodmother's webs.
+	 */
+	readonly IsInvulnerable: boolean
 	/** Whether the unit is an ancient creep, which an ability that does not affect ancients passes by. */
 	readonly IsAncient: boolean
 	/** The unit's team; a unit of another team than the caster's is an enemy to `CollisionTeam`. */
@@ -169,6 +174,10 @@ interface IPredictionTarget extends IMovingBody {
 	 * while no end of it is known.
 	 */
 	readonly InvulnerableUntil: number
+	/** The displacement the unit is in right now, not walked: a teleport, a knockback, a dash or a lift. */
+	readonly Prediction: {
+		readonly Motion: Nullable<Motion>
+	}
 	/** Changes of course per second the unit is expected to make, as it was seen to of late. */
 	readonly CourseChangeRate: number
 	/**

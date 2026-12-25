@@ -10,7 +10,7 @@ declare class viper_nethertoxin extends Ability {
 	public get SkillShotType(): ESkillShotType
 	/**
 	 * The toxin hurts the units within `radius` while it lasts: each half second, the first half a
-	 * second after it lands, `min_damage` a second at first, rising evenly to `max_damage` over
+	 * second after it lands or the unit comes in, `min_damage` a second at first, rising evenly to `max_damage` over
 	 * `max_duration` from then, and on for half a second after a unit walks out; the half second is
 	 * the server's own, not in the data.
 	 */

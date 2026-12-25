@@ -3,7 +3,9 @@
  * Snowball: Tusk rolls up for `snowball_windup`, or until `tusk_launch_snowball` launches it
  * early, then at the target. Every ally rolled in with him (`Friendly`) adds `snowball_speed_bonus`
  * to the roll and `stun_duration_bonus` to the stun. From the roll-up till the roll ends Tusk is
- * invulnerable, immune to spells and out of the game: a guard of his own cast at an enemy.
+ * invulnerable, immune to spells and out of the game: a guard of his own cast at an enemy. It
+ * reaches `PredictionSDK.Threats` from the roll-up on, launched as the windup ends unless it rolls
+ * already.
  */
 declare class tusk_snowball extends Ability implements INuke {
 	public get AppliesUnitState(): bigint
@@ -29,6 +31,17 @@ declare class tusk_snowball extends Ability implements INuke {
 	public IsNuke(): this is INuke
 	public GetBaseSpeedForLevel(level: number): number
 	public GetBaseAOERadiusForLevel(level: number): number
+	/** The snowball rolls at its own `Speed`, the allies in it counted. */
+	public ChargeSpeedOf(_caster: Unit): number
+	/** The snowball strikes as it rolls within its radius of the unit. */
+	public get ChargeContact(): number
+	/**
+	 * The snowball stands for `snowball_windup` before it rolls off by itself, 0 once it rolls;
+	 * `tusk_launch_snowball` may launch it any moment sooner.
+	 */
+	public get ChargeDelay(): number
+	/** It strikes the enemies about its target too as it rolls over it. */
+	public get SplashRadius(): number
 	public GetBaseDamageForLevel(level: number): number
 	public GetRawDamage(target: Unit): number
 }

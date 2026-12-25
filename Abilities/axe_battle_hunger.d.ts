@@ -15,7 +15,7 @@ declare class axe_battle_hunger extends Ability implements IDebuff {
 	/**
 	 * Battle Hunger deals its damage only as it ticks: `damage_per_second` over each half second,
 	 * the first as it lands, the last as it ends. The half second is the server's own, not in the
-	 * data, which gives the damage a second.
+	 * data, which gives the damage a second. Renewed by a cast without the Shard it keeps its time.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 }

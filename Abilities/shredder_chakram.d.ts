@@ -6,11 +6,13 @@ declare class shredder_chakram extends Ability implements INuke {
 	public GetBaseDamageForLevel(level: number): number
 	/**
 	 * The blade's spin where it stops: `damage_per_second` a second over each `damage_interval`,
-	 * the first 0.73 s after it arrives (not in the data), while Timbersaw's mana pays
+	 * the first 0.73 s after it cuts a unit it flies at (not in the data), while Timbersaw's mana pays
 	 * `mana_per_second` for it (`ChakramOverTime`); none after a unit walks out of `radius`. Its pass
-	 * back is not counted: when it is called back is not known.
+	 * back is not counted: when it is called back is not known; once it is, `SawReturn` tells of it.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
+	/** The saw harms as it flies, before it gets where it stops (`GetProjectileShapeTimeline`). */
+	public CarriesLanding(_speed: number): boolean
 	/** The spin as `DamageOverTime` has it, for as long as `mana` pays for it. */
 	public ChakramOverTime(out: DamageTicks, level: number, mana: number): boolean
 	/**
@@ -33,5 +35,10 @@ declare class shredder_chakram extends Ability implements INuke {
 	 * const away = saw === undefined || saw.Distance2D(enemy) > chakram.AOERadius
 	 */
 	public get Spinning(): Nullable<Unit>
+	/**
+	 * Game time the saw of this cast began to spin where it came down: it ticks each
+	 * `damage_interval` from then, whenever a unit walks into it. `undefined` while none is seen.
+	 */
+	public get SpinsSince(): Nullable<number>
 	public GetBaseCastPointForLevel(level: number): number
 }

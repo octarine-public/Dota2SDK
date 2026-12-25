@@ -11,6 +11,20 @@ declare class earth_spirit_geomagnetic_grip extends Ability {
 	public GetBaseDamageForLevel(level: number): number
 	public get AppliesUnitState(): bigint
 	/**
+	 * The remnant it pulls rides through his enemies, or a unit Enchant Remnant turned into one; an
+	 * ally pulled harms nobody.
+	 */
+	public ChargesOn(modifier: Modifier): boolean
+	/** Where the pull ends, short of where Earth Spirit stood as the grip went. */
+	public ChargeGoalOf(modifier: Modifier): Nullable<Vector3>
+	/**
+	 * An enemy's grip reaches a unit only by a remnant it may pull through it (`RemnantCatching`), or
+	 * by the one it pulls already.
+	 */
+	public TargetsAt(target: Unit, time: number): boolean
+	/** Whether it pulls a remnant now. */
+	public get Pulls(): boolean
+	/**
 	 * The remnant within cast range whose pull, cast now, reaches `target` soonest (`PullHitTime`),
 	 * or none. A flying one, kicked or pulled already, is passed by: its pull would start
 	 * elsewhere.

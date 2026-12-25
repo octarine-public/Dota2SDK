@@ -52,6 +52,11 @@ declare interface IModifierParams {
 	 */
 	readonly Ahead?: boolean
 	/**
+	 * The roll the attack a block takes from is read at, for one that comes on a chance
+	 * (`Modifier.BlockShare`); left out, the block counts whole.
+	 */
+	readonly Strength?: ATTACK_DAMAGE_STRENGTH
+	/**
 	 * What the game leaves out of the values a debuff-immune unit's debuffs give the property asked
 	 * - debuffs (`Modifier.IsDebuff`, or buffs as well with `BuffsToo`) whose ability does not pierce
 	 * the immunity (`Modifier.PiercesDebuffImmunity`). Each formula asks a property with its own

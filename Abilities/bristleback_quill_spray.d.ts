@@ -11,4 +11,9 @@ declare class bristleback_quill_spray extends Ability implements INuke {
 	 * sprays before, capped at `max_damage` as the server caps each hit.
 	 */
 	public GetRawDamage(target: Unit): number
+	/**
+	 * What a spray deals `target` before reductions once `more` sprays from now have hit it, each
+	 * leaving a stack.
+	 */
+	public SprayDamage(target: Unit, more?: number): number
 }

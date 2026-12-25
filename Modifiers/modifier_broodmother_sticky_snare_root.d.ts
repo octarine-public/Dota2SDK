@@ -6,8 +6,7 @@ declare class modifier_broodmother_sticky_snare_root extends Modifier implements
 	public IsDisable(): this is IDisable
 	/**
 	 * The burn of a sprung snare, its own and not a cast's: `damage_per_second` each second while
-	 * the root lasts (`root_duration`), the first a quarter second after the root, the trap keeping
-	 * its own time. The quarter second and the second are the server's own, not in the data.
+	 * the root lasts (`root_duration`), the first `firstTick` after the root, in the root's own time.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 }

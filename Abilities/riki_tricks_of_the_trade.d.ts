@@ -7,6 +7,8 @@ declare class riki_tricks_of_the_trade extends Ability {
 	public static readonly LastStrikeBefore = 0.1
 	/** Its cast dodges the projectiles flying at its caster. */
 	public get Disjoints(): boolean
+	/** His strikes come all through the channel, round him where he is; the end of it brings nothing. */
+	public get ChannelLands(): boolean
 	public GetBaseAOERadiusForLevel(level: number): number
 	public get AppliesUnitState(): bigint
 	/** He is out of the game with it: what asks for that alone, Glimpse, misses him too. */

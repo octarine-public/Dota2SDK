@@ -445,7 +445,7 @@ declare const enum EModifierfunction {
 	MODIFIER_PROPERTY_CHARGE = 1014,
 	/** Its parent stays invisible through a cast while it is on (`Modifier.KeepsInvisibilityOnCast`). */
 	MODIFIER_PROPERTY_KEEP_INVISIBILITY_ON_CAST = 1015,
-	/** What its parent's attacks carry: a chance proc, a stun, a count of hits (`Modifier.SwingProc`, `Modifier.SwingStun`, `Modifier.CountsHits`). */
+	/** What its parent's attacks carry: a chance proc, a stun, a reach (`Modifier.SwingProc`, `Modifier.SwingStun`, `Modifier.SwingReach`). */
 	MODIFIER_PROPERTY_SWING_PROC = 1016,
 	/** Health regeneration or magic resistance running with its parent's health (`Modifier.HealthRegenWith`, `Modifier.MagicResistWith`). */
 	MODIFIER_PROPERTY_BY_HEALTH = 1017,

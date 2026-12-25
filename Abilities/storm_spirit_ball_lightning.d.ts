@@ -34,8 +34,8 @@ declare class storm_spirit_ball_lightning extends Ability {
 	public FlownOf(length: number): number
 	/**
 	 * `AbilityDamage` for each `TravelStep` of the way Storm Spirit has come when the ball touches
-	 * `target` (the server's `OnProjectileHit`): to `ball_lightning_aoe` and the target's hull from
-	 * it, a frame's flight short.
+	 * `target`: to `ball_lightning_aoe` and the target's hull from it, a frame's flight short, on top
+	 * of the way he has come in the ball already.
 	 */
 	public GetRawDamage(target: Unit): number
 	public GetBaseCastRangeForLevel(level: number): number

@@ -1,4 +1,4 @@
 // AUTO-GENERATED - do not edit.
-declare class modifier_hydras_breath extends Modifier {
-	public get IsPurgable(): boolean
+/** Hydra's Breath: Specialist's Array's damage and arrows at its own values, and attack range for a ranged bearer. */
+declare class modifier_hydras_breath extends modifier_specialists_array {
 }

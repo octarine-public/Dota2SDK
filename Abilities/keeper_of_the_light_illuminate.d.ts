@@ -8,6 +8,8 @@
  * the channel's end takes the cast's threat away, and in Spirit Form there is no channel at all.
  */
 declare class keeper_of_the_light_illuminate extends Ability implements INuke {
+	/** Share of a whole channel, from 0 to 1, the wave thrown last gathered; 1 before any. */
+	public WavePower: number
 	public IsNuke(): this is INuke
 	/**
 	 * Without the channelled flag in Spirit Form, though the data keeps it: the channel is then

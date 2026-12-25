@@ -8,5 +8,7 @@
  */
 declare class ogre_magi_smash extends Ability implements IShield {
 	public readonly ShieldModifierName = "modifier_ogre_magi_smash_buff"
+	/** The fireball's at the attacker, not the damage of a cast. */
+	public GetBaseDamageForLevel(level: number): number
 	public IsShield(): this is IShield
 }

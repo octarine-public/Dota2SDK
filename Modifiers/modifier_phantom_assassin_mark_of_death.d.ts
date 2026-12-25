@@ -3,6 +3,8 @@ declare class modifier_phantom_assassin_mark_of_death extends Modifier implement
 	public readonly IsHidden = false
 	public readonly BuffModifierName: string
 	public readonly DebuffModifierName: string
+	/** Her next hit takes the mark off and is the only sure crit. */
+	public get CountsHits(): boolean
 	public get ForceVisible(): boolean
 	public IsBuff(): this is IBuff
 	public IsDebuff(): this is IDebuff

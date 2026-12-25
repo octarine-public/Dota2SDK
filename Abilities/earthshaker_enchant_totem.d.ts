@@ -16,8 +16,12 @@ declare class earthshaker_enchant_totem extends Ability implements INuke {
 	public IsNuke(): this is INuke
 	public GetBaseCastRangeForLevel(level: number): number
 	public GetBaseAOERadiusForLevel(level: number): number
-	public GetRawDamage(target: Unit): number
-	public GetDamage(target: Unit): number
+	/**
+	 * The totem's strike at the roll `context` asks for, the lowest with none named; without it on, or
+	 * as he jumps with it, the Aftershock's.
+	 */
+	public GetRawDamage(target: Unit, context?: IDamageContext): number
+	public GetDamage(target: Unit, context?: IDamageContext): number
 	public get AppliesUnitState(): bigint
 	public get AbilityBehaviorMask(): DOTA_ABILITY_BEHAVIOR
 }

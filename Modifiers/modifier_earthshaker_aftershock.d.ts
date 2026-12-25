@@ -10,4 +10,9 @@ declare class modifier_earthshaker_aftershock extends Modifier {
 	 * `AOEDamage` at one within `aftershock_range` of him and its hull, none farther.
 	 */
 	public DamageAt(target: Unit): number
+	/**
+	 * The Aftershock of the spell he casts now, at `victim` near him: none where that spell's own
+	 * blow lands, which has it in.
+	 */
+	public TriggeredBlows(victim: Unit, horizon: number, out: IncomingDamageEntry[]): void
 }

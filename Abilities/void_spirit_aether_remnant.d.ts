@@ -6,6 +6,13 @@ declare class void_spirit_aether_remnant extends Ability implements INuke {
 	public GetBaseDamageForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number
 	public GetBaseActivationDelayForLevel(level: number): number
+	/** None: the running remnant harms nothing on its way, the one it becomes does. */
+	public get ProjectileRadius(): number
+	/**
+	 * For a remnant standing where the effect starts, the gaze it pulls the first hero in: a line of
+	 * `remnant_watch_radius` ahead the way it faces, `activation_delay` after it stands up.
+	 */
+	public GetShapeTimeline(input: PredictionInput, output: PredictionOutput): IShapeTimeline
 	public get AppliesUnitState(): bigint
 	public get Range(): number
 	/**

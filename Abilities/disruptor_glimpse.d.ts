@@ -26,6 +26,11 @@ declare class disruptor_glimpse extends Ability {
 	 */
 	public GetBaseDamageForLevel(level: number): number
 	/**
+	 * `damage_to_distance_pct` percent of the way a unit on its way back is sent, within `min_damage`
+	 * and `max_damage`; `min_damage` while its way is not known.
+	 */
+	public GetRawDamage(target: Unit, context?: IDamageContext): number
+	/**
 	 * Where a Glimpse sets `unit`, an enemy of the owner, down while it is on its way there; none
 	 * else. The game shows the spot and the travel on the end's particle, as the Glimpse takes.
 	 * @example

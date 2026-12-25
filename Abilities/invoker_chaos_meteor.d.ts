@@ -21,14 +21,21 @@ declare class invoker_chaos_meteor extends invoker_spell_extends {
 	 * (`area_of_effect`); none after a unit walks out. Its burn beside (`BesideOverTime`).
 	 */
 	public DamageOverTime(out: DamageTicks, _level: number): boolean
-	/** The burn the last contact lays on a unit where it lands (`BurnOverTime`). */
+	/**
+	 * The burns the contacts lay on a unit where it lands (`BurnOverTime`), told as one: those of two
+	 * contacts tick in turn, `damage_interval` apart.
+	 */
 	public BesideOverTime(out: DamageTicks, level: number): boolean
 	/**
-	 * The burn a contact lays: the whole `burn_dps` by Exort each `damage_interval`, for
-	 * `burn_duration` after the latest contact, the first a tick after it, the last as it ends. A
-	 * contact renews the time but not the ticks' phase.
+	 * The burn one contact lays: `burn_dps` by Exort each second for `burn_duration`, the last as it
+	 * ends. Every contact lays a burn of its own, ticking beside the ones before.
 	 */
 	public BurnOverTime(out: DamageTicks): boolean
+	/**
+	 * Whether a meteor of this ability that struck `unit` before the game time `time` covers it then,
+	 * where it will have walked by that time (`Unit.PredictPosition`).
+	 */
+	public CoversAt(unit: Unit, time: number): boolean
 	public GetBaseActivationDelayForLevel(level: number): number
 	/** The meteor lands whole where it was cast and rolls on along the cast direction, harming whatever is under it. */
 	public GetShapeTimeline(input: PredictionInput, output: PredictionOutput): IShapeTimeline

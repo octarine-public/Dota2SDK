@@ -5,4 +5,6 @@
  * an enemy that is not a building while a charge is left and autocast is on; never an illusion's.
  */
 declare class modifier_mirana_celestial_quiver extends Modifier {
+	/** Each attack takes a charge as it begins, so each ahead is read on its own. */
+	public get CountsHits(): boolean
 }

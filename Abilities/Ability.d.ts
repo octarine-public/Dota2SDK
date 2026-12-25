@@ -414,6 +414,125 @@ declare class Ability extends Entity implements IPredictionProfile {
 	/** Whether the caster runs to a marked target until it hits or a push interrupts the charge. */
 	public get ChargesTarget(): boolean
 	/**
+	 * Whether the unit states of a cast at a unit come as the cast gets to it, its blow landing
+	 * `ActivationDelay` later: Reaper's Scythe stuns first and strikes as the stun ends. False for
+	 * most, whose states come with the blow (`Threat.HoldsFrom`).
+	 */
+	public get HoldsAtOnce(): boolean
+	/**
+	 * Whether the blow of its cast leaves the target 1 health at least, whatever it deals: Noxious
+	 * Plague's impact; its ticks tell it by themselves (`DamageTicks.Spares`). None by default.
+	 */
+	public get BlowSpares(): boolean
+	/**
+	 * Seconds the blow of its effect lands after that gets to a unit, its unit states on the unit from
+	 * then: Burrowstrike hurts as the unit comes down from the toss. 0 for most.
+	 */
+	public get BlowLag(): number
+	/**
+	 * Units a second `caster` goes at as he rushes at a unit (`ChargesTarget`, `ThreatRush`): his own
+	 * move speed by default.
+	 */
+	public ChargeSpeedOf(caster: Unit): number
+	/**
+	 * Units short of the target's hull a rush at it (`ChargesTarget`, `ThreatRush`) strikes at: its
+	 * owner's attack range by default.
+	 */
+	public get ChargeContact(): number
+	/**
+	 * Units between the middles of `flying`, a unit a cast of it spawned to home on `target`, and of
+	 * `target` at which it strikes: as their hulls meet by default.
+	 */
+	public HomingContact(flying: Unit, target: IPredictionTarget): number
+	/**
+	 * The unit a rush shown by `modifier` (`ChargesTarget`, `ThreatRush`) goes at: the modifier's
+	 * bearer by default; `undefined` when it is not known.
+	 */
+	public ChargeTargetOf(modifier: Modifier): Nullable<Unit>
+	/**
+	 * Whether the projectile it throws at a unit is a sight alone: the ability has struck as its cast
+	 * went off, like Laser (`TrackingProjectile.IsForShow`).
+	 */
+	public get ThrowsForShow(): boolean
+	/**
+	 * Whether what its owner's illusions throw as he casts it deals damage; false for most, an
+	 * illusion's projectile being a sight alone (`TrackingProjectile.IsForShow`).
+	 */
+	public get IllusionsThrow(): boolean
+	/**
+	 * Seconds a caster stands under the modifier of his ride along a line (`ThreatCharge`) or at a
+	 * unit (`ThreatRush`) before he sets off; 0 for most.
+	 */
+	public get ChargeDelay(): number
+	/**
+	 * Whether the unit `modifier` (`ThreatCharge`) is on rides along a line under it: its caster
+	 * alone by default; a class that kicks or pulls another unit through others says so.
+	 */
+	public ChargesOn(modifier: Modifier): boolean
+	/**
+	 * Where a ride along a line (`ThreatCharge`) shown by `modifier` ends, when it goes straight
+	 * there: the spot Geomagnetic Grip pulls a stone to; `undefined` for one read off its way.
+	 */
+	public ChargeGoalOf(_modifier: Modifier): Nullable<Vector3>
+	/**
+	 * Whether a ride along a line (`ThreatCharge`) goes by stretches with rests between, each
+	 * `ChargeRange` long at the most: it strikes nobody while it rests. Roll Up's bounces.
+	 */
+	public get ChargeRests(): boolean
+	/**
+	 * Seconds after a projectile of it that flies along a line struck a unit that it strikes the
+	 * unit again while it still covers it, each time for `JumpDamageShare(1)` of its blow: Illusory
+	 * Orb; `Infinity`, once, by default.
+	 */
+	public get PassStrikesEvery(): number
+	/**
+	 * How far a ride along a line (`ThreatCharge`) goes at the most, in units: its range or cast
+	 * range, whichever is more, by default.
+	 */
+	public get ChargeRange(): number
+	/**
+	 * Seconds after a ride along a line (`ThreatCharge`) struck a unit that it may strike it again;
+	 * `Infinity`, once a ride, by default.
+	 */
+	public get ChargeStrikesAgainAfter(): number
+	/**
+	 * Whether the blow the end of `modifier` brings (`ThreatBurst`) comes at once when it is taken
+	 * off before its time; by default there is none then.
+	 */
+	public BurstsOnRemoval(_modifier: Modifier): boolean
+	/**
+	 * Seconds between two hops of an effect that jumps on from the unit it is cast at (`JumpCount`):
+	 * Arc Lightning's `jump_delay`.
+	 */
+	public get JumpDelay(): number
+	/**
+	 * Seconds a hop of its effect flies to a unit `distance` from the one it struck last, beside
+	 * `JumpDelay`: a splinter's of Splinter Blast. None for one whose hops land at once.
+	 */
+	public JumpFlight(_distance: number): number
+	/**
+	 * Adds to `out` the blows on `victim` within `horizon` seconds that its projectile `threat`,
+	 * still on its way to another unit, deals once it is there: Chain Frost's next jump, the
+	 * splinters of Splinter Blast (`HopOnTo`). None by default. A jump that may go at others counts
+	 * at the highest roll alone. `Unit.TriggeredBlows` adds them up.
+	 */
+	public OnwardBlows(_threat: Threat, _victim: Unit, _horizon: number, _out: IncomingDamageEntry[]): void
+	/** How far from the unit it struck last its effect jumps on to another (`JumpCount`), in units. */
+	public get JumpRadius(): number
+	/** Hops its effect makes at the most after the unit it is cast at; 0 for one that does not jump. */
+	public get JumpCount(): number
+	/**
+	 * Share of its blow at the unit it is cast at that hop number `hop` (1 for the first,
+	 * `JumpCount`) deals: 1 by default.
+	 */
+	public JumpDamageShare(_hop: number): number
+	/**
+	 * Seconds after its blow that the ticks of its damage over time (`DamageOverTime`) no modifier on
+	 * the unit shows go on: Starstorm's second star. Its cast threat stands till the last of them; 0
+	 * for most.
+	 */
+	public get CastTicksFor(): number
+	/**
 	 * Game time the effect lands on `unit`, which a modifier of its cast marks for it
 	 * (`ThreatModifierMark`); `Infinity` for an ability that marks none.
 	 */
@@ -825,6 +944,11 @@ declare class Ability extends Entity implements IPredictionProfile {
 	public get MaxChargeRestoreTime(): number
 	/** Damage type it deals: its data's by default, `DAMAGE_TYPE_NONE` where that names none. */
 	public get DamageType(): DAMAGE_TYPES
+	/**
+	 * The kind of damage its projectile on its way to `target` deals: its own (`DamageType`) but for one
+	 * thrown beside its cast, such as the shard of a unit dead under Hypothermia.
+	 */
+	public ProjectileDamageType(_target: Unit): DAMAGE_TYPES
 	/** Its id in the game data; -1 where the game gives it none. */
 	public get ID(): number
 	/**
@@ -1024,11 +1148,34 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public get AreaMovesWithCaster(): boolean
 	/**
+	 * Seconds from its landing on `target` that nothing heals that unit (`Unit.HealingDisabledUntil`),
+	 * its status resistance weighed: Ice Blast's frostbite, Doom; 0 for most.
+	 */
+	public StopsHealingFor(_target: Unit): number
+	/**
+	 * What a unit beside the one it is cast at takes of it (`TakesBeside`), a part of it
+	 * (`HurtOf`), when that is not what the unit it is cast at does: the slams of Pulverize and
+	 * their ministuns rather than its hold. `undefined`, the default, for one that does the same.
+	 */
+	public get Beside(): Nullable<IThreatAbility>
+	/**
+	 * Whether its effect, cast at `centre`, lands on a unit of hull `hull` at `position` with it, an
+	 * enemy of its caster: within `SplashRadius` of `centre` by default; a class whose effect takes
+	 * others says so: those along the way to `centre`, those round a ward it is cast at.
+	 */
+	public TakesBeside(centre: Unit, position: Vector3, hull: number): boolean
+	/**
+	 * Radius round the spot its caster casts it from that a cast of it at a point strikes too, as it
+	 * goes off: the blast Queen of Pain leaves behind her Blink with the Shard; 0 for most.
+	 */
+	public get DepartureRadius(): number
+	/**
 	 * The radius round the unit it is cast at within which its effect lands on its caster's other
 	 * enemies too, the moment it lands on that unit: its `Radius` when the game's data calls the
 	 * cast at a unit an area (`DOTA_ABILITY_BEHAVIOR_AOE`: Storm Hammer, Unstable Concoction, Toss).
 	 * None for the rest - the radius of a cast at a unit may be how far it jumps on from it (Mystic
-	 * Snake, Chain Frost), each jump an effect of its own.
+	 * Snake, Chain Frost), each jump an effect of its own (`JumpRadius`). Its `Radius` too for a
+	 * cast at a unit of its side that hits round it (`HitsAroundTarget`).
 	 */
 	public get SplashRadius(): number
 	/**
@@ -1059,6 +1206,11 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * little, holds until its next one, a step later.
 	 */
 	public get Cooldown(): number
+	/**
+	 * Game time its cooldown ends (`Cooldown`): ahead while it runs, the time it ended once it is
+	 * over - what tells whether an attack begun before now had it ready.
+	 */
+	public get CooldownEndsAt(): number
 	/**
 	 * Cooldown left as a percent: of `MaxChargeRestoreTime` while a charge comes back with none
 	 * left, else of `MaxCooldown`; 0 when that is 0.
@@ -1335,8 +1487,8 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public CanBeCastedAt(time: number): boolean
 	/**
-	 * The soonest game time a cast of it by its owner could land on `target` from now: its owner
-	 * seen and the ability castable now (`CanBeCastedAt`), the owner walking into range (for one
+	 * The soonest game time a cast of it by its owner could land on `target` from now: what it
+	 * comes out of (`ComesOutOf`), its owner, seen and the ability castable now (`CanBeCastedAt`), the owner walking into range (for one
 	 * cast at nothing, into the radius its effect takes round it: `WalkInto`), turning to the
 	 * target, its cast point, activation and flight (`GetCastTimeline`), the effect taking the
 	 * target then (`CanHitAt`); `Infinity` when it could not. What a guard weighs ahead of a cast it
@@ -1347,6 +1499,12 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * }
 	 */
 	public SoonestLandingOn(target: Unit): number
+	/**
+	 * The unit its effect comes out of, cast now against `target`: its owner by default; the unit
+	 * Lifestealer is in for Consume, an illusion of Haunt for Reality; `undefined` for none. The
+	 * casts nothing shows ahead are weighed from there (`SoonestLandingOn`, `WalkInto`).
+	 */
+	public ComesOutOf(_target: Unit): Nullable<Unit>
 	/**
 	 * Seconds its owner walks at the least, straight, before a cast of it at nothing could take
 	 * `target`: into the radius its effect takes round the caster, to the target's edge (`ReachOf`).
@@ -1375,8 +1533,9 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * Whether the effect landing at the game time `time` gets to `target` at all: one it may go at
 	 * then (`TargetsAt`) not behind a spell block it would trigger. An immunity to debuffs does not
 	 * keep it off: it lands and deals its damage, only its states do not (`StatesOnAt`).
+	 * @param pastBlock Leaves the spell block out: the effect is past it, or goes at another unit.
 	 */
-	public ReachesAt(target: Unit, time: number): boolean
+	public ReachesAt(target: Unit, time: number, pastBlock?: boolean): boolean
 	/**
 	 * Whether the effect landing at the game time `time` gets to `target` in a debuff immunity,
 	 * though its debuff does not take (`ReachesAt`: a spell immunity and a spell block still keep
@@ -1500,7 +1659,7 @@ declare class Ability extends Entity implements IPredictionProfile {
 	/**
 	 * The ability's damage at `target` before any amplification or reduction; a damage that grows
 	 * or shrinks with the target's health reads it as `context` has it as the blow lands
-	 * (`HealthOf`).
+	 * (`HealthOf`), one that is rolled the roll it asks for (`IDamageContext.Strength`).
 	 */
 	public GetRawDamage(_target: Unit, _context?: IDamageContext): number
 	/**
@@ -1588,12 +1747,25 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * ticks the target surely takes count (`DamageTicks.KeptUntil`). All of it goes through
 	 * `shields` in turn, the target's as they stand when left out. The blow reads the target's
 	 * health as `health`; `from` is the point a cast at a point lands from.
+	 * @param hits Takes the blow and each tick counted (`DamageHits.From`), in no set order.
+	 * @param hop The hop of an effect that jumps (`JumpCount`) that lands; 0 for the unit it is cast at.
 	 * @example
 	 * if (frostbite.DamageUntil(enemy, 2) >= enemy.HP) {
 	 * 	hero.CastTarget(frostbite, enemy)
 	 * }
 	 */
-	public DamageUntil(target: Unit, seconds: number, landsAt?: number, strength?: ATTACK_DAMAGE_STRENGTH, shields?: ShieldLedger, health?: number, from?: Vector3): number
+	public DamageUntil(target: Unit, seconds: number, landsAt?: number, strength?: ATTACK_DAMAGE_STRENGTH, shields?: ShieldLedger, health?: number, from?: Vector3, hits?: DamageHits, hop?: number): number
+	/**
+	 * Damage the ticks of a cast of it that landed on `target` at game time `landsAt` deal after game
+	 * time `from` and by game time `until`, its blow in already: those of its damage over time
+	 * (`DamageOverTime`) at the roll `strength`, through `shields` when given, each into `hits`.
+	 */
+	public TicksUntil(target: Unit, landsAt: number, from: number, until: number, strength?: ATTACK_DAMAGE_STRENGTH, shields?: ShieldLedger, hits?: DamageHits): number
+	/**
+	 * Game time the next tick of the damage over time (`DamageOverTime`) of a cast of it that landed
+	 * on `target` at game time `landsAt` may land after game time `from`; `Infinity` for none.
+	 */
+	public NextTickAt(target: Unit, landsAt: number, from: number): number
 	/**
 	 * Game time the last tick is due of those `DamageUntil` counts at roll `strength` (the lowest
 	 * by default) for a cast of it landing on `target` at game time `landsAt`, now by default; the
@@ -1610,11 +1782,13 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * @param shields The target's shields each tick goes through; as they stand when left out.
 	 * @param type Only ticks of this damage type, when given.
 	 * @param hits Takes each tick counted (`DamageHits.From`).
+	 * @param from Game time the target is in the field from, now by default: only ticks after it
+	 * count, on their own time from then when the field's do (`DamageTicks.FromEntry`).
 	 * @example
 	 * // what Scorched Earth cast 3 s ago burns off the creep beside Doom in the next 2 s
 	 * const burnt = scorched.FieldDamageUntil(creep, now - 3, now + 2, ATTACK_DAMAGE_STRENGTH.DAMAGE_MAX)
 	 */
-	public FieldDamageUntil(target: Unit, since: number, until: number, strength?: ATTACK_DAMAGE_STRENGTH, shields?: ShieldLedger, type?: DAMAGE_TYPES, hits?: DamageHits): number
+	public FieldDamageUntil(target: Unit, since: number, until: number, strength?: ATTACK_DAMAGE_STRENGTH, shields?: ShieldLedger, type?: DAMAGE_TYPES, hits?: DamageHits, from?: number): number
 	/**
 	 * Game time the last tick of its field standing since game time `since` is due at `target` in
 	 * it, of those `FieldDamageUntil` counts at the roll `strength` (the lowest by default) - the

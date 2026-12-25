@@ -3,9 +3,11 @@
  * Wall of Replica: a wall cast along a vector, centred on its first point, its length along the way
  * to the second. It slows an enemy touching it and makes a replica of an enemy hero the first time
  * it does. Cast at a point alone, with no vector, it lies along a way of its own. Aghanim's Scepter
- * leaves it as long (`Length`).
+ * leaves it as long (`Length`). While it stands it reaches `PredictionSDK.Threats` as that line.
  */
 declare class dark_seer_wall_of_replica extends Ability implements IDebuff {
+	/** How far either side of its line it touches a unit's hull. No data of the game says. */
+	public static readonly Reach = 50
 	public readonly DebuffModifierName = "modifier_dark_seer_wall_slow"
 	public IsDebuff(): this is IDebuff
 	/**

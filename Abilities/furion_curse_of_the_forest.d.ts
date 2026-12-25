@@ -7,8 +7,8 @@
 declare class furion_curse_of_the_forest extends Ability {
 	/**
 	 * A stack deals its damage only as it ticks: `damage_per_second` each second of `duration`,
-	 * the first as it lands, the last as it ends - fewer under the unit's status resistance. The
-	 * second is the server's own, not in the data.
+	 * the first as it lands, the last as it ends - fewer under the unit's status resistance. Another
+	 * attack of its attacker only puts its end off. The second is the server's own, not in the data.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 }

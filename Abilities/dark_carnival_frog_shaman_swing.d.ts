@@ -14,7 +14,10 @@ declare class dark_carnival_frog_shaman_swing extends Ability {
 	/** The swing lands along the whole line at once, though its data casts it at a point. */
 	public get SkillShotType(): ESkillShotType
 	public GetBaseAOERadiusForLevel(level: number): number
-	/** Each unit swept takes the shaman's attack. */
-	public GetRawDamage(target: Unit): number
-	public GetDamage(target: Unit): number
+	/**
+	 * Each unit swept takes the shaman's attack, at the roll `context` asks for, the lowest with none
+	 * named.
+	 */
+	public GetRawDamage(target: Unit, context?: IDamageContext): number
+	public GetDamage(target: Unit, context?: IDamageContext): number
 }

@@ -10,6 +10,11 @@ declare class witch_doctor_death_ward extends Ability {
 	 * target is out of it shoots nothing.
 	 */
 	public get WardReach(): number
+	/**
+	 * The ward shoots all through the channel (`modifier_witch_doctor_death_ward`), the end of it
+	 * brings nothing.
+	 */
+	public get ChannelLands(): boolean
 	public GetBaseAOERadiusForLevel(level: number): number
 	/** The ward's shots are its attacks: no spell amplification of Witch Doctor's counts. */
 	public SpellAmplifyOn(): number

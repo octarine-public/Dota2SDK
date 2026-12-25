@@ -12,6 +12,11 @@ declare class modifier_nyx_assassin_spiked_carapace extends Modifier implements 
 	/** Whether it turns back the next damage of `source`: once for each source a player controls. */
 	public TurnsBack(source: Unit): boolean
 	/**
+	 * The first hit of `attacker` turned back: `damage_reflect_pct` percent of it before Nyx's own
+	 * reductions, of the hit's own kind, and a stun for `stun_duration`, both as it lands.
+	 */
+	public AttackAnswer(attacker: Unit, raw: number, out: IAttackAnswer): boolean
+	/**
 	 * The first of the hits `hits` of a cast of `ability` landing on Nyx while it lasts deals none,
 	 * its owner not turned back yet (`TurnsBack`).
 	 */

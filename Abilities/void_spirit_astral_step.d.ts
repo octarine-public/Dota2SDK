@@ -8,11 +8,15 @@ declare class void_spirit_astral_step extends Ability implements INuke {
 	public get MovesCaster(): boolean
 	/** The rush cast from `from` at `toward`, starting at `landsAt`: at once, `max_travel_distance` that way at most and `min_travel_distance` at least. */
 	public MotionOn(target: Unit, from: Vector3, toward: Vector3, landsAt: number): Nullable<Motion>
-	public GetRawDamage(target: Unit): number
+	/**
+	 * His attack at the roll `context` asks for, the lowest with none named, as a crit of
+	 * `crit_damage` percent.
+	 */
+	public GetRawDamage(target: Unit, context?: IDamageContext): number
 	/**
 	 * The Void Mark the step's attack leaves pops `pop_damage_delay` after it, `pop_damage` magical
 	 * (hanging on `modifier_void_spirit_astral_step_debuff`).
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
-	public GetDamage(target: Unit): number
+	public GetDamage(target: Unit, context?: IDamageContext): number
 }

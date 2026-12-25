@@ -4,7 +4,7 @@
  * cast at, as far as it or his cast range, whichever is nearer; a projectile `skewer_radius` wide
  * goes from where he stood along the same way at the same pace, and each enemy it touches is
  * carried with him to where the charge ends (`EndFrom`, `Takes`) - one behind him only within a
- * tick's travel short of its width: its first look is a tick on.
+ * tick's travel short of its width: its first look is a tick on. Its damage comes as the charge ends.
  */
 declare class magnataur_skewer extends Ability implements INuke {
 	public IsNuke(): this is INuke
@@ -16,12 +16,22 @@ declare class magnataur_skewer extends Ability implements INuke {
 	public GetBaseSpeedForLevel(level: number): number
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseDamageForLevel(level: number): number
+	/** A unit it carries is stunned till the charge ends. */
+	public get HitUnitState(): bigint
+	/** None on a unit the charge carries already: its stun is on it. */
+	public StatesOnAt(target: Unit, time: number): bigint
 	/**
-	 * At a hero: `skewer_damage` and `damage_distance_pct` percent of the way Magnus charges
-	 * (Liquipedia) - here the way to `target`, as far as his cast range: a charge on past it deals
-	 * more, never less. None at a creep.
+	 * At a hero: `skewer_damage` and `damage_distance_pct` percent of the way it is carried, in a
+	 * charge under way from where the charge touches it to `CarriedAhead` before its end, before
+	 * one in a charge cast at where it stands. None at a creep.
 	 */
-	public GetRawDamage(target: Unit): number
+	public GetRawDamage(target: Unit, context?: IDamageContext): number
+	/**
+	 * Damage comes as the charge ends, whenever it touches `target`: one yet to start, where
+	 * `target` stands, a unit's width past the touch. A unit it carries already takes it then and no
+	 * more.
+	 */
+	public DamageUntil(target: Unit, seconds: number, landsAt?: number, strength?: ATTACK_DAMAGE_STRENGTH, shields?: ShieldLedger, health?: number, from?: Vector3, hits?: DamageHits, hop?: number): number
 	/**
 	 * Where a charge from `from` cast at `toward` ends, into `out`: at `toward`, or `CastRange`
 	 * along the way to it, whichever is nearer.

@@ -1,6 +1,7 @@
 // AUTO-GENERATED - do not edit.
 declare class lich_frost_nova extends Ability implements INuke {
 	public IsNuke(): this is INuke
+	public get Beside(): IThreatAbility
 	/** What the target cast at takes: its own `damage` and the blast's `aoe_damage` around it both. */
 	public GetBaseDamageForLevel(level: number): number
 	public GetBaseAOERadiusForLevel(level: number): number

@@ -1,5 +1,7 @@
 // AUTO-GENERATED - do not edit.
 declare class shadow_shaman_urnaconda extends Ability {
+	/** Magical: its data names no type. */
+	public get DamageType(): DAMAGE_TYPES
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number
 	/**

@@ -6,9 +6,12 @@ declare class mirana_starfall extends Ability implements INuke {
 	public get HomingTime(): number
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseDamageForLevel(level: number): number
+	/** The second star falls with no modifier of its own on the unit. */
+	public get CastTicksFor(): number
 	/**
-	 * The second star, `SecondStarTime` after the cast: `secondary_starfall_damage_percent` of
-	 * `damage` at the enemy nearest to Mirana within `starfall_secondary_radius` (`TickChance`).
+	 * The second star, as long after the first one lands as it appears after it:
+	 * `secondary_starfall_damage_percent` of `damage` at the enemy nearest to Mirana within
+	 * `starfall_secondary_radius` (`TickChance`).
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 	/** Whether the second star takes `target`: the enemy nearest to Mirana within its radius. */

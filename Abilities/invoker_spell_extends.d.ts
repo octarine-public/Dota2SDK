@@ -73,4 +73,6 @@ declare class invoker_spell_extends extends Ability {
 	 * }
 	 */
 	public Invoke(queue?: boolean, showEffects?: boolean): boolean
+	/** The level a value of the spell that grows with `orb` is read at: the orb's, or the spell's own for a hero without orbs. */
+	public OrbLevelOf(orb: EInvokerOrb): number
 }

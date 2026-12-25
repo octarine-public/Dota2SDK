@@ -7,8 +7,14 @@
  * an enemy's cast at him in its cast point breaks.
  */
 declare class life_stealer_infest extends Ability {
+	/** Health the creep Lifestealer is in, or came out of last, had when last seen alive. */
+	public HostHealth: number
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseDamageForLevel(level: number): number
+	/** None as he goes in: `damage` comes as he bursts out (`life_stealer_consume`). */
+	public GetRawDamage(_target: Unit): number
+	/** With Aghanim's Scepter, the attack on an enemy hero he makes as he goes in (`attack_rate_enemy`). */
+	public GetDamage(target: Unit, context?: IDamageContext): number
 	/**
 	 * An enemy hero only while it may be infested a while (`infest_duration_enemy`, the Scepter's):
 	 * without it the game turns the order down. Any other unit as the game's own filter has it.

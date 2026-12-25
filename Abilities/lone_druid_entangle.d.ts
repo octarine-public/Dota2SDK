@@ -8,6 +8,9 @@ declare class lone_druid_entangle extends Ability {
 	 * not in the data.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
-	/** Whether a cast roots `target`: its stacks and the cast's reach `hits_required`. */
+	/**
+	 * Whether a cast roots `target`: its stacks and the cast's reach `hits_required` - any hero at
+	 * once with Aghanim's Scepter (`root_heroes_on_cast`).
+	 */
 	public TickChance(target: Unit, _tick: number): number
 }

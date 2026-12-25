@@ -6,11 +6,21 @@ declare class clinkz_burning_barrage extends Ability implements INuke {
 	 */
 	public InternaProjectileSpeed: number
 	public IsNuke(): this is INuke
-	public GetRawDamage(target: Unit): number
+	/** The share of his attack an arrow strikes for, at the roll `context` asks for, the lowest by default. */
+	public GetRawDamage(target: Unit, context?: IDamageContext): number
 	/** An arrow strikes as Clinkz's attack does: `raw` through the target's armor and blocks. */
-	public DamageOf(raw: number, target: Unit, _context?: IDamageContext, _type?: DAMAGE_TYPES): number
-	/** Each arrow after the first strikes for its share of the attack (`damage_pct`). */
-	public TickBonus(target: Unit): number
+	public DamageOf(raw: number, target: Unit, context?: IDamageContext, _type?: DAMAGE_TYPES): number
+	/** Each arrow strikes for its share of the attack (`damage_pct`) at the roll `strength`. */
+	public TickBonus(target: Unit, strength?: ATTACK_DAMAGE_STRENGTH): number
+	/**
+	 * Its arrows leave all through the channel (`modifier_clinkz_burning_barrage`), the end of it
+	 * brings nothing.
+	 */
+	public get ChannelLands(): boolean
+	/** Seconds between two arrows: `wave_count` over the channel, the first as it begins. */
+	public get WaveEvery(): number
+	/** Each arrow is a wave of its own and carries its blow alone. */
+	public get WaveSpan(): number
 	/**
 	 * The arrows after the first: `wave_count` over the channel, evenly apart from its start, the
 	 * first the blow; none after a unit walks out of their line. The Infernal Shred stacks they add

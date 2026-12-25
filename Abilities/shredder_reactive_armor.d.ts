@@ -9,6 +9,8 @@ declare class shredder_reactive_armor extends Ability implements IShield {
 	/** A shield only cast with the Scepter: without it, a passive. */
 	public IsShield(): this is IShield
 	public GetBaseAOERadiusForLevel(level: number): number
+	/** The shield blows up whenever it ends, taken off before its time too. */
+	public BurstsOnRemoval(_modifier: Modifier): boolean
 	public GetRawDamage(_target: Unit): number
 	/**
 	 * With the Scepter it is cast at nothing and no passive: the data keeps `PASSIVE` on it, which

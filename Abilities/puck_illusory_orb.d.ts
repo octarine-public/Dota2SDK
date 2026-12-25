@@ -7,6 +7,10 @@
  */
 declare class puck_illusory_orb extends Ability implements INuke {
 	public IsNuke(): this is INuke
+	/** The orb goes on hurting what it covers every `damage_interval`. */
+	public get PassStrikesEvery(): number
+	/** Each time after the first for `damage_over_time_pct` percent of its damage. */
+	public JumpDamageShare(hop: number): number
 	/** Seconds an orb flies: `max_distance` at `orb_speed`, wherever it is cast. */
 	public get FlightTime(): number
 	public GetBaseDamageForLevel(level: number): number

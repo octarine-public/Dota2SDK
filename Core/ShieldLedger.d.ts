@@ -35,12 +35,25 @@ declare class ShieldLedger {
 	/** Damage they took off the blows so far. */
 	public Absorbed: number
 	/**
+	 * Whether the block of one blow taken before its resistances (`RAW_MAGICAL_CONSTANT_BLOCK`:
+	 * Infused Raindrop's) is spent: by a blow of the forecast (`SpendOnce`), or by a projectile already
+	 * on its way (`IncomingDamageEntry.SpendsOnce`).
+	 */
+	public OnceSpent: boolean
+	/**
 	 * Whether a pool took part of the last blow (`Take`), so the blow deals its whole part less
 	 * what was taken; after a block of each blow alone, what is left is rounded up instead.
 	 */
 	public Pooled: boolean
 	/** Reads the shields of `target` as they stand: nothing taken off them yet. */
 	public Fill(target: Unit): this
+	/** Whether a projectile on its way to `target` spends its block of one blow (`OnceSpent`). */
+	public static OnceTaken(target: Unit): boolean
+	/**
+	 * Whether the block of one blow is there for this one, which it takes `taken` damage off: the
+	 * first to ask has it, the later ones land without it.
+	 */
+	public SpendOnce(taken: number): boolean
 	/** Takes what is left of `other`'s shields as its own. */
 	public CopyFrom(other: ShieldLedger): this
 	/**

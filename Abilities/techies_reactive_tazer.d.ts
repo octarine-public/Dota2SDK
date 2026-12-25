@@ -6,6 +6,8 @@
  */
 declare class techies_reactive_tazer extends Ability implements IBuff {
 	public readonly BuffModifierName = "modifier_techies_reactive_tazer"
+	/** Whatever ends the charge sets it off. */
+	public BurstsOnRemoval(_modifier: Modifier): boolean
 	public IsBuff(): this is IBuff
 	/**
 	 * Cast as the fight begins: its movement speed is what carries Techies into the fight, so it does

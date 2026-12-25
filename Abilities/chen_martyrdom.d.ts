@@ -13,5 +13,7 @@ declare class chen_martyrdom extends Ability implements INuke {
 	 */
 	public get DamageType(): DAMAGE_TYPES
 	public GetRawDamage(target: Unit): number
+	/** The damage flies to its target as a projectile. */
+	public GetBaseSpeedForLevel(level: number): number
 	public GetBaseDamageForLevel(level: number): number
 }

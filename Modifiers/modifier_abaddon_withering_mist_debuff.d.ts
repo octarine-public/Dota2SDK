@@ -8,4 +8,6 @@ declare class modifier_abaddon_withering_mist_debuff extends Modifier implements
 	public readonly IsHidden = false
 	public readonly DebuffModifierName: string
 	public IsDebuff(): this is IDebuff
+	/** Its parent's regeneration a second with `health` of `maxHealth`, cut as it is at that health. */
+	public HealthRegenWith(health: number, maxHealth: number): number
 }

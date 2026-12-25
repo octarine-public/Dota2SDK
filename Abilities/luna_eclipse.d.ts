@@ -10,7 +10,8 @@ declare class luna_eclipse extends Ability implements INuke {
 	/**
 	 * The beams: `beams` of them, `beam_interval` apart, the first as it is cast, each Lucent Beam's
 	 * damage (`TickBonus`) at a unit it picks (`TickChance`); none after a unit walks out of
-	 * `radius`.
+	 * `radius`. Each interval is counted anew from the beam before, so it runs half a server tick
+	 * longer on average.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 	/** A beam strikes for Lucent Beam's damage. */

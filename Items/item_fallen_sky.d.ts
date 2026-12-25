@@ -1,4 +1,8 @@
 // AUTO-GENERATED - do not edit.
+/**
+ * Fallen Sky: its bearer turns into a meteor that lands `land_time` later at the point, stunning,
+ * hurting and burning the enemies there; the fall shows its particle at the point as it begins.
+ */
 declare class item_fallen_sky extends Item implements INuke {
 	/** Its cast dodges the projectiles flying at its caster. */
 	public get Disjoints(): boolean

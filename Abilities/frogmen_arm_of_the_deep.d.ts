@@ -4,4 +4,6 @@ declare class frogmen_arm_of_the_deep extends Ability {
 	public GetBaseCastRangeForLevel(level: number): number
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number
+	/** The arm stuns the units it hits for `duration`. */
+	public get AppliesUnitState(): bigint
 }

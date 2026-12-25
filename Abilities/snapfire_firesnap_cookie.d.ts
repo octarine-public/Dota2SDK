@@ -14,10 +14,14 @@ declare class snapfire_firesnap_cookie extends Ability {
 	public get LandsAhead(): number
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseDamageForLevel(level: number): number
+	/** The ally fed takes none, only the enemies round where it lands. */
+	public GetRawDamage(target: Unit, context?: IDamageContext): number
 	public GetCastDelay(unit?: Unit | Vector3, movement?: boolean, directionalMovement?: boolean, currentTurnRate?: boolean): number
 	public get AppliesUnitState(): bigint
 	/** The unit it is cast at hops and lands stunning the enemies round it. */
 	public get HitsAroundTarget(): boolean
+	/** None where the cookie gets to the unit: the burst comes where its hop ends (`ThreatBurst`). */
+	public get SplashRadius(): number
 	/** Fed to herself, Snapfire hops the way she faces. */
 	public get MovesAlongFacing(): boolean
 	/** The unit fed, an ally or Snapfire herself, hops `JumpRange` the way it faces. */

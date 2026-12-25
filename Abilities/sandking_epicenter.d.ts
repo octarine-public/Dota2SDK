@@ -2,9 +2,10 @@
 declare class sandking_epicenter extends Ability {
 	public GetBaseAOERadiusForLevel(level: number): number
 	/**
-	 * The pulses after the cast point: `epicenter_pulses` of them over `AbilityDuration`, the first
-	 * a pulse in, the last as it ends, `epicenter_damage` each at the units within its radius
-	 * (`TickChance`).
+	 * The pulses after the cast point: `epicenter_pulses` of them, `epicenter_damage` each at the
+	 * units within its radius (`TickChance`). `AbilityDuration` shared out among them is the least
+	 * between two: one goes off at the game's first look (`ThinkInterval`) from then. One due right
+	 * on a look misses it where the game's time, a 32-bit float, rounds up past it.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 	/**

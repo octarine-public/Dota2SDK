@@ -11,6 +11,11 @@ declare class lich_sinister_gaze extends Ability {
 	 * the channel.
 	 */
 	public get ChannelTakesCasts(): boolean
+	/**
+	 * The gaze holds its target from the channel's start, by the modifier it lays; the end of the
+	 * channel brings nothing.
+	 */
+	public get ChannelLands(): boolean
 	public GetBaseAOERadiusForLevel(level: number): number
 	/**
 	 * Its target, drawn to Lich, can neither attack, cast, use an item nor be ordered: afraid,

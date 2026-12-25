@@ -8,7 +8,7 @@ declare class abyssal_underlord_pit_of_malice extends Ability implements INuke {
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 	/** The pit's strikes at `target` count from its own next one (`StrikesFrom`), not from the pit's start. */
-	public FieldDamageUntil(target: Unit, since: number, until: number, strength?: ATTACK_DAMAGE_STRENGTH, shields?: ShieldLedger, type?: DAMAGE_TYPES, hits?: DamageHits): number
+	public FieldDamageUntil(target: Unit, since: number, until: number, strength?: ATTACK_DAMAGE_STRENGTH, shields?: ShieldLedger, type?: DAMAGE_TYPES, hits?: DamageHits, from?: number): number
 	public NextFieldTickAt(target: Unit, since: number, from?: number): number
 	public get AppliesUnitState(): bigint
 }

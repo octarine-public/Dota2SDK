@@ -20,7 +20,7 @@ declare class silencer_last_word extends Ability implements IDebuff {
 	 * lands first, so Brain Drain's `damage_pct` more on a target not silenced yet - on one
 	 * silenced already Brain Drain's modifier adds it. Kept as a delayed tick rather than
 	 * `ActivationDelay`, because the debuff itself lands as the cast point ends and area casting
-	 * aims for that landing.
+	 * aims for that landing. A cast that renews it does not put the damage off.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number, target?: Unit): boolean
 }

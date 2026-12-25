@@ -11,17 +11,19 @@ declare class dawnbreaker_fire_wreath extends Ability {
 	public GetBaseCastPointForLevel(level: number): number
 	public GetBaseDamageForLevel(level: number): number
 	public GetBaseAOERadiusForLevel(level: number): number
-	public GetRawDamage(target: Unit): number
+	public GetRawDamage(target: Unit, context?: IDamageContext): number
 	/**
 	 * Damage of the spin at `target` where it stands, cast toward it: her attack and
-	 * `swipe_damage` for each of its strikes that reach it (`StrikesAt`).
+	 * `swipe_damage` for each of its strikes that reach it (`StrikesAt`), at the lowest roll unless
+	 * told another.
 	 */
-	public GetDamage(target: Unit): number
+	public GetDamage(target: Unit, context?: IDamageContext): number
 	/**
 	 * How many of the spin's `total_attacks` strikes reach `target` where it stands, cast toward
 	 * it: the swipes evenly over `duration` from where she walks then (`SpinSpeed`) within
 	 * `swipe_radius`, the last strike the smash `SmashAhead` within `smash_radius` - the unit's hull
-	 * counted.
+	 * counted. Once she spins the smash alone is left to it: her swipes come from the spin itself
+	 * (`modifier_dawnbreaker_fire_wreath_caster`).
 	 */
 	public StrikesAt(target: Unit): number
 	public GetBaseRangeForLevel(level: number): number

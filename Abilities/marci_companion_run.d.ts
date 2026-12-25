@@ -3,7 +3,8 @@
  * Rebound: Marci runs at the unit it is cast at (`move_speed`), bounces off it along the vector's
  * way, `max_jump_distance` at most, and lands with a stun around her (`landing_radius`). The unit
  * is another of her side, never Marci herself, and with the Shard (`can_jump_off_allies`) an
- * enemy too: without it an order at an enemy does not go.
+ * enemy too: without it an order at an enemy does not go. Once she is off the unit, where and when
+ * she lands is read off her arc.
  */
 declare class marci_companion_run extends Ability implements INuke {
 	/**

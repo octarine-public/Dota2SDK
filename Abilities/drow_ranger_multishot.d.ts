@@ -10,11 +10,15 @@ declare class drow_ranger_multishot extends Ability implements INuke {
 	/** Each wave is arrows of its own, launched within half the time between two waves. */
 	public get WaveSpan(): number
 	public IsNuke(): this is INuke
-	public GetRawDamage(_target: Unit): number
+	/** An arrow's damage at the roll `context` asks for, the lowest with none named. */
+	public GetRawDamage(target: Unit, context?: IDamageContext): number
+	/**
+	 * An arrow's damage: `arrow_damage_pct` percent of her base attack at the roll `strength` and of
+	 * Frost Arrows' damage.
+	 */
+	public TickBonus(_target: Unit, strength?: ATTACK_DAMAGE_STRENGTH): number
 	/** An arrow of `rawDamage` at `target`: through its blocks and amplification. */
 	public DamageOf(rawDamage: number, target: Unit, _context?: IDamageContext, _type?: DAMAGE_TYPES): number
-	/** Each wave after the first strikes for an arrow's damage (`arrow_damage_pct`). */
-	public TickBonus(target: Unit): number
 	/**
 	 * The waves after the first: `wave_count` over the channel, evenly apart from its start, the
 	 * first the blow, an arrow of each at a unit in their cone; none after a unit walks out of it.
@@ -30,6 +34,11 @@ declare class drow_ranger_multishot extends Ability implements INuke {
 	 * going; a cast cuts them short.
 	 */
 	public get IsChanneling(): boolean
+	/**
+	 * Its waves leave all through the channel (`modifier_drow_ranger_multishot`), the end of it brings
+	 * nothing.
+	 */
+	public get ChannelLands(): boolean
 	public get CastRange(): number
 	public get Range(): number
 }

@@ -1,4 +1,9 @@
 // AUTO-GENERATED - do not edit.
+/**
+ * Rock Throw, granted by Aghanim's Shard: the rock flies to a point and strikes there within
+ * `impact_radius`, then breaks into fragments that fly on for `bounce_travel_time` and strike
+ * within `fragment_impact_radius` for as much. The rock and each fragment show where they land.
+ */
 declare class primal_beast_rock_throw extends Ability implements INuke {
 	public IsNuke(): this is INuke
 	public GetBaseDamageForLevel(level: number): number
@@ -13,6 +18,8 @@ declare class primal_beast_rock_throw extends Ability implements INuke {
 	 * `min_travel_time` at `min_range` and `max_travel_time` at its cast range.
 	 */
 	public GetTravelTimeForDistance(distance: number, clampMinDistance?: number, rangeMax?: number, minTravelTime?: number, maxTravelTime?: number): number
+	/** The rock's own flight time, longer the farther it goes (`GetTravelTimeForDistance`). */
+	public FlightTo(distance: number, _hull: number): number
 	/**
 	 * The radius a cone grows to from `startRadius` over the way from `startPos` to `endPos`, its
 	 * sides `angleDeg` degrees off its middle: `startRadius` plus that distance times

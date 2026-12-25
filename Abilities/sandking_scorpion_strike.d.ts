@@ -3,6 +3,11 @@ declare class sandking_scorpion_strike extends Ability implements INuke {
 	public IsNuke(): this is INuke
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseDamageForLevel(level: number): number
-	public GetRawDamage(target: Unit): number
-	public GetDamage(target: Unit): number
+	public GetRawDamage(target: Unit, context?: IDamageContext): number
+	/**
+	 * `GetRawDamage` of a strike that hits with `percent` of Sand King's attack, as Burrowstrike's
+	 * spines do: `attack_damage` comes whole, and in the middle only the bonus there is cut.
+	 */
+	public RawStrike(target: Unit, percent: number, context?: IDamageContext): number
+	public GetDamage(target: Unit, context?: IDamageContext): number
 }

@@ -2,6 +2,8 @@
 declare class modifier_life_stealer_infest_effect extends Modifier implements IBuff {
 	public readonly IsHidden = false
 	public readonly BuffModifierName: string
+	/** Keeps the health of a creep host for the blood it bursts into (`life_stealer_infest.HostHealth`). */
+	public PostDataUpdate(): void
 	public IsBuff(): this is IBuff
 	public get IsPurgable(): boolean
 }

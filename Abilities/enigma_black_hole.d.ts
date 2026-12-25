@@ -2,6 +2,11 @@
 declare class enigma_black_hole extends Ability {
 	public get AppliesUnitState(): bigint
 	/**
+	 * The hole stands from the channel's start and is a threat of its own; the end of the channel
+	 * brings nothing.
+	 */
+	public get ChannelLands(): boolean
+	/**
 	 * Units a second Black Hole draws a unit toward its middle once the unit is within `radius`:
 	 * `pull_speed` (`SpiralOf`).
 	 */

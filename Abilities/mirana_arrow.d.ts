@@ -15,6 +15,12 @@ declare class mirana_arrow extends Ability implements INuke {
 	 * stun (`GetAppliedDuration`).
 	 */
 	public GetRawDamage(target: Unit): number
+	/**
+	 * With Aghanim's Scepter two stars fall on the unit it strikes, as long as Starstorm's own: one
+	 * of Starstorm's whole damage, called as the arrow comes within `scepter_radius` of the unit, and
+	 * one of `scepter_starstorm_target_pct` percent of it, `StruckStarDelay` after the hit.
+	 */
+	public DamageOverTime(out: DamageTicks, level: number): boolean
 	public get CollisionTeam(): CollisionTeam
 	public get CollisionFlags(): CollisionFlag
 	public get AppliesUnitState(): bigint

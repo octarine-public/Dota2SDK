@@ -10,6 +10,11 @@ declare class modifier_shredder_reactive_armor_bomb extends Modifier implements 
 	 * shield left, `max_shield` less the modifier's `NetworkArmor`.
 	 */
 	public get CurrentShieldDamage(): number
+	/**
+	 * Damage the blast deals as the shield runs out, no more of it spent: grown till then at the rate
+	 * of the enemy heroes within `radius` now, `max_shield` at the most.
+	 */
+	public get BlastAtEnd(): number
 	public IsBuff(): this is IBuff
 	public IsShield(): this is IShield
 }

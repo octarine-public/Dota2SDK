@@ -18,8 +18,11 @@ declare class modifier_shadow_demon_shadow_poison extends Modifier implements ID
 	public get IsDamageOverTime(): boolean
 	/**
 	 * The deferred damage of its stacks (`RawBonusDamage`) as it ends: its ability's rule, less the
-	 * share a further hit would add, which its ability's `TickBonus` puts on each tick.
+	 * share a further hit would add, which its ability's `TickBonus` puts on each tick; none while a
+	 * release brings it sooner (`BlowsOnBearer`).
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
+	/** The stacks' damage as the cast point of a Shadow Poison Release begun ends, wherever its bearer is. */
+	public BlowsOnBearer(horizon: number, out: IncomingDamageEntry[]): void
 	public get IsPurgable(): boolean
 }

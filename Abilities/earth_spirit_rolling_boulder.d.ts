@@ -6,6 +6,8 @@
  * to him meets him on its way (`RemnantOnWay`, `TimeTo`).
  */
 declare class earth_spirit_rolling_boulder extends Ability {
+	/** The stun, `rock_bonus_duration` longer for a unit he meets past a remnant. */
+	public GetAppliedDuration(target: Unit): number
 	public GetRawDamage(target: Unit): number
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseDamageForLevel(level: number): number
@@ -21,6 +23,13 @@ declare class earth_spirit_rolling_boulder extends Ability {
 	 */
 	public get IsRolling(): boolean
 	public GetBaseCastRangeForLevel(level: number): number
+	/** He stands for `delay` before the roll. */
+	public get ChargeDelay(): number
+	/**
+	 * How far the roll under way goes: `RockReach` with a remnant on the way he faces, or once it
+	 * sped up on one; its distance without.
+	 */
+	public get ChargeRange(): number
 	/** How fast the roll goes once it ran into a remnant: `rock_speed`. */
 	public get RockSpeed(): number
 	/**

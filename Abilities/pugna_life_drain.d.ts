@@ -1,6 +1,11 @@
 // AUTO-GENERATED - do not edit.
 declare class pugna_life_drain extends Ability implements INuke {
 	public IsNuke(): this is INuke
+	public get Beside(): IThreatAbility
+	/** With the Shard, cast at Pugna's own Nether Ward it drains the units within its cast range of the ward. */
+	public TakesBeside(centre: Unit, position: Vector3, hull: number): boolean
+	/** Its ticks come from the modifier it lays, the end of its channel brings nothing. */
+	public get ChannelLands(): boolean
 	/**
 	 * The drain is a channel its data gives no channel time: it runs for its duration, and a walk,
 	 * an attack or a cast of its caster's ends it.

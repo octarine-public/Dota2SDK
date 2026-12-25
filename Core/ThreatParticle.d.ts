@@ -48,6 +48,8 @@ interface IParticleRoles<T extends Ability = Ability> {
 	 * marks his Culling Blade and his Adaptive Strike with the same marker.
 	 */
 	readonly Radius?: number
+	/** How many times the ability's `Speed` the effect flies at, for one not as fast as its cast: Swashbuckle's strikes beside the dash. 1 when left out. */
+	readonly SpeedFactor?: number
 	/** Whether the particle reports the launch of a projectile the server does not announce separately. */
 	readonly Flight?: boolean
 	/** Whether the flight's particle keeps reporting its position as it changes direction. */

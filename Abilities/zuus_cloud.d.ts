@@ -9,7 +9,7 @@ declare class zuus_cloud extends Ability implements INuke {
 	 * The cloud strikes with Lightning Bolt at its level as it forms and every
 	 * `cloud_bolt_interval` while it lasts (`cloud_duration`), at the enemy closest to it within
 	 * `cloud_radius`: the bolt's damage and Static Field's share of the unit's health then
-	 * (`modifier_zuus_static_field.HealthShare`); none after a unit walks out. Its strikes at units
+	 * (`modifier_zuus_static_field.HealthShare`), each with the bolt's ministun; none after a unit walks out. Its strikes at units
 	 * closer to it and attacks breaking it are not counted.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean

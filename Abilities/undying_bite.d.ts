@@ -8,5 +8,5 @@ declare class undying_bite extends Ability implements INuke {
 	public get CastRange(): number
 	public IsNuke(): this is INuke
 	public GetBaseDamageForLevel(level: number): number
-	public GetDamage(target: Unit): number
+	public GetDamage(target: Unit, context?: IDamageContext): number
 }

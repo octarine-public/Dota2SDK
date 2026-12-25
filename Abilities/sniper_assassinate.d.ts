@@ -4,7 +4,11 @@ declare class sniper_assassinate extends Ability implements INuke {
 	public IsNuke(): this is INuke
 	/** The shot's own magical damage, beside Sniper's attack. */
 	public GetBaseDamageForLevel(level: number): number
-	/** The shot: its `damage` and Sniper's attack at `target`, both as it hits. */
+	/**
+	 * The shot: its `damage` and Sniper's attack at `target`, both as it hits - the attack with its
+	 * procs at the roll asked for (`IDamageContext.Strength`, `Unit.GetSwingDamage`), at its lowest
+	 * with none named.
+	 */
 	public GetDamage(target: Unit, context?: IDamageContext): number
 	public GetBaseSpeedForLevel(level: number): number
 	public GetBaseCastPointForLevel(level: number): number

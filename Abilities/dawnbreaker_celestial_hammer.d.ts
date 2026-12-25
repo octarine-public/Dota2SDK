@@ -12,7 +12,8 @@ declare class dawnbreaker_celestial_hammer extends Ability {
 	/**
 	 * The hammer strikes again on its way back, `hammer_damage` at a unit where it fell, once it
 	 * has reached its end, `projectile_radius` past the unit, and lain there `pause_duration`. Its
-	 * fire trail comes beside it (`BesideOverTime`).
+	 * fire trail comes beside it (`BesideOverTime`). Of an enemy's hammer already thrown the way back
+	 * is told by the modifier it is out with (`modifier_dawnbreaker_celestial_hammer_caster`).
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 	/**
@@ -37,4 +38,10 @@ declare class dawnbreaker_celestial_hammer extends Ability {
 	 * farther.
 	 */
 	public get HammerLies(): boolean
+	/**
+	 * Game time the owner's hammer, thrown already, strikes `unit` where it stands on its way back
+	 * from where it fell to its owner: once it has lain there `pause_duration`, or from when it set
+	 * off back; `Infinity` for a unit it passes by or is past.
+	 */
+	public ReturnsAt(unit: Unit): number
 }

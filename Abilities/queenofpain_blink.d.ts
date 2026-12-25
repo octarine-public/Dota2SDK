@@ -16,5 +16,11 @@ declare class queenofpain_blink extends Ability {
 	 */
 	public MotionOn(target: Unit, from: Vector3, toward: Vector3, landsAt: number): Nullable<Motion>
 	public GetBaseAOERadiusForLevel(level: number): number
+	/** The Shard's blast goes off round the spot she leaves too. */
+	public get DepartureRadius(): number
+	/** The blast is magical; the data names no damage type. */
+	public get DamageType(): DAMAGE_TYPES
+	/** The Shard's blast deals `shard_damage` where she comes down; none without the Shard. */
+	public GetBaseDamageForLevel(level: number): number
 	public get AppliesUnitState(): bigint
 }

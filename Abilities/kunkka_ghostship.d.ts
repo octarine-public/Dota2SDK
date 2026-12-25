@@ -34,6 +34,8 @@ declare class kunkka_ghostship extends Ability {
 	 */
 	public CannonballsAt(side: number, hull: number): number
 	public get AppliesUnitState(): bigint
+	/** A cannonball's radius; the ship strikes nobody as it sails. */
+	public get ProjectileRadius(): number
 	/** The crash is a circle at the point cast at. */
 	public get SkillShotType(): ESkillShotType
 	/**

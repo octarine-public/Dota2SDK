@@ -13,5 +13,7 @@ declare class rubick_telekinesis extends Ability {
 	 */
 	public get MaxLandDistance(): number
 	public GetBaseAOERadiusForLevel(level: number): number
+	/** The unit comes down whenever the lift ends, cut short too. */
+	public BurstsOnRemoval(_modifier: Modifier): boolean
 	public get AppliesUnitState(): bigint
 }

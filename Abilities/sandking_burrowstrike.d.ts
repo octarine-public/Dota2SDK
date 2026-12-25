@@ -4,6 +4,10 @@ declare class sandking_burrowstrike extends Ability implements INuke {
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number
 	public get AppliesUnitState(): bigint
+	/** It hurts as the unit comes down, `burrow_anim_time` after it was tossed up. */
+	public get BlowLag(): number
+	/** Not a unit it has tossed up already: what that one is still to take is `modifier_sandking_impale`'s. */
+	public ReachesAt(target: Unit, time: number, pastBlock?: boolean): boolean
 	/** Its cast moves its caster: Sand King burrows to the point. */
 	public get MovesCaster(): boolean
 	/** He comes up at the far end of the burrow, wherever he is set down meanwhile. */

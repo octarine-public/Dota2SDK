@@ -10,10 +10,12 @@ declare class GatheringModifier extends Modifier {
 	/** It deals the share of what it gathered as it ends (`DamageOverTime`). */
 	public get IsDamageOverTime(): boolean
 	/**
-	 * The share of what it gathered so far, as it ends; what its parent takes from now on is not
-	 * counted.
+	 * The share of what it gathered so far, as it ends; that of what its parent takes from now on is
+	 * a blow of its own (`BlowsOnBearer`).
 	 */
 	public DamageOverTime(out: DamageTicks, _level: number): boolean
+	/** The share, as it ends, of the hurts on their way to its parent that land before it does (`Unit.HurtsAhead`). */
+	public BlowsOnBearer(horizon: number, out: IncomingDamageEntry[]): void
 	/** Notes `damage` the game reports the unit of index `index` taking. */
 	public static Hurt(index: number, damage: number): void
 }

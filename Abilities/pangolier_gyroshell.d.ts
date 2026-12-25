@@ -1,4 +1,8 @@
 // AUTO-GENERATED - do not edit.
+/**
+ * Rolling Thunder: Pangolier rolls for `duration`, knocking up, hurting and stunning each unit he
+ * touches, and again once `StrikesAgainIn` has passed.
+ */
 declare class pangolier_gyroshell extends Ability {
 	public get AppliesUnitState(): bigint
 	/** The stun is the target's, though the guard is Pangolier's own (`StatesOnCaster`). */
@@ -24,6 +28,18 @@ declare class pangolier_gyroshell extends Ability {
 	 * const hops = gyroshell.StrikesAgainIn(enemy) >= crash.ActivationDelay
 	 */
 	public StrikesAgainIn(target: Unit): number
+	/** The roll touches within `HitRadius`; `AOERadius` is the area it looks over. */
+	public get Radius(): number
+	/** As far as he rolls in `duration`. */
+	public get ChargeRange(): number
+	/** A unit struck is let be for `bounce_duration` and `stun_duration`. */
+	public get ChargeStrikesAgainAfter(): number
+	/** The knock up holds the unit for `bounce_duration` before the stun does. */
+	public GetAppliedDuration(target: Unit): number
+	/** Not a unit struck lately, nor any while Shield Crash carries the roll over them. */
+	public TargetsAt(target: Unit, time: number): boolean
+	/** The ability's damage and `damage_pct` percent of Pangolier's average attack. */
+	public GetRawDamage(target: Unit, context?: IDamageContext): number
 	/** Turn rate of the rolling shell: `turn_rate`, converted from degrees to radians. */
 	public get TurnRate(): number
 	/** Radius of the roll's hits around Pangolier, in units: `hit_radius`. */

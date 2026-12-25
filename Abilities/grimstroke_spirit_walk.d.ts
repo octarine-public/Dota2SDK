@@ -6,6 +6,8 @@
  * (`FullSwellTime`): a buff with no enemy by it stuns no one.
  */
 declare class grimstroke_spirit_walk extends Ability {
+	/** The buff now on a unit. */
+	public Swelling: Nullable<modifier_grimstroke_spirit_walk_buff>
 	/**
 	 * Seconds of the buff with an enemy within its radius that bring the end's damage and stun in
 	 * full (`max_threshold_duration`): the rest of the buff may pass with none by its bearer.
@@ -20,8 +22,8 @@ declare class grimstroke_spirit_walk extends Ability {
 	/**
 	 * The tendrils at the enemies within `radius` of the unit it is cast on while it lasts
 	 * (`buff_duration`): `damage_per_tick` each `tick_rate`, the first a tick after it lands, none
-	 * as it ends; then the swell as it ends, `max_damage` at a unit near it `max_threshold_duration`
-	 * - less for less, which is not weighed. The Shard's `shard_bonus_damage_pct` adds to both.
+	 * as it ends; then the swell as it ends, `max_damage` after a hero was near it for
+	 * `max_threshold_duration` - less for less, as the buff weighs. The Shard's `shard_bonus_damage_pct` adds to both.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 }

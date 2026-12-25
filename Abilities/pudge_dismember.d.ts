@@ -6,6 +6,8 @@ declare class pudge_dismember extends Ability {
 	 * came on, while it is further than `pull_distance_limit` from him, middle to middle.
 	 */
 	public PullOf(unit: Unit, toward: Vector3, since: number, until: number): Nullable<Motion>
+	/** Its ticks come from the modifier it lays, the end of its channel brings nothing. */
+	public get ChannelLands(): boolean
 	/**
 	 * Dismember deals its damage only as it ticks, while Pudge channels: `dismember_damage` plus
 	 * `strength_damage` of his strength a second, over the channel, split into its `ticks`. The

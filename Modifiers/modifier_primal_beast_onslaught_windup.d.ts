@@ -9,5 +9,10 @@ declare class modifier_primal_beast_onslaught_windup extends Modifier implements
 	 */
 	public get IsCharge(): boolean
 	public get ChargeTakesInstant(): boolean
+	/**
+	 * The charge as the windup runs out, at a unit in its way: beside him, or before him as he faces
+	 * now, within `knockback_radius` of the line. Let go sooner, it comes sooner.
+	 */
+	public TriggeredBlows(victim: Unit, horizon: number, out: IncomingDamageEntry[]): void
 	public get IsPurgable(): boolean
 }

@@ -20,4 +20,10 @@ declare class modifier_miniboss_reflect extends Modifier {
 	 * resistances. 0 from anything but a real hero, and from a spell-immune one.
 	 */
 	public DamageReturnedTo(source: Unit, raw: number, damageType: DAMAGE_TYPES): number
+	/**
+	 * The share of every hurt on its way to the Tormentor within `horizon` seconds that comes back at
+	 * the hero `victim` within `radius`, whoever deals it: `victim`'s own hurts are told apart
+	 * (`Unit.OwnAttackHits`), and damage sent back is not sent on.
+	 */
+	public TriggeredBlows(victim: Unit, horizon: number, out: IncomingDamageEntry[]): void
 }

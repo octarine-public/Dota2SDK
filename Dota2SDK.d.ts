@@ -13,6 +13,7 @@ declare const Dota2SDK: {
 	readonly ArmorType: typeof ArmorType
 	readonly AttackCountModifier: typeof AttackCountModifier
 	readonly AttackDamageType: typeof AttackDamageType
+	readonly AttackProcModifier: typeof AttackProcModifier
 	readonly Attributes: typeof Attributes
 	readonly Barrack: typeof Barrack
 	/** What a blocker does for a tick, as `BlockSession.OrderOf` gives it. */
@@ -402,10 +403,12 @@ declare const Dota2SDK: {
 	readonly EStartFindingMatchResult: typeof EStartFindingMatchResult
 	readonly EStoneFeatherAttribute: typeof EStoneFeatherAttribute
 	readonly EThreatKind: typeof EThreatKind
+	readonly EThreatPart: typeof EThreatPart
 	readonly ETormentorLocation: typeof ETormentorLocation
 	readonly ETormentorSpawnPhase: typeof ETormentorSpawnPhase
 	readonly EUnitCapability: typeof EUnitCapability
 	readonly EarthSpiritStone: typeof EarthSpiritStone
+	readonly EmpowerModifier: typeof EmpowerModifier
 	readonly EmptyAbility: typeof EmptyAbility
 	readonly Entity: typeof Entity
 	readonly EntityManager: typeof EntityManager
@@ -2297,6 +2300,14 @@ declare const Dota2SDK: {
 	readonly meepo_poof: typeof meepo_poof
 	readonly meepo_ransack: typeof meepo_ransack
 	readonly meepo_sticky_fingers: typeof meepo_sticky_fingers
+	/**
+	 * The Tormentor's Radiance: an aura that burns the heroes and creeps within `aura_radius`, its
+	 * damage split evenly among them.
+	 */
+	readonly miniboss_radiance: {
+		new (...args: ConstructorParameters<typeof Ability>): miniboss_radiance
+		readonly prototype: miniboss_radiance
+	}
 	readonly mirana_arrow: typeof mirana_arrow
 	readonly mirana_celestial_quiver_dc: typeof mirana_celestial_quiver_dc
 	readonly mirana_invis: typeof mirana_invis
@@ -3848,6 +3859,7 @@ declare const Dota2SDK: {
 	readonly modifier_invoker_exort_instance: typeof modifier_invoker_exort_instance
 	readonly modifier_invoker_exort_intrinsic: typeof modifier_invoker_exort_intrinsic
 	readonly modifier_invoker_ghost_walk_enemy: typeof modifier_invoker_ghost_walk_enemy
+	readonly modifier_invoker_ghost_walk_ice_wall_debuff: typeof modifier_invoker_ghost_walk_ice_wall_debuff
 	readonly modifier_invoker_ghost_walk_self: typeof modifier_invoker_ghost_walk_self
 	readonly modifier_invoker_ice_wall_ally_buff: typeof modifier_invoker_ice_wall_ally_buff
 	readonly modifier_invoker_ice_wall_ally_buff_aura: typeof modifier_invoker_ice_wall_ally_buff_aura
@@ -5471,6 +5483,14 @@ declare const Dota2SDK: {
 	readonly modifier_necronomicon_warrior_sight: typeof modifier_necronomicon_warrior_sight
 	readonly modifier_necrophos_death_seeker_ethereal: typeof modifier_necrophos_death_seeker_ethereal
 	readonly modifier_neutral_creep_lost: typeof modifier_neutral_creep_lost
+	/**
+	 * A golden neutral creep's upgrade: `damage_pct` percent more attack damage, none once somebody
+	 * takes the creep over.
+	 */
+	readonly modifier_neutral_gold_upgrade_ability: {
+		new (...args: ConstructorParameters<typeof Modifier>): modifier_neutral_gold_upgrade_ability
+		readonly prototype: modifier_neutral_gold_upgrade_ability
+	}
 	readonly modifier_neutral_sleep_ai: typeof modifier_neutral_sleep_ai
 	readonly modifier_neutral_spell_immunity: typeof modifier_neutral_spell_immunity
 	readonly modifier_neutral_spell_immunity_visible: typeof modifier_neutral_spell_immunity_visible
@@ -5579,6 +5599,11 @@ declare const Dota2SDK: {
 	readonly modifier_ogre_magi_item_multicast: typeof modifier_ogre_magi_item_multicast
 	readonly modifier_ogre_magi_school: typeof modifier_ogre_magi_school
 	readonly modifier_ogre_magi_smash_buff: typeof modifier_ogre_magi_smash_buff
+	/** One hop of an Ancient Ogre Seal's Seal Flop (`ogre_seal_flop`): the next lays it anew. */
+	readonly modifier_ogre_seal_flop: {
+		new (...args: ConstructorParameters<typeof Modifier>): modifier_ogre_seal_flop
+		readonly prototype: modifier_ogre_seal_flop
+	}
 	readonly modifier_ogre_seal_flop_slow: typeof modifier_ogre_seal_flop_slow
 	readonly modifier_ogre_seal_pup_disapproval: typeof modifier_ogre_seal_pup_disapproval
 	readonly modifier_ogre_seal_totem_slow: typeof modifier_ogre_seal_totem_slow
@@ -5922,6 +5947,11 @@ declare const Dota2SDK: {
 	readonly modifier_rune_super_arcane: typeof modifier_rune_super_arcane
 	readonly modifier_rune_super_invis: typeof modifier_rune_super_invis
 	readonly modifier_rune_super_regen: typeof modifier_rune_super_regen
+	/** A clump of the spines Burrowstrike leaves with the Scepter: it strikes `spine_duration` after it came up, a little before it goes. */
+	readonly modifier_sand_king_burrowstrike_spines_thinker: {
+		new (...args: ConstructorParameters<typeof Modifier>): modifier_sand_king_burrowstrike_spines_thinker
+		readonly prototype: modifier_sand_king_burrowstrike_spines_thinker
+	}
 	readonly modifier_sand_king_caustic_finale: typeof modifier_sand_king_caustic_finale
 	readonly modifier_sand_king_caustic_finale_orb: typeof modifier_sand_king_caustic_finale_orb
 	readonly modifier_sand_king_epicenter: typeof modifier_sand_king_epicenter
@@ -6502,6 +6532,14 @@ declare const Dota2SDK: {
 	readonly modifier_underlord_portal_fx: typeof modifier_underlord_portal_fx
 	readonly modifier_underlord_portal_warp_channel: typeof modifier_underlord_portal_warp_channel
 	readonly modifier_underlord_underling_autoattack: typeof modifier_underlord_underling_autoattack
+	/**
+	 * Zombie Bite learnt by Undying (`undying_bite`), in Flesh Golem or out of it: an attack from
+	 * farther off, `damage` stronger. The game does not tell of a bite before its swing begins.
+	 */
+	readonly modifier_undying_bite: {
+		new (...args: ConstructorParameters<typeof Modifier>): modifier_undying_bite
+		readonly prototype: modifier_undying_bite
+	}
 	readonly modifier_undying_bite_zombie: typeof modifier_undying_bite_zombie
 	readonly modifier_undying_ceaseless_dirge: typeof modifier_undying_ceaseless_dirge
 	readonly modifier_undying_ceaseless_dirge_buff: typeof modifier_undying_ceaseless_dirge_buff
@@ -7089,6 +7127,15 @@ declare const Dota2SDK: {
 	readonly ogre_magi_multicast: typeof ogre_magi_multicast
 	readonly ogre_magi_smash: typeof ogre_magi_smash
 	readonly ogre_magi_unrefined_fireblast: typeof ogre_magi_unrefined_fireblast
+	/**
+	 * Seal Flop, an Ancient Ogre Seal's: `max_bounces` hops along its facing as its cast point ends,
+	 * each `leap_distance` long at `leap_speed`, striking the enemies within `radius` where it comes
+	 * down for `flop_damage`. The seal turns on its way, which the landings laid ahead do not count.
+	 */
+	readonly ogre_seal_flop: {
+		new (...args: ConstructorParameters<typeof Ability>): ogre_seal_flop
+		readonly prototype: ogre_seal_flop
+	}
 	readonly omniknight_angelic_flight: typeof omniknight_angelic_flight
 	readonly omniknight_degen_aura: typeof omniknight_degen_aura
 	readonly omniknight_guardian_angel: typeof omniknight_guardian_angel
@@ -7217,6 +7264,15 @@ declare const Dota2SDK: {
 	readonly ringmaster_whoopee_cushion: typeof ringmaster_whoopee_cushion
 	readonly roshan_bash: typeof roshan_bash
 	readonly roshan_devotion: typeof roshan_devotion
+	/**
+	 * Roshan's Grab and Throw: he takes hold of a hero as the cast point ends, throws it `channel_time`
+	 * later, and the throw hurts it as it comes down, `knockback_duration` after. The bonus of one
+	 * grab after another (`damage_per_combo`), whose count the game does not send, is left out.
+	 */
+	readonly roshan_grab_and_throw: {
+		new (...args: ConstructorParameters<typeof Ability>): roshan_grab_and_throw
+		readonly prototype: roshan_grab_and_throw
+	}
 	readonly roshan_halloween_angry: typeof roshan_halloween_angry
 	readonly roshan_halloween_apocalypse: typeof roshan_halloween_apocalypse
 	readonly roshan_halloween_burn: typeof roshan_halloween_burn

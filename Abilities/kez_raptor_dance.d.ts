@@ -9,8 +9,12 @@ declare class kez_raptor_dance extends Ability {
 	public get StateDelay(): number
 	public GetBaseDamageForLevel(level: number): number
 	public GetRawDamage(target: Unit): number
+	/** The first strike comes on the ability's first think after the cast point: as soon as the next tick. */
+	public GetBaseActivationDelayForLevel(_level: number): number
+	/** Seconds from one strike to the next: `strike_interval`, past which the next think strikes. */
+	public get StrikePeriod(): number
 	/** Each strike after the first strikes as the first (`GetRawDamage`). */
 	public TickBonus(target: Unit): number
-	/** The strikes after the first, the blow: `strikes` in all, `strike_interval` apart. */
+	/** The strikes after the first, the blow: `strikes` in all, `StrikePeriod` apart. */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 }

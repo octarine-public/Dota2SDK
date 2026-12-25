@@ -9,7 +9,7 @@ type ModifierHandlerValue = (modifierParams?: IModifierParams) => [number, boole
 type ModifierMapFieldHandler = Map<EModifierfunction, ModifierHandlerValue>
 /** A chance proc an attack may carry, as `Modifier.SwingProc` writes it: a crit, a bash. */
 interface ISwingProc {
-	/** Its chance on the attack, 0 to 1. */
+	/** Its chance on the attack, 0 to 1; one of 1 is sure and counts at every roll. */
 	Chance: number
 	/** What its crit multiplies the attack's damage by; 1 for a proc that is no crit. */
 	Multiplier: number
@@ -35,6 +35,16 @@ declare class Modifier {
 	 * kept as they come and go: a Death Ward, each Serpent Ward, March of the Machines.
 	 */
 	public static readonly DamagersAround: Modifier[]
+	/**
+	 * The modifiers on the map whose blows round their parents reach the parents' own allies
+	 * (`StrikesAllies`), kept as they come and go: Disseminate on a foe of Shadow Demon's.
+	 */
+	public static readonly AllyMarks: Modifier[]
+	/**
+	 * The modifiers on the map that tell projectiles their parents throw with no swing
+	 * (`ThrownAttack`), kept as they come and go: Moon Glaives, Specialist's Array.
+	 */
+	public static readonly Throwers: Modifier[]
 	/** Name of the buff an eaten Aghanim's Shard leaves on its hero. */
 	public static readonly ShardModifierName = "modifier_item_aghanims_shard"
 	/** Names of the modifiers that keep their bearer from being healed (`Unit.CanBeHealed`). */
@@ -284,9 +294,16 @@ declare class Modifier {
 	public get DeltaZ(): number
 	/**
 	 * Game time the modifier runs out at, `CreationTime` plus `Duration`. For one without a
-	 * duration it is no end and lies at or before `CreationTime`.
+	 * duration it is no end and lies at or before `CreationTime` (`EndsAt`).
 	 */
 	public get DieTime(): number
+	/**
+	 * Game time the modifier runs out at as `DieTime` has it, `Infinity` for one without a duration:
+	 * what a forecast of what it does until then ends by.
+	 * @example
+	 * const until = Math.min(GameState.RawGameTime + horizon, this.EndsAt)
+	 */
+	public get EndsAt(): number
 	/**
 	 * Seconds the modifier has been on by the game time its unit's values are read for
 	 * (`UnitModifierManager.ReadTime`): now, or a later moment a prediction reads them at.
@@ -465,8 +482,8 @@ declare class Modifier {
 	 */
 	public AttackHealthCost(_target: Unit, _cast?: Ability): number
 	/**
-	 * Whether the damage it keeps dealing its parent never kills it - it sets its parent's health,
-	 * 1 at least (`DamageTicks.SetsHealth`): the rum's hangover. None by default.
+	 * Whether the damage it keeps dealing its parent leaves it 1 health at least
+	 * (`DamageTicks.SetsHealth`, `DamageTicks.Spares`): the rum's hangover. None by default.
 	 */
 	public get NeverKills(): boolean
 	/**
@@ -494,8 +511,10 @@ declare class Modifier {
 	 */
 	public Declares(property: EModifierfunction): boolean
 	/**
-	 * Whether what the parent's attacks deal or bring depends on its hits so far
-	 * (`IModifierParams.HitsAhead`): Fury Swipes' stacks, Bash of the Deep's count. None by default.
+	 * Whether the parent's attacks differ one from the next: by its hits so far
+	 * (`IModifierParams.HitsAhead`: Fury Swipes' stacks, Bash of the Deep's count) or by a proc that
+	 * comes on some of them alone (`ProcsOn`), whatever property tells of it. A forecast reads each
+	 * of them anew then. False by default; asked as the modifier comes.
 	 */
 	public get CountsHits(): boolean
 	/**
@@ -506,7 +525,8 @@ declare class Modifier {
 	public get SwingReach(): number
 	/**
 	 * Seconds the parent's attack stuns `target` for as it lands, `hitsAhead` of the parent's hits
-	 * on it landing before (`IModifierParams.HitsAhead`): a bash. None by default.
+	 * on it landing before (`IModifierParams.HitsAhead`), before the target's status resistance: a
+	 * bash. None by default.
 	 */
 	public SwingStun(_target: Unit, _hitsAhead: number): number
 	/**
@@ -527,6 +547,55 @@ declare class Modifier {
 	 * head. 0 for none, as by default.
 	 */
 	public AttackRepeatDelay(_target: Unit): number
+	/**
+	 * Writes into `out` the attacks its parent launches beside one of its own at `target`: how many,
+	 * how long after it, what each deals and when they are ready. Whether it launches any; by default
+	 * one like the attack itself, `AttackRepeatDelay` after each. A class that gives it declares
+	 * `MODIFIER_EVENT_ON_ATTACK`.
+	 * @example
+	 * out.Delay = this.cachedDelay
+	 * out.Bonus = this.cachedBonus
+	 * out.From = ability.CooldownEndsAt
+	 * out.Every = ability.MaxCooldown
+	 * return true
+	 */
+	public AttackRepeatRule(target: Unit, out: IAttackRepeat): boolean
+	/**
+	 * Whether what sets it off is its parent's spells on their way, wherever the parent stands:
+	 * `TriggeredBlows` is asked of it out of sight too. False by default.
+	 */
+	public get TriggersUnseen(): boolean
+	/**
+	 * Whether `shot`, just thrown at `target`, is an attack of its parent's thrown with no swing at that
+	 * unit, and into `out` what it deals of the attack, its procs left out: a bounce, an arrow at a
+	 * second unit. `shot` may come with no `Source` and no `IsAttack`. Asked once for each projectile
+	 * thrown at a unit, of a modifier that `ThrowsAttacks`; none by default.
+	 * @example
+	 * out.Share = 0.75
+	 * return shot.Source === this.Parent && shot.ParticlePathNoEcon === arrow
+	 */
+	public ThrownAttack(_shot: TrackingProjectile, _target: Unit, _out: IThrownAttack): boolean
+	/**
+	 * Writes into `out` what its parent sends back at `attacker` as an attack of it lands, of `raw`
+	 * damage before the parent's reductions (`Unit.OwnAttackHits`): Retaliate's blow, a stun. Whether
+	 * it sends anything; by default what `DamageReturnedTo` gives.
+	 * @example
+	 * out.Damage = this.cachedDamage
+	 * out.Reflects = true
+	 * return true
+	 */
+	public AttackAnswer(attacker: Unit, raw: number, out: IAttackAnswer): boolean
+	/**
+	 * Adds to `out` the blows it brings on its own parent within `horizon` seconds that are neither
+	 * its damage over time nor a spell on its way (`Unit.TriggeredBlows`): the share of what a unit
+	 * linked to it takes, a blow each hurt sets off (`Unit.HurtsAhead`). None by default.
+	 */
+	public BlowsOnBearer(_horizon: number, _out: IncomingDamageEntry[]): void
+	/**
+	 * Adds to `out` the stretches within `horizon` seconds it will hold its parent for later than now
+	 * (`Unit.HoldsAhead`), each by `AddHold`: the stuns of Malefice yet to come. None by default.
+	 */
+	public HoldsAhead(_horizon: number, _out: IHoldAhead[]): void
 	/**
 	 * Raw damage its parent takes as one more blow of the modifier's ability each time `source`
 	 * hurts it (`Unit.AddedToBlowOf`): Liquid Ice's on what its caster deals. `inflictor` is the
@@ -592,6 +661,11 @@ declare class Modifier {
 	 * that sends nothing back - and for an attack's return, Retaliate's, which no spell sets off.
 	 */
 	public DamageReturnedTo(_source: Unit, _raw: number, _damageType: DAMAGE_TYPES): number
+	/**
+	 * The kind of damage `DamageReturnedTo` sends back for a hit of `damageType`: the hit's own by
+	 * default.
+	 */
+	public ReturnedType(damageType: DAMAGE_TYPES): DAMAGE_TYPES
 	/**
 	 * Health below which a hit its parent outlives sets off what keeps it alive from then on -
 	 * Borrowed Time's passive below its `hp_threshold`; 0 for one that sets off nothing.

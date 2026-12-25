@@ -12,6 +12,15 @@ declare class shredder_timber_chain extends Ability implements INuke {
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseDamageForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number
+	/** Whether Timbersaw's chain is on its way to a tree, its pull still to come. */
+	public get ChainFlies(): boolean
+	/** For an enemy's chain in its cast point, the seconds it flies to its tree (`AimedTree`) before the pull. */
+	public get ActivationDelay(): number
+	/**
+	 * An enemy's chain in its cast point pulls him past no one beyond the tree it latches, or with
+	 * none before him; one that has gone off, no one but while it flies to a tree or he rides.
+	 */
+	public TargetsAt(target: Unit, time: number): boolean
 	/**
 	 * The chain is cast at the tree whose pull takes Timbersaw past the target (`ChainTree`); with
 	 * none, it comes back having hit no one, so such a cast cannot hit.

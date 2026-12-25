@@ -9,6 +9,11 @@ declare class windrunner_powershot extends Ability implements INuke {
 	 * by default. A full channel: let go sooner, it deals that share of the channel.
 	 */
 	public GetRawDamage(target: Unit, context?: IDamageContext): number
+	/**
+	 * What it takes off `target`; all its health when that is left at `max_execute_threshold` percent
+	 * or less of the most of a hero, with the talent: the arrow of a full channel kills it then.
+	 */
+	public GetDamage(target: Unit, context?: IDamageContext): number
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseDamageForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number

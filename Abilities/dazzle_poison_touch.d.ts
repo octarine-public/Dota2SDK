@@ -17,7 +17,8 @@ declare class dazzle_poison_touch extends Ability {
 	/**
 	 * Poison Touch deals its damage only as it ticks: `damage` each second, the first as it lands,
 	 * the last as it ends. The second between ticks is the server's own, not in the data, which
-	 * gives `damage` a second.
+	 * gives `damage` a second. Dazzle's attacks lengthen the poison and leave its ticks' times as
+	 * they were.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 	public GetBaseSpeedForLevel(level: number): number

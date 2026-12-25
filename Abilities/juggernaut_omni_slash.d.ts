@@ -5,12 +5,12 @@ declare class juggernaut_omni_slash extends Ability {
 	public get AppliesUnitState(): bigint
 	/** The states are Juggernaut's own, cast at an enemy (`StatesTargetOf`). */
 	public get StatesOnCaster(): boolean
-	/** A slash: Juggernaut's attack and `bonus_damage`. */
-	public GetRawDamage(target: Unit): number
+	/** A slash (`TickBonus`) at the roll `context` asks for, the lowest with none named. */
+	public GetRawDamage(target: Unit, context?: IDamageContext): number
 	/** A slash of `raw` strikes as his attack does: through the target's armor and blocks. */
-	public DamageOf(raw: number, target: Unit, _context?: IDamageContext, _type?: DAMAGE_TYPES): number
-	/** Each slash after the first strikes as the first (`GetRawDamage`). */
-	public TickBonus(target: Unit): number
+	public DamageOf(raw: number, target: Unit, context?: IDamageContext, _type?: DAMAGE_TYPES): number
+	/** A slash: Juggernaut's attack at the roll `strength` and `bonus_damage`. */
+	public TickBonus(target: Unit, strength?: ATTACK_DAMAGE_STRENGTH): number
 	/**
 	 * The slashes after the first, the blow, at a unit alone near: one each attack of Juggernaut
 	 * `attack_rate_multiplier` times faster, over `duration`. The bonus attack speed of the slash

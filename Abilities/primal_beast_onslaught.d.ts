@@ -1,4 +1,8 @@
 // AUTO-GENERATED - do not edit.
+/**
+ * Onslaught: he winds up for as long as `max_charge_time`, then charges at `charge_speed`, turning
+ * as he goes, knocking away and stunning each unit within `knockback_radius` he runs into once.
+ */
 declare class primal_beast_onslaught extends Ability {
 	public GetBaseCastRangeForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number
@@ -13,5 +17,7 @@ declare class primal_beast_onslaught extends Ability {
 	 * const reaches = onslaught.ChargeReach(hero) >= hero.Distance2D(enemy)
 	 */
 	public ChargeReach(caster: Unit): number
+	/** The way its windup has earned (`ChargeReach`) while that is known, else `max_distance`. */
+	public get ChargeRange(): number
 	public get AppliesUnitState(): bigint
 }

@@ -1,6 +1,8 @@
 // AUTO-GENERATED - do not edit.
 declare class skywrath_mage_concussive_shot extends Ability {
 	public GetBaseAOERadiusForLevel(level: number): number
+	/** The shot strikes every enemy within `slow_radius` of the unit it hits. */
+	public get SplashRadius(): number
 	public GetBaseDamageForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number
 	/**

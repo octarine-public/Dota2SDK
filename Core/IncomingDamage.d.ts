@@ -42,7 +42,10 @@ declare class IncomingDamageEntry {
 	AvgDamage?: number, 
 	/** Whether an attack, a swing or its projectile, deals it: attack immunity keeps it off. */
 	IsAttack?: boolean)
-	/** Seconds it stuns the unit it lands on: a bash (`Unit.SwingStun`); 0 for none. */
+	/**
+	 * Seconds it holds the unit it lands on, its status resistance off them already: a bash
+	 * (`Unit.SwingStun`); 0 for none.
+	 */
 	public Stuns: number
 	/**
 	 * The blow at its lowest roll with the target's shields left out (its barriers and the block of
@@ -54,11 +57,15 @@ declare class IncomingDamageEntry {
 	public UnshieldedMax: number
 	/** `UnshieldedDamage` at the average roll; `NaN` when the blow does not tell. */
 	public UnshieldedAvg: number
-	/** The kind of damage the target's shields read the blow as: an attack's; `NONE` for one that does not tell. */
+	/**
+	 * The kind of damage it deals, as the target's shields and resistances read it: an attack's, a
+	 * spell's; `NONE` for one that does not tell.
+	 */
 	public DamageType: DAMAGE_TYPES
 	/**
 	 * Game time it may land at the soonest: a swing not begun may play a quicker attack animation
-	 * than its last (`Unit.NextSwings`); `LandsAt` for a blow on its way.
+	 * than its last (`Unit.NextSwings`), a hero may stop walking from a projectile; -Infinity for
+	 * `LandsAt` itself (`Soonest`).
 	 */
 	public EarliestAt: number
 	/**
@@ -72,8 +79,47 @@ declare class IncomingDamageEntry {
 	 * attacker's sight by then escapes (`IRescue.UnseenFrom`). -Infinity for a blow on its way.
 	 */
 	public ReleasesAt: number
+	/** Game time the attack that deals it started; `-Infinity` for a blow that does not tell. */
+	public StartsAt: number
+	/**
+	 * Damage of the blow at its highest roll before the target takes anything off; `NaN` when the
+	 * blow does not tell.
+	 */
+	public Raw: number
+	/**
+	 * The target's armor the blow was read at: once that armor is another, so is the blow
+	 * (`Rescale`). `NaN` for a blow armor cuts nothing of and one that does not tell.
+	 */
+	public Armor: number
+	/**
+	 * How much more a spell's projectile deals at the highest roll for a point of health more on the
+	 * target as it lands than `AtHealth` (Laser with Aghanim's Scepter); 0 for one its health does not
+	 * set.
+	 */
+	public PerHealth: number
+	/** The target's health a spell's projectile was reckoned at; 0 for a blow that does not tell. */
+	public AtHealth: number
+	/**
+	 * Whether it is damage reflected (Blade Mail's, Retaliate's): nothing reflects it again, and
+	 * what is set off by a hit leaves it out.
+	 */
+	public Reflected: boolean
+	/** Whether it leaves the target 1 health at least (`Ability.BlowSpares`). */
+	public Spares: boolean
+	/**
+	 * Whether the target's block of one blow before its resistances (Infused Raindrop) is counted on
+	 * it: another blow lands without (`ShieldLedger.OnceSpent`).
+	 */
+	public SpendsOnce: boolean
+	/**
+	 * The attack it was launched beside (`Modifier.AttackRepeatRule`), still waiting for a projectile
+	 * of its own if it has one; none for an attack itself.
+	 */
+	public RepeatOf: Nullable<IncomingDamageEntry>
 	/** The game time it may land at the soonest (`EarliestAt`), `LandsAt` unless told. */
 	public get Soonest(): number
+	/** Orders blows by the time they land (`LandsAt`). */
+	public static ByLanding(a: IncomingDamageEntry, b: IncomingDamageEntry): number
 	/**
 	 * What the blow lands at the roll `strength`: the lowest by default, which is the only
 	 * number a decision of one's own has to hold against.
@@ -88,6 +134,11 @@ declare class IncomingDamageEntry {
 	 * const lands = bare - ledger.Take(bare - blow.At(strength), blow.DamageType, blow.LandsAt)
 	 */
 	public UnshieldedAt(strength?: ATTACK_DAMAGE_STRENGTH): number
+	/**
+	 * Has the blow land `share` times what it did at each roll, what the target's shields take of it
+	 * kept (`UnshieldedAt`): the target's armor is another than it was read at.
+	 */
+	public Rescale(share: number): void
 	/** Notes what it lands with the target's shields left out at each roll, and as what kind of damage. */
 	public Unshield(damage: number, maxDamage: number, avgDamage: number, type: DAMAGE_TYPES): this
 }
@@ -104,6 +155,11 @@ declare class IncomingDamage {
 	 * may land a server tick later than told as well.
 	 */
 	public static readonly RepeatSooner = 0.1
+	/**
+	 * Share of an attack's damage a hurt named by an ability may be off it and still be that attack
+	 * (`Landed`): the target's armor may change between the two.
+	 */
+	public static readonly AttackOff = 0.3
 	/** The blows on their way, in the order they were registered, not by landing time. */
 	public readonly Entries: IncomingDamageEntry[]
 	/**
@@ -124,21 +180,47 @@ declare class IncomingDamage {
 	 */
 	public AttacksKeptOff(rescue: IRescue, to: number, strength?: ATTACK_DAMAGE_STRENGTH): number
 	/**
-	 * Registers a blow at its lowest, highest and average roll, an attack's or not; a swing from
-	 * the same source still waiting for its projectile is replaced.
+	 * Registers a blow at its lowest, highest and average roll, an attack's or not; an attack's
+	 * takes the place of the swing of the same source still waiting for its projectile (`Swing`).
+	 * A swing begun anew takes along the blows the one before would have launched beside it.
 	 */
 	public Add(source: number, damage: number, landsAt: number, hasProjectile: boolean, maxDamage?: number, avgDamage?: number, isAttack?: boolean): IncomingDamageEntry
 	/**
-	 * Registers one more blow of the attack `swing`, landing `delay` seconds after it and the same
-	 * at each roll, which the game names by the ability with the index `inflictor`: Double
-	 * Trouble's second attack. It waits for a projectile of its own as a swing does, and until
-	 * then may land sooner by `RepeatSooner`.
+	 * Registers one more blow of the attack `swing`, landing `delay` seconds after it and dealing
+	 * the share `share` of it at each roll, all of it by default, which the game names by the ability
+	 * with the index `inflictor`: Double Trouble's second attack. It waits for a projectile of its
+	 * own as a swing does (`Launch`), and until then may land sooner by `RepeatSooner`.
 	 */
-	public Repeat(swing: IncomingDamageEntry, delay: number, inflictor: number): IncomingDamageEntry
+	public Repeat(swing: IncomingDamageEntry, delay: number, inflictor: number, share?: number): IncomingDamageEntry
+	/**
+	 * The projectile of the blow `entry`, launched beside an attack (`Repeat`), left: it lands at the
+	 * game time `landsAt`, dealing what it was told to.
+	 */
+	public Launch(entry: IncomingDamageEntry, landsAt: number): void
 	/** The blow from `source` that has no projectile yet: the swing a projectile is about to leave. */
 	public Pending(source: number): Nullable<IncomingDamageEntry>
-	/** Drops the swing from `source` that never reached its attack point. */
+	/**
+	 * The attack from `source` waiting for its projectile that is due to leave nearest to now, one
+	 * launched beside another among them: whose projectile the one that left now is.
+	 */
+	public Launching(source: number): Nullable<IncomingDamageEntry>
+	/**
+	 * The swing from `source` that has not launched its projectile yet, those launched beside an
+	 * attack left out (`IncomingDamageEntry.RepeatOf`).
+	 */
+	public Swing(source: number): Nullable<IncomingDamageEntry>
+	/**
+	 * The attacks from `source` landing before its swing `swing`, itself and those launched beside it
+	 * left out; every attack from it without one.
+	 */
+	public AttacksAhead(source: number, swing?: IncomingDamageEntry): number
+	/**
+	 * Drops the swing from `source` that never reached its attack point and the blows it would have
+	 * launched beside it; those launched beside an attack before it stay.
+	 */
 	public Cancel(source: number): void
+	/** Drops the blow `entry`; whether it was on its way. */
+	public Drop(entry: IncomingDamageEntry): boolean
 	/** Drops the projectile blow from `source` that will not land any more. */
 	public Dodged(source: number): void
 	/**
@@ -148,11 +230,18 @@ declare class IncomingDamage {
 	 * attack, such as a Poison Attack tick, settles no attack still on its way.
 	 * @param dueBy With no spell's blow from `source` to settle, its attack due by this game time
 	 * settles instead: the game names an ability for the attacks of some units, as a Familiar's.
+	 * @param dealt Damage the game told of: such an attack, and one due later than `dueBy`, settles only
+	 * by about what it deals (`AttackOff`) - some damage over time comes with no ability named.
 	 * @param inflictor Index of the ability the game named: the earliest blow from `source` told
-	 * apart by it (`IncomingDamageEntry.Inflictor`) settles first, and no other hurt settles one.
+	 * apart by it (`IncomingDamageEntry.Inflictor`) settles first. Another hurt settles one only when
+	 * an attack finds no other of its own and that one is an attack due by `dueBy`; -1 for a spell's
+	 * hurt of no known ability settles the earliest spell's.
 	 */
-	public Landed(source: number, attack?: boolean, dueBy?: number, inflictor?: number): void
-	/** Drops the blows the game never confirmed within `grace` seconds after their landing time. */
+	public Landed(source: number, attack?: boolean, dueBy?: number, inflictor?: number, dealt?: number): void
+	/**
+	 * Drops the blows the game never confirmed within `grace` seconds after their landing time, and a
+	 * swing whose projectile has not left by that time at once: it would still have to fly.
+	 */
 	public Prune(now: number, grace: number): void
 	/** Drops every blow on its way. */
 	public Clear(): void

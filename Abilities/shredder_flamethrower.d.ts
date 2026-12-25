@@ -15,7 +15,7 @@ declare class shredder_flamethrower extends Ability {
 	/**
 	 * The flame burns the units before Timbersaw while it lasts (`duration`) and
 	 * `debuff_linger_duration` after: `damage_per_second` a second over each half second, the first
-	 * as it starts, none as the linger ends. The half second is the server's own, not in the data.
+	 * as it starts or touches the unit, none as the linger ends. The half second is the server's own, not in the data.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 }

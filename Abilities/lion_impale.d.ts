@@ -1,7 +1,16 @@
 // AUTO-GENERATED - do not edit.
 declare class lion_impale extends Ability implements INuke {
+	/**
+	 * Seconds a unit it strikes is tossed up for, its damage dealt as the unit comes down: the
+	 * game's own number, not in the ability's data.
+	 */
+	public static readonly TossTime = 0.5
 	public get ProjectileForwardOnly(): boolean
 	public get AppliesUnitState(): bigint
+	/** It stuns as it strikes and hurts as the unit comes down from the toss (`TossTime`). */
+	public get BlowLag(): number
+	/** Not a unit it has tossed up already: what that one is still to take is `modifier_lion_impale`'s. */
+	public ReachesAt(target: Unit, time: number, pastBlock?: boolean): boolean
 	public get SkillshotRange(): number
 	/**
 	 * Whether Earth Spike goes out as a 30-degree cone rather than a line: `cone_shaped` non-zero,

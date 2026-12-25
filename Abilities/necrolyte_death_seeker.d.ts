@@ -12,6 +12,8 @@ declare class necrolyte_death_seeker extends Ability {
 	public get StatesOnCaster(): boolean
 	/** He is away for the flight to the unit it is cast at for it (`StatesTargetOf`). */
 	public GuardDuration(target: Unit): number
+	/** An ally takes none: the pulse it spreads into heals it. */
+	public GetRawDamage(target: Unit, context?: IDamageContext): number
 	/** The Death Pulse it spreads into on arrival: at the Death Pulse's own level. */
 	public GetBaseDamageForLevel(_level: number): number
 	public GetBaseAOERadiusForLevel(level: number): number

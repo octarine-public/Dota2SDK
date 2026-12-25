@@ -7,6 +7,8 @@ declare class crystal_maiden_freezing_field extends Ability {
 	 * meanwhile.
 	 */
 	public get AbilityBehaviorMask(): DOTA_ABILITY_BEHAVIOR
+	/** Its explosions fall all through the channel (`DamageOverTime`): nothing lands as it ends. */
+	public get ChannelLands(): boolean
 	/** Radius of each explosion of the field, in units: `explosion_radius` at its level. */
 	public ExplosionRadius(): number
 	/**
@@ -20,8 +22,8 @@ declare class crystal_maiden_freezing_field extends Ability {
 	/**
 	 * The explosions over the channel: `num_explosions` of them, `shard_bonus_explosion` percent
 	 * more with the Scepter, evenly apart from its start and none as it ends. Each deals `damage`
-	 * at the units it strikes by chance (`TickChance`), none surely; the Scepter's Frostbite comes
-	 * beside them (`BesideOverTime`).
+	 * at the units inside it strikes by chance (`TickChance`), none surely; the Scepter's Frostbite
+	 * comes beside them (`BesideOverTime`).
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 	/**

@@ -17,4 +17,10 @@ declare class invoker_tornado extends invoker_spell_extends implements INuke {
 	 * after the tornado took the unit up. Nothing lands as it takes the unit up.
 	 */
 	public DamageOverTime(out: DamageTicks, _level: number): boolean
+	/**
+	 * A twister's burn while a unit stands in it: `twister_damage` a second by Wex over each
+	 * `twister_tick_rate`, the first as it walks in, for `twister_duration` by Quas; half of it on
+	 * a creep.
+	 */
+	public TwisterOverTime(out: DamageTicks, creep: boolean): boolean
 }

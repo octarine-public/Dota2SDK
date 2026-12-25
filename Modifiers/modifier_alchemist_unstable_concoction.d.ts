@@ -1,4 +1,8 @@
 // AUTO-GENERATED - do not edit.
+/**
+ * Unstable Concoction brewing in Alchemist's hands: not thrown `brew_explosion` after it began, it
+ * goes off on him and on the enemies round him as the throw would, brewed in full.
+ */
 declare class modifier_alchemist_unstable_concoction extends Modifier implements IBuff {
 	public readonly IsHidden = false
 	public readonly BuffModifierName: string
@@ -13,5 +17,7 @@ declare class modifier_alchemist_unstable_concoction extends Modifier implements
 	 */
 	public DamageAfter(seconds: number): number
 	public IsBuff(): this is IBuff
+	/** The brew going off in his hands within `horizon` seconds: the throw's damage and stun. */
+	public TriggeredBlows(victim: Unit, horizon: number, out: IncomingDamageEntry[]): void
 	public get IsPurgable(): boolean
 }

@@ -4,8 +4,9 @@ declare class mars_gods_rebuke extends Ability implements INuke {
 	public GetBaseAOERadiusForLevel(level: number): number
 	/** The game walks Mars to within `radius` of the point cast at before the cast. */
 	public GetBaseCastRangeForLevel(level: number): number
-	public GetRawDamage(target: Unit): number
-	public GetDamage(target: Unit): number
+	/** His attack at the roll `context` asks for, the lowest by default, as a crit of `crit_mult` percent. */
+	public GetRawDamage(target: Unit, context?: IDamageContext): number
+	public GetDamage(target: Unit, context?: IDamageContext): number
 	public get Range(): number
 	public GetBaseRangeForLevel(level: number): number
 	public get EndRadius(): number

@@ -9,6 +9,11 @@
 declare class ember_spirit_activate_fire_remnant extends Ability {
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseDamageForLevel(level: number): number
+	/**
+	 * A remnant's blast; what an enemy's dash seen coming deals at the highest roll is that of each
+	 * remnant of his by `target`, the dash alone harming none.
+	 */
+	public GetRawDamage(target: Unit, context?: IDamageContext): number
 	public GetBaseSpeedForLevel(level: number): number
 	public get CastRange(): number
 	/** It takes Ember to a remnant of his (`MovesTo`). */

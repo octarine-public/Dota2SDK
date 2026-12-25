@@ -11,6 +11,10 @@ declare class weaver_the_swarm extends Ability implements IDebuff {
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseDamageForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number
+	/** Its beetles all leave at once, and a unit takes one of them. */
+	public get WaveSpan(): number
+	/** An enemy's beetle passes a unit that carries one already. */
+	public TargetsAt(target: Unit, time: number): boolean
 	/**
 	 * The beetle's attacks after the first, which is the blow: one each `attack_rate` for `duration`,
 	 * `damage` each - each takes `armor_reduction` more armor off, the later ones not counted the

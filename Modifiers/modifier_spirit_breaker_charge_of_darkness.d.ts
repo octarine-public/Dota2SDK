@@ -12,5 +12,11 @@ declare class modifier_spirit_breaker_charge_of_darkness extends Modifier implem
 	public get ChargeTakesInstant(): boolean
 	/** A move or an attack order given in the charge ends it the next tick. */
 	public get OrderEndsCharge(): boolean
+	/**
+	 * The Greater Bash of the charge on `victim` in its way, as Spirit Breaker comes within
+	 * `bash_radius` of it on his way to the unit he runs at: at the highest roll alone, the charge
+	 * may stop short of it.
+	 */
+	public TriggeredBlows(victim: Unit, horizon: number, out: IncomingDamageEntry[]): void
 	public get IsPurgable(): boolean
 }

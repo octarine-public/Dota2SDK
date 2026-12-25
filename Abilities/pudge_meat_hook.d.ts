@@ -21,6 +21,10 @@ declare class pudge_meat_hook extends Ability implements INuke {
 	public GetBaseDamageForLevel(level: number): number
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number
+	/** The unit it catches is stunned while it is dragged to Pudge (`GetAppliedDuration`). */
+	public get AppliesUnitState(): bigint
+	/** Seconds the drag holds `target` from where it stands, hull to hull, status resistance or not. */
+	public GetAppliedDuration(target: Unit): number
 	public GetRawDamage(target: Unit): number
 	/**
 	 * With the Shard the hook deals `distance_to_damage` percent of the way it drags a unit too: a

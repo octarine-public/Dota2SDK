@@ -24,6 +24,10 @@ declare class ember_spirit_sleight_of_fist extends Ability implements INuke {
 	 * farther than the cast range. `undefined` with none within reach.
 	 */
 	public StatesSpotOf(caster: Unit): Nullable<Vector3>
-	public GetRawDamage(target: Unit): number
-	public GetDamage(target: Unit): number
+	/**
+	 * Ember Spirit's attack at the roll `context` asks for, the lowest with none named, and
+	 * `bonus_hero_damage` at a hero.
+	 */
+	public GetRawDamage(target: Unit, context?: IDamageContext): number
+	public GetDamage(target: Unit, context?: IDamageContext): number
 }

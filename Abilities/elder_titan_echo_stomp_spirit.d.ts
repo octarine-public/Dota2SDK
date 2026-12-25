@@ -4,7 +4,8 @@ declare class elder_titan_echo_stomp_spirit extends Ability {
 	public get AppliesUnitState(): bigint
 	/**
 	 * The spirit's stomp makes Elder Titan stomp as well, and lands as his channel ends: his cast
-	 * point and channel, `cast_time` from the spirit's order.
+	 * point and channel, `cast_time` from the spirit's order. The damage round the spirit is of his
+	 * own stomp (`elder_titan_echo_stomp`).
 	 */
 	public GetBaseActivationDelayForLevel(level: number): number
 }

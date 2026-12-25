@@ -2,13 +2,24 @@
 /**
  * Ice Blast: a tracer flies `speed` fast from Ancient Apparition toward the point cast at, anywhere
  * on the map; released (`ancient_apparition_ice_blast_release`), it blows up where it is, at least
- * `radius_min` wide - the wider the longer it flew. It is placed as that blast: a circle at the
- * point, landing as the tracer gets there; in flight, `TracerReaches` says when to release it.
+ * `radius_min` wide - the wider the longer it flew. Our own cast is placed as that blast; in flight,
+ * `TracerReaches` says when to release it. The tracer itself harms nothing: a blast is told once
+ * it is released, by the particle flying out to it.
  */
 declare class ancient_apparition_ice_blast extends Ability {
 	/** Its frostbite lands on a unit in a cyclone too; its ticks hurt it only once it is out. */
 	public get HitsInvulnerable(): boolean
+	/** With the Shard the blast freezes the units it hits as Cold Feet does. */
+	public get AppliesUnitState(): bigint
+	/** The freeze is Cold Feet's own: none on a unit immune to debuffs, though the blast hits it. */
+	public StatesOnAt(target: Unit, time: number): bigint
+	/** Nothing heals a frostbitten unit, for `frostbite_duration`. */
+	public StopsHealingFor(target: Unit): number
 	public GetBaseAOERadiusForLevel(level: number): number
+	/** The tracer lands nothing where it was sent. */
+	public CarriesLanding(_speed: number): boolean
+	/** The tracer hits nothing on its way. */
+	public get ProjectileRadius(): number
 	public GetBaseSpeedForLevel(level: number): number
 	/**
 	 * The frostbite the blast lays: `damage_per_second` each second from a second after a unit is

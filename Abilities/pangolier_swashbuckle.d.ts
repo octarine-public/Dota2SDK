@@ -1,4 +1,8 @@
 // AUTO-GENERATED - do not edit.
+/**
+ * Swashbuckle: Pangolier dashes to a point, then slashes `strikes` times along a line, one each
+ * `attack_interval` (`modifier_pangolier_swashbuckle`).
+ */
 declare class pangolier_swashbuckle extends Ability implements INuke {
 	public IsNuke(): this is INuke
 	public GetBaseCastRangeForLevel(level: number): number
@@ -13,7 +17,7 @@ declare class pangolier_swashbuckle extends Ability implements INuke {
 	 * A strike's: `damage` and `attack_damage` percent of Pangolier's attack. One lands as the dash
 	 * ends on the unit, the slash's `strikes` after it (`DamageOverTime`).
 	 */
-	public GetRawDamage(target: Unit): number
+	public GetRawDamage(target: Unit, context?: IDamageContext): number
 	/**
 	 * The slash's `strikes` after the dash's, `attack_interval` apart, the first with it - each a
 	 * strike's (`TickBonus`).
@@ -28,4 +32,11 @@ declare class pangolier_swashbuckle extends Ability implements INuke {
 	 */
 	public get EndsRoll(): boolean
 	public get Range(): number
+	/**
+	 * Whether the slashes its owner makes now are those a Shield Crash with Aghanim's Scepter sends
+	 * to his four sides: he slashes in the crash's hop.
+	 * @example
+	 * const weaker = swashbuckle.SlashesFromCrash
+	 */
+	public get SlashesFromCrash(): boolean
 }

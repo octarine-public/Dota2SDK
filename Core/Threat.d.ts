@@ -12,12 +12,40 @@ interface IThreatAbility {
 	 * ones its caster takes on itself: Supernova's egg hides Phoenix, its burst stuns.
 	 */
 	readonly HitUnitState: bigint
+	/**
+	 * Whether the unit states of a cast at a unit come as the cast gets to it, its blow only
+	 * later: Reaper's Scythe, Astral Imprisonment (`Threat.HoldsFrom`).
+	 */
+	readonly HoldsAtOnce: boolean
+	/**
+	 * Seconds its blow lands after the effect gets to a unit, its unit states on that from then:
+	 * Burrowstrike hurts as the unit comes down from the toss; 0 for most.
+	 */
+	readonly BlowLag: number
 	/** Whether the effect goes through spell immunity, so a Black King Bar does not answer it. */
 	readonly CanHitSpellImmuneEnemy: boolean
 	/** Whether the effect comes as an attack: none of it lands on a unit immune to attacks. */
 	readonly IsAttack: boolean
 	/** Whether the effect carries the unit it lands on somewhere: a push, a pull, a swap. */
 	readonly MovesTarget: boolean
+	/** Seconds `target` is carried off (`MovesTarget`); none for an instant swap and for an effect that moves no one. */
+	MovesTargetFor(target: IPredictionTarget): number
+	/** Whether the effect sets the unit it lands on down where it stood before: Glimpse. */
+	readonly SetsBack: boolean
+	/** Seconds the unit states of the effect hold `target`, its status resistance weighed. */
+	GetAppliedDuration(target: IPredictionTarget): number
+	/** Seconds from its landing on `target` that nothing heals that unit (`Ability.StopsHealingFor`); 0 for most. */
+	StopsHealingFor(target: IPredictionTarget): number
+	/**
+	 * What a unit beside the one the effect is bound to takes of it, when that is not the same: the
+	 * stuns of Pulverize's slams rather than its hold; `undefined` for an effect that is.
+	 */
+	readonly Beside: Nullable<IThreatAbility>
+	/**
+	 * Adds to `out` what the effect does to `victim` once `threat`, a projectile of it, has landed on
+	 * another unit: its next jump, its splinters (`Ability.OnwardBlows`).
+	 */
+	OnwardBlows(threat: Threat, victim: IPredictionTarget, horizon: number, out: IncomingDamageEntry[]): void
 	/** Seconds the effect stands on the ground once it lands, hurting the units in its area while they stand in it: a field's; none for another. */
 	readonly LingersFor: number
 	/** Which units the projectile stops at on its way; `None` for one that flies through everything or has none. */
@@ -31,10 +59,11 @@ interface IThreatAbility {
 	/** Units the hitting front runs ahead of the projectile the game reports; zero for one that hits where it is. */
 	readonly FrontLead: number
 	/**
-	 * Whether the effect landing at the game time `time` gets to `target` at all - an immunity to
-	 * debuffs does not keep it off, only its states (`StatesOnAt`).
+	 * Whether the effect landing at the game time `time` gets to `target` at all, its spell block
+	 * left out with `pastBlock`. An immunity to debuffs does not keep it off, only its states
+	 * (`StatesOnAt`).
 	 */
-	ReachesAt(target: IPredictionTarget, time: number): boolean
+	ReachesAt(target: IPredictionTarget, time: number, pastBlock?: boolean): boolean
 	/** Whether the effect at the game time `time` may go at `target`, a spell block or not. */
 	TargetsAt(target: IPredictionTarget, time: number): boolean
 	/** Whether a cast of it at a unit meets a spell block: Linken's Sphere, Counterspell (`Ability.TriggersSpellBlock`). */
@@ -70,15 +99,24 @@ interface IThreatAbility {
 	readonly WaveSpan: number
 	/**
 	 * The damage it deals `target` within `seconds` after it lands at game time `landsAt`, its damage
-	 * over time with its blow, at the roll `strength`, through `shields` when given.
+	 * over time with its blow, at the roll `strength`, through `shields` when given: at the health
+	 * `health` then, from the point `from`, as the hop `hop` of an effect that jumps; each hit into
+	 * `hits`, when given.
 	 */
-	DamageUntil(target: IPredictionTarget, seconds: number, landsAt?: number, strength?: ATTACK_DAMAGE_STRENGTH, shields?: ShieldLedger): number
+	DamageUntil(target: IPredictionTarget, seconds: number, landsAt?: number, strength?: ATTACK_DAMAGE_STRENGTH, shields?: ShieldLedger, health?: number, from?: Vector3, hits?: DamageHits, hop?: number): number
+	/**
+	 * The damage the ticks of a cast that landed on `target` at game time `landsAt` deal after game
+	 * time `from` and by game time `until`, its blow in already: at the roll `strength`, through
+	 * `shields` when given, each into `hits`, when given.
+	 */
+	TicksUntil(target: IPredictionTarget, landsAt: number, from: number, until: number, strength?: ATTACK_DAMAGE_STRENGTH, shields?: ShieldLedger, hits?: DamageHits): number
 	/**
 	 * The damage its field (`LingersFor`) standing since game time `since` deals `target` inside it
 	 * from now until game time `until`: the ticks due by then, at the roll `strength`, through
-	 * `shields` when given - of the damage type `type` alone, each into `hits`, when given.
+	 * `shields` when given - of the damage type `type` alone, each into `hits`, only those after
+	 * game time `from`, when given.
 	 */
-	FieldDamageUntil(target: IPredictionTarget, since: number, until: number, strength?: ATTACK_DAMAGE_STRENGTH, shields?: ShieldLedger, type?: DAMAGE_TYPES, hits?: DamageHits): number
+	FieldDamageUntil(target: IPredictionTarget, since: number, until: number, strength?: ATTACK_DAMAGE_STRENGTH, shields?: ShieldLedger, type?: DAMAGE_TYPES, hits?: DamageHits, from?: number): number
 	/**
 	 * Game time the last tick of its field standing since game time `since` is due at `target`
 	 * inside it, of those `FieldDamageUntil` counts at the roll `strength`; `-Infinity` for none.
@@ -119,6 +157,11 @@ interface IThreatAim {
 	ImpactTime(unit: IPredictionTarget, horizon: number): Nullable<number>
 	/** Whether a unit of hull `hull` standing at `position` is inside the effect aimed at `unit`; `undefined` once the aim is settled. */
 	Covers(unit: IPredictionTarget, position: Vector3, hull: number): Nullable<boolean>
+	/**
+	 * Which hop of an effect that jumps (`Ability.JumpCount`) gets to `unit` at its impact: 1 for
+	 * the first, 0 for the unit it is cast at. Left out by an aim whose effect does not jump.
+	 */
+	HopOn?(unit: IPredictionTarget): number
 }
 /** A projectile homing on the unit a threat is bound to (`TrackingSign`). */
 interface IThreatHoming {
@@ -200,6 +243,17 @@ declare class Threat {
 	 * apart from the cast, wherever Doom has walked since.
 	 */
 	public Since: number
+	/**
+	 * Seconds after a sweeping effect hurt a unit that it may hurt it again
+	 * (`Ability.ChargeStrikesAgainAfter`, `Ability.PassStrikesEvery`); `Infinity` for one that is past
+	 * a unit for good.
+	 */
+	public StrikesAgainAfter: number
+	/**
+	 * Game time the blow of a cast landed, once only the ticks it still brings are to come
+	 * (`Ability.CastTicksFor`): Starstorm's second star. `undefined` before, and for the rest.
+	 */
+	public TicksSince?: number
 	/**
 	 * An effect of `Ability` from `Caster` covering `Shape` from the game time `Created`. The SDK
 	 * makes them as it sees effects coming (`Kind`); a script reads them from
@@ -296,8 +350,8 @@ declare class Threat {
 	/**
 	 * Whether the effect landing at the game time `time` gets to `unit` at all
 	 * (`IThreatAbility.ReachesAt`). A spell block takes only an effect bound to the unit that bears
-	 * it (`BoundTo`): the area one bound to another unit lays round it goes past a block
-	 * (`IThreatAbility.TargetsAt`). A tether gets to the unit it holds alone (`Tethered`).
+	 * it (`BoundTo`): the area one bound to another unit lays round it goes past a block. A tether
+	 * gets to the unit it holds alone (`Tethered`).
 	 */
 	public ReachesAt(unit: IPredictionTarget, time: number): boolean
 	/**
@@ -308,6 +362,14 @@ declare class Threat {
 	 * const blocked = threat.BoundTo(hero) && threat.TriggersSpellBlock && hero.SpellBlockAt(lands)
 	 */
 	public get TriggersSpellBlock(): boolean
+	/**
+	 * What `unit` takes of the effect: `Ability`, or for a unit beside the one it is bound to
+	 * (`BoundTo`) what those take of it, when that is not the same (`IThreatAbility.Beside`).
+	 * `Damage`, `HitsOn`, `StatesOnAt` and `HoldsFrom` tell of it.
+	 * @example
+	 * const held = threat.AbilityOn(hero).GetAppliedDuration(hero)
+	 */
+	public AbilityOn(unit: IPredictionTarget): IThreatAbility
 	/** The unit states the effect landing at `time` puts on `unit`, or `0n` once its hold is already on `Target`. */
 	public StatesOnAt(unit: IPredictionTarget, time: number): bigint
 	/**
@@ -325,6 +387,15 @@ declare class Threat {
 	 * const blocked = up < threat.MeetsAt(hero, 3) && up + counterspell.MaxDuration > threat.MeetsAt(hero, 3)
 	 */
 	public MeetsAt(unit: IPredictionTarget, horizon: number): number
+	/**
+	 * Game time the unit states of the effect take hold of `unit`, looking at most `horizon` seconds
+	 * ahead: as it gets to the unit (`MeetsAt`) for one that holds first and strikes later
+	 * (`IThreatAbility.HoldsAtOnce`), maybe behind now; with the next tick of a field that ticks, the
+	 * unit standing in it (`Holds`); else at its impact (`ImpactTime`).
+	 * @example
+	 * const free = threat.HoldsFrom(hero, 3) - GameState.RawGameTime
+	 */
+	public HoldsFrom(unit: IPredictionTarget, horizon: number): number
 	/** Whether the effect goes through spell immunity, so a Black King Bar does not answer it. */
 	public get PiercesImmunity(): boolean
 	/** The area covered at the game time `time`; `undefined` outside the threat's window. */
@@ -369,8 +440,8 @@ declare class Threat {
 	 * Game time the effect first reaches `unit` walking its predicted path, looking at most
 	 * `horizon` seconds ahead; `Infinity` when it never does. A bound effect lands on its unit
 	 * when it arrives, then on the units inside the area it lays round it (`Splashes`), and on
-	 * nobody else; a sweeping effect that already hurt the unit is past it, and of the projectiles
-	 * of one wave (`Wave`) only the first to reach the unit does.
+	 * nobody else, nor on them once it has landed; a sweeping effect that already hurt the unit is past it, for
+	 * `StrikesAgainAfter` seconds, and of the projectiles of one wave (`Wave`) only the first to reach the unit does.
 	 */
 	public ImpactTime(unit: IPredictionTarget, horizon: number): number
 	/**
@@ -404,25 +475,52 @@ declare class Threat {
 	 * of the damage over time it lays, the unit staying in its area and keeping it to the end
 	 * (`Ability.DamageUntil` at the highest roll) - through `shields` as other blows left them,
 	 * spending them, when given, else through its shields as they stand. A projectile of an ability
-	 * whose ticks fly as waves of their own (`IThreatAbility.WaveSpan`) deals its blow alone.
+	 * whose ticks fly as waves of their own (`IThreatAbility.WaveSpan`) deals its blow alone. Hit by
+	 * hit, each at its time, it is `HitsOn`.
 	 */
 	public Damage(unit: IPredictionTarget, shields?: ShieldLedger): number
 	/**
+	 * The damage of the effect on `unit` until the game time `until`, hit by hit in landing order
+	 * into `out` (cleared first), at the highest roll, through `shields` when given: its blow
+	 * (`ImpactTime`, `BlowLag`), the unit at `health` then, now's by default, and the ticks it lays.
+	 * Not what others count: the blow of a swing or of a projectile at the one it flies at
+	 * (`IncomingDamage`), the ticks of a field holding the unit (`Unit.DamageOverTimeUntil`).
+	 * Ticks stop at one that kills the unit now, but not in a list read `DamageHits.Apart`.
+	 * @example
+	 * const hits = threat.HitsOn(hero, GameState.RawGameTime + 3, undefined, new DamageHits())
+	 * for (let i = 0; i < hits.Count; i++) {
+	 * 	console.log(hits.Times[i] - GameState.RawGameTime, hits.Dealt[i])
+	 * }
+	 */
+	public HitsOn(unit: IPredictionTarget, until: number, shields: Nullable<ShieldLedger>, out: DamageHits, health?: number): DamageHits
+	/**
 	 * Marks the effect answered for `unit` by `response` until the game time `until`: a response
 	 * to it is on its way or up, and every other reader leaves it to that response meanwhile
-	 * (`AnswerFor`). A later answer for the same unit takes its place.
+	 * (`AnswerFor`). A later answer for the same unit takes its place. `takes` is what of the effect
+	 * the response takes off, the rest still to come (`LeftOf`): Blade Mail takes none.
 	 * @example
 	 * threat.Answer(hero, manta, threat.ImpactTime(hero, PredictionSDK.Tuning.ThreatHorizon))
 	 */
-	public Answer(unit: IPredictionTarget, response: IThreatAbility, until: number): void
+	public Answer(unit: IPredictionTarget, response: IThreatAbility, until: number, takes?: EThreatPart): void
 	/** What answers the effect for `unit` at the game time `time` (`Answer`); none once its answer has run out. */
 	public AnswerFor(unit: IPredictionTarget, time?: number): Nullable<IThreatAbility>
 	/**
+	 * What of the effect is still to come to `unit` at the game time `time`: the whole of it with no
+	 * answer standing then (`AnswerFor`), else the parts its answer does not take off (`Answer`).
+	 * @example
+	 * const hurts = (threat.LeftOf(hero) & EThreatPart.Damage) !== 0
+	 */
+	public LeftOf(unit: IPredictionTarget, time?: number): EThreatPart
+	/** Whether the effect has hurt `unit`, no sooner than the game time `since`: a unit its damage has reached once. */
+	public HasHurt(unit: IPredictionTarget, since?: number): boolean
+	/**
 	 * Records that the effect hurt the unit with entity index `index`; a sweeping effect is past it
-	 * from then on. A field's tick seen a server tick off its time moves the ones after it as far
+	 * from then on (`StrikesAgainAfter`). A field's tick seen a server tick off its time moves the ones after it as far
 	 * (`Since`, `IThreatAbility.FieldLagAt`).
 	 */
 	public Landed(index: number): void
+	/** Counts the units `other` hurt since the game time `since` as hurt by this effect too. */
+	public TakeHurts(other: Threat, since: number): void
 	/**
 	 * Whether the effect, a sweep that has not hurt `unit` yet (`Shape.Passes`), first reaches it
 	 * later than `after` seconds from now: a hurt of its ability landing now is another's - the ice

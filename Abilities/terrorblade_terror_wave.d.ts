@@ -1,5 +1,11 @@
 // AUTO-GENERATED - do not edit.
+/**
+ * Terror Wave: `scepter_spawn_delay` after the cast, which has no cast point, a wave spreads out of
+ * Terrorblade - his thinker shows the cast, the wave's own particle the moment it sets out.
+ */
 declare class terrorblade_terror_wave extends Ability {
+	/** The wave is `SetsOut` ahead of the way its `Speed` takes it. */
+	public get WaveLead(): number
 	/** Its wave spreads out of the caster at its `Speed`. */
 	public get SpreadsFromCaster(): boolean
 	public GetBaseAOERadiusForLevel(level: number): number

@@ -486,7 +486,8 @@ declare class Unit extends Entity {
 	/**
 	 * Whether the unit's networked activity is an attack's: `ACT_DOTA_ATTACK`, `ACT_DOTA_ATTACK2`
 	 * or `ACT_DOTA_ATTACK_EVENT`, the swing and its backswing as the game shows them, whatever
-	 * activity and variant the swing announced.
+	 * activity and variant the swing announced. A reflection (`IsReflection`) networks another as it
+	 * swings: the swing it announced counts while it stands.
 	 */
 	public get PlaysAttack(): boolean
 	/**
@@ -1100,7 +1101,8 @@ declare class Unit extends Entity {
 	public get UnitState(): modifierstate[]
 	/**
 	 * Whether a ghost form is on the unit (`MODIFIER_PROPERTY_GHOST`): Ghost Scepter, Ethereal
-	 * Blade, Decrepify. Attacks deal it no physical damage then (`GetEffectiveDamageResist`).
+	 * Blade, Decrepify. Attacks deal it no physical damage then (`GetEffectiveDamageResist`). One gone
+	 * by the time its values are read for (`UnitModifierManager.ReadAt`) does not count.
 	 */
 	public get IsGhost(): boolean
 	/** Same as `IsGhost`. */
@@ -1432,6 +1434,12 @@ declare class Unit extends Entity {
 	/** Game time the unit can be hit again; the moment itself already counts. */
 	public get InvulnerableUntil(): number
 	/**
+	 * Game time attacks land on the unit again: the later end of its attack immunity (Ghost Scepter)
+	 * and its invulnerability; now while neither is on it. Magical attacks land through the first
+	 * (`CanHitAttackImmune`).
+	 */
+	public get AttackImmuneUntil(): number
+	/**
 	 * The buff holding the unit in the air that a move order steers (`Modifier.SteerSpeed`), such
 	 * as its own Wind Waker; `undefined` while there is none.
 	 * @example
@@ -1558,15 +1566,18 @@ declare class Unit extends Entity {
 	 */
 	public GetPredictiveArmorModifier(target: Unit): number
 	/**
-	 * The factor on the unit's armor resistance against the attacks of `target`: 1, less where an
-	 * armor piercing on the unit counts for that attacker (`UnitModifierManager.GetPiercingArmor`).
+	 * The factor on the unit's armor against the attacks of `target`, while that armor is above 0: 1,
+	 * less where an armor piercing on the unit counts for that attacker
+	 * (`UnitModifierManager.GetPiercingArmor`).
 	 */
 	public GetPiercingArmorModifier(target: Unit): number
 	/**
 	 * Share of physical damage the unit's armor takes off, as `PhysicalDamageResist`, with
 	 * `predictiveArmor` added to `Armor`.
+	 * @param piercing The factor an armor piercing leaves of that armor while it is above 0
+	 * (`GetPiercingArmorModifier`).
 	 */
-	public GetPhysicalDamageResist(predictiveArmor?: number): number
+	public GetPhysicalDamageResist(predictiveArmor?: number, piercing?: number): number
 	/**
 	 * The unit's own attack damage, before its modifiers. A swing rolls anywhere between the
 	 * minimum and the maximum, so a decision that has to hold (a last hit, a deny, a kill) can be
@@ -1654,16 +1665,16 @@ declare class Unit extends Entity {
 	 * The physical damage the unit's shields take off a blow before anything else. A melee hero
 	 * blocks the game mode's innate amount on a share of the blows only, so `damageValue` decides
 	 * how much of it counts: all of it for the minimum roll, its chance for the average, none for
-	 * the maximum. `breaks` for an attack that breaks the unit first (`IModifierParams.Breaks`):
-	 * Kraken Shell blocks none of it.
+	 * the maximum - and an item's that comes on a chance (Vanguard) alike. `breaks` for an attack that
+	 * breaks the unit first (`IModifierParams.Breaks`): Kraken Shell blocks none of it.
 	 */
-	public GetPassiveDamageBlock(damageType: DAMAGE_TYPES, damageValue?: ATTACK_DAMAGE_STRENGTH, breaks?: boolean): number
+	public GetPassiveDamageBlock(damageType: DAMAGE_TYPES, damageValue?: ATTACK_DAMAGE_STRENGTH, breaks?: boolean, source?: Unit): number
 	/**
 	 * The share of the unit's attack damage that gets past `target`'s resistance: 1 less its magic
 	 * resistance for a magical attack (unless `ignoreMagicAttack`), 0 on a ghost (`IsEthereal`),
 	 * else 1 less what its armor resists, with the attack's armor cut
-	 * (`GetPredictiveArmorModifier`) and `predictiveArmor` added and its armor piercing
-	 * (`GetPiercingArmorModifier`) weighed.
+	 * (`GetPredictiveArmorModifier`) and `predictiveArmor` added, and what its armor piercing
+	 * (`GetPiercingArmorModifier`) leaves of the armor.
 	 */
 	public GetEffectiveDamageResist(target: Unit, ignoreMagicAttack?: boolean, predictiveArmor?: number): number
 	/**
@@ -2050,11 +2061,11 @@ declare class Unit extends Entity {
 	public HealthAt(time: number, except?: Unit, incoming?: ATTACK_DAMAGE_STRENGTH): number
 	/**
 	 * The next swings within `horizon` seconds of the units attacking this one, into `out` (cleared
-	 * first): each unit alive and seen that swung at it (`LastSwingTarget`) within two attack
-	 * intervals without cancelling, a first swing from its attack point on, then at its rate, each
-	 * landing `LastSwingPoint` and its projectile's flight after it starts, twice for an
-	 * `AttackRepeater`. An unseen unit whose blows keep landing (`SwingLanded`) swings an attack
-	 * interval after its last. The swing in progress is in `IncomingDamage`, others in `FirstSwings`.
+	 * first): each that swung at it (`LastSwingTarget`) within two attack intervals without
+	 * cancelling, at its rate, with the attacks launched beside each (`Modifier.AttackRepeatRule`),
+	 * from when this unit may be hit (`AttackImmuneUntil`) and the attacker may attack. An unseen one
+	 * whose blows keep landing swings an interval after its last. The swing in progress is in
+	 * `IncomingDamage`, others and a channeling unit's in `FirstSwings`.
 	 * @param strength The roll, the highest by default: damage as `GetSwingDamage` gives it, with
 	 * the hits landing before counted.
 	 * @returns `out`, each swing with its stun (`IncomingDamageEntry.Stuns`) and the soonest it may
@@ -2065,26 +2076,34 @@ declare class Unit extends Entity {
 	public NextSwings(horizon: number, strength?: ATTACK_DAMAGE_STRENGTH, out?: IncomingDamageEntry[]): IncomingDamageEntry[]
 	/**
 	 * The first blows within `horizon` seconds the enemies of this unit not attacking it may land,
-	 * at the roll `strength` (the highest by default), into `out` (cleared first): one for each
-	 * alive, seen or marked where it stands hidden (`IsMarked`), and able to hit it that is not in
-	 * `NextSwings`, at the soonest it may land (`IncomingDamageEntry.LandsAt`), any later time as
-	 * likely. Its swing starts once its attack is ready and it has turned to this one or walked
-	 * into reach, and lands after its `QuickestSwingPoint` and its projectile's flight.
+	 * at the roll `strength` (the highest by default), into `out` (cleared first): for each alive, in
+	 * sight or marked where it hides (`IsMarked`), able to hit it and not in `NextSwings`, one at the
+	 * soonest it may land, any later time as likely, then the attacks launched beside it
+	 * (`Modifier.AttackRepeatRule`). Its swing starts once its attack is ready, it is free to attack,
+	 * this unit may be hit, and it has turned to it or walked into reach.
 	 * @example
 	 * const blows = hero.FirstSwings(1)
 	 * const soonest = blows.reduce((at, blow) => Math.min(at, blow.LandsAt), Infinity)
 	 */
 	public FirstSwings(horizon: number, strength?: ATTACK_DAMAGE_STRENGTH, out?: IncomingDamageEntry[]): IncomingDamageEntry[]
 	/**
-	 * The damage the unit takes from its own attacks within `horizon` seconds through modifiers on
-	 * it (`Modifier.DamageOnOwnAttack`: Snakebite), into `out` (cleared first): one blow a modifier
-	 * at each attack point it reaches, from the modifier's caster, of its ability's damage type.
-	 * Those points are the swing in progress and, while it keeps at the unit it last swung at
-	 * (alive, seen, swung at within two attack intervals), one more every attack interval.
+	 * The damage the unit's own blows bring on it within `horizon` seconds, into `out` (cleared
+	 * first): of the modifiers on it at each attack point it reaches (`Modifier.DamageOnOwnAttack`:
+	 * Snakebite), and what the units it hits send back - as each attack of its lands, those on their
+	 * way and the next at the unit it keeps swinging at (`Modifier.AttackAnswer`: Retaliate), and as
+	 * its spells in flight and its damage over time do (`Modifier.DamageReturnedTo`: Blade Mail).
+	 * What comes on a chance alone counts at the highest roll (`MaxDamage`), with its stun.
 	 * @example
 	 * const punished = hero.OwnAttackHits(1).reduce((sum, hit) => sum + hit.MaxDamage, 0)
 	 */
 	public OwnAttackHits(horizon: number, out?: IncomingDamageEntry[]): IncomingDamageEntry[]
+	/**
+	 * The unit this one keeps swinging at: alive, seen, swung at within two attack intervals, that
+	 * swing not cancelled; none otherwise.
+	 * @example
+	 * const beside = luna.SwingTarget?.Distance2D(hero) ?? Infinity
+	 */
+	public get SwingTarget(): Nullable<Unit>
 	/**
 	 * Fraction of maximum health spent per attack at current magic resistance (Burning Spears).
 	 * Fills `out`, cleared first, with release ticks over the next `horizon` seconds. A swing
@@ -2107,17 +2126,37 @@ declare class Unit extends Entity {
 	 */
 	public HitsLanding(horizon: number, out?: number[]): number[]
 	/**
-	 * The blows the enemies around this unit deal it within `horizon` seconds when something sets
-	 * them off, into `out`, cleared first (`Modifier.TriggeredBlows`): Counter Helix's spins as the
-	 * hits on Axe count down.
+	 * The blows on this unit within `horizon` seconds that something sets off, into `out`, cleared
+	 * first: those of the enemies around it (`Modifier.TriggeredBlows`: Counter Helix's spins as the
+	 * hits on Axe count down), of the modifiers on it (`Modifier.BlowsOnBearer`) and of the
+	 * projectiles that go on to it from the unit they fly at (`Ability.OnwardBlows`: Chain Frost).
 	 * @example
 	 * const spins = hero.TriggeredBlows(1).reduce((sum, blow) => sum + blow.MaxDamage, 0)
 	 */
 	public TriggeredBlows(horizon: number, out?: IncomingDamageEntry[]): IncomingDamageEntry[]
 	/**
+	 * Every hurt on its way to the unit within `horizon` seconds at the highest roll, into `out`
+	 * (cleared first) in landing order: attacks, projectiles, spells nothing answers, ticks of damage
+	 * over time (`DamageHits.Apart`), what its own blows bring on it and what enemies are set off to
+	 * deal. What `Modifier.BlowsOnBearer` adds is left out, and so are the blows of
+	 * `Modifier.TriggeredBlows` when one of them asks. A reader that skips reflected damage checks
+	 * `IncomingDamageEntry.Reflected`.
+	 * @example
+	 * const hurts = target.HurtsAhead(1, this.hurts)
+	 */
+	public HurtsAhead(horizon: number, out?: IncomingDamageEntry[]): IncomingDamageEntry[]
+	/**
+	 * The stretches within `horizon` seconds the modifiers on the unit will hold it for later than now,
+	 * into `out` (cleared first): Malefice's stuns yet to come (`Modifier.HoldsAhead`). The holds are
+	 * good until the next reading.
+	 * @example
+	 * const stunned = hero.HoldsAhead(2).some(hold => (hold.States & stun) !== 0n)
+	 */
+	public HoldsAhead(horizon: number, out?: IHoldAhead[]): IHoldAhead[]
+	/**
 	 * The blows this unit's cleave deals `victim` within `horizon` seconds, added to `out`: one at
 	 * each point of its melee swings at another enemy (`OwnSwingPoints`) while `victim` stands in
-	 * the cleave, physical, no block of a hit - `percent` of what its attack takes off `victim`, a
+	 * the cleave, physical, through its shields - `percent` of what its attack takes off `victim`, a
 	 * bonus it has only against the unit it swings at (Quelling Blade's at a creep) left out. A swing
 	 * not begun may land sooner (`IncomingDamageEntry.EarliestAt`); one past its point is due now
 	 * until its attack is out (`LastAttackTime`). None from an illusion or at a building.
@@ -2132,6 +2171,16 @@ declare class Unit extends Entity {
 	 */
 	public CleaveBlows(victim: Unit, horizon: number, out: IncomingDamageEntry[], inflictor: Ability, percent: number, startWidth: number, endWidth: number, distance: number, swings?: number, from?: number, beside?: number): void
 	/**
+	 * The blows this unit's attacks deal `victim` beside the one they are at (`SwingTarget`) within
+	 * `horizon` seconds, added to `out` by `rule`: one as each lands - those on their way, the swing in
+	 * progress, the next. The caller has checked `victim` stands where they reach. A physical one is
+	 * the share of what the attack takes off `victim`, another of the attack's damage with its crit,
+	 * through `victim`'s resistance to it. A melee cleave is `CleaveBlows`.
+	 * @example
+	 * owner.SplashBlows(victim, horizon, out, { Inflictor: ability, Percent: this.cachedSpill })
+	 */
+	public SplashBlows(victim: Unit, horizon: number, out: IncomingDamageEntry[], rule: ISplashRule): void
+	/**
 	 * Notes a swing this unit began now at the unit with the index `target`, its attack point played
 	 * in `point` seconds (the animation's cast point; 0 unknown): `LastSwingTarget`,
 	 * `LastSwingStart`, `LastSwingPoint`, and the quickest one `QuickestSwingPoint` reads. `cast` is
@@ -2145,6 +2194,14 @@ declare class Unit extends Entity {
 	 */
 	public SwingLanded(target: Unit): void
 	/**
+	 * Notes that an attack of this unit left at `target` now: a melee blow landed, a projectile thrown.
+	 * It proves a swing this client read as cancelled or as one at nobody, begun its attack point ago,
+	 * and one never shown: the last known landed unseen, `LastAttackTime` tells of a later attack, or
+	 * the unit's activity is an attack's. `NextSwings` foresees the next ones again. Whether it told of
+	 * anything not known.
+	 */
+	public SwingProved(target: Unit): boolean
+	/**
 	 * Seconds its quickest swing takes to its attack point at its haste now - its attack animations
 	 * differ, a swing not begun plays any of them, each its point shortened by the haste
 	 * (`AttackHasteFactor`): the soonest its next blow may land (`IncomingDamageEntry.EarliestAt`);
@@ -2154,7 +2211,7 @@ declare class Unit extends Entity {
 	/**
 	 * What the unit's attack takes off `target` at the roll `strength`, its chance procs
 	 * (`Modifier.SwingProc`) as the roll goes: at the highest each comes, the largest crit; at the
-	 * average each weighed by its chance; at the lowest none. With it, what the target's modifiers
+	 * average each weighed by its chance; at the lowest the sure ones. With it, what the target's modifiers
 	 * add to each hit (`AddedToBlowOf`).
 	 * @param hitsAhead Its hits on `target` landing before this one: procs that count hits read
 	 * their count that many on (`IModifierParams.HitsAhead`).
@@ -2169,8 +2226,8 @@ declare class Unit extends Entity {
 	public GetSwingDamage(target: Unit, strength: ATTACK_DAMAGE_STRENGTH, hitsAhead: number, started?: boolean, shielded?: boolean, startsAt?: number): number
 	/**
 	 * The modifier on the unit that launches another attack after each one it launches at `target`
-	 * (`Modifier.AttackRepeatDelay`): Double Trouble's. `NextSwings` and the blows on their way
-	 * (`IncomingDamage.Repeat`) count that second blow; none for most units.
+	 * (`Modifier.AttackRepeatRule`): Double Trouble's. `NextSwings`, `FirstSwings` and the blows on
+	 * their way (`IncomingDamage.Repeat`) count what it launches; none for most units.
 	 * @example
 	 * const twice = jakiro.AttackRepeater(hero) !== undefined
 	 */
@@ -2184,9 +2241,10 @@ declare class Unit extends Entity {
 	public get CountsHits(): boolean
 	/**
 	 * Seconds this unit's attack stuns `target` for as it lands, `hitsAhead` of its hits on it
-	 * landing before: its longest bash (`Modifier.SwingStun`); 0 for none.
+	 * landing before, starting at the game time `startsAt` (0 for unknown): its longest bash
+	 * (`Modifier.SwingStun`) as the target takes it (`GetDebuffDurationFactor`); 0 for none.
 	 */
-	public SwingStun(target: Unit, hitsAhead?: number): number
+	public SwingStun(target: Unit, hitsAhead?: number, startsAt?: number): number
 	/**
 	 * The attacks on their way to this unit from the one with the index `source`
 	 * (`IncomingDamage`): the hits of it landing before its next swing's.
@@ -2214,7 +2272,7 @@ declare class Unit extends Entity {
 	 * blows on their way and the damage over time on it at the highest roll, its regeneration and
 	 * heals over time added (none of them, nor `rescue`'s heal, while its healing is off:
 	 * `HealingDisabledUntil`); `Infinity` when it lives through. Its invulnerability now
-	 * (`InvulnerableUntil`), its least health now (Shallow Grave) and what `rescue` brings count.
+	 * (`InvulnerableUntil`), its least health now (Shallow Grave) and what `rescue` brings and costs count.
 	 * Gains are capped at its maximum health then, so a heal makes up what was taken before it.
 	 * @example
 	 * const dies = hero.DiesAt(3)
@@ -2283,8 +2341,10 @@ declare class Unit extends Entity {
 	 * land, each with its game time, its damage before and after what the unit takes off, its
 	 * ability and its damage type (`DamageHits`). A tick meets the health and shields the ticks
 	 * before it left, whichever modifier dealt them. Ticks that take health off as it is
-	 * (`DamageTicks.Removal`: Slow Burn, Prophet's Pendulum, the rum's hangover) are left out.
+	 * (`DamageTicks.Removal`: Slow Burn, Prophet's Pendulum, the rum's hangover) are left out. Into
+	 * a list read `DamageHits.Apart` each tick meets the health the unit has now, and those go too.
 	 * @param strength The roll, the lowest by default: the ticks that surely land.
+	 * @param pool Shields to spend, as other blows left them; the unit's own when not given.
 	 * @example
 	 * // whether a burn takes the creep before the hero's attack lands
 	 * const ticks = creep.DamageOverTimeHits(landsAt, ATTACK_DAMAGE_STRENGTH.DAMAGE_MAX, hits)
@@ -2293,7 +2353,7 @@ declare class Unit extends Entity {
 	 * 	health -= ticks.Dealt[i]
 	 * }
 	 */
-	public DamageOverTimeHits(time: number, strength?: ATTACK_DAMAGE_STRENGTH, out?: DamageHits): DamageHits
+	public DamageOverTimeHits(time: number, strength?: ATTACK_DAMAGE_STRENGTH, out?: DamageHits, pool?: ShieldLedger): DamageHits
 	/**
 	 * The part of `DamageOverTimeUntil` that never kills the unit (`Modifier.NeverKills`): the rum's
 	 * hangover, which leaves it 1 health at least.
@@ -2667,4 +2727,12 @@ declare class Unit extends Entity {
 	 * Gives the unit the `DOTA_UNIT_ORDER_VECTOR_TARGET_CANCELED` order, `position` sent with it.
 	 */
 	public VectorTargetCanceled(position: Vector3, queue?: boolean, showEffects?: boolean): ExecuteOrder
+	/**
+	 * Game time until which something on the unit keeps it from dying of any blow from the game time
+	 * `from` on, now by default: Shallow Grave, Borrowed Time (`Modifier.PreventsDeath`); `from` when
+	 * nothing does.
+	 * @example
+	 * const safe = hero.LeastHealthUntil() > GameState.RawGameTime + 1
+	 */
+	public LeastHealthUntil(from?: number): number
 }

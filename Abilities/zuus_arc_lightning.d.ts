@@ -2,6 +2,9 @@
 declare class zuus_arc_lightning extends Ability implements INuke {
 	public IsNuke(): this is INuke
 	public GetBaseAOERadiusForLevel(level: number): number
+	public get JumpDelay(): number
+	public get JumpRadius(): number
+	public get JumpCount(): number
 	public GetBaseDamageForLevel(level: number): number
 	public GetRawDamage(target: Unit, context?: IDamageContext): number
 }

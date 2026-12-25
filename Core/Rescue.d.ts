@@ -2,7 +2,7 @@
 /**
  * What may keep a unit alive through what is on it and on its way (`Unit.DiesAt`): an instant heal
  * landing at a moment, an invulnerability, an attack immunity, an invisibility or a least health
- * standing over a stretch, a dispel landing at a moment.
+ * standing over a stretch, a dispel landing at a moment - and the health its cast costs the unit.
  * @example
  * const up = hero.ResponseTime(greaves)
  * const saved =
@@ -54,4 +54,11 @@ interface IRescue {
 	readonly Dispel?: SPELL_DISPELLABLE_TYPES
 	/** Game time the dispel of `Dispel` lands; without it there is no dispel. */
 	readonly DispelAt?: number
+	/**
+	 * The health its cast takes from the unit at the game time `CostAt` (`Ability.HealthCost`:
+	 * Berserker's Blood with the Shard), never its last.
+	 */
+	readonly Cost?: number
+	/** Game time `Cost` is paid; without it nothing is. */
+	readonly CostAt?: number
 }

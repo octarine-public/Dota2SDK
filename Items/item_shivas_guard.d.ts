@@ -1,4 +1,8 @@
 // AUTO-GENERATED - do not edit.
+/**
+ * Shiva's Guard: its blast spreads round the caster at `blast_speed` to `blast_radius`, going with
+ * him, and deals each enemy it gets to `blast_damage` once. It shows as the particle it puts on him.
+ */
 declare class item_shivas_guard extends Item implements INuke {
 	/** Its blast spreads out of the caster at its `Speed`. */
 	public get SpreadsFromCaster(): boolean

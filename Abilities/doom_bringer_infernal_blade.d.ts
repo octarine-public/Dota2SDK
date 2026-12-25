@@ -1,8 +1,9 @@
 // AUTO-GENERATED - do not edit.
 declare class doom_bringer_infernal_blade extends Ability implements INuke {
 	public IsNuke(): this is INuke
-	public GetRawDamage(target: Unit): number
-	public GetDamage(target: Unit): number
+	/** Doom's attack at the roll `context` asks for, the lowest with none named. */
+	public GetRawDamage(target: Unit, context?: IDamageContext): number
+	public GetDamage(target: Unit, context?: IDamageContext): number
 	public get AppliesUnitState(): bigint
 	/**
 	 * The burn the strike lays: `burn_damage` and `burn_damage_pct` percent of the unit's maximum

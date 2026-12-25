@@ -8,6 +8,11 @@ interface IStrokeFlight {
 	 * radius at the end of its range.
 	 */
 	readonly Radii: readonly number[]
+	/**
+	 * Where it ends going on straight from the last of `Points`, the rest of its range away; none
+	 * while its turn would carry it out of its own width by then.
+	 */
+	readonly End?: Vector3
 	/** Its speed in units a second, from the last two positions seen. */
 	readonly Speed: number
 	/** The game time the flight was read at. */
@@ -22,6 +27,12 @@ declare class grimstroke_dark_artistry extends Ability implements INuke {
 	public get EndRadius(): number
 	public IsNuke(): this is INuke
 	public GetBaseDamageForLevel(level: number): number
+	/**
+	 * `damage`, and what an enemy's stroke at the highest roll gains by the units it hits before
+	 * `target`: those it slowed already and those between Grimstroke and `target` in its width,
+	 * `bonus_damage_per_hero` for a hero, `bonus_damage_per_creep` for any other.
+	 */
+	public GetRawDamage(target: Unit, context?: IDamageContext): number
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number
 }

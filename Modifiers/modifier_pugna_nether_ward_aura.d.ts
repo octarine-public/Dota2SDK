@@ -7,5 +7,7 @@ declare class modifier_pugna_nether_ward_aura extends Modifier {
 	 * `mana_multiplier` times the mana; none for a spell that spends none (Liquipedia).
 	 */
 	public SpentManaDamage(mana: number): number
+	/** The ward's strike for the spell its bearer is in the cast point of, as the cast point ends. */
+	public BlowsOnBearer(horizon: number, out: IncomingDamageEntry[]): void
 	public get IsPurgable(): boolean
 }

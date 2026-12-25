@@ -21,9 +21,10 @@ declare class razor_eye_of_the_storm extends Ability implements IBuff {
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 	/**
-	 * Whether a strike picks `target` where it stands: the visible enemy hero or creep with the
-	 * least health within `radius` of Razor (the server's `OnIntervalThink`) - with the Scepter,
-	 * one of the two least.
+	 * Whether a strike picks `target` where it stands: the enemy linked to Razor by Static Link,
+	 * else the visible hero or creep with the least health within `radius` of him - with the
+	 * Scepter, one of the two first so. One behind them may still be the least by then, a chance
+	 * only the highest roll counts.
 	 */
 	public TickChance(target: Unit, _tick: number): number
 }

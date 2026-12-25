@@ -18,7 +18,8 @@ declare class item_blood_grenade extends Item implements INuke {
 	public GetBaseDamageForLevel(level: number): number
 	/**
 	 * The units the grenade hits bleed `damage_over_time` each `tick_rate` for `debuff_duration`,
-	 * the first a tick after it, the last as it ends.
+	 * the first a tick after it, the last as it ends; a second one renews the bleeding and
+	 * leaves its ticks where they were.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 }

@@ -8,7 +8,8 @@ declare class ringmaster_impalement extends Ability implements INuke {
 	 * The bleed after the dagger: `bleed_health_pct` percent of a hero's maximum health a second
 	 * over each `tick_interval`, the first a tick after it lands, the last as it ends
 	 * (`bleed_duration`). Creeps bleed `bleed_creep_dps` instead, which is not weighed here. The
-	 * target's status resistance shortens it.
+	 * target's status resistance shortens it; another dagger renews it and leaves its ticks' times
+	 * as they were.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 	public get CollisionTeam(): CollisionTeam

@@ -1,4 +1,4 @@
 // AUTO-GENERATED - do not edit.
-declare class modifier_item_mjollnir extends Modifier {
-	public get IsPurgable(): boolean
+/** Mjollnir's passive: Maelstrom's bonuses and Chain Lightning at its own values. */
+declare class modifier_item_mjollnir extends modifier_item_maelstrom {
 }

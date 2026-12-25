@@ -4,6 +4,8 @@ declare class warlock_shadow_word extends Ability implements IHealthRestore<Unit
 	public get RestoresSelf(): boolean
 	public get InstantRestore(): boolean
 	public readonly HealthRestoreModifierName = "modifier_warlock_shadow_word"
+	/** `spell_aoe`: how far from the unit it is on its ticks reach the others. */
+	public GetBaseAOERadiusForLevel(level: number): number
 	public GetHealthRestore(_target: Unit): number
 	/**
 	 * At an enemy Shadow Word deals its damage only as it ticks: `damage` a second over each

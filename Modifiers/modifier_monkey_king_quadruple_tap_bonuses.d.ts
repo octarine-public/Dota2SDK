@@ -3,5 +3,7 @@ declare class modifier_monkey_king_quadruple_tap_bonuses extends Modifier implem
 	public readonly IsHidden = false
 	public readonly BuffModifierName: string
 	public IsBuff(): this is IBuff
+	/** Its hits spend its charges (`IModifierParams.HitsAhead`). */
+	public get CountsHits(): boolean
 	public get IsPurgable(): boolean
 }

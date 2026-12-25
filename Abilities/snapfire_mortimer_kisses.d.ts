@@ -1,5 +1,12 @@
 // AUTO-GENERATED - do not edit.
 declare class snapfire_mortimer_kisses extends Ability {
+	/** Game time the last of her kisses' casts was over; -Infinity for none seen. */
+	public EndedAt: number
+	/**
+	 * Whether a glob in flight may be of the cast itself: she kisses, did less than
+	 * `max_lob_travel_time` ago or is not seen; any other is a cookie's with the Shard.
+	 */
+	public get Kissing(): boolean
 	public GetBaseAOERadiusForLevel(level: number): number
 	/**
 	 * How near its caster a glob lands at least (`min_range`): a point nearer is lobbed this far
@@ -7,11 +14,10 @@ declare class snapfire_mortimer_kisses extends Ability {
 	 */
 	public get MinRange(): number
 	public GetBaseSpeedForLevel(level: number): number
-	/**
-	 * A glob's flight: `min_lob_travel_time` at `min_range`, rising evenly to `max_lob_travel_time`
-	 * at the cast range.
-	 */
+	/** A glob's flight (`LobTime`). */
 	public GetTravelTime(from: Vector3, to: Vector3): number
+	/** A glob lobbed at a point `distance` away lands with its flight (`LobTime`), whoever stands there. */
+	public FlightTo(distance: number, _hull: number): number
 	/**
 	 * The globs as they land where Mortimer aims: `projectile_count` of them evenly over
 	 * `duration_tooltip`, `damage_per_impact` each within `impact_radius`; none after a unit walks

@@ -5,14 +5,13 @@ declare class modifier_brewmaster_cinder_brew extends Modifier implements IDebuf
 	public IsDebuff(): this is IDebuff
 	/**
 	 * Whether the brew is ignited - the unit took magic or pure damage in it: the brew then runs on
-	 * `extra_duration` past what was left, its time renewed, its length off the brew's `duration`
-	 * (cut by the unit's status resistance, unignited).
+	 * `extra_duration` past what was left, its time renewed, its length off the one it was laid with.
 	 */
 	public get IsDamageOverTime(): boolean
 	/**
-	 * The ignited brew burns `total_ignite_damage` in eight equal ticks over the time it has left,
-	 * the last as it ends, magical though the brew's barrel is physical; the eight are not in the
-	 * data.
+	 * The ignited brew burns `total_ignite_damage`, as much more or less as its debuffs last on the
+	 * unit (`LengthFactor`), in eight equal ticks over the time it has left, the last as it ends,
+	 * magical though the brew's barrel is physical; the eight are not in the data.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 }

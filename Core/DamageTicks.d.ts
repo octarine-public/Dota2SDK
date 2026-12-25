@@ -59,7 +59,7 @@ interface DamageTicks {
 	/**
 	 * Whether a tick lands on the first server tick after `Interval` has passed since the last,
 	 * so up to a server tick later each time: the lowest roll counts the longest gaps, the highest
-	 * the shortest. Once the ticks run, when the next lands is not known.
+	 * the shortest. The second keeps the time of the first; when a later one lands is not known.
 	 */
 	PerFrame: boolean
 	/**
@@ -88,8 +88,8 @@ interface DamageTicks {
 	/**
 	 * Whether a tick strikes a unit only as it moves, by the way it went since the tick before
 	 * (`OfMoveSpeed`): the lowest roll counts only the way a motion carries it
-	 * (`Unit.CarriedBetween`), the others the farthest it can go, walking whenever nothing holds
-	 * it (`Unit.ReachBetween`).
+	 * (`Unit.CarriedBetween`), the others the farthest it can go (`Unit.ReachBetween`) - standing,
+	 * no farther than at the pace it went at lately.
 	 */
 	WhileMoving: boolean
 	/**
@@ -99,7 +99,8 @@ interface DamageTicks {
 	OfMoveSpeed: number
 	/**
 	 * Whether each tick strikes by chance (`Ability.TickChance`): the lowest roll counts only the
-	 * sure ones, the average each at its chance, the highest each that may strike.
+	 * sure ones, the average each at its chance, the highest as many as may strike by then but one
+	 * time in a hundred, the soonest of them.
 	 */
 	Random: boolean
 	/**
@@ -132,6 +133,16 @@ interface DamageTicks {
 	 */
 	Amounts: Nullable<readonly number[]>
 	/**
+	 * Seconds each tick stuns the unit it lands on, before the unit's status resistance and none on
+	 * one immune to debuffs then: noted with the tick (`DamageHits.Stuns`). 0 for most.
+	 */
+	Stuns: number
+	/**
+	 * Whether the ticks count from the moment each unit comes into the area rather than from the
+	 * field's own start (`WhileInArea`): the burn a field lays on a unit ticks on time of its own.
+	 */
+	FromEntry: boolean
+	/**
 	 * Whether the ticks take health off the unit with no amplification, reduction or shield
 	 * counted, each rounded up. They reach an ally of the ability's owner too, the unit is never
 	 * taken to dispel them (`KeptUntil`), and they are not noted in `Hits`.
@@ -142,6 +153,11 @@ interface DamageTicks {
 	 * never below 1 health, so it never kills.
 	 */
 	SetsHealth: boolean
+	/**
+	 * Whether the ticks, amplified and reduced as any other, leave the unit 1 health at least
+	 * (`DamageHits.Spares`): Poison Nova's.
+	 */
+	Spares: boolean
 	/**
 	 * Blows landing together in each tick, 1 by default: each of the tick's raw damage, through
 	 * the target's reductions and shields on its own.
@@ -177,8 +193,9 @@ interface DamageTicks {
 	 * Damage the ticks of `ability` laid on `target` at game time `start` and ending at game time
 	 * `end` deal it after game time `from` and by game time `until`, `Final` among them. Each
 	 * tick meets the health the ones before left and, but for a `Removal`, goes through
-	 * `Ability.DamageOf` and `Shields`. Counting stops at a tick that kills. 0 at a unit that is
-	 * no enemy of the ability's owner, unless a `Removal`.
+	 * `Ability.DamageOf` and `Shields`. Counting stops at a tick that kills, but not into `Hits` read
+	 * apart (`DamageHits.Apart`). 0 at a unit that is no enemy of the ability's owner, unless a
+	 * `Removal`.
 	 * @param strength The roll, the lowest by default.
 	 * @param kept Game time after which nothing due counts (`KeptUntil`).
 	 */

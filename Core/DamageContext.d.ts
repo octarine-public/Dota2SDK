@@ -22,6 +22,16 @@ interface IDamageContext {
 	 * position stands in for it.
 	 */
 	From?: Vector3
+	/**
+	 * The roll a damage the game draws between two bounds is asked at, such as Chaos Bolt's; left
+	 * out, as the ability gives it by itself.
+	 */
+	Strength?: ATTACK_DAMAGE_STRENGTH
+	/**
+	 * The hop of an effect that jumps on from the unit it is cast at (`Ability.JumpCount`) this blow
+	 * is of, 1 for the first; the blow at that unit when 0 or left out.
+	 */
+	Hop?: number
 }
 /** How `SimulateKill` plays the sequence. */
 interface IKillSimulationOptions {

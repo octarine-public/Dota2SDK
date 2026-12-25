@@ -74,9 +74,9 @@ declare class Projectile {
 	public UpdateParticlePathNoEcon(): void
 }
 /**
- * A projectile flying a straight line from `Origin` (`ProjectileManager.AllLinearProjectiles`).
- * The SDK drops it when the game destroys it, or once `Position` is within the last data
- * update's step of `TargetLoc` over the ground.
+ * A projectile flying from `Origin` (`ProjectileManager.AllLinearProjectiles`): a straight line,
+ * but for one the game accelerates (`Accelerates`). The SDK drops it when the game destroys it, or
+ * once `Position` is within the last data update's step of `TargetLoc` over the ground.
  */
 declare class LinearProjectile extends Projectile {
 	/** The speed cap the game sends with the projectile; the SDK moves it at `Velocity`. */
@@ -89,9 +89,12 @@ declare class LinearProjectile extends Projectile {
 	public readonly Distance: number
 	/** Where it set off, as the game sends it. */
 	public readonly Origin: Vector3
-	/** Its velocity over the ground in units a second; `Speed` is its length, rounded. */
+	/**
+	 * Its velocity over the ground in units a second, kept up as it `Accelerates`; `Speed` is its
+	 * length, rounded.
+	 */
 	public readonly Velocity: Vector2
-	/** The acceleration the game sends with the projectile; the SDK does not apply it. */
+	/** The acceleration it flies under, in units a second for each second; zero for most. */
 	public readonly Acceleration: Vector2
 	/**
 	 * Where the SDK has it now: moved on from `Origin` at each data update by `Velocity` for the
@@ -100,8 +103,13 @@ declare class LinearProjectile extends Projectile {
 	public readonly Position: Vector3
 	/** The direction of `Velocity`, a unit vector over the ground. */
 	public readonly Forward: Vector3
-	/** Where its flight ends: `Distance` from `Origin` along `Forward`. */
+	/**
+	 * Where its flight ends: `Distance` from `Origin` along `Forward`; for one that `Accelerates`,
+	 * what it has left to fly along `Forward` from `Position`, a second's way when it has no length.
+	 */
 	public readonly TargetLoc: Vector3
+	/** Whether its speed or its course changes as it flies (`Acceleration`). */
+	public get Accelerates(): boolean
 	/**
 	 * The ability that threw it: the source's learned ability of a class flying as
 	 * `ParticlePathNoEcon` (`@ProjectileParticle`); when the source has several such abilities, the
@@ -178,6 +186,13 @@ declare class TrackingProjectile extends Projectile {
 	public get IsDodgeable(): boolean
 	/** Whether the game flags it as an attack. A dodge limited to attacks marks only these. */
 	public get IsAttack(): boolean
+	/**
+	 * Whether it flies for show and does nothing to what it hits: a spell's thrown by an illusion, like
+	 * the lances Phantom Lancer's illusions throw beside his Spirit Lance, unless those of its ability
+	 * hurt (`Ability.IllusionsThrow`), and one whose ability has struck as it was cast
+	 * (`Ability.ThrowsForShow`).
+	 */
+	public get IsForShow(): boolean
 	/** The expire time the game sends with the projectile; the SDK does not act on it. */
 	public get ExpireTime(): number
 	/**

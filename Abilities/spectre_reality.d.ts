@@ -22,6 +22,12 @@ declare class spectre_reality extends Ability {
 	 * Scepter (`fear_duration` of Haunt).
 	 */
 	public Fears(illusion: Unit): boolean
+	/** The illusion of Haunt nearest `target` whose Reality fears still (`Fears`): the first one onto such does. */
+	public ComesOutOf(target: Unit): Nullable<Unit>
+	/** The soonest its fear could take `target`: the illusion within Haunt's `fear_aoe` of it, `travel_time` after. */
+	public SoonestLandingOn(target: Unit): number
+	/** The fear on a unit near the illusion of Haunt it goes to (`ComesOutOf`), unless that is immune to it. */
+	public StatesOnAt(target: Unit, time: number): bigint
 	/** Where his illusions stand: a Reality aimed nearest one takes him there. */
 	public MovesTo(caster: Unit): Nullable<readonly Vector3[]>
 	/** Where a Reality toward `toward` sets Spectre down: at his illusion nearest it, as it is now. */

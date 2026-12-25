@@ -6,7 +6,7 @@ declare class riki_blink_strike extends Ability implements INuke {
 	public MotionOn(target: Unit, from: Vector3, toward: Vector3, landsAt: number): Nullable<Motion>
 	public IsNuke(): this is INuke
 	public GetBaseDamageForLevel(level: number): number
-	public GetDamage(target: Unit): number
+	public GetDamage(target: Unit, context?: IDamageContext): number
 	/** The data calls its targets custom: a unit of either side, an enemy hero too. */
 	public TargetTeamOf(): DOTA_UNIT_TARGET_TEAM
 	/** A hero or a creep. */

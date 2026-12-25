@@ -9,7 +9,7 @@ declare class invoker_ice_wall extends invoker_spell_extends {
 	public get PlaceDistance(): number
 	/** The wall's length from end to end, a talent or Aghanim's counted. */
 	public get WallLength(): number
-	/** The wall's width across, a talent or Aghanim's counted. */
+	/** How far from the wall's line, to each side, it takes a unit, a talent or Aghanim's counted. */
 	public get WallWidth(): number
 	/**
 	 * How far from Invoker the glacier may be cast, as a vector: none without the Quas variant
@@ -28,4 +28,10 @@ declare class invoker_ice_wall extends invoker_spell_extends {
 	 * by Exort over each `tick_interval`, the first as it rises; none after a unit walks off.
 	 */
 	public DamageOverTime(out: DamageTicks, _level: number): boolean
+	/**
+	 * The burn of a unit the wall has touched (`modifier_invoker_ice_wall_slow_debuff`): the same
+	 * ticks, the first at the touch, for `slow_duration` after the last one, which does not move
+	 * them; times `share`.
+	 */
+	public TouchOverTime(out: DamageTicks, share?: number): boolean
 }

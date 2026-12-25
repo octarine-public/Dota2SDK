@@ -24,6 +24,12 @@ declare class huskar_life_break extends Ability implements INuke {
 	 * source: the one that carries its charge; none when no such is found.
 	 */
 	public ChargeProjectile(caster: Unit): Nullable<TrackingProjectile>
+	/** Huskar flies at `charge_speed`, whatever his move speed. */
+	public ChargeSpeedOf(_caster: Unit): number
+	/** He strikes as he gets to the unit's hull. */
+	public get ChargeContact(): number
+	/** The unit the projectile carrying him flies at (`ChargeProjectile`); the modifier is on Huskar himself. */
+	public ChargeTargetOf(modifier: Modifier): Nullable<Unit>
 	public get AppliesUnitState(): bigint
 	/** The taunt is the target's, though the guard is Huskar's own (`StatesOnCaster`). */
 	public get HitUnitState(): bigint
