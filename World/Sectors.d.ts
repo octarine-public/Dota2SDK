@@ -28,7 +28,10 @@ interface SectorGraph {
 	PortalAt(sector: number, edge: number, x: number, y: number): number
 	/** First index into the connection lists of `portal`. */
 	ConnectionStart(portal: number): number
-	/** One past the last index into the connection lists of `portal`. */
+	/**
+	 * One past the last index into the connection lists of `portal`. The first question about a
+	 * sector walks it: ask for the end before reading a connection.
+	 */
 	ConnectionEnd(portal: number): number
 	/** Walking cost from the portal to the connection's target portal, in server cost units. */
 	ConnectionCost(index: number): number

@@ -73,8 +73,8 @@ declare const DOTA_ABILITY_BEHAVIOR: {
 	/** `Ability.CanBeCastedAt` lets an ability with it be cast through a stun, not a hex. */
 	DOTA_ABILITY_BEHAVIOR_IGNORE_PSEUDO_QUEUE: bigint
 	/**
-	 * A cast of an ability with it cuts no channel short (`ExecuteOrder.BreaksChannel`), and no
-	 * channel holds it back (`Unit.CastBusyTimeFor`).
+	 * A cast of an ability with it cuts no channel short (`Ability.KeepsChannel`), and no channel
+	 * holds it back (`Unit.CastBusyTimeFor`).
 	 */
 	DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL: bigint
 	DOTA_ABILITY_BEHAVIOR_DONT_CANCEL_MOVEMENT: bigint

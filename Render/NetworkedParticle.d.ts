@@ -9,7 +9,10 @@ declare class DotaNetworkedParticle extends NetworkedParticle {
 	 * predicted position; this SDK only ever puts a unit in them, real or fogged.
 	 */
 	public get Attached(): Nullable<Unit | FakeUnit>
-	/** What the modifiers of this particle hang off. */
+	/**
+	 * What the modifiers of this particle hang off. `undefined` when the server named none, as it
+	 * does when that is the unit in {@link Attached}.
+	 */
 	public get ModifiersAttached(): Nullable<Unit | FakeUnit>
 	/** Control-point entities, as Dota's own union. */
 	public get ControlPointsUnits(): Map<number, [
@@ -60,7 +63,10 @@ declare const DotaParticles: Map<number, DotaNetworkedParticle>
 interface NetworkedParticle {
 	/** What the particle hangs off, as Dota's own union. */
 	readonly Attached: Nullable<Unit | FakeUnit>
-	/** What the modifiers of this particle hang off. */
+	/**
+	 * What the modifiers of this particle hang off. `undefined` when the server named none, as
+	 * it does when that is the unit in {@link Attached}.
+	 */
 	readonly ModifiersAttached: Nullable<Unit | FakeUnit>
 	/** Control-point entities, as Dota's own union. */
 	readonly ControlPointsUnits: Map<number, [

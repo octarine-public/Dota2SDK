@@ -216,8 +216,9 @@ declare class Threat {
 	public Homing?: IThreatHoming
 	/**
 	 * Whether it comes as a projectile the game launched from a point with no unit throwing it
-	 * (`TrackingProjectile.FromPoint`): Hairball's goo, a bounce of Paralyzing Cask, which no spell
-	 * block takes.
+	 * (`TrackingProjectile.FromPoint`), such as Hairball's goo and a bounce of Paralyzing Cask, or as
+	 * one that flew on from the unit it was cast at, such as a jump of Mystic Snake. It is no cast at
+	 * its unit, so no spell block takes it.
 	 */
 	public FromPoint: boolean
 	/**
@@ -249,6 +250,12 @@ declare class Threat {
 	 * a unit for good.
 	 */
 	public StrikesAgainAfter: number
+	/**
+	 * Game time a walk out of the effect has to be over by, where that is sooner than its impact: its
+	 * projectile sets out then at where the unit stands (`Ability.ChannelEndsInSalvo`), and past it
+	 * none so near gets out of its path. `Infinity` for the rest.
+	 */
+	public LeaveBy: number
 	/**
 	 * Game time the blow of a cast landed, once only the ticks it still brings are to come
 	 * (`Ability.CastTicksFor`): Starstorm's second star. `undefined` before, and for the rest.

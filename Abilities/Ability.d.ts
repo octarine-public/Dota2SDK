@@ -348,8 +348,9 @@ declare class Ability extends Entity implements IPredictionProfile {
 	/**
 	 * Whether `order`, given to its caster while its guard stands, ends the guard early. A
 	 * channelled guard (Phase Shift, Tricks of the Trade) ends by any order that cuts a channel: a
-	 * walk, an attack, a stop, or a cast that does not ignore channels, never one queued. No order
-	 * ends a guard of another kind, such as a cyclone or an immunity, unless its class says so.
+	 * walk, an attack, a stop, or a cast that does not keep it (`KeepsChannel`), never one queued.
+	 * No order ends a guard of another kind, such as a cyclone or an immunity, unless its class
+	 * says so.
 	 */
 	public GuardBrokenBy(order: ExecuteOrder): boolean
 	/**
@@ -368,7 +369,7 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * The unit `caster` casts it at, for the states it puts on its caster (`StatesOnCaster`): the
 	 * caster itself where it may be cast at it. For one cast only at others (Omnislash, Swift
 	 * Slash), the nearest unit in sight it may be cast at within its cast range, with no walk to
-	 * it; `undefined` with none.
+	 * it - far enough for one that flies its caster there (`FlightGuard`); `undefined` with none.
 	 */
 	public StatesTargetOf(caster: Unit): Nullable<Unit>
 	/**
@@ -957,13 +958,22 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public get IsChanneling(): boolean
 	/**
-	 * Whether its channel goes on through a cast of another spell or item of its caster's - Sinister
-	 * Gaze with Aghanim's Scepter; a walk, an attack or a stop still ends it. A cast ends most
-	 * channels.
+	 * Whether its channel goes on through any cast of another spell or item of its caster's -
+	 * Sinister Gaze with Aghanim's Scepter; a walk, an attack or a stop still ends it. Any other
+	 * channel goes on through a cast that keeps it (`KeepsChannel`).
 	 * @example
-	 * const castsNow = !channel.IsChanneling || channel.ChannelTakesCasts
+	 * const castsNow = channel.ChannelTakesCasts || blast.KeepsChannel(target)
 	 */
 	public get ChannelTakesCasts(): boolean
+	/**
+	 * Whether its cast at `target` leaves the channel its owner is in going: one that ignores
+	 * channels (`IGNORE_CHANNEL`), and for an owner whose casts do
+	 * (`Unit.CastsIgnoreChanneling`) any but another channel and one at nothing that is neither
+	 * instant (`IMMEDIATE`) nor a toggle, such as Manta Style. None does out of cast range: the
+	 * owner walks there first.
+	 * @param target The unit or the point it is cast at; none for one in cast range.
+	 */
+	public KeepsChannel(target?: Entity | Vector3): boolean
 	/**
 	 * Whether it is in its cast point now: the server shows it in one, begun no more than
 	 * `CastPoint` ago (`IsInAbilityPhaseChangeTime`).
@@ -1479,6 +1489,13 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * const landsAt = GameState.RawGameTime + timeline.HitTime
 	 */
 	public GetCastTimeline(target: Unit | Vector3, options?: ICastTimelineOptions, out?: CastTimeline): CastTimeline
+	/**
+	 * Game time an effect set off that `particle`, seen now, shows on its way, `travel` seconds in
+	 * all: as its cast went off (`WentOffAt`) while that one may still be on its way, its caster in
+	 * sight ever since, now otherwise - out of sight he may have cast it again. A particle sent again
+	 * after a lost packet comes ticks late, the cooldown does not.
+	 */
+	public SetOffAt(travel: number, _particle: NetworkedParticle): number
 	/**
 	 * Whether the ability can be cast at the game time `time`: levelled and usable, off cooldown
 	 * and with a charge by then, enough mana by the owner's regeneration (enough health now for

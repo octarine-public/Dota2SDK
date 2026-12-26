@@ -45,4 +45,9 @@ declare class disruptor_glimpse extends Ability {
 	 * latest one, past too: once the unit is back, the time it came back. -Infinity for none seen.
 	 */
 	public ReturnTime(unit: Unit): number
+	/**
+	 * A cast sends one unit back, and one particle shows it: a second particle is of another cast,
+	 * not seen going off yet, and counts from now.
+	 */
+	public SetOffAt(travel: number, particle: NetworkedParticle): number
 }

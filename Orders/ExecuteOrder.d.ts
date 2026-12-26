@@ -719,8 +719,8 @@ declare class ExecuteOrder {
 	 */
 	public get Swings(): boolean
 	/**
-	 * Whether it cuts its units' channel short: a walk, an attack, a stop, a cast that does not
-	 * ignore channels; never an order queued after what they do.
+	 * Whether it cuts its units' channel short: a walk, an attack, a stop, a cast that does not keep
+	 * it (`Ability.KeepsChannel`); never an order queued after what they do.
 	 */
 	public get BreaksChannel(): boolean
 	/**

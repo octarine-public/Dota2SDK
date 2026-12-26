@@ -46,7 +46,8 @@ interface UnitModifierManager {
 	get CountsHits(): boolean
 	/**
 	 * Attacks the unit makes a second: `Unit.AttackSpeed` / 100 / `Unit.BaseAttackTime`, or 1 over
-	 * the lowest fixed attack rate a modifier sets (`FIXED_ATTACK_RATE`).
+	 * the lowest fixed attack rate a modifier sets (`FIXED_ATTACK_RATE`); 0 for a unit without an
+	 * attack time, which never attacks.
 	 */
 	get AttacksPerSecond(): number
 	/**

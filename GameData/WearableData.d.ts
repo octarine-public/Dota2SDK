@@ -10,9 +10,10 @@ declare namespace WearableData {
 	 * browser — has to raise them itself or show a body nobody recognises.
 	 *
 	 * They live in the econ file keyed by the ITEM and naming the heroes each belongs to, so the only
-	 * way to the handful of paths one hero wears is to read the lot. That is done once per game build:
-	 * the few hundred paths are kept in the client's store under the build they were read from, and a
-	 * reload takes them from there instead of reading the file again.
+	 * way to the handful of paths one hero wears is to go through the lot. That is done once per game
+	 * build: the few hundred paths are kept in the client's store under the build they were read from,
+	 * and a reload takes them from there instead of reading the file again. Of the 50 MB only the items
+	 * that name the default prefab are parsed: the tree of all of them holds the scripts up for 1.6 s.
 	 */
 	/**
 	 * The models a hero is dressed in by default, or nothing for a name the econ file does not equip.

@@ -11,6 +11,13 @@ declare class NavGrid {
 	public Version: number
 	/** Grows only when the map or a tree changes; the version to cache routes that ignore units by. */
 	public StaticVersion: number
+	/**
+	 * Grows when a unit coming or going changes what a walker that avoids units may enter
+	 * (`IsPassable` with `avoidUnits`): a cell with under two cells of clearance taken by its first
+	 * unit or left by its last. With `StaticVersion`, the version to cache routes that avoid units
+	 * by - a unit moving through the open, which `Version` counts, changes none of them.
+	 */
+	public BlockingVersion: number
 	/** The sector and portal graph of the static grid, the way the server's long pather sees it. */
 	public get Sectors(): SectorGraph
 	/** Cells per row. */

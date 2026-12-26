@@ -420,6 +420,7 @@ declare const Dota2SDK: {
 	readonly FakeUnits: typeof FakeUnits
 	readonly FileSystemSDK: typeof FileSystemSDK
 	readonly Filler: typeof Filler
+	readonly FlightGuard: typeof FlightGuard
 	readonly Flow: typeof Flow
 	readonly FogController: typeof FogController
 	readonly Fort: typeof Fort

@@ -7,8 +7,9 @@ declare class pugna_life_drain extends Ability implements INuke {
 	/** Its ticks come from the modifier it lays, the end of its channel brings nothing. */
 	public get ChannelLands(): boolean
 	/**
-	 * The drain is a channel its data gives no channel time: it runs for its duration, and a walk,
-	 * an attack or a cast of its caster's ends it.
+	 * The drain is a channel its data gives no channel time: it runs for its duration, and a walk or
+	 * an attack of its caster's ends it, or a cast that does not keep it (`Ability.KeepsChannel`) -
+	 * Pugna's own do.
 	 */
 	public get MaxChannelTime(): number
 	/**

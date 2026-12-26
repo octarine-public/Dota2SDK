@@ -66,6 +66,7 @@ declare const enum modifierstate {
 	MODIFIER_STATE_IGNORING_MOVE_ORDERS = 58,
 	MODIFIER_STATE_ATTACKS_ARE_MELEE = 59,
 	MODIFIER_STATE_CAN_USE_BACKPACK_ITEMS = 60,
+	/** The unit's casts leave its channel going: `Unit.CastsIgnoreChanneling` answers from it. */
 	MODIFIER_STATE_CASTS_IGNORE_CHANNELING = 61,
 	MODIFIER_STATE_ATTACK_SELF = 62,
 	MODIFIER_STATE_NEUTRALS_DONT_ATTACK = 63,

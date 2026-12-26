@@ -191,11 +191,11 @@ interface DamageTicks {
 	KeptUntil(ability: Ability, target: Unit, laid: number, held?: number): number
 	/**
 	 * Damage the ticks of `ability` laid on `target` at game time `start` and ending at game time
-	 * `end` deal it after game time `from` and by game time `until`, `Final` among them. Each
-	 * tick meets the health the ones before left and, but for a `Removal`, goes through
-	 * `Ability.DamageOf` and `Shields`. Counting stops at a tick that kills, but not into `Hits` read
-	 * apart (`DamageHits.Apart`). 0 at a unit that is no enemy of the ability's owner, unless a
-	 * `Removal`.
+	 * `end` deal it after game time `from` and by game time `until`, `Final` among them. Each tick
+	 * meets the health the ones before left and, but for a `Removal`, goes through `DamageOf` and
+	 * `Shields`. Counting stops at a tick that kills, unless `Hits` are read `Apart`, and, with no
+	 * end to count to, after `idleMost` ticks that deal nothing in a row, or that many in all for
+	 * `Apart`. 0 at a unit that is no enemy of the ability's owner, unless a `Removal`.
 	 * @param strength The roll, the lowest by default.
 	 * @param kept Game time after which nothing due counts (`KeptUntil`).
 	 */

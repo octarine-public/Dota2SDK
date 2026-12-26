@@ -865,6 +865,11 @@ declare class Unit extends Entity {
 	 */
 	public get CanUseBackpack(): boolean
 	/**
+	 * Whether the unit's casts leave its channel going: `MODIFIER_STATE_CASTS_IGNORE_CHANNELING` in
+	 * `UnitStateMask`, as Pugna has it. `CastBreaksChannelWith` answers for one cast.
+	 */
+	public get CastsIgnoreChanneling(): boolean
+	/**
 	 * Whether the unit ignores move and attack orders:
 	 * `MODIFIER_STATE_IGNORING_MOVE_AND_ATTACK_ORDERS` in `UnitStateMask`. `IsAttackImpaired`
 	 * counts it.
@@ -1146,11 +1151,19 @@ declare class Unit extends Entity {
 	 */
 	public get IsChanneling(): boolean
 	/**
-	 * Whether a cast of another spell or item ends the channel the unit is in: one of its abilities
+	 * Whether the unit is in a channel a cast of another spell or item can end: one of its abilities
 	 * or items channels and does not take casts (`Ability.ChannelTakesCasts`), as Lich's Sinister
-	 * Gaze with Aghanim's Scepter does.
+	 * Gaze with Aghanim's Scepter does. `CastBreaksChannelWith` answers for one cast: a cast that
+	 * keeps channels (`Ability.KeepsChannel`) ends none.
 	 */
 	public get CastBreaksChannel(): boolean
+	/**
+	 * Whether a cast of `ability` at `target` ends the channel the unit is in: the channel is one a
+	 * cast can end (`CastBreaksChannel`), and the cast does not keep it (`Ability.KeepsChannel`).
+	 * Nether Blast in Life Drain ends nothing, a walk into its range first does.
+	 * @param target The unit or the point the cast is aimed at; none for one in cast range.
+	 */
+	public CastBreaksChannelWith(ability: Ability, target?: Entity | Vector3): boolean
 	/**
 	 * Whether the unit runs a charge a cast of a spell or an item ends (`Modifier.IsCharge`):
 	 * Phantom Rush, Charge of Darkness, Onslaught, Mortimer Kisses. `CastBreaksChargeWith` answers
@@ -2577,11 +2590,12 @@ declare class Unit extends Entity {
 	public get CastBusyTime(): number
 	/**
 	 * Seconds the cast point or channel in progress keeps the unit from starting a cast of
-	 * `ability`. A channel that takes casts (`Ability.ChannelTakesCasts`) holds none, and no
-	 * channel holds one that ignores channels (`IGNORE_CHANNEL`): Crystal Clone cast in Freezing
-	 * Field goes at once, the channel going on.
+	 * `ability` at `target`. A channel that takes casts (`Ability.ChannelTakesCasts`) holds none,
+	 * and no channel holds a cast that keeps it (`Ability.KeepsChannel`): Crystal Clone cast in
+	 * Freezing Field goes at once, the channel going on.
+	 * @param target The unit or the point the cast is aimed at; none for one in cast range.
 	 */
-	public CastBusyTimeFor(ability: Ability): number
+	public CastBusyTimeFor(ability: Ability, target?: Entity | Vector3): number
 	/**
 	 * Seconds until the unit's next attack on `target` lands as an attack order now would play out:
 	 * the attack in progress or the backswing left, input lag for a unit the local player controls,
