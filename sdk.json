@@ -5,9 +5,9 @@
 	"layers": {
 		"shared-sdk": "adc9b24",
 		"source2-sdk": "66a9f31",
-		"menu-sdk": "94607b5",
-		"dota2-sdk": "38e1759"
+		"menu-sdk": "0f93b1f",
+		"dota2-sdk": "50db201"
 	},
 	"files": 7484,
-	"treeHash": "sha256:2a3eac958bee4ead7bf83c57fe1e0ed9d144f4a2e4b97086a236f19fdcab6584"
+	"treeHash": "sha256:62cc9f9693b0f638a8f35329aa92c96fd192f0c1793d76a9932c360eda638aea"
 }

@@ -1,6 +1,6 @@
 // AUTO-GENERATED - do not edit.
 /**
- * Glimpse: a hero sent back where it stood 4 seconds before - set down there once its travel ends,
+ * Glimpse: a hero sent back where it stood some 4.4 seconds before (`SpotOf`) - set down there once its travel ends,
  * free to act on its way. A Linken's Sphere is asked as it is cast; as it lands only a unit out of
  * the game or immune, to spells or to debuffs, stays where it is (`KeptOffBy`).
  */
@@ -50,4 +50,22 @@ declare class disruptor_glimpse extends Ability {
 	 * not seen going off yet, and counts from now.
 	 */
 	public SetOffAt(travel: number, particle: NetworkedParticle): number
+	/**
+	 * Where a Glimpse whose cast point ends at game `time`, now by default, sends `unit`: the
+	 * oldest of the spots the game keeps of it, 4.25 to 4.5 seconds back. A time up to 4 seconds
+	 * ahead may be asked. None for a spot the client could not see: of a hero out of sight it knows
+	 * the place its teleport set off from, and its fountain once dead.
+	 * @example
+	 * const spot = glimpse.SpotOf(enemy, GameState.RawGameTime + timeline.CastEnd)
+	 */
+	public SpotOf(unit: Unit, time?: number, out?: Vector3): Nullable<Vector3>
+	/**
+	 * Game time by which the cast point of a Glimpse must end to still send `unit` into its base
+	 * (`DotaMap.IsInBase`), when one ending at `time`, now by default, does: a hero that teleported
+	 * out, bought back or came back to life less than 4.5 seconds ago. Infinity while it is in the
+	 * base yet, -Infinity when the Glimpse sends it elsewhere or its spot is not known.
+	 * @example
+	 * const left = glimpse.BaseUntil(enemy) - GameState.RawGameTime
+	 */
+	public BaseUntil(unit: Unit, time?: number): number
 }

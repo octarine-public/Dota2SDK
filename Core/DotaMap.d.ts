@@ -9,6 +9,13 @@ declare namespace DotaMap {
 	 */
 	function GetPathCornerNearestTeam(corner: CreepPathCorner): Team
 	/**
+	 * Whether `pos`, by x and y, is in the base of `team`: within 4500 of its fountain, as
+	 * `GetMapArea` says - on a map smaller than the match's, the hero demo's, a base as much smaller.
+	 * @example
+	 * const isHome = DotaMap.IsInBase(hero.Position, hero.Team)
+	 */
+	function IsInBase(pos: Vector3 | Vector2, team: Team): boolean
+	/**
 	 * The area of the map `pos` is in, by x and y, and whose side it is: `Base` within 4500 of a
 	 * fountain, its team's, unless `ignoreBases`; under water, the river by the nearest lane, and
 	 * `Team.Neutral`; within 1550 of the nearest lane creep path corner, that lane; else a jungle by
