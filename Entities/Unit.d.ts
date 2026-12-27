@@ -1198,6 +1198,16 @@ declare class Unit extends Entity {
 	 */
 	public get IsInAbilityPhase(): boolean
 	/**
+	 * Game time until which the unit is busy with a cast that strikes nobody
+	 * (`Ability.LeavesCasterOpen`): the rest of its cast point and its whole channel. Now while it
+	 * is in none.
+	 * @example
+	 * if (boss.OpenUntil > GameState.RawGameTime + hero.SecondsPerAttack) {
+	 * 	hero.AttackTarget(boss)
+	 * }
+	 */
+	public get OpenUntil(): number
+	/**
 	 * Whether the unit is busy only with a windup a walk order steers (`Ability.SteeredInWindup`):
 	 * it walks where ordered with it, no cast point of its on.
 	 */

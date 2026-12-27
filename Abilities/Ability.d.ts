@@ -975,6 +975,11 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public KeepsChannel(target?: Entity | Vector3): boolean
 	/**
+	 * Whether the cast strikes nobody and keeps its caster from striking until it is over, as
+	 * Cogliacci's while he sets out his boxes. `Unit.OpenUntil` tells when such a cast ends.
+	 */
+	public get LeavesCasterOpen(): boolean
+	/**
 	 * Whether it is in its cast point now: the server shows it in one, begun no more than
 	 * `CastPoint` ago (`IsInAbilityPhaseChangeTime`).
 	 */
