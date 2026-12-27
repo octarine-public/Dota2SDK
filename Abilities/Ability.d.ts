@@ -1316,6 +1316,14 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public get IsCastRangeFake(): boolean
 	/**
+	 * Whether a cast of it at a point goes from where its caster stands at a unit past its
+	 * `CastRange` its area still takes: placed at the edge of the range, with no walk into it.
+	 * `GetCastTimeline` counts no approach for a unit it takes so as it lands. False for most.
+	 * @example
+	 * const farthest = blast.CastsAtEdge ? blast.CastRange + blast.AOERadius : blast.CastRange
+	 */
+	public get CastsAtEdge(): boolean
+	/**
 	 * Whether a cast of it at nothing goes the way its caster faces, so the caster turns toward
 	 * the target first: Shadowraze, Echo Slash, Leap. False for most.
 	 */
