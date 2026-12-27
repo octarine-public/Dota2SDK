@@ -25,6 +25,12 @@ declare class dark_carnival_cogliacci_spotlight extends Ability {
 	 */
 	public get LightSpot(): Nullable<Vector2>
 	/**
+	 * How fast and which way its light goes, in units a second, by its last step; zero while it stands
+	 * and before it comes on. The light outruns the move speed of the unit it moves with, so the
+	 * `Velocity` of `Light` does not tell it.
+	 */
+	public get LightPace(): Vector2
+	/**
 	 * Game time the darkness of the cast under way starts to hurt: `spotlight_delay` after its light
 	 * comes on. `Infinity` with no cast under way.
 	 */
