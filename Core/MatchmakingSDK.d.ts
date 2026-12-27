@@ -22,8 +22,16 @@ interface CMatchmaking {
 	get LobbyState(): Nullable<DOTALobbyState>
 	/** Whether the current lobby is an event match, including while it waits for players to accept. */
 	get IsEventMatch(): boolean
-	/** Whether the account answered the match waiting for its players to accept. */
+	/**
+	 * Whether the account answered the match waiting for its players to accept, or
+	 * {@link SkipMatch} is answering it.
+	 */
 	get HasAnswered(): boolean
+	/**
+	 * Whether the account subscribes to Dota Plus by the Game Coordinator's word, whatever the
+	 * client shows; false without a party, which a search always has.
+	 */
+	get IsPlusSubscriber(): boolean
 	/**
 	 * Whether the Game Coordinator runs another version of the game than this client, which has
 	 * to restart before it plays again: the game raised `gc_mismatched_version`, or the coordinator
@@ -56,6 +64,13 @@ interface CMatchmaking {
 	StopFindingMatch(): void
 	/** Accepts the match found for the party, as the client's accept button does. */
 	AcceptMatch(): void
+	/**
+	 * Declines the match found for the party without a penalty and searches again, as the client's
+	 * Dota Plus button "Queue again" does. Answers whether it did: not without
+	 * {@link IsPlusSubscriber}, for a match already answered, or where the client does not offer the
+	 * button within 5 seconds.
+	 */
+	SkipMatch(): Promise<boolean>
 	/**
 	 * Joins the account's match again while {@link CanReconnect}, as the client's Reconnect button
 	 * does, and answers whether it tried.

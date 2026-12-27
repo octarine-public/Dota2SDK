@@ -2127,6 +2127,44 @@ declare class Unit extends Entity {
 	 */
 	public OwnAttackCosts(horizon: number, out: number[]): number
 	/**
+	 * How much of its attack lifesteal a unit gets off one that is no hero: the server's own number,
+	 * not in the game's data.
+	 */
+	public static readonly CreepLifesteal = 0.6
+	/**
+	 * How much of its spell lifesteal a unit gets off one that is no hero: the server's own number,
+	 * not in the game's data.
+	 */
+	public static readonly CreepSpellLifesteal = 0.2
+	/**
+	 * Health `healed` (the unit itself by default) gets back for `damage` the unit has dealt
+	 * `target`, by an attack or, given `ability`, by that: the lifesteal of all the unit's modifiers
+	 * together (`MODIFIER_PROPERTY_PHYSICAL_LIFESTEAL`, `MODIFIER_PROPERTY_MAGICAL_LIFESTEAL`), less
+	 * off a creep, for itself alone, and what the modifiers on it and on the target
+	 * (`Modifier.HealFromBlow`) and the ability (`Ability.HealFromBlow`) give; none off a building
+	 * or an ally. Heal amplification and an ability that steals no health are not counted.
+	 * @example
+	 * const back = hero.HealthStolen(enemy, hero.GetAttackDamage(enemy))
+	 */
+	public HealthStolen(target: Unit, damage: number, ability?: Ability, healed?: Unit): number
+	/**
+	 * Whether an attack of the unit that has dealt `target` that `damage` was a crit: more than its
+	 * highest roll deals without one. A crit too low to stand out of the rolls is not told.
+	 */
+	public WasCrit(target: Unit, damage: number): boolean
+	/** How much of its lifesteal a unit gets off `target`, by a `spell` or an attack: all off a hero. */
+	public static LifestealOff(target: Unit, spell?: boolean): number
+	/**
+	 * Fraction of maximum health the unit pays for the attack its last swing let go of, at its
+	 * magic resistance now (`Modifier.AttackHealthCost`): Burning Spears, on autocast or cast by
+	 * hand; 0 for a free one. The game sends no `entity_hurt` for it.
+	 * @example
+	 * EventsSDK.on("AttackEnded", (unit, isCancelled) => {
+	 * 	const paid = isCancelled ? 0 : unit.LastAttackCost * unit.MaxHP
+	 * })
+	 */
+	public get LastAttackCost(): number
+	/**
 	 * Game time of the tick an attack due at `due` leaves in, its attack point `point` seconds: the
 	 * server begins the swing in the first tick the point fits ahead of `due`, and the attack
 	 * leaves in the first tick past that point. `LastAttackTime` plus `SecondsPerAttack` is the

@@ -4,4 +4,6 @@ declare class modifier_life_stealer_open_wounds extends Modifier implements IDeb
 	public readonly DebuffModifierName: string
 	public IsDebuff(): this is IDebuff
 	public PostDataUpdate(): void
+	/** `heal_percent` percent of what an attack deals its parent, to whoever attacked. */
+	public HealFromBlow(healed: Unit, dealer: Unit, target: Unit, damage: number, ability?: Ability): number
 }

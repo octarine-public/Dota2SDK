@@ -3,7 +3,10 @@ declare class modifier_huskar_burning_spear_debuff extends Modifier implements I
 	public readonly IsHidden = false
 	public readonly DebuffModifierName: string
 	public IsDebuff(): this is IDebuff
-	/** Its ability's ticks for each of its stacks (`DamageTicks.PerStack`). */
+	/**
+	 * Its ability's ticks for each of its stacks (`DamageTicks.PerStack`), a stack until its own
+	 * spear goes out (`modifier_huskar_burning_spear_counter`, `DamageTicks.StackEnds`).
+	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 	public get IsPurgable(): boolean
 }

@@ -1,5 +1,7 @@
 // AUTO-GENERATED - do not edit.
 declare class phoenix_icarus_dive extends Ability {
+	/** `hp_cost_perc` percent of its owner's health, on top. */
+	public get SilentHealthCost(): number
 	public get SkillShotType(): ESkillShotType
 	/** Units per second along the dive line: the line there and back over the dive's duration. */
 	public get Speed(): number

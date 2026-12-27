@@ -6,4 +6,6 @@
  */
 declare class modifier_lycan_pack_hunter extends Modifier {
 	public get IsPurgable(): boolean
+	/** `lifesteal` percent of what its parent's attacks and their bonus deal, as much off a creep. */
+	public HealFromBlow(healed: Unit, dealer: Unit, target: Unit, damage: number, ability?: Ability): number
 }

@@ -5,4 +5,6 @@ declare class modifier_chaos_knight_chaos_strike extends Modifier {
 	 * crit in its animation (`GetCriticalStrikeBonus`).
 	 */
 	public SwingProc(_target: Unit, started: boolean, out: ISwingProc): boolean
+	/** `lifesteal` percent of what his crits deal. */
+	public HealFromBlow(healed: Unit, dealer: Unit, target: Unit, damage: number, ability?: Ability): number
 }

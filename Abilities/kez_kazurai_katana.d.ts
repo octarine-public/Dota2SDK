@@ -8,6 +8,8 @@
  * second for `katana_bleed_duration`, one stack a point of damage.
  */
 declare class kez_kazurai_katana extends Ability {
+	/** `lifesteal_pct` percent of what the impale's second strike deals, by the Shard; none for its bleeding. */
+	public HealFromBlow(healed: Unit, target: Unit, damage: number): number
 	public get AbilityBehaviorMask(): DOTA_ABILITY_BEHAVIOR
 	public get AppliesUnitState(): bigint
 	/**

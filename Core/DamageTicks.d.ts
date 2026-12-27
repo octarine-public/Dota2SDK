@@ -79,6 +79,12 @@ interface DamageTicks {
 	 */
 	PerStack: boolean
 	/**
+	 * Game time each stack goes out at, when every stack lasts for a time of its own (`PerStack`): a
+	 * tick is then dealt as many times over as stacks still stand as it lands. `undefined` while all
+	 * of them last as long as the modifier.
+	 */
+	StackEnds: Nullable<readonly number[]>
+	/**
 	 * Whether renewing the modifier leaves the ticks' times as they were. Seen as it was laid,
 	 * they keep that phase (`KeepTime`); first seen running, their time is not known, and the
 	 * next counts a whole `Interval` on at the lowest roll, half of it at the average and one

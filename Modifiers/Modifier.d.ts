@@ -476,6 +476,13 @@ declare class Modifier {
 	 */
 	public get DamageOnOwnAttack(): number
 	/**
+	 * Health `healed` gets for a blow of `damage` that `dealer` has dealt `target`, by an attack or,
+	 * given `ability`, by that; asked of the modifiers on both (`Unit.HealthStolen`). None by
+	 * default. A plain share of its parent's own damage is lifesteal instead
+	 * (`MODIFIER_PROPERTY_PHYSICAL_LIFESTEAL`).
+	 */
+	public HealFromBlow(_healed: Unit, _dealer: Unit, _target: Unit, _damage: number, _ability?: Ability): number
+	/**
 	 * Fraction of maximum health spent launching an attack at `target`, after current magic
 	 * resistance. `cast` is the attack ability its parent's last swing cast by hand
 	 * (`Unit.LastSwingAbility`): that one pays with its autocast off.

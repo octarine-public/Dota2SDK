@@ -8,6 +8,8 @@ declare class slark_dark_pact extends Ability {
 	 * within `radius` of Slark; none after a unit walks out.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
+	/** `self_damage_pct` percent of a pulse. */
+	public get SelfDamage(): number
 	public GetHitTime(unit: Unit | Vector3, movement?: boolean, directionalMovement?: boolean, currentTurnRate?: boolean): number
 	/** Its pulse, `delay` after the cast, lays a strong dispel on Slark: stuns and hexes go too. */
 	public get DispelsCaster(): SPELL_DISPELLABLE_TYPES

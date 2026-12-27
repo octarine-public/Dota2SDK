@@ -1027,6 +1027,23 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * its owner pays in health is `ManaCost`.
 	 */
 	public get HealthCost(): number
+	/**
+	 * Damage one blow of it deals its own owner, past the owner's resistances, when that is another
+	 * than it deals others: Life Break's price, a share of Dark Pact's pulse; 0 for one with none of
+	 * its own.
+	 */
+	public get SelfDamage(): number
+	/**
+	 * Health a cast of it takes off its owner without an `entity_hurt` of the game: its data's
+	 * (`GetBaseHealthCostForLevel`), its mana cost, for an owner that pays that in health
+	 * (`Unit.ManaCostToHPFactor`), and what its class adds.
+	 */
+	public get SilentHealthCost(): number
+	/**
+	 * Health `healed` gets for a blow of `damage` the ability has dealt `target`, by its own rule and
+	 * apart from its owner's spell lifesteal (`Unit.HealthStolen`); none by default.
+	 */
+	public HealFromBlow(_healed: Unit, _target: Unit, _damage: number): number
 	/** Whether Aghanim's Scepter grants it, as its data says. */
 	public get IsGrantedByScepter(): boolean
 	/** Whether Aghanim's Shard grants the ability. */

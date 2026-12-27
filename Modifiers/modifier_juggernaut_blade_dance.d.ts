@@ -5,4 +5,6 @@ declare class modifier_juggernaut_blade_dance extends Modifier {
 	 * a begun one shows its crit in its animation (`GetCriticalStrikeBonus`).
 	 */
 	public SwingProc(_target: Unit, started: boolean, out: ISwingProc): boolean
+	/** `blade_dance_lifesteal` percent of what his crits deal, by his talent. */
+	public HealFromBlow(healed: Unit, dealer: Unit, target: Unit, damage: number, ability?: Ability): number
 }

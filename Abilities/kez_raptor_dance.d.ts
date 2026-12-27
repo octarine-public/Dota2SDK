@@ -1,5 +1,7 @@
 // AUTO-GENERATED - do not edit.
 declare class kez_raptor_dance extends Ability {
+	/** `lifesteal_pct` percent of what it deals a hero, `lifesteal_from_creeps` off a creep. */
+	public HealFromBlow(healed: Unit, target: Unit, damage: number): number
 	public GetBaseAOERadiusForLevel(level: number): number
 	/** As the dance starts Kez is invulnerable for a moment. */
 	public get AppliesUnitState(): bigint

@@ -612,9 +612,10 @@ interface EventsMap {
 	 * The server started the sound event `name`; one the SDK cannot name by its hash is skipped.
 	 * `source_ent` is the unit it plays from (a `FakeUnit` when the client has no entity of it,
 	 * undefined for none or a non-unit), `position` where it plays, zero when the message gives
-	 * none. `seed` and `start_time` are as sent, `start_time` -1 when absent.
+	 * none. `seed` and `start_time` are as sent, `start_time` -1 when absent. `guid` is the number
+	 * the server stops this sound by, 0 when absent.
 	 */
-	StartSound: [name: string, source_ent: Nullable<Unit | FakeUnit>, position: Vector3, seed: number, start_time: number]
+	StartSound: [name: string, source_ent: Nullable<Unit | FakeUnit>, position: Vector3, seed: number, start_time: number, guid: number]
 	/**
 	 * A chat event from the server, such as `CHAT_MESSAGE_ROSHAN_KILL`: `type` says which, the
 	 * other arguments are its fields. A player ID is -1 where it names no one; `value`, `value2`

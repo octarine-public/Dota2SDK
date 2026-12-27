@@ -17,6 +17,8 @@ declare class huskar_life_break extends FlightGuard implements INuke {
 	public GetBaseSpeedForLevel(level: number): number
 	/** `health_damage` of the target's health as it lands (`HealthOf`). */
 	public GetRawDamage(target: Unit, context?: IDamageContext): number
+	/** `health_cost_percent` of Huskar's own health, as he lands, magical without what the charge adds. */
+	public get SelfDamage(): number
 	/**
 	 * The tracking projectile launched this tick from where `caster` stands, with no particle and no
 	 * source: the one that carries its charge; none when no such is found.

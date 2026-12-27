@@ -1,6 +1,6 @@
 // AUTO-GENERATED - do not edit.
 /**
- * A teleport being channelled, as the SDK follows it from the game's particles and animations:
+ * A teleport being channelled, as the SDK follows it from the game's effects and modifiers:
  * scrolls, travel boots, Keen Conveyance, Nature's Prophet's Teleportation and the twin gates.
  * `UnitPortalChanged` carries it once the SDK knows both of its ends, `UnitPortalDestroyed` as
  * it ends.
@@ -13,14 +13,16 @@ declare class UnitPortalData {
 	public IsValid: boolean
 	/**
 	 * Whether the teleport was cut short rather than completed, set before `UnitPortalDestroyed`
-	 * fires. A caster that dies or is destroyed mid-channel leaves it false.
+	 * fires. A caster that dies or is destroyed mid-channel leaves it false, except that a death
+	 * at a twin gate counts as cut short.
 	 */
 	public IsCanceled: boolean
 	/** Whether the teleport goes to an outpost: such teleports stack only with each other. */
 	public IsOutpost: boolean
 	/**
-	 * Channel time in seconds, counted from when the SDK picked the teleport up: 3 unless the
-	 * ability, the destination or earlier teleports nearby change it.
+	 * Channel time in seconds, counted from when the SDK picked the teleport up, for a twin gate
+	 * from the start of the channel: 3 unless the ability, the destination or earlier teleports
+	 * nearby change it.
 	 */
 	public MaxDuration: number
 	/**
@@ -35,7 +37,7 @@ declare class UnitPortalData {
 	public readonly EndPosition: Vector3
 	/**
 	 * Where the teleport sets off from; invalid while the SDK does not know it. Moved to the
-	 * caster's position whenever the caster comes into vision.
+	 * caster's position whenever the caster comes into vision; for a twin gate it is the gate's.
 	 */
 	public readonly StartPosition: Vector3
 	/** The unit channelling the teleport; `undefined` while the client does not have it. */
