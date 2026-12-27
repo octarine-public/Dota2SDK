@@ -162,6 +162,11 @@ interface IThreatAim {
 	 * the first, 0 for the unit it is cast at. Left out by an aim whose effect does not jump.
 	 */
 	HopOn?(unit: IPredictionTarget): number
+	/**
+	 * The last game time the effect may land on `unit` after its impact (`Threat.LandsUntil`). Left
+	 * out by an aim whose impact is one moment.
+	 */
+	LandsUntil?(unit: IPredictionTarget): number
 }
 /** A projectile homing on the unit a threat is bound to (`TrackingSign`). */
 interface IThreatHoming {
@@ -472,7 +477,8 @@ declare class Threat {
 	 * most `horizon` seconds ahead. For an unbound effect that passes each unit once
 	 * (`IShapeTimeline.Passes`), the last tick its head still covers the unit's predicted path, so
 	 * a unit it could not hurt as it arrived, an invulnerable one, is hurt as soon as it can be
-	 * meanwhile; for any other, its impact. `Infinity` when it never reaches the unit.
+	 * meanwhile; for what a channel is about to send after the heroes, its landing on one far off;
+	 * for any other, its impact. `Infinity` when it never reaches the unit.
 	 * @example
 	 * const covered = up <= threat.ImpactTime(hero, 3) && up + lasts >= threat.LandsUntil(hero, 3)
 	 */

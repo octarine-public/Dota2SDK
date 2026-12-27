@@ -58,6 +58,16 @@ declare class COrderPolicy {
 	 * game time `now` (`Guard`).
 	 */
 	public BreaksGuard(order: ExecuteOrder, now?: number): boolean
+	/**
+	 * The player's last order to `unit` that its guard blocked (`Guard`), and forgets it: a script
+	 * gives it again once its dodge is over. None when a later one of the player's went.
+	 * @example
+	 * const order = OrderPolicy.TakeBlocked(hero)
+	 * if (order?.OrderType === dotaunitorder_t.DOTA_UNIT_ORDER_MOVE_TO_POSITION) {
+	 * 	hero.MoveTo(order.Position)
+	 * }
+	 */
+	public TakeBlocked(unit: Unit): Nullable<ExecuteOrder>
 	/** The script whose claim holds `unit`; none. */
 	public ClaimOf(unit: Unit): Nullable<OrderOwner>
 	/**
