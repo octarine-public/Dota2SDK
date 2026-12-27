@@ -96,6 +96,19 @@ interface CMinimapSDK {
 	 */
 	SendPing(location: Vector2, type?: PingType, directPing?: boolean, target?: Entity): void
 	/**
+	 * Draws one point of a line on the team's minimap at the world X and Y of `pos`, as the player's
+	 * own drawing; the game joins it to the previous point with a straight segment, and `initial`
+	 * starts a new line instead.
+	 *
+	 * A point shows for 5 seconds and fades out over the next 3. The server takes 30 points at once
+	 * and 30 more each second of game time, and drops the rest.
+	 *
+	 * @example
+	 * MinimapSDK.SendMapLine(new Vector2(-1000, 0), true)
+	 * MinimapSDK.SendMapLine(new Vector2(1000, 0))
+	 */
+	SendMapLine(pos: Vector2, initial?: boolean): void
+	/**
 	 * Where a world position lands on the minimap, or undefined while the game lays out no
 	 * minimap — there is then nothing to put it on.
 	 */
