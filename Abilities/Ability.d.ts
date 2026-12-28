@@ -2049,6 +2049,21 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public get IsLifestealBuff(): boolean
 	/**
+	 * The share of its caster's attack damage the buff it lays heals back, on top of the lifesteal
+	 * the caster has already, while it lasts (`GetAppliedDuration`): Satanic's Unholy Rage. A unit
+	 * that is no hero gives back less of it (`Unit.LifestealOff`). None for most.
+	 * @example
+	 * const back = satanic.LifestealGain * Unit.LifestealOff(target) * hero.GetAttackDamage(target)
+	 */
+	public get LifestealGain(): number
+	/**
+	 * How many attacks of its caster the buff it lays serves before it is spent, however long it
+	 * could still stand: Overpower's `max_attacks`. `Infinity` for a buff only time ends.
+	 * @example
+	 * const wasted = overpower.BuffAttacks > 1 && target.HP <= hero.GetAttackDamage(target)
+	 */
+	public get BuffAttacks(): number
+	/**
 	 * The share of its caster's spell damage the buff it lays heals back, on top of the spell
 	 * lifesteal the caster has already, while it lasts (`GetAppliedDuration`): Bloodstone's
 	 * Bloodpact. None for most.

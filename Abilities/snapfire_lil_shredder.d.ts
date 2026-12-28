@@ -2,6 +2,8 @@
 declare class snapfire_lil_shredder extends Ability implements IBuff {
 	public readonly BuffModifierName = "modifier_snapfire_lil_shredder_buff"
 	public IsBuff(): this is IBuff
+	/** Its buff goes with the last of its `buffed_attacks` attacks. */
+	public get BuffAttacks(): number
 	/**
 	 * Its attacks are the fight: +300 attack speed and a base attack time of 1.0 for its 5 shots,
 	 * cast as the fight begins. Cast late, its shots can go to nothing: Mortimer Kisses after it

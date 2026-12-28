@@ -8,6 +8,8 @@
 declare class gyrocopter_flak_cannon extends Ability implements IBuff {
 	public readonly BuffModifierName = "modifier_gyrocopter_flak_cannon"
 	public IsBuff(): this is IBuff
+	/** Its buff goes with the last of its `max_attacks` attacks. */
+	public get BuffAttacks(): number
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number
 }
