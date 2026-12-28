@@ -1158,6 +1158,7 @@ declare const Dota2SDK: {
 	readonly dazzle_nothl_boon: typeof dazzle_nothl_boon
 	readonly dazzle_nothl_projection: typeof dazzle_nothl_projection
 	readonly dazzle_nothl_projection_dc: typeof dazzle_nothl_projection_dc
+	readonly dazzle_nothl_projection_end: typeof dazzle_nothl_projection_end
 	readonly dazzle_poison_touch: typeof dazzle_poison_touch
 	readonly dazzle_rain_of_vermin: typeof dazzle_rain_of_vermin
 	readonly dazzle_shadow_wave: typeof dazzle_shadow_wave

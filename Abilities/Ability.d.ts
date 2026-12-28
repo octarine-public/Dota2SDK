@@ -2171,6 +2171,17 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * (`IHealthRestore.GetHealthRestore`); false by default.
 	 */
 	public IsHealthRestore(): this is IHealthRestore<Unit>
+	/** Whether its heal lands on its caster as well, whichever ally it is cast at: Shadow Wave. */
+	public get RestoresCaster(): boolean
+	/**
+	 * The health one cast at `target` gives back in all as the units stand now, no unit's counted
+	 * past what it lacks: `target`'s, its caster's where the heal lands on him too
+	 * (`RestoresCaster`), and of a heal round its caster what the allied heroes within its
+	 * `AOERadius` get. 0 for an ability that heals no one.
+	 * @example
+	 * const gives = wave.HealthRestoredBy(ally)
+	 */
+	public HealthRestoredBy(target: Unit): number
 	/**
 	 * `baseManaCost` as its owner pays it: for an owner that pays mana costs in health, times what
 	 * its modifier multiplies them by (`Unit.ManaCostToHPFactor`) and cut by its magic resistance;

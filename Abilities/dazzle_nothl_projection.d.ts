@@ -7,4 +7,8 @@
  * him with it.
  */
 declare class dazzle_nothl_projection extends Ability {
+	/** Seconds from the cast before the soul can be called back. */
+	public get MinDuration(): number
+	/** Seconds the soul flies back once called or out of time: Dazzle lies stunned until then. */
+	public get ReturnTime(): number
 }

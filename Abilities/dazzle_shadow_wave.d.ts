@@ -17,6 +17,13 @@ declare class dazzle_shadow_wave extends Ability implements IHealthRestore<Unit>
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetHealthRestore(_target: Unit): number
 	public IsHealthRestore(): this is IHealthRestore<Unit>
+	/** The wave heals Dazzle whichever ally it is cast at, past its `max_targets`. */
+	public get RestoresCaster(): boolean
+	/**
+	 * Dazzle's, `target`'s and what the allied heroes the wave runs on to lack: from each the
+	 * nearest one within `bounce_radius` it has not healed yet, `max_targets` in all with `target`.
+	 */
+	public HealthRestoredBy(target: Unit): number
 	/**
 	 * Its `damage`, at the armor Weave leaves an enemy `target` (`WovenShare`); at the highest roll
 	 * once for each unit the wave may heal within `damage_radius` of it (`BurstsOn`).
