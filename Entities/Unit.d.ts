@@ -1716,12 +1716,14 @@ declare class Unit extends Entity {
 	 * The damage of `damageType` the procs of the unit's attack on `target` add, read from the
 	 * attack's base damage `rawDamageBase`: past `target`'s blocks, its incoming damage and, of
 	 * magical damage, its magic resistance; amplified as spells are when the attack is magical.
+	 * @param bonus Damage of that type the attack deals on top, which no modifier of the unit gives yet.
 	 */
-	public GetAttackDamageTypeResist(target: Unit, damageType: DAMAGE_TYPES, rawDamageBase: number): number
+	public GetAttackDamageTypeResist(target: Unit, damageType: DAMAGE_TYPES, rawDamageBase: number, bonus?: number): number
 	/**
-	 * The pure damage the procs of the unit's attack on `target` add (`GetAttackDamageTypeResist`).
+	 * The pure damage the procs of the unit's attack on `target` add, `bonus` more with them
+	 * (`GetAttackDamageTypeResist`).
 	 */
-	public GetAttackDamagePure(target: Unit, rawDamageBase: number): number
+	public GetAttackDamagePure(target: Unit, rawDamageBase: number, bonus?: number): number
 	/**
 	 * The magical damage the procs of the unit's attack on `target` add
 	 * (`GetAttackDamageTypeResist`).
@@ -1732,13 +1734,14 @@ declare class Unit extends Entity {
 	 * bonuses its modifiers add, the block the target's shields hold back and the target's armor,
 	 * resistances and amplifications. The roll is the minimum by default, which is what a last
 	 * hit is decided on; the maximum is the other end of the same swing, never what it deals.
+	 * @param pureBonus Pure damage the attack deals on top, which no modifier of the unit gives yet.
 	 * @example
 	 * const landsAt = GameState.RawGameTime + hero.GetAttackLandingTime(creep)
 	 * if (creep.HealthAt(landsAt, hero) <= hero.GetAttackDamage(creep)) {
 	 * 	hero.AttackTarget(creep)
 	 * }
 	 */
-	public GetAttackDamage(target: Unit, damageValue?: ATTACK_DAMAGE_STRENGTH, overrideRawDamage?: number, damageType?: DAMAGE_TYPES, predictedArmor?: number, canDamageBlockMelee?: boolean): number
+	public GetAttackDamage(target: Unit, damageValue?: ATTACK_DAMAGE_STRENGTH, overrideRawDamage?: number, damageType?: DAMAGE_TYPES, predictedArmor?: number, canDamageBlockMelee?: boolean, pureBonus?: number): number
 	/**
 	 * The share of damage of `damageType` from `source` the unit takes: of physical damage the
 	 * source's crit and the armor, then the unit's incoming and the source's outgoing damage

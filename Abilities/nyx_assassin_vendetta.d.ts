@@ -15,4 +15,9 @@ declare class nyx_assassin_vendetta extends Ability implements IBuff {
 	 */
 	public get IsCombatBuff(): boolean
 	public get RevealBonusDamage(): number
+	/**
+	 * The attack that ends it, at the roll `context` asks for, the lowest with none named, and its
+	 * pure bonus: the cast itself deals nothing. While it lasts his attack brings the bonus already.
+	 */
+	public GetDamage(target: Unit, context?: IDamageContext): number
 }
