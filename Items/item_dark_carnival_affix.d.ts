@@ -21,7 +21,7 @@ declare class item_dark_carnival_affix extends Item {
 	public Changes(abilityName: string): boolean
 	/**
 	 * How much it changes the value `valueName` of the ability or item `abilityName` at its
-	 * level; 0 for a value it does not change.
+	 * level, an amplifier in the same item aside; 0 for a value it does not change.
 	 */
 	public GetValueChange(abilityName: string, valueName: string): number
 }

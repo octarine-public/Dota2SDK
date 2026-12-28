@@ -1,3 +1,4 @@
 // AUTO-GENERATED - do not edit.
-declare class modifier_dark_carnival_zappy_magic_resistance extends Modifier {
+/** The Dark Carnival's Zappy's Magic Resistance. */
+declare class modifier_dark_carnival_zappy_magic_resistance extends DarkCarnivalAffixModifier {
 }

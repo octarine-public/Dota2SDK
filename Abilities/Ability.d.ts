@@ -8,6 +8,12 @@
 declare class Ability extends Entity implements IPredictionProfile {
 	/** Its game data, found by its name; `AbilityData.empty` for a name the data does not have. */
 	public readonly AbilityData: AbilityData
+	/**
+	 * What the affixes in an item's sockets raise its own values by in the Dark Carnival, which
+	 * `GetSpecialValue` counts; `undefined` for an item none of them raises, and for any ability.
+	 * @readonly
+	 */
+	public Raise: Nullable<IItemRaise>
 	/** Animation time the server sends with the ability; the SDK reads nothing from it. */
 	public readonly AnimTime: number
 	/** Whether the server marks its cooldown as indefinite; `Cooldown` does not read it. */

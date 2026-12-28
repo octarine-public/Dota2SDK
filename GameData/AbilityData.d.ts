@@ -10,6 +10,16 @@ interface ISpecialValueOptions {
 	useFacet?: boolean
 }
 /**
+ * Percent the Dark Carnival's affixes in an item's sockets add to the item's own values, those its
+ * data marks for one or the other.
+ */
+interface IItemRaise {
+	/** To its stats and passive values, marked `apply_stat_bonus`: Item Base Stats. */
+	readonly Stat: number
+	/** To the values of its active, marked `apply_active_bonus`: Item Active Ability. */
+	readonly Active: number
+}
+/**
  * A stat an item raises, as a line of its tooltip names it: `+$agi` is agility, `%+$move_speed`
  * movement speed in percent. The game's localization names the stat
  * `dota_ability_variable_<Name>`.
@@ -211,6 +221,12 @@ declare class AbilityData {
 	 * when absent, as for an affix of an ability or a relic.
 	 */
 	public readonly AffixPool: string
+	/**
+	 * Which other affixes of its item a Dark Carnival amplifier strengthens, its data's
+	 * `AffixSupportCondition`: `All`, or `Adjacent` for those in the sockets beside its own; empty
+	 * for an affix that is no amplifier.
+	 */
+	public readonly AffixSupportCondition: string
 	/**
 	 * The game mode modifier a Dark Carnival eldritch affix weakens the hero through, its data's
 	 * `EldritchModifier`: `eldritch_augment_move_speed`; empty when absent.
@@ -445,21 +461,31 @@ declare class AbilityData {
 	public IsAffectedByEffectiveness(specialName: string): boolean
 	/**
 	 * The special value `specialName` at `level` as the data writes it, no unit's bonus applied:
-	 * one value per level. Past the top, where a relic adds a level, the game carries the list on
-	 * by its last step; a list that falls toward 0 takes that step once, then shrinks by the ratio
-	 * it gives (`20 15 10` is 5, then 2.5). 0 for a level below 1, a name not among its special
-	 * values, or a value only one facet has (`RequiresFacet`).
+	 * one value per level. Past the top, where a relic or an affix adds a level, the game carries
+	 * the list on by its last step, no further than 0; a falling cooldown shrinks by the share of
+	 * it that step is, half at the most (`20 15 10` is 5, then 2.5). 0 for a level below 1, a name
+	 * not among its special values, or a value only one facet has (`RequiresFacet`).
 	 * @param abilityName Names the ability in the error a missing value logs under the debugger.
 	 */
 	public GetSpecialValue(specialName: string, level: number, abilityName?: string): number
 	/**
 	 * How much it changes the value `valueName` of the ability or item `abilityName` at `level`
-	 * ({@link ValueChanges}): one amount per level, the last past the top. 0 for a level below 1
-	 * or a value it does not change.
+	 * ({@link ValueChanges}): one amount per level, carried on past the top as the game does. 0 for
+	 * a level below 1 or a value it does not change.
+	 * @param amplifier Percent more an amplifier in the same item gives it, rounded up as in the
+	 * game.
 	 * @example
 	 * const bounces = affix.AbilityData.GetValueChange("hoodwink_acorn_shot", "bounce_count", affix.Level)
 	 */
-	public GetValueChange(abilityName: string, valueName: string, level: number): number
+	public GetValueChange(abilityName: string, valueName: string, level: number, amplifier?: number): number
+	/**
+	 * A Dark Carnival affix's own value `valueName` at `level`, what it gives through a modifier of
+	 * its own or to the item it sits in: 15 of `magic_resistance_pct`. Carried on past the top as
+	 * the game does; 0 for a level below 1 or a name not among its special values.
+	 * @param amplifier Percent more an amplifier in the same item gives it, rounded up as in the
+	 * game.
+	 */
+	public GetAffixValue(valueName: string, level: number, amplifier?: number): number
 	/**
 	 * The special value `specialName` at its top level with every bonus its data names for it:
 	 * Aghanim's Scepter and Shard in any variant and every talent, but neither a facet's nor the
@@ -478,8 +504,9 @@ declare class AbilityData {
 	 * @param abilityName Names the ability in the error a missing value logs under the debugger.
 	 * @param isStolen Whether `owner` stole it: with Aghanim's Shard and Devour, its AoE then grows
 	 * by Devour's `bonus_aoe_pct` percent.
+	 * @param raise What an item's sockets raise its values by (`Ability.Raise`).
 	 */
-	public GetSpecialValueWithTalent(owner: Unit, specialName: string, level: number, abilityName: string, { useFacet }: ISpecialValueOptions, checkShard?: boolean, checkScepter?: boolean, isStolen?: boolean): number
+	public GetSpecialValueWithTalent(owner: Unit, specialName: string, level: number, abilityName: string, { useFacet }: ISpecialValueOptions, checkShard?: boolean, checkScepter?: boolean, isStolen?: boolean, raise?: IItemRaise): number
 	/**
 	 * The cast range at `level` by the data's top-level `AbilityCastRange`, one value per level,
 	 * carried on past the top as the game carries it; 0 for a level below 1 or no such key. See

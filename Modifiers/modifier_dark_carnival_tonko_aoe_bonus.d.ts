@@ -1,3 +1,4 @@
 // AUTO-GENERATED - do not edit.
-declare class modifier_dark_carnival_tonko_aoe_bonus extends Modifier {
+/** The Dark Carnival's Keeno's Area of Effect: wider areas, and longer cooldowns, which are not counted. */
+declare class modifier_dark_carnival_tonko_aoe_bonus extends DarkCarnivalAffixModifier {
 }

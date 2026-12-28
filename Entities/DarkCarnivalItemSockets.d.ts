@@ -15,4 +15,16 @@ declare class DarkCarnivalItemSockets {
 	public readonly AffixHandles: readonly number[]
 	/** The item {@link ItemHandle} names; `undefined` while it names none on this client. */
 	public get Item(): Nullable<Item>
+	/**
+	 * What the affixes in the sockets raise the item's own values by (`Ability.Raise`), amplifiers
+	 * counted; `undefined` when none raises them.
+	 */
+	public get Raise(): Nullable<IItemRaise>
+	/** The affix in socket `socket`; `undefined` for an empty one. */
+	public AffixIn(socket: number): Nullable<Item>
+	/**
+	 * Percent more the item's other affixes give the amounts of the one in socket `socket`: the
+	 * amplifiers' `affix_bonus_pct`, an `Adjacent` one's only from a socket beside it.
+	 */
+	public AmplifierOf(socket: number): number
 }

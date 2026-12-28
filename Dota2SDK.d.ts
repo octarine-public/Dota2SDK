@@ -262,6 +262,7 @@ declare const Dota2SDK: {
 		readonly prototype: DarkCarnivalAffix
 	}
 	readonly DarkCarnivalAffixManager: typeof DarkCarnivalAffixManager
+	readonly DarkCarnivalAffixModifier: typeof DarkCarnivalAffixModifier
 	readonly DarkCarnivalAirlock: typeof DarkCarnivalAirlock
 	readonly DarkCarnivalAntique: typeof DarkCarnivalAntique
 	readonly DarkCarnivalBlessing: typeof DarkCarnivalBlessing

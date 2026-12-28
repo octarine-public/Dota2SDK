@@ -1,3 +1,4 @@
 // AUTO-GENERATED - do not edit.
-declare class modifier_dark_carnival_tonko_cooldown_reduction extends Modifier {
+/** The Dark Carnival's Keeno's Cooldown Reduction: smaller areas, and shorter cooldowns, which are not counted. */
+declare class modifier_dark_carnival_tonko_cooldown_reduction extends DarkCarnivalAffixModifier {
 }
