@@ -20,7 +20,8 @@ declare class bex_howling_mass extends Ability {
 	 * The mass burns the enemies within `damage_radius` of Bex while he rolls:
 	 * `damage_per_second` over each `damage_tick_rate`, on Bex's own clock whoever walks in - the
 	 * first on the server tick after the transformation ends, each next on the first one more than
-	 * `damage_tick_rate` after the last (`DamageTicks.PastBy`); none after a unit walks out.
+	 * `damage_tick_rate` after the last (`DamageTicks.PastBy`); none after a unit walks out. What
+	 * lengthens the roll renews the buff and leaves the burns' times as they were.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 }

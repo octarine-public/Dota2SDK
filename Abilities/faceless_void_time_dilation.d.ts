@@ -12,7 +12,7 @@ declare class faceless_void_time_dilation extends Ability implements IDebuff {
 	public GetBaseAOERadiusForLevel(level: number): number
 	/**
 	 * The debuff's damage: `base_damage` and `damage_per_stack` for each stack every `TickInterval`
-	 * seconds of `duration`, the first one interval after it lands; the target's status resistance
+	 * seconds of `duration`, the first one interval after it lands, the last as it ends; the target's status resistance
 	 * shortens it. A unit has a stack as it lands and one more for each of its abilities on
 	 * cooldown; only the first is counted here.
 	 */

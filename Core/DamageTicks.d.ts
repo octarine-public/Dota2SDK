@@ -63,6 +63,11 @@ interface DamageTicks {
 	 */
 	PerFrame: boolean
 	/**
+	 * Whether `Interval` and `Delay` count whole server ticks (`PastBy`) rather than seconds the
+	 * server waits for on its clock, whose rounding may bring a tick one server tick later.
+	 */
+	WholeTicks: boolean
+	/**
 	 * Whether the target's status resistance shortens a cast's ticks: `Duration` falls by it,
 	 * with fewer ticks, or the same ticks closer together when `KeepsTicks`.
 	 */
@@ -138,6 +143,11 @@ interface DamageTicks {
 	 * past the list, or of 0, is not dealt. `undefined` while every tick deals `Flat`.
 	 */
 	Amounts: Nullable<readonly number[]>
+	/**
+	 * The gate the server deals the ticks through, in place of `Delay`: when each lands, `Interval`
+	 * being the gate's (`GatedTicks`: Firefly's burn, Rot's). `undefined` while they keep one pace.
+	 */
+	Gated: Nullable<GatedTicks>
 	/**
 	 * Seconds each tick stuns the unit it lands on, before the unit's status resistance and none on
 	 * one immune to debuffs then: noted with the tick (`DamageHits.Stuns`). 0 for most.

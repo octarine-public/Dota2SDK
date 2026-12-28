@@ -16,7 +16,7 @@ declare class kez_echo_slash extends Ability implements INuke {
 	/**
 	 * The echoes after the first strike (Liquipedia): `katana_strikes` strikes in all,
 	 * `strike_interval` apart, each as the first (`TickBonus`), at a unit still in the line
-	 * (`WhileInArea`).
+	 * (`WhileInArea`); one late is due on the next server tick (`WholeTicks`).
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 	/**
