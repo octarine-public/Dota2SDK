@@ -1,5 +1,5 @@
 // AUTO-GENERATED - do not edit.
-declare class modifier_monkey_king_bounce_perch extends Modifier {
+declare class modifier_monkey_king_bounce_perch extends StatModifier {
 	public readonly ShouldDoFlyHeightVisual = true
 	public get DeltaZ(): number
 	/**

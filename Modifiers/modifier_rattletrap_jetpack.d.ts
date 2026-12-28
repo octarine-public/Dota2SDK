@@ -4,5 +4,4 @@ declare class modifier_rattletrap_jetpack extends Modifier implements IBuff {
 	public readonly BuffModifierName: string
 	public get DeltaZ(): number
 	public IsBuff(): this is IBuff
-	public PostDataUpdate(): void
 }

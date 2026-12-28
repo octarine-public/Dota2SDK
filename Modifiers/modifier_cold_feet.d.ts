@@ -1,9 +1,9 @@
 // AUTO-GENERATED - do not edit.
 /**
- * Cold Feet on a unit: it ticks while it is on, and one that has not left the ability's
+ * Cold Feet on a unit: it slows and ticks while it is on, and one that has not left the ability's
  * `break_distance` by its end is frozen. Out of that distance the game takes it off.
  */
-declare class modifier_cold_feet extends Modifier implements IDebuff {
+declare class modifier_cold_feet extends StatModifier implements IDebuff {
 	public readonly IsHidden = false
 	public readonly DebuffModifierName: string
 	public get Duration(): number

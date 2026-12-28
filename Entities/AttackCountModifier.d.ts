@@ -4,7 +4,8 @@
  * hurts the parent, each attack takes a share of a pip off it instead ({@link GetAttackHitDamage}),
  * and its health bar shows the pips ({@link HealthBarPips}). An attack of a hero, Roshan, a tower
  * or the fountain takes a whole pip, any other (an illusion's, a creep's) `MinorHitShare` of
- * one, and a melee hero's `FragileHitPips` on a fragile unit.
+ * one, and a melee hero's `FragileHitPips` on a fragile unit. Spells do hurt some of the Dark
+ * Carnival's units with pips, its zombies among them.
  */
 declare class AttackCountModifier extends Modifier {
 	/**

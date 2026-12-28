@@ -70,9 +70,9 @@ interface UnitModifierManager {
 	/**
 	 * A speed `GetMoveSpeed` cannot exceed, told without summing the unit's modifiers: while no
 	 * modifier on it lifts or moves the limit or sets its speed outright
-	 * (`moveSpeedLifts`), the limit (`MoveSpeedData.Max`) or the floor its slow resistance raises
-	 * `MoveSpeedData.Min` to, whichever is higher; Infinity while one does. One lookup a property:
-	 * a far unit is told out of reach before its speed is read.
+	 * (`moveSpeedLifts`), the limit (`MoveSpeedData.Max`, raised by what adds to it) or the floor its
+	 * slow resistance raises `MoveSpeedData.Min` to, whichever is higher; Infinity while one does.
+	 * One lookup a property: a far unit is told out of reach before its speed is read.
 	 */
 	get MoveSpeedCeiling(): number
 	/**
@@ -248,7 +248,8 @@ interface UnitModifierManager {
 	 * @param isUnslowable Leaves the slows out, and `MOVESPEED_LIMIT` with them.
 	 * @param extraPercentage Percent more: a buff not yet on the unit (`Unit.MoveSpeedWith`).
 	 * @param extraSlow Percent less, negative: slows on their way (`Unit.MoveSpeedAt`), cut alike.
-	 * @param extraAfter Speed added after the percentages: a current's bonus (`Unit.TimeToReach`).
+	 * @param extraAfter Speed added after the percentages and to the limit alike, as a current's bonus
+	 * is (`Unit.TimeToReach`).
 	 */
 	GetMoveSpeed(baseSpeed: number, isUnslowable?: boolean, extraPercentage?: number, extraSlow?: number, extraAfter?: number): number
 	/**

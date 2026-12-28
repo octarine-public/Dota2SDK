@@ -49,6 +49,7 @@ declare const Dota2SDK: {
 	readonly BodyBlockSDK: typeof BodyBlockSDK
 	readonly BrawlActive: typeof BrawlActive
 	readonly Building: typeof Building
+	readonly BulwarkModifier: typeof BulwarkModifier
 	/**
 	 * How ground units get in each other's way and how to block one with others: the distances the
 	 * game holds between two units, its waits, and a `BlockSession` that places blockers round a
@@ -2620,10 +2621,11 @@ declare const Dota2SDK: {
 	readonly modifier_bex_howling_mass: typeof modifier_bex_howling_mass
 	/**
 	 * On a unit Bex's Madness drove mad, for `debuff_duration`: muted and silenced, it attacks an
-	 * ally by it or, with none, itself (`bex_madness`).
+	 * ally by it or, with none, itself (`bex_madness`) - faster, and with a longer reach that has a least
+	 * range too, unless it is immune to debuffs.
 	 */
 	readonly modifier_bex_madness_debuff: {
-		new (...args: ConstructorParameters<typeof Modifier>): modifier_bex_madness_debuff
+		new (...args: ConstructorParameters<typeof StatModifier>): modifier_bex_madness_debuff
 		readonly prototype: modifier_bex_madness_debuff
 	}
 	/**

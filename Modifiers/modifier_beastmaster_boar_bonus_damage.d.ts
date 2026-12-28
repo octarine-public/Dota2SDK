@@ -1,3 +1,4 @@
 // AUTO-GENERATED - do not edit.
-declare class modifier_beastmaster_boar_bonus_damage extends Modifier {
+/** The damage Beastmaster's talent gives his razorback. */
+declare class modifier_beastmaster_boar_bonus_damage extends StatModifier {
 }
