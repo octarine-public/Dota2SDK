@@ -1,3 +1,4 @@
 // AUTO-GENERATED - do not edit.
-declare class modifier_windrunner_focusfire_dc extends Modifier {
+/** The Dark Carnival's Focus Fire on Windranger, with its own values. */
+declare class modifier_windrunner_focusfire_dc extends modifier_windrunner_focusfire {
 }

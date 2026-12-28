@@ -2598,7 +2598,11 @@ declare const Dota2SDK: {
 	readonly modifier_beastmaster_wild_axes: typeof modifier_beastmaster_wild_axes
 	readonly modifier_beastmaster_wild_axes_intrinsic: typeof modifier_beastmaster_wild_axes_intrinsic
 	readonly modifier_berserker_troll_break: typeof modifier_berserker_troll_break
-	/** On a horror of Cosmic Horrors for its life: its bites deal magical damage. */
+	/**
+	 * On a horror of Cosmic Horrors for its life: its bites deal magical damage, to a building
+	 * `building_damage_multiplier` percent of it, and it has the share of Bex's armor and magic
+	 * resistance the game sends with the modifier.
+	 */
 	readonly modifier_bex_cosmic_horror_behavior: {
 		new (...args: ConstructorParameters<typeof Modifier>): modifier_bex_cosmic_horror_behavior
 		readonly prototype: modifier_bex_cosmic_horror_behavior
@@ -2660,6 +2664,7 @@ declare const Dota2SDK: {
 		readonly prototype: modifier_bex_shriek_radial
 	}
 	readonly modifier_bex_tendril_behavior: typeof modifier_bex_tendril_behavior
+	readonly modifier_bex_tendril_slow: typeof modifier_bex_tendril_slow
 	readonly modifier_bex_unstoppable_madness_dc: typeof modifier_bex_unstoppable_madness_dc
 	readonly modifier_big_thunder_lizard_frenzy: typeof modifier_big_thunder_lizard_frenzy
 	readonly modifier_big_thunder_lizard_slam: typeof modifier_big_thunder_lizard_slam
@@ -2823,6 +2828,7 @@ declare const Dota2SDK: {
 	readonly modifier_ceremonial_robe_aura: typeof modifier_ceremonial_robe_aura
 	readonly modifier_change_tree_model_thinker: typeof modifier_change_tree_model_thinker
 	readonly modifier_chaos_knight_armageddon: typeof modifier_chaos_knight_armageddon
+	readonly modifier_chaos_knight_armageddons_flank: typeof modifier_chaos_knight_armageddons_flank
 	readonly modifier_chaos_knight_chaos_bolt_additional_debuff_delay: typeof modifier_chaos_knight_chaos_bolt_additional_debuff_delay
 	readonly modifier_chaos_knight_chaos_strike: typeof modifier_chaos_knight_chaos_strike
 	readonly modifier_chaos_knight_chaos_strike_debuff: typeof modifier_chaos_knight_chaos_strike_debuff
@@ -3929,6 +3935,7 @@ declare const Dota2SDK: {
 	readonly modifier_item_bear_cloak: typeof modifier_item_bear_cloak
 	readonly modifier_item_bear_cloak_effect: typeof modifier_item_bear_cloak_effect
 	readonly modifier_item_belt_of_strength: typeof modifier_item_belt_of_strength
+	readonly modifier_item_berserkers_hood_rage: typeof modifier_item_berserkers_hood_rage
 	readonly modifier_item_berserkers_sabatons: typeof modifier_item_berserkers_sabatons
 	readonly modifier_item_berserkers_sabatons_active: typeof modifier_item_berserkers_sabatons_active
 	readonly modifier_item_black_grimoire: typeof modifier_item_black_grimoire
@@ -3987,6 +3994,7 @@ declare const Dota2SDK: {
 	readonly modifier_item_chasm_stone: typeof modifier_item_chasm_stone
 	readonly modifier_item_chipped_vest: typeof modifier_item_chipped_vest
 	readonly modifier_item_circlet: typeof modifier_item_circlet
+	readonly modifier_item_claszian_timepiece: typeof modifier_item_claszian_timepiece
 	readonly modifier_item_claymore: typeof modifier_item_claymore
 	readonly modifier_item_cloak_of_flames: typeof modifier_item_cloak_of_flames
 	readonly modifier_item_cloak_of_flames_debuff: typeof modifier_item_cloak_of_flames_debuff
@@ -5829,6 +5837,7 @@ declare const Dota2SDK: {
 	readonly modifier_queenofpain_sonic_wave_knockback: typeof modifier_queenofpain_sonic_wave_knockback
 	readonly modifier_queenofpain_succubus: typeof modifier_queenofpain_succubus
 	readonly modifier_radar_thinker: typeof modifier_radar_thinker
+	readonly modifier_radigull_egg: typeof modifier_radigull_egg
 	readonly modifier_radigull_eggstremism_slow: typeof modifier_radigull_eggstremism_slow
 	readonly modifier_rattletrap_armor_power: typeof modifier_rattletrap_armor_power
 	readonly modifier_rattletrap_battery_assault: typeof modifier_rattletrap_battery_assault
@@ -6349,6 +6358,7 @@ declare const Dota2SDK: {
 	readonly modifier_techies_land_mine: typeof modifier_techies_land_mine
 	readonly modifier_techies_land_mine_burn: typeof modifier_techies_land_mine_burn
 	readonly modifier_techies_land_mines_charge_counter: typeof modifier_techies_land_mines_charge_counter
+	readonly modifier_techies_mad_pips: typeof modifier_techies_mad_pips
 	readonly modifier_techies_minefield_sign_aura: typeof modifier_techies_minefield_sign_aura
 	readonly modifier_techies_minefield_sign_dc: typeof modifier_techies_minefield_sign_dc
 	readonly modifier_techies_minefield_sign_dc_aura: typeof modifier_techies_minefield_sign_dc_aura
@@ -6539,6 +6549,7 @@ declare const Dota2SDK: {
 	readonly modifier_underlord_portal_fire: typeof modifier_underlord_portal_fire
 	readonly modifier_underlord_portal_fire_effect: typeof modifier_underlord_portal_fire_effect
 	readonly modifier_underlord_portal_fx: typeof modifier_underlord_portal_fx
+	readonly modifier_underlord_portal_shot_slow: typeof modifier_underlord_portal_shot_slow
 	readonly modifier_underlord_portal_warp_channel: typeof modifier_underlord_portal_warp_channel
 	readonly modifier_underlord_underling_autoattack: typeof modifier_underlord_underling_autoattack
 	/**
