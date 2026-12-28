@@ -1,3 +1,6 @@
 // AUTO-GENERATED - do not edit.
-declare class modifier_item_dc_penta_edged_sword extends Modifier {
+/**
+ * The Dark Carnival's Penta-Edged Sword: armor, and a longer cast range for a melee bearer too.
+ */
+declare class modifier_item_dc_penta_edged_sword extends modifier_item_penta_edged_sword {
 }

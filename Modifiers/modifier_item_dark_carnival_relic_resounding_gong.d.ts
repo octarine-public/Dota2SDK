@@ -1,3 +1,3 @@
 // AUTO-GENERATED - do not edit.
-declare class modifier_item_dark_carnival_relic_resounding_gong extends Modifier {
+declare class modifier_item_dark_carnival_relic_resounding_gong extends ValueOverrideModifier {
 }

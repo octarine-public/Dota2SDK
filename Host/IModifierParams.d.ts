@@ -14,8 +14,9 @@ declare interface IModifierParams {
 	 */
 	readonly SourceIndex?: number
 	/**
-	 * Entity index of the ability a cast range reading is about (`Ability.CastRange`): items and
-	 * talents widen no ability cast as an attack or at nothing.
+	 * Entity index of the ability a cast range, mana cost or cast time reading is about
+	 * (`Ability.CastRange`, `Ability.ManaCost`): items and talents widen no ability cast as an
+	 * attack or at nothing, and some relics serve one ability alone.
 	 */
 	readonly AbilityIndex?: number
 	/**

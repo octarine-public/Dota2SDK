@@ -1,3 +1,4 @@
 // AUTO-GENERATED - do not edit.
-declare class modifier_item_dark_carnival_relic_claddish_cutlass extends Modifier {
+/** Claddish Cutlass: Tidebringer in charges, each restored in the time of its cooldown. */
+declare class modifier_item_dark_carnival_relic_claddish_cutlass extends ValueOverrideModifier {
 }

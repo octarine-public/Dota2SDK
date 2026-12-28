@@ -1,3 +1,3 @@
 // AUTO-GENERATED - do not edit.
-declare class modifier_sniper_headshot_dc extends Modifier {
+declare class modifier_sniper_headshot_dc extends modifier_sniper_headshot {
 }

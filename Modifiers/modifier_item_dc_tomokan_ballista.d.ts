@@ -1,3 +1,3 @@
 // AUTO-GENERATED - do not edit.
-declare class modifier_item_dc_tomokan_ballista extends Modifier {
+declare class modifier_item_dc_tomokan_ballista extends StatModifier {
 }

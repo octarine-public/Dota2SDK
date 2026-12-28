@@ -220,6 +220,13 @@ interface CDarkCarnival {
 	 */
 	HasWonWith(heroName: string): boolean
 	/**
+	 * Percent more the spells of the match's bosses deal at its difficulty: a share of
+	 * `m_flAscensionBonusDamagePerLevel` for each ascension level from
+	 * `m_nAscensionReducedScalingStartLevel` on. No other enemy's spells get any: what grows
+	 * with the difficulty there is the attack damage they are counted from.
+	 */
+	get BossSpellAmplification(): number
+	/**
 	 * The lowest difficulty (`GameRules.CustomGameDifficulty`) a win counts at for
 	 * {@link HasWonWith}.
 	 */

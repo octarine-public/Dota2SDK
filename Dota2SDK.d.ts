@@ -16,6 +16,7 @@ declare const Dota2SDK: {
 	readonly AttackProcModifier: typeof AttackProcModifier
 	readonly Attributes: typeof Attributes
 	readonly Barrack: typeof Barrack
+	readonly BarrierModifier: typeof BarrierModifier
 	/** What a blocker does for a tick, as `BlockSession.OrderOf` gives it. */
 	readonly BlockOrder: {
 		new (): BlockOrder
@@ -220,6 +221,7 @@ declare const Dota2SDK: {
 	readonly DOTA_UNIT_TARGET_FLAGS: typeof DOTA_UNIT_TARGET_FLAGS
 	readonly DOTA_UNIT_TARGET_TEAM: typeof DOTA_UNIT_TARGET_TEAM
 	readonly DOTA_UNIT_TARGET_TYPE: typeof DOTA_UNIT_TARGET_TYPE
+	readonly DamageBlockModifier: typeof DamageBlockModifier
 	readonly DamageHits: typeof DamageHits
 	/**
 	 * One rule of the damage over time a cast or a modifier deals a unit: a tick every `Interval`
@@ -604,6 +606,7 @@ declare const Dota2SDK: {
 	readonly SpeechBubbleManager: typeof SpeechBubbleManager
 	readonly SpiritBear: typeof SpiritBear
 	readonly SpreadingShapeTimeline: typeof SpreadingShapeTimeline
+	readonly StatModifier: typeof StatModifier
 	readonly StaticShapeTimeline: typeof StaticShapeTimeline
 	readonly StockInfo: typeof StockInfo
 	readonly TargetReaction: typeof TargetReaction
@@ -652,6 +655,7 @@ declare const Dota2SDK: {
 	readonly UnitPortalData: typeof UnitPortalData
 	readonly UnitPrediction: typeof UnitPrediction
 	readonly UnitReaction: typeof UnitReaction
+	readonly ValueOverrideModifier: typeof ValueOverrideModifier
 	readonly VambraceAttribute: typeof VambraceAttribute
 	readonly VisionSDK: typeof VisionSDK
 	readonly WardObserver: typeof WardObserver

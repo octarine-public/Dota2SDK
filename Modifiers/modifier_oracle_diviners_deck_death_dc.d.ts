@@ -1,3 +1,3 @@
 // AUTO-GENERATED - do not edit.
-declare class modifier_oracle_diviners_deck_death_dc extends Modifier {
+declare class modifier_oracle_diviners_deck_death_dc extends modifier_oracle_diviners_deck_death {
 }

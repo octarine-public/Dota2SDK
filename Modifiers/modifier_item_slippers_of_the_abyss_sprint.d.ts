@@ -1,3 +1,9 @@
 // AUTO-GENERATED - do not edit.
-declare class modifier_item_slippers_of_the_abyss_sprint extends Modifier {
+/**
+ * Slippers of the Abyss' sprint: attack speed, and speed and slow resistance by how its bearer
+ * attacks.
+ */
+declare class modifier_item_slippers_of_the_abyss_sprint extends StatModifier {
+	public readonly IsHidden = false
+	public get IsPurgable(): boolean
 }

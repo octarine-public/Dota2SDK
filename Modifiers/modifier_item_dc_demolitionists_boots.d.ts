@@ -1,3 +1,3 @@
 // AUTO-GENERATED - do not edit.
-declare class modifier_item_dc_demolitionists_boots extends Modifier {
+declare class modifier_item_dc_demolitionists_boots extends StatModifier {
 }

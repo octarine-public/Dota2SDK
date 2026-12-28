@@ -1,3 +1,4 @@
 // AUTO-GENERATED - do not edit.
-declare class modifier_item_dark_carnival_relic_medic_spring extends Modifier {
+/** Medic Spring: a longer cast range for Blast Off! alone. */
+declare class modifier_item_dark_carnival_relic_medic_spring extends StatModifier {
 }

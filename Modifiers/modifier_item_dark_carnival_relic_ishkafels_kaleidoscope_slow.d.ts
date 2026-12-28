@@ -1,3 +1,6 @@
 // AUTO-GENERATED - do not edit.
-declare class modifier_item_dark_carnival_relic_ishkafels_kaleidoscope_slow extends Modifier {
+declare class modifier_item_dark_carnival_relic_ishkafels_kaleidoscope_slow extends StatModifier implements IDebuff {
+	public readonly IsHidden = false
+	public readonly DebuffModifierName: string
+	public IsDebuff(): this is IDebuff
 }

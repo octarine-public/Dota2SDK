@@ -144,6 +144,11 @@ declare class Modifier {
 	 */
 	public NetworkMovementSpeed: number
 	/**
+	 * A number the game sends with the modifier as `move_slow`, 0 when none: a percent of the
+	 * bearer's move speed it takes.
+	 */
+	public NetworkMoveSlow: number
+	/**
 	 * Percent of its full strength the modifier was applied at (`IModifier.Effectiveness`), 100
 	 * by default: its special values marked `apply_effectiveness` are read scaled by it.
 	 */
