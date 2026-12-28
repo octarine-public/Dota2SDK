@@ -8,4 +8,6 @@ interface modifier_bex_madness_debuff extends StatModifier, IDebuff {
 	readonly IsHidden: false
 	readonly DebuffModifierName: string
 	IsDebuff(): this is IDebuff
+	get IsPurgable(): boolean
+	get IsPurgeException(): boolean
 }

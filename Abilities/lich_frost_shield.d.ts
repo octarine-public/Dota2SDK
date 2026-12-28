@@ -13,11 +13,14 @@ declare class lich_frost_shield extends Ability {
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 	/**
-	 * The shield keeps `damage_reduction` percent of every blow off the unit it is cast at, of any
-	 * type, as long as it lasts: a barrier with no end taking that share (`BarrierShare`).
+	 * The shield keeps `damage_reduction` percent of each attack of an enemy hero off the unit it is
+	 * cast at as long as it lasts: a barrier with no end taking that share (`BarrierShare`) of
+	 * attacks alone (`BarrierOfAttacks`).
 	 */
 	public BarrierOn(_target: Unit): number
 	public get BarrierShare(): number
+	/** A spell's damage comes through it. */
+	public get BarrierOfAttacks(): boolean
 	/** It stands `duration`. */
 	public GuardDuration(_target: Unit): number
 }

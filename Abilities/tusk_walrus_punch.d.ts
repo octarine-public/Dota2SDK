@@ -1,6 +1,6 @@
 // AUTO-GENERATED - do not edit.
 declare class tusk_walrus_punch extends Ability implements INuke {
-	public get DamageType(): DAMAGE_TYPES
+	public DamageTypeOf(): DAMAGE_TYPES
 	public IsNuke(): this is INuke
 	/**
 	 * Tusk's attack at the roll `context` asks for, the lowest with none named; as a crit with

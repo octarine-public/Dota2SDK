@@ -7,7 +7,7 @@ declare class abaddon_borrowed_time extends Ability implements IShield {
 	 * Magical: the burn of its talent, the only damage it deals, takes the target's magic
 	 * resistance; the data gives it no type.
 	 */
-	public get DamageType(): DAMAGE_TYPES
+	public DamageTypeOf(): DAMAGE_TYPES
 	/**
 	 * With its talent, Borrowed Time burns the enemies around Abaddon while it lasts:
 	 * `immolate_damage` a second over each `immolate_tick`, the first a tick after it begins, on
@@ -17,4 +17,8 @@ declare class abaddon_borrowed_time extends Ability implements IShield {
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 	/** Its cast, which a stun lets through, lays a strong dispel on Abaddon: stuns and hexes go too. */
 	public get DispelsCaster(): SPELL_DISPELLABLE_TYPES
+	/** All damage he takes heals him while it lasts, its states landing all the same. */
+	public get GuardsDamage(): boolean
+	/** It lasts `duration`. */
+	public GuardDuration(_target: Unit): number
 }

@@ -1,7 +1,11 @@
 // AUTO-GENERATED - do not edit.
 declare class necrolyte_death_pulse extends Ability implements IHealthRestore<Unit>, INuke {
+	/** The game sends its bolts past any dodge. */
+	public get Disjointable(): boolean
 	/** Its pulse spreads out of the caster at its `Speed`. */
 	public get SpreadsFromCaster(): boolean
+	/** A bolt of its own goes at each unit. */
+	public get SeeksUnits(): boolean
 	public get RestoresAlly(): boolean
 	public get RestoresSelf(): boolean
 	public get InstantRestore(): boolean

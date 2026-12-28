@@ -8,4 +8,8 @@ declare class phantom_assassin_phantom_strike extends Ability {
 	public TargetTeamOf(): DOTA_UNIT_TARGET_TEAM
 	/** A hero or a creep. */
 	public TargetTypeOf(): DOTA_UNIT_TARGET_TYPE
+	/** Nothing of it lies on an enemy: its data marks the attack speed it gives her. */
+	public DispellableOf(): SPELL_DISPELLABLE_TYPES
+	/** The game refuses it on its caster. */
+	public get MayAimAtCaster(): boolean
 }

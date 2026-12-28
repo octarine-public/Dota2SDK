@@ -11,6 +11,8 @@ declare class crystal_maiden_freezing_field extends Ability {
 	public get ChannelLands(): boolean
 	/** Radius of each explosion of the field, in units: `explosion_radius` at its level. */
 	public ExplosionRadius(): number
+	/** An explosion as far off as they fall, `explosion_max_dist`, still strikes as far as it is wide, past `radius`. */
+	public get StrayReach(): number
 	/**
 	 * Seconds between two explosions of the field: its duration over `num_explosions`, Aghanim's
 	 * Scepter adding `shard_bonus_explosion` percent of them (100 a field, 120 with it).

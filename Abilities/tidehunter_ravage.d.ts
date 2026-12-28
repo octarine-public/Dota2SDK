@@ -9,6 +9,8 @@ declare class tidehunter_ravage extends Ability implements INuke {
 	 * second after the cast goes off, 550 away 0.4 s after.
 	 */
 	public get WaveLead(): number
+	/** Its spikes take what stands within 225 of where they run, before them or behind. No data of the game says. */
+	public get WaveDepth(): number
 	/** It stuns at once and hurts as the unit comes down from the toss. */
 	public get BlowLag(): number
 	/** An enemy's not a unit it has thrown up already: what that one is still to take is `modifier_tidehunter_ravage`'s. */

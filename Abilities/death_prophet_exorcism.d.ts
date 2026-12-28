@@ -11,6 +11,12 @@ declare class death_prophet_exorcism extends Ability {
 	public static readonly TurnTime = 1.45
 	public get Speed(): number
 	public GetBaseAOERadiusForLevel(level: number): number
+	/**
+	 * As an enemy's, the strikes of all its spirits on a unit staying within `radius` of her: each
+	 * flies out half as far and back and turns round (`TurnTime`) between two of its own. Our own
+	 * are counted off her modifier, as they come.
+	 */
+	public DamageOverTime(out: DamageTicks, level: number): boolean
 	/** How far a strike's roll at `strength` is from its `average_damage`. */
 	public TickBonus(_target: Unit, strength?: ATTACK_DAMAGE_STRENGTH): number
 	/** Chance a strike told for a unit comes: nearly sure, never quite. */

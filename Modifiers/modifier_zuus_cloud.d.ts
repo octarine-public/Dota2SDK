@@ -8,4 +8,10 @@ declare class modifier_zuus_cloud extends AttackCountModifier {
 	public get IsPurgable(): boolean
 	/** Notes that the cloud struck at the game time `time`. */
 	public Struck(time: number): void
+	/** Its next strike, once it has recharged from the last; the tick after it forms for a cloud not seen to strike. */
+	public get StrikesAt(): number
+	/** Recharged, it strikes whoever comes. */
+	public get StrikeWaits(): boolean
+	/** It strikes one unit: the closest it may, no other while that is in its reach. */
+	public MayStrike(unit: Unit): boolean
 }

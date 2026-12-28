@@ -7,6 +7,12 @@
  * `ThreatSigns.Projectile` gives this class for it.
  */
 declare class hoodwink_acorn_shot extends Ability implements INuke {
+	/** The acorn strikes as an attack of Hoodwink's. */
+	public get StrikesAsAttack(): boolean
+	/** Dodged, the acorn plants a tree where it comes down and bounces off it at the nearest enemy. */
+	public get LandsDodged(): boolean
+	/** It bounces off that tree as far as off a unit: `bounce_range`. */
+	public get DodgedReach(): number
 	public get ProjectileAttachment(): string
 	public IsNuke(): this is INuke
 	public GetBaseSpeedForLevel(level: number): number

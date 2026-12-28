@@ -16,6 +16,14 @@ declare class magnataur_horn_toss extends Ability implements INuke {
 	public get DestinationOffset(): number
 	/** The width of what it takes about Magnus's facing, in degrees: half of it either way. */
 	public get PullAngle(): number
+	/** It takes what Magnus has before him (`Tosses`). */
+	public get TakesAhead(): boolean
+	/** To the far side of its area from him: the spot its search is centred on is ahead of him. */
+	public ReachOf(_target: Unit): number
+	/** Its area lies round the spot `PullOffset` ahead of Magnus. */
+	public ModifyInput(input: PredictionInput): void
+	/** Of what its area takes the toss keeps only what is before Magnus as he faces now (`Tosses`). */
+	public ModifyOutput(output: PredictionOutput): void
 	/** How long what it throws is in the air. */
 	public get AirDuration(): number
 	/**

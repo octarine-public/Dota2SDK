@@ -16,6 +16,8 @@ interface IParticleRoles<T extends Ability = Ability> {
 	 * `ActivationDelay` since it went off.
 	 */
 	readonly LandsAfter?: string
+	/** Seconds past `LandsAfter` it lands, the step of its own think: M.A.D.'s barrel. */
+	readonly LandsLag?: number
 	/**
 	 * Control point whose x is the seconds till the effect lands on the unit in `TargetEntity`,
 	 * for a cast through with its unit by then, a spell block of its asked as it went off: Glimpse's
@@ -43,6 +45,12 @@ interface IParticleRoles<T extends Ability = Ability> {
 	 */
 	readonly Lands?: boolean
 	/**
+	 * For one that `Lands`: whether its field stands its time (`Ability.LingersFor`) by itself, the
+	 * game letting the particle go as it makes it - Macropyre's fire. Any other field goes with its
+	 * particle.
+	 */
+	readonly Stands?: boolean
+	/**
 	 * Control point whose x is the radius the particle shows: one showing another radius than the
 	 * ability's `AOERadius` belongs to another ability sharing the particle - the Morphling boss
 	 * marks his Culling Blade and his Adaptive Strike with the same marker.
@@ -54,6 +62,12 @@ interface IParticleRoles<T extends Ability = Ability> {
 	readonly Flight?: boolean
 	/** Whether the flight's particle keeps reporting its position as it changes direction. */
 	readonly TrackFlight?: boolean
+	/**
+	 * Control point that goes with the unit the cast spawned (`ThreatUnit`), for one the game gives
+	 * no owner: the particle tells whose it is when its caster is in the fog of war - Illusory Orb,
+	 * which set out at the point in `Source`.
+	 */
+	readonly Spawned?: number
 	/**
 	 * Whether the particle shows a field round its caster, on him, while it lasts - going where he
 	 * goes: Scorched Earth's on Doom (`AuraSign`).
@@ -69,4 +83,10 @@ interface IParticleRoles<T extends Ability = Ability> {
 	 * (`AbilityPart`): the cloud Cogliacci leaves beside his ride.
 	 */
 	readonly Part?: new (ability: Ability) => AbilityPart<T>
+	/**
+	 * The part of the ability's effects a flight lays on those it passes over, ahead of what it
+	 * lands at its end: a threat of its own beside that one, its course the part's to tell
+	 * (`AbilityPart.GetParticleShapeTimeline`) - the frostbite of Ice Blast's ball.
+	 */
+	readonly Passing?: new (ability: Ability) => AbilityPart<T>
 }

@@ -17,6 +17,8 @@ declare class earthshaker_echo_slam extends Ability implements INuke {
 	 */
 	public EchoesAt(target: Unit): number
 	public get AppliesUnitState(): bigint
+	/** As far as the Aftershock goes that stuns; nobody without it. */
+	public HoldReachOf(target: Unit): number
 	/** It holds only the units within the Aftershock's range of Earthshaker, not all it strikes; an echo none. */
 	public StatesOnAt(target: Unit, time: number): bigint
 }

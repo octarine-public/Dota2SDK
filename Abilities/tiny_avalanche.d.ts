@@ -13,5 +13,7 @@ declare class tiny_avalanche extends Ability {
 	 * there.
 	 */
 	public get SkillShotType(): ESkillShotType
+	/** Each fall of the rocks stuns whoever is under them, from the first to the last. */
+	public StandsFor(_states: bigint): number
 	public get AppliesUnitState(): bigint
 }

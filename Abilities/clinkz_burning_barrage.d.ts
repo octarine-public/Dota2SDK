@@ -1,5 +1,7 @@
 // AUTO-GENERATED - do not edit.
 declare class clinkz_burning_barrage extends Ability implements INuke {
+	/** Each arrow strikes as an attack of Clinkz's. */
+	public get StrikesAsAttack(): boolean
 	/**
 	 * Speed of Burning Barrage's arrows in units a second: 1200, a number its data does not give.
 	 * Each arrow of it gets this as its `LinearProjectile.Speed` when it appears.

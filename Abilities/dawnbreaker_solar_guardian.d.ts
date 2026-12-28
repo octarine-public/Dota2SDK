@@ -5,6 +5,8 @@
  */
 declare class dawnbreaker_solar_guardian extends Ability {
 	public get AppliesUnitState(): bigint
+	/** The stun lands with her, after the channel and the flight. */
+	public get HitStateLag(): number
 	public GetBaseAOERadiusForLevel(level: number): number
 	/**
 	 * The pulses where she comes down, from the channel's start until she lands - its channel and
@@ -25,4 +27,6 @@ declare class dawnbreaker_solar_guardian extends Ability {
 	public get MovesCaster(): boolean
 	/** The whole map: she lands beside an allied hero wherever it is (the data's cast range is 0). */
 	public get CastRange(): number
+	/** A strong dispel takes off its stun, which the data does not mark. */
+	public DispellableOf(): SPELL_DISPELLABLE_TYPES
 }

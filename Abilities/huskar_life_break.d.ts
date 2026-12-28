@@ -12,6 +12,8 @@ declare class huskar_life_break extends FlightGuard implements INuke {
 	 * charge, and when no such projectile was found.
 	 */
 	public CurrentProjectile: Nullable<TrackingProjectile>
+	/** He flies himself, past any dodge. */
+	public get Disjointable(): boolean
 	public IsNuke(): this is INuke
 	public GetBaseCastRangeForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number

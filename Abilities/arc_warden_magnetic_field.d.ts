@@ -40,4 +40,13 @@ declare class arc_warden_magnetic_field extends Ability implements IBuff, IShiel
 	public TakesWithin(unit: Unit): number
 	public GetBaseAOERadiusForLevel(level: number): number
 	public get AppliesUnitState(): bigint
+	/** No state keeps harm off whom it takes in: an evasion does (`EvadesAttacksOf`). */
+	public get GuardUnitState(): bigint
+	/** Laid at the point of its self-cast (`StatesSpotOf`), it takes its caster in. */
+	public get StatesOnCaster(): boolean
+	/** The point of its self-cast (`DoubleTapPoint`). */
+	public StatesSpotOf(caster: Unit): Nullable<Vector3>
+	public get EvadesAttacks(): boolean
+	/** Laid as its self-cast lays it, it lets in the attacks from within its radius. */
+	public EvadesAttacksOf(attacker: Unit, target: Unit): boolean
 }

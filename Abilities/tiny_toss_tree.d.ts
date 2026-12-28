@@ -1,6 +1,8 @@
 // AUTO-GENERATED - do not edit.
 /** Tree Throw: Tiny's attack with `bonus_damage` on the unit the tree hits and all round it. */
 declare class tiny_toss_tree extends Ability implements INuke {
+	/** The tree strikes as an attack of Tiny's. */
+	public get StrikesAsAttack(): boolean
 	public get ProjectileAttachment(): string
 	public IsNuke(): this is INuke
 	public GetBaseSpeedForLevel(level: number): number

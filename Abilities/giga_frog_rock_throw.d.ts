@@ -12,6 +12,8 @@ declare class giga_frog_rock_throw extends Ability {
 	/** It lands as a circle on the point it is thrown at, not along the frog's facing. */
 	public get SkillShotType(): ESkillShotType
 	public GetBaseAOERadiusForLevel(level: number): number
+	/** Its data times the rock's flight. */
+	public get TimesFlight(): boolean
 	/**
 	 * `min_travel_time` for a point at `min_range` or nearer, where the rock lands at the nearest,
 	 * `max_travel_time` at its cast range or farther, in proportion between.

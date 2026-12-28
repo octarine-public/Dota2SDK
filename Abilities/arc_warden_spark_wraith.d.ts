@@ -1,5 +1,7 @@
 // AUTO-GENERATED - do not edit.
 declare class arc_warden_spark_wraith extends Ability implements INuke {
+	/** The game sends its projectile past any dodge. */
+	public get Disjointable(): boolean
 	public IsNuke(): this is INuke
 	public GetRawDamage(target: Unit): number
 	public GetBaseAOERadiusForLevel(level: number): number

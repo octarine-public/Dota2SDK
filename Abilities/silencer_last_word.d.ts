@@ -8,6 +8,10 @@
 declare class silencer_last_word extends Ability implements IDebuff {
 	public readonly DebuffModifierName = "modifier_silencer_last_word"
 	public IsDebuff(): this is IDebuff
+	/** The silence of the pop. */
+	public get MoreUnitState(): bigint
+	/** The silence comes as the curse runs out. */
+	public get MoreComesLater(): boolean
 	public GetBaseAOERadiusForLevel(level: number): number
 	/**
 	 * With the level 20 area talent (`radius` > 0) Last Word is an area spell the game takes cast
@@ -23,4 +27,6 @@ declare class silencer_last_word extends Ability implements IDebuff {
 	 * aims for that landing. A cast that renews it does not put the damage off.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number, target?: Unit): boolean
+	/** The damage the curse deals `target` as it runs out, before its reductions. */
+	public PopDamage(target: Unit, level?: number): number
 }

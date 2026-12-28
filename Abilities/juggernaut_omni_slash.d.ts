@@ -1,5 +1,7 @@
 // AUTO-GENERATED - do not edit.
 declare class juggernaut_omni_slash extends Ability {
+	/** Each slash is an attack of Juggernaut's. */
+	public get StrikesAsAttack(): boolean
 	public GetBaseAOERadiusForLevel(level: number): number
 	/** Juggernaut slashes invulnerable and immune to spells for its `duration`. */
 	public get AppliesUnitState(): bigint

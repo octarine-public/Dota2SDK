@@ -14,4 +14,8 @@ declare class dark_willow_shadow_realm extends Ability implements IBuff {
 	public get StatesOnCaster(): boolean
 	/** She is in the realm `fade_time` after the cast. */
 	public GetBaseActivationDelayForLevel(level: number): number
+	/** Her fade into the realm dodges the projectiles flying at her. */
+	public get Disjoints(): boolean
+	/** The dodge comes as the fade ends: `fade_time` after the cast. */
+	public get DisjointDelay(): number
 }

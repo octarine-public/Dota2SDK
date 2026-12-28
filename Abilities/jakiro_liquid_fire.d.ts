@@ -1,5 +1,7 @@
 // AUTO-GENERATED - do not edit.
 declare class jakiro_liquid_fire extends Ability {
+	/** The burn is laid round its target as the attack ends, landed or not. */
+	public get StrikesOnMiss(): boolean
 	public GetBaseAOERadiusForLevel(level: number): number
 	/**
 	 * The burn the fiery attack lays on the units within `radius` of its target: `damage` and

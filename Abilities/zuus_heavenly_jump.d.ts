@@ -33,5 +33,11 @@ declare class zuus_heavenly_jump extends Ability implements INuke {
 	 * const jump = zeus.GetAbilityByClass(zuus_heavenly_jump)
 	 * const lands = jump?.MotionOn(zeus, zeus.Position, zeus.Position, landsAt)?.EndPosition
 	 */
-	public MotionOn(target: Unit, _from: Vector3, _toward: Vector3, landsAt: number): Nullable<Motion>
+	public MotionOn(target: Unit, from: Vector3, _toward: Vector3, landsAt: number): Nullable<Motion>
+	/** The hop `MotionOn` gives Zeus facing the way `way`: along it. */
+	public MotionAlong(target: Unit, _from: Vector3, way: Vector3, landsAt: number): Nullable<Motion>
+	/** He hops the way he faces. */
+	public get MovesAlongFacing(): boolean
+	/** He hops `hop_distance`; its `range` is the shock's. */
+	public get MoveLength(): number
 }

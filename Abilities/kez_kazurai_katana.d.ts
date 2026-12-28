@@ -12,6 +12,8 @@ declare class kez_kazurai_katana extends Ability {
 	public HealFromBlow(healed: Unit, target: Unit, damage: number): number
 	public get AbilityBehaviorMask(): DOTA_ABILITY_BEHAVIOR
 	public get AppliesUnitState(): bigint
+	/** The impale's first swing alone comes with a gesture of its own. */
+	public RidesSwing(gesture: Nullable<GameActivity>): boolean
 	/**
 	 * What the impale's second strike deals at once of the bleeding on `target`, before its armor:
 	 * `bleed_as_rupture_pct` percent of the stacks on it, `max_stacks` at most, and the bleeding is

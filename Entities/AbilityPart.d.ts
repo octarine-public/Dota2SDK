@@ -13,7 +13,11 @@ declare abstract class AbilityPart<T extends Ability = Ability> implements IThre
 	public get DamageType(): DAMAGE_TYPES
 	public get HitUnitState(): bigint
 	public get CanHitSpellImmuneEnemy(): boolean
+	public get KeptOffBy(): bigint
+	public get DispelsFirst(): SPELL_DISPELLABLE_TYPES
 	public get IsAttack(): boolean
+	public get StrikesAsAttack(): boolean
+	public get StrikesOnMiss(): boolean
 	public get MovesTarget(): boolean
 	public MovesTargetFor(target: Unit): number
 	public get SetsBack(): boolean
@@ -26,9 +30,16 @@ declare abstract class AbilityPart<T extends Ability = Ability> implements IThre
 	/** What a unit beside the one it is bound to takes of it instead: itself, unless a part says else. */
 	public get Beside(): Nullable<IThreatAbility>
 	public get HoldsAtOnce(): boolean
+	public get HurtsBefore(): number
 	/** None: a part's blow comes as the part does. */
 	public get BlowLag(): number
 	public get LingersFor(): number
+	/** None: a part strikes in its own area. */
+	public get StrayReach(): number
+	/** None: a part lands once, unless it says else. */
+	public StandsFor(_states: bigint): number
+	/** None: a part strikes a unit once. */
+	public TakesTargetFor(_hull: number): number
 	public get CollisionFlags(): CollisionFlag
 	public get CollisionTeam(): CollisionTeam
 	public get FlatFront(): boolean
@@ -36,6 +47,8 @@ declare abstract class AbilityPart<T extends Ability = Ability> implements IThre
 	public get TriggersSpellBlock(): boolean
 	public get Radius(): number
 	public get SplashRadius(): number
+	public get LandsDodged(): boolean
+	public get DodgedReach(): number
 	public get WaveSpan(): number
 	public HasTargetFlags(flag: DOTA_UNIT_TARGET_FLAGS): boolean
 	/** Where the part may go (`TargetsAt`) and its ability gets to. */

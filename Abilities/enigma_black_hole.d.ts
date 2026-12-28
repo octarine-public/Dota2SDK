@@ -1,5 +1,7 @@
 // AUTO-GENERATED - do not edit.
 declare class enigma_black_hole extends Ability {
+	/** The hole draws in whoever is near it until it ends. */
+	public StandsFor(_states: bigint): number
 	public get AppliesUnitState(): bigint
 	/**
 	 * The hole stands from the channel's start and is a threat of its own; the end of the channel

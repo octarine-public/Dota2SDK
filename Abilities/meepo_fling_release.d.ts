@@ -17,4 +17,6 @@ declare class meepo_fling_release extends Ability implements INuke {
 	 * flying (`modifier_meepo_fling_held`, `modifier_meepo_flung`); the game turns others down.
 	 */
 	public CanTarget(unit: Unit): boolean
+	/** The game refuses it on its caster. */
+	public get MayAimAtCaster(): boolean
 }

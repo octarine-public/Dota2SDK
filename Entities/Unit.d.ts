@@ -2357,7 +2357,7 @@ declare class Unit extends Entity {
 	/**
 	 * The damage over time a dispel of strength `dispel` landing at the game time `from` spares the
 	 * unit: what the modifiers it takes off (`Modifier.DispelledBy`) would deal it after `from`, at
-	 * the highest roll.
+	 * the highest roll - nothing of a field's that lays its own anew while the unit stands in it.
 	 * @example
 	 * const spared = hero.DispelSpares(manta.DispelsCaster, hero.ResponseTime(manta))
 	 */
@@ -2518,7 +2518,8 @@ declare class Unit extends Entity {
 	public HoldForecast(until: number, attackers?: readonly Unit[]): IHoldForecast
 	/**
 	 * Whether `response`, cast now at `at` (this unit by default), takes effect (`ResponseTime`)
-	 * before `threat` lands on the unit: its order, turn, cast point and activation all fit.
+	 * before `threat` lands on the unit, or takes hold of it ahead of its blow
+	 * (`Threat.TakesFrom`): its order, turn, cast point and activation all fit.
 	 */
 	public CanResolve(threat: Threat, response: Ability, at?: Unit | Vector3): boolean
 	/**
@@ -2528,11 +2529,21 @@ declare class Unit extends Entity {
 	 * a script's orders the humanizer holds, with no pause or reaction.
 	 * @param at Where it is cast; an enemy for one that puts its states on its caster, such as
 	 * Omnislash (`Ability.StatesTargetOf`).
+	 * @param options How its cast is timed instead of as an escape of now.
 	 * @example
 	 * const lands = threat.ImpactTime(hero, PredictionSDK.Tuning.ThreatHorizon)
 	 * const centred = hero.ResponseTime(manta) + manta.GetAppliedDuration(hero) / 2 >= lands
 	 */
-	public ResponseTime(response: Ability, at?: Unit | Vector3): number
+	public ResponseTime(response: Ability, at?: Unit | Vector3, options?: ICastTimelineOptions): number
+	/**
+	 * Game time `response`, cast now, takes the projectiles flying at this unit off it
+	 * (`Ability.Disjoints`): as its cast ends, ahead of any delay of its states (Blur's fade) but
+	 * after the dodge's own (`Ability.DisjointDelay`: Shadow Realm).
+	 * @param options How its cast is timed instead of as an escape of now.
+	 * @example
+	 * const dodged = threat.DodgedAt(hero, hero.DodgeTime(blink))
+	 */
+	public DodgeTime(response: Ability, options?: ICastTimelineOptions): number
 	/**
 	 * The nearest spot no threat covers that the unit can walk to unharmed before the earliest of
 	 * `threats` lands, with when the walk has to start: at its expected speed (`WalkDistance`), turn
@@ -2544,7 +2555,8 @@ declare class Unit extends Entity {
 	 * (`Threat.BoundTo`).
 	 * @param threats `Threats` by default; leave out a field the unit is to stay in.
 	 * @param speedUp A buff that quickens the unit (`Ability.SpeedsUp`: Phase Boots): the walk
-	 * starts once it is up (`ResponseTime`), at the speed it gives, its cast in `Escape.Travel`.
+	 * starts as its cast ends, ahead of its fade (`Ability.StateDelay`), at the speed it gives, its
+	 * cast in `Escape.Travel`.
 	 * @example
 	 * const escape = hero.Escape()
 	 * if (escape !== undefined && escape.Due) {
@@ -2583,11 +2595,11 @@ declare class Unit extends Entity {
 	public SafeRoute(goal: Vector3, reach?: number, stay?: number, horizon?: number): Nullable<SafeRoute>
 	/**
 	 * Where a cast of `ability` that moves the unit (a blink, a push, a dash: `Ability.MotionOn`)
-	 * sets it down clear of `threats` before the earliest it escapes lands, with when to cast: a
-	 * spot it can stand at that no threat in the store covers, reached through none, out of reach
-	 * of a cast at it still in its cast point, and no nearer a seen enemy hero while another will
-	 * do. Spots lie each way round the unit within its cast range, at the ground under the cursor
-	 * and at its double tap (`Ability.DoubleTapPoint`).
+	 * sets it down clear of `threats` before the earliest it escapes lands, or has it clear on its
+	 * way by then (Enchant Totem's long leap), with when to cast: a spot it can stand at that no
+	 * threat covers, reached through none till its `Escape.Deadline`, out of reach of a cast at it
+	 * still in its cast point, no nearer a seen enemy hero while another will do; each way round it
+	 * within its cast range, at the cursor and at its double tap (`Ability.DoubleTapPoint`).
 	 * @param threats `Threats` by default. A field the unit stands in (`Threat.Lingers`) sets no
 	 * time to land by: it is left at once, `Escape.Impact` the game time the cast sets the unit
 	 * down; leave out one the unit is to stay in. So is a field still to land (`Ability.LingersFor`)
@@ -2596,11 +2608,13 @@ declare class Unit extends Entity {
 	 * the unit faces, one at a point only to its double tap or the cursor, and none that has to be
 	 * aimed (`Ability.MovesTo`, `Ability.MovesOnto`).
 	 * @param spot The nearest spot, the farthest, or the double tap first (`EEscapeSpot`); a cast
-	 * at a point tries straight ahead first, needing no turn.
+	 * at a point tries straight ahead first, needing no turn, unless it takes time on its way and is
+	 * sooner clear another way.
 	 * @returns The point to cast at (`Escape.Position`) or the unit, for a cast that goes at one
 	 * (`Escape.Target`), with the dispatch, turn, cast point and motion in `Escape.Travel`.
 	 * `undefined` for an ability that moves the unit nowhere, with no such spot, or with no threat
-	 * it takes the unit out of.
+	 * it takes the unit out of. Out of all its `Threats` it is searched for once in the world as it
+	 * stands (`SharedSDK.WorldVersion`).
 	 * @example
 	 * const escape = hero.BlinkEscape(blink, hero.Threats, true, EEscapeSpot.Home)
 	 * if (escape !== undefined && escape.Due) {

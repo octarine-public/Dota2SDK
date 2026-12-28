@@ -20,4 +20,6 @@ declare class nyx_assassin_vendetta extends Ability implements IBuff {
 	 * pure bonus: the cast itself deals nothing. While it lasts his attack brings the bonus already.
 	 */
 	public GetDamage(target: Unit, context?: IDamageContext): number
+	/** Hidden, he walks `movement_speed` percent faster. */
+	public SpeedsUp(caster: Unit): number
 }

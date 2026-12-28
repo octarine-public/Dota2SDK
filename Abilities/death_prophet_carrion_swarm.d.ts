@@ -12,6 +12,8 @@ declare class death_prophet_carrion_swarm extends Ability implements INuke {
 	public get FrontLead(): number
 	public get ThreatReach(): number
 	public get EndRadius(): number
+	/** The swarm is round: it takes a unit until the whole of it is past. */
+	public PassesFor(hull: number): number
 	public IsNuke(): this is INuke
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number

@@ -15,6 +15,7 @@ declare class undying_soul_rip extends Ability implements IHealthRestore<Unit>, 
 	public TargetTypeOf(): DOTA_UNIT_TARGET_TYPE
 	public IsHealthRestore(): this is IHealthRestore<Unit>
 	public GetRawDamage(target: Unit): number
+	/** `damage_per_unit` for every unit it counts, as the damage at an enemy. */
 	public GetHealthRestore(_target: Unit): number
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseDamageForLevel(level: number): number

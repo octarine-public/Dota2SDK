@@ -6,7 +6,7 @@
 declare class item_rattlecage extends Item {
 	public get ProjectileAttachment(): string
 	/** Its projectiles are physical: the data names no type. */
-	public get DamageType(): DAMAGE_TYPES
+	public DamageTypeOf(): DAMAGE_TYPES
 	/** Its projectiles are damage reflected: no spell amplification raises them. */
 	public SpellAmplifyOn(): number
 	public GetBaseDamageForLevel(level: number): number

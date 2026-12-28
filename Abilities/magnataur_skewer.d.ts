@@ -9,9 +9,14 @@
 declare class magnataur_skewer extends Ability implements INuke {
 	public IsNuke(): this is INuke
 	public GetBaseCastRangeForLevel(level: number): number
+	/** Its projectile takes the first step of its way as the charge begins, Magnus a tick on. */
+	public get ChargeLead(): number
 	/** Its cast moves its caster: Magnus charges to the point. */
 	public get MovesCaster(): boolean
-	/** The rush cast from `from` at `toward`, starting at `landsAt`: `skewer_speed` fast toward the point, `range` that way at most (`EndFrom`). */
+	/**
+	 * The rush cast from `from` at `toward`, starting at `landsAt`: `skewer_speed` fast toward the
+	 * point, `range` that way at most (`EndFrom`), in whole ticks - up to one's way short of it.
+	 */
 	public MotionOn(target: Unit, from: Vector3, toward: Vector3, landsAt: number): Nullable<Motion>
 	public GetBaseSpeedForLevel(level: number): number
 	public GetBaseAOERadiusForLevel(level: number): number

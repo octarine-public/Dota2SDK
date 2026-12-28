@@ -1,5 +1,9 @@
 // AUTO-GENERATED - do not edit.
 declare class grimstroke_ink_creature extends Ability {
+	/** The creature is a unit, no projectile a dodge takes. */
+	public get Disjointable(): boolean
+	/** The creature latches onto a unit invulnerable or out of the game too, though not cast at one. */
+	public get KeptOffBy(): bigint
 	/** An enemy's creature latched on `target` already is told by its debuff, not as one still to come. */
 	public ReachesAt(target: Unit, time: number, pastBlock?: boolean): boolean
 	public GetBaseSpeedForLevel(level: number): number

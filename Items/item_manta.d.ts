@@ -15,8 +15,12 @@ declare class item_manta extends Item implements IBuff {
 	public get StatesOnCaster(): boolean
 	/** Its split dodges the projectiles flying at its caster that can be dodged. */
 	public get Disjoints(): boolean
+	/** The dodge comes first, the state after it. */
+	public get DodgesFirst(): boolean
 	/** Its illusions and the dispel it casts with open a fight: cast as it begins. */
 	public get IsCombatBuff(): boolean
 	/** Its split lays a basic dispel on its caster. */
 	public get DispelsCaster(): SPELL_DISPELLABLE_TYPES
+	/** The dispel comes as its split ends: `invuln_duration` after the cast. */
+	public DispelDelay(_target: Unit): number
 }

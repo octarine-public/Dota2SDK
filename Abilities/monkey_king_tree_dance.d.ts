@@ -86,7 +86,9 @@ declare class monkey_king_tree_dance extends Ability {
 	public PerchAt(position: Vector3): Nullable<Tree | TempTree>
 	/** The living tree within its cast range nearest `toward`, the trees in reach read once a tick. */
 	public TreeToward(toward: Vector3): Nullable<Tree | TempTree>
-	/** His leap at `leap_speed` onto the tree nearest `toward` (`TreeToward`); none with none. */
+	/** That of his longest leap, the fastest there is (`LeapTime`). */
+	public get RideSpeed(): number
+	/** His leap onto the tree nearest `toward` (`TreeToward`), `LeapTime` long; none with none. */
 	public MotionOn(target: Unit, from: Vector3, toward: Vector3, landsAt: number): Nullable<Motion>
 	/**
 	 * The living tree within the leap's cast range of Monkey King nearest `position`, no farther

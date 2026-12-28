@@ -4,4 +4,6 @@ declare class morphling_replicate extends Ability {
 	public TargetTeamOf(): DOTA_UNIT_TARGET_TEAM
 	/** A hero. */
 	public TargetTypeOf(): DOTA_UNIT_TARGET_TYPE
+	/** The game refuses it on its caster. */
+	public get MayAimAtCaster(): boolean
 }

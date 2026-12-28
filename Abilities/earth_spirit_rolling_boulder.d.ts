@@ -3,7 +3,8 @@
  * Rolling Boulder: after `delay` Earth Spirit rolls the way to the click, `distance` far at
  * `speed`, stopping at the first enemy hero he meets and stunning it. A Stone Remnant on his way
  * speeds the roll up to `RockSpeed` and sends it `RockReach` far - one that Geomagnetic Grip pulls
- * to him meets him on its way (`RemnantOnWay`, `TimeTo`).
+ * to him meets him on its way (`RemnantOnWay`, `TimeTo`). Rolling he is invulnerable, not in the
+ * delay before it.
  */
 declare class earth_spirit_rolling_boulder extends Ability {
 	/** The stun, `rock_bonus_duration` longer for a unit he meets past a remnant. */
@@ -62,4 +63,22 @@ declare class earth_spirit_rolling_boulder extends Ability {
 	 * const arrives = roll.TimeToPulled(enemy.Position, hero.Distance2D(enemy), enemy.Position)
 	 */
 	public TimeToPulled(to: Vector3, distance: number, from: Vector3): number
+	/** The stun is the unit's he rolls into, though the guard is his own (`StatesOnCaster`). */
+	public get HitUnitState(): bigint
+	/** Rolling, Earth Spirit is invulnerable. */
+	public get GuardUnitState(): bigint
+	/** The invulnerability is his own. */
+	public get StatesOnCaster(): boolean
+	/** Cast for it, he rolls the way he faces, no turn before it. */
+	public StatesSpotOf(caster: Unit): Nullable<Vector3>
+	/** He is invulnerable for as long as such a roll takes (`StatesSpotOf`). */
+	public GuardDuration(target: Unit): number
+	/** Its cast moves its caster: he rolls the way it is cast. */
+	public get MovesCaster(): boolean
+	/**
+	 * The roll toward `toward` from the game time `landsAt`, its delay over by then: its whole
+	 * distance whatever the point, farther and faster through a remnant on its way (`RemnantOnWay`),
+	 * and no farther than the first enemy hero he meets.
+	 */
+	public MotionOn(target: Unit, from: Vector3, toward: Vector3, landsAt: number): Nullable<Motion>
 }

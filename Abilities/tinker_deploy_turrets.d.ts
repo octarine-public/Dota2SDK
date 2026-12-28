@@ -1,4 +1,9 @@
 // AUTO-GENERATED - do not edit.
+/**
+ * Deploy Turrets: the turrets drop at the point after `drop_delay`, harming and throwing back every
+ * enemy within `drop_aoe_radius` - and Tinker himself, farther than them
+ * (`drop_knockback_distance_tinker`): a way out for him.
+ */
 declare class tinker_deploy_turrets extends Ability implements INuke {
 	public IsNuke(): this is INuke
 	public GetBaseAOERadiusForLevel(level: number): number
@@ -16,4 +21,13 @@ declare class tinker_deploy_turrets extends Ability implements INuke {
 	 * within `missile_target_range` of them at random - surely the one alone there.
 	 */
 	public TickChance(target: Unit, _tick: number): number
+	/** The drop by Tinker throws him back from it (`MovesTo`, `MotionOn`). */
+	public get MovesCaster(): boolean
+	/** The points all round Tinker, midway to the drop's edge: he stays in it till it comes down. */
+	public MovesTo(caster: Unit): Nullable<readonly Vector3[]>
+	/**
+	 * The throw the turrets dropped at `toward` at the game time `landsAt` give Tinker: straight
+	 * away from there, from where he is by then; none with him outside the drop.
+	 */
+	public MotionOn(target: Unit, _from: Vector3, toward: Vector3, landsAt: number): Nullable<Motion>
 }

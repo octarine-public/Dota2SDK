@@ -8,6 +8,8 @@ declare class primal_beast_onslaught extends Ability {
 	public GetBaseSpeedForLevel(level: number): number
 	public GetBaseDamageForLevel(level: number): number
 	public GetBaseAOERadiusForLevel(level: number): number
+	/** The whole windup, `max_charge_time`. */
+	public get WindsUpFor(): number
 	/**
 	 * How far the charge `caster` winds up runs if it is let go now: `max_distance` times its power,
 	 * which grows from `base_power` to the whole over `max_charge_time` of windup; none out of the

@@ -9,5 +9,5 @@ declare class item_sphere extends Item {
 	/** Its shell stays on the ally `block_cooldown`. */
 	public GuardDuration(_target: Unit): number
 	/** At an allied hero other than its bearer. */
-	public MayAimAt(target: IPredictionTarget): boolean
+	public get MayAimAtCaster(): boolean
 }

@@ -17,6 +17,8 @@ declare class storm_spirit_ball_lightning extends Ability {
 	public get AppliesUnitState(): bigint
 	/** The invulnerability is Storm Spirit's own on his way. */
 	public get StatesOnCaster(): boolean
+	/** Each `TravelStep` of the way costs mana (`TravelCostPerStep`). */
+	public get PaysForWay(): boolean
 	/** The ball ends where it was cast, wherever he is set down meanwhile. */
 	public get KeepsCourse(): boolean
 	/**

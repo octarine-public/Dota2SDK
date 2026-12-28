@@ -28,8 +28,18 @@ declare class spectre_reality extends Ability {
 	public SoonestLandingOn(target: Unit): number
 	/** The fear on a unit near the illusion of Haunt it goes to (`ComesOutOf`), unless that is immune to it. */
 	public StatesOnAt(target: Unit, time: number): bigint
+	/** It takes him to an illusion of his (`MovesTo`). */
+	public get NeedsAnchor(): boolean
 	/** Where his illusions stand: a Reality aimed nearest one takes him there. */
 	public MovesTo(caster: Unit): Nullable<readonly Vector3[]>
 	/** Where a Reality toward `toward` sets Spectre down: at his illusion nearest it, as it is now. */
 	public MotionOn(target: Unit, from: Vector3, toward: Vector3, landsAt: number): Nullable<Motion>
+	/** On the way to the illusion Spectre is invulnerable. */
+	public get AppliesUnitState(): bigint
+	/** The invulnerability is Spectre's own. */
+	public get StatesOnCaster(): boolean
+	/** Cast for its invulnerability, it goes to his illusion nearest `caster`; none without one. */
+	public StatesSpotOf(caster: Unit): Nullable<Vector3>
+	/** Spectre is invulnerable while he travels: `travel_time`. */
+	public GuardDuration(_target: Unit): number
 }

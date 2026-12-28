@@ -7,6 +7,8 @@
 declare class mars_arena_of_blood extends Ability {
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseActivationDelayForLevel(level: number): number
+	/** Its warriors keep in whoever is inside until it ends. */
+	public StandsFor(_states: bigint): number
 	/**
 	 * How near a warrior on the wall, beyond its hull, a unit carried by Spear of Mars is pinned:
 	 * a carry straight out from the centre pins it this far and its hull inside the wall at the

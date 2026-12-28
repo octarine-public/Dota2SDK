@@ -2,6 +2,8 @@
 declare class earth_spirit_magnetize extends Ability {
 	public get CastRange(): number
 	public GetBaseAOERadiusForLevel(level: number): number
+	/** It lands on a unit in a cyclone, and on one out of the game; its ticks hurt it once it is out. */
+	public get KeptOffBy(): bigint
 	/**
 	 * Magnetize deals its damage only as it ticks: `damage_per_second` over each half of its
 	 * `damage_interval`, the first that long after it lands, the last as it ends

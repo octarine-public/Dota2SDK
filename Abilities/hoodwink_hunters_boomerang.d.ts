@@ -7,6 +7,8 @@
 declare class hoodwink_hunters_boomerang extends Ability implements INuke {
 	/** It flies at the unit it is thrown at wherever that goes. */
 	public get AimsAtUnit(): boolean
+	/** The boomerang is a body of its own, no projectile a dodge takes. */
+	public get Disjointable(): boolean
 	/**
 	 * Seconds until the boomerang, thrown at a unit `distance` away, first comes within `radius` of
 	 * it: `min_throw_duration` to `max_throw_duration` by the distance for the whole way, a curve that
@@ -30,4 +32,6 @@ declare class hoodwink_hunters_boomerang extends Ability implements INuke {
 	public GetBaseSpeedForLevel(level: number): number
 	/** The boomerang's `damage` lands on the mark it lays: harder by the mark (`AmplificationOf`). */
 	public GetRawDamage(target: Unit): number
+	/** The game refuses it on its caster. */
+	public get MayAimAtCaster(): boolean
 }

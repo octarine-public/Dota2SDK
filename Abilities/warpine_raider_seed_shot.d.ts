@@ -5,4 +5,5 @@
  */
 declare class warpine_raider_seed_shot extends Ability {
 	public GetBaseDamageForLevel(level: number): number
+	public GetBaseSpeedForLevel(_level: number): number
 }

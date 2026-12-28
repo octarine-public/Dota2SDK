@@ -21,6 +21,8 @@ declare class disruptor_kinetic_field extends Ability implements IDebuff {
 	public IsDebuff(): this is IDebuff
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseActivationDelayForLevel(level: number): number
+	/** Its wall keeps in whoever is inside until it ends. */
+	public StandsFor(_states: bigint): number
 	/** The data names no targets: its wall keeps in the enemies in its area. */
 	public TargetTeamOf(): DOTA_UNIT_TARGET_TEAM
 	/** A hero or a creep. */

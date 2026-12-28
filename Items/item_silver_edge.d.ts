@@ -5,4 +5,6 @@ declare class item_silver_edge extends Item {
 	public GetBaseActivationDelayForLevel(level: number): number
 	/** Shadow Walk takes its bearer unseen into a fight, its first hit breaking the target's passives. */
 	public get IsCombatBuff(): boolean
+	/** Hidden, its bearer walks `windwalk_movement_speed` percent faster. */
+	public SpeedsUp(caster: Unit): number
 }

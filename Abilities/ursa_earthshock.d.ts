@@ -21,4 +21,10 @@ declare class ursa_earthshock extends Ability implements INuke, IDebuff {
 	 * (`CastDirection`) and `AOERadius` wide as he lands; in place when rooted or tethered.
 	 */
 	public GetShapeTimeline(input: PredictionInput, output: PredictionOutput): IShapeTimeline
+	/** He hops the way he faces: `LandsAhead` of him. */
+	public get MovesAlongFacing(): boolean
+	/** The hop a slam landing at `landsAt` gives `target`, Ursa, the way he faces (`MotionAlong`). */
+	public MotionOn(target: Unit, from: Vector3, _toward: Vector3, landsAt: number): Nullable<Motion>
+	/** The hop facing the way `way`: over `hop_duration`, the slam as it ends; none in place. */
+	public MotionAlong(target: Unit, _from: Vector3, way: Vector3, landsAt: number): Nullable<Motion>
 }

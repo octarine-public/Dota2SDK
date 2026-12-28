@@ -11,6 +11,8 @@ declare class medusa_stone_gaze extends Ability implements IDebuff {
 	public get FaceDuration(): number
 	/** The stone the gaze turns a unit to: stunned and frozen. */
 	public get HitUnitState(): bigint
+	/** A unit that looks at her all the while turns to stone in `FaceDuration`. */
+	public get HitStateLag(): number
 	/**
 	 * Game time `target`, looking at Medusa under this gaze now, turns to stone at the latest -
 	 * `FaceDuration` of looks in all, less what its earlier looks under the gaze took

@@ -2,11 +2,10 @@
 /** The Calling: revenants circle `dead_zone_distance` around the point, the area they slow and guard. */
 declare class muerta_the_calling extends Ability {
 	public GetBaseAOERadiusForLevel(level: number): number
-	/** The damage of a revenant passing through a unit on their ring, each time one does. */
-	public GetBaseDamageForLevel(level: number): number
 	/**
-	 * None at the unit it is cast at: the revenants circle it, `dead_zone_distance` away, touching
-	 * only a unit on their ring.
+	 * The damage of a revenant passing through a unit on their ring, each time one does. The cast
+	 * itself deals none at the unit it is aimed at: the revenants circle it, `dead_zone_distance`
+	 * away.
 	 */
-	public GetDamage(_target: Unit): number
+	public get RevenantDamage(): number
 }

@@ -4,4 +4,5 @@ declare class modifier_bex_eldritch_grasp_latch extends StatModifier implements 
 	public readonly IsHidden = false
 	public readonly DebuffModifierName: string
 	public IsDebuff(): this is IDebuff
+	public get IsPurgable(): boolean
 }

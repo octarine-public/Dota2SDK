@@ -2,9 +2,17 @@
 declare class void_spirit_resonant_pulse extends Ability implements INuke {
 	/** Its ring spreads out of the caster at its `Speed`. */
 	public get SpreadsFromCaster(): boolean
+	/**
+	 * The ring takes a unit 100 ahead of where `speed` puts it: one 170 away is hurt 0.07 s after
+	 * the cast goes off.
+	 */
+	public get WaveLead(): number
+	/** It takes those from where `speed` puts it out to its edge. */
+	public get WaveDepth(): number
 	public get MaxCharges(): number
 	public get MaxChargeRestoreTime(): number
 	public IsNuke(): this is INuke
+	/** The ring runs `radius` out and takes the units its `WaveLead` ahead of it there too. */
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseDamageForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number

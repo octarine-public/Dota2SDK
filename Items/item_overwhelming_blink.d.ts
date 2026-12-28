@@ -12,4 +12,6 @@ declare class item_overwhelming_blink extends item_blink implements INuke {
 	 * second is the server's own, not in the data.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
+	/** Any dispel takes off its slow and burn, which the data does not mark. */
+	public DispellableOf(): SPELL_DISPELLABLE_TYPES
 }

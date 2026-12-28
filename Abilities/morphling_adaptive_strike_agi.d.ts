@@ -12,4 +12,6 @@ declare class morphling_adaptive_strike_agi extends Ability implements INuke {
 	public GetBaseSpeedForLevel(level: number): number
 	public GetBaseDamageForLevel(level: number): number
 	public GetRawDamage(target: Unit): number
+	/** A strong dispel takes off its stun, which the data does not mark. */
+	public DispellableOf(): SPELL_DISPELLABLE_TYPES
 }

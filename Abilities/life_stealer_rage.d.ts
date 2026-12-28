@@ -14,4 +14,6 @@ declare class life_stealer_rage extends Ability implements IBuff {
 	public get AppliesUnitState(): bigint
 	/** Its cast lays a basic dispel on Lifestealer. */
 	public get DispelsCaster(): SPELL_DISPELLABLE_TYPES
+	/** He runs `movespeed_bonus` percent faster while it lasts. */
+	public SpeedsUp(caster: Unit): number
 }

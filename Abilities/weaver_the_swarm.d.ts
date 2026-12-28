@@ -11,6 +11,10 @@ declare class weaver_the_swarm extends Ability implements IDebuff {
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseDamageForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number
+	/** A beetle sets out from anywhere within `spawn_radius` of Weaver. */
+	public get StrikeRadius(): number
+	/** From the beetle farthest ahead to the last one behind. */
+	public PassesFor(hull: number): number
 	/** Its beetles all leave at once, and a unit takes one of them. */
 	public get WaveSpan(): number
 	/** An enemy's beetle passes a unit that carries one already. */

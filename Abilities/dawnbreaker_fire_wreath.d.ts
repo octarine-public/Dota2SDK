@@ -8,6 +8,8 @@
  * smash comes down that way of her (`SteeredInWindup`, `SteerFor`).
  */
 declare class dawnbreaker_fire_wreath extends Ability {
+	/** Each swipe is an attack of Dawnbreaker's. */
+	public get StrikesAsAttack(): boolean
 	public GetBaseCastPointForLevel(level: number): number
 	public GetBaseDamageForLevel(level: number): number
 	public GetBaseAOERadiusForLevel(level: number): number
@@ -77,4 +79,6 @@ declare class dawnbreaker_fire_wreath extends Ability {
 	public get CanBeUsable(): boolean
 	/** Dawnbreaker spins: a cast ordered meanwhile is dropped, a move is done after the smash. */
 	public get IsWindingUp(): boolean
+	/** A strong dispel takes off its stun, which the data does not mark. */
+	public DispellableOf(): SPELL_DISPELLABLE_TYPES
 }

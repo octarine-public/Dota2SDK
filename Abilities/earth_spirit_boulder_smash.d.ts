@@ -15,6 +15,8 @@ declare class earth_spirit_boulder_smash extends Ability {
 	public get ChargeRange(): number
 	/** Not the unit that flies kicked itself. */
 	public TargetsAt(target: Unit, time: number): boolean
+	/** The game refuses it on its caster. */
+	public get MayAimAtCaster(): boolean
 	public get Range(): number
 	/** A remnant or unit within the search radius is what the smash can start from. */
 	public GetBaseCastRangeForLevel(level: number): number

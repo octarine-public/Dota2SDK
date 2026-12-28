@@ -182,6 +182,7 @@ declare const Dota2SDK: {
 	readonly ChamsSDK: typeof ChamsSDK
 	readonly ChamsStylesSDK: typeof ChamsStylesSDK
 	readonly ChangerSDK: typeof ChangerSDK
+	readonly ChargedChannel: typeof ChargedChannel
 	readonly CollisionFlag: typeof CollisionFlag
 	readonly CollisionTeam: typeof CollisionTeam
 	readonly CollisionTypes: typeof CollisionTypes
@@ -668,7 +669,8 @@ declare const Dota2SDK: {
 	 * caster - Ravage's spikes, Poison Nova, Shiva's blast. Its edge sets out `Lead` units out and
 	 * takes a unit as it gets to the unit's hull, once (`Passes`). `ShapeAt` returns the disc it has
 	 * covered, `ActiveAt` the whole initial disc `[0, Lead]` at `Start` and after that its edge alone,
-	 * one tick of travel thick, so a unit it has passed is out of its way.
+	 * one tick of travel thick, so a unit it has passed is out of its way; `TakesAt` where it takes one
+	 * its edge went by and could not take.
 	 */
 	readonly WaveShapeTimeline: {
 		new (
@@ -679,7 +681,9 @@ declare const Dota2SDK: {
 	/** Units per second the edge runs at. */
 	Speed: number, 
 	/** How far out the edge is as the wave sets out. */
-	Lead?: number): WaveShapeTimeline
+	Lead?: number, 
+	/** How far behind its edge it still takes a unit it has not taken (`TakesAt`). */
+	Depth?: number): WaveShapeTimeline
 		readonly prototype: WaveShapeTimeline
 	}
 	readonly Wearable: typeof Wearable
@@ -6824,6 +6828,7 @@ declare const Dota2SDK: {
 	readonly monkey_king_mischief: typeof monkey_king_mischief
 	readonly monkey_king_primal_spring: typeof monkey_king_primal_spring
 	readonly monkey_king_primal_spring_early: typeof monkey_king_primal_spring_early
+	readonly monkey_king_transfiguration: typeof monkey_king_transfiguration
 	readonly monkey_king_tree_dance: typeof monkey_king_tree_dance
 	readonly monkey_king_untransform: typeof monkey_king_untransform
 	readonly monkey_king_wukongs_command: typeof monkey_king_wukongs_command
@@ -7150,7 +7155,8 @@ declare const Dota2SDK: {
 	/**
 	 * Seal Flop, an Ancient Ogre Seal's: `max_bounces` hops along its facing as its cast point ends,
 	 * each `leap_distance` long at `leap_speed`, striking the enemies within `radius` where it comes
-	 * down for `flop_damage`. The seal turns on its way, which the landings laid ahead do not count.
+	 * down for `flop_damage`, the first step of a hop taken as it sets out. The seal turns on its
+	 * way, which the landings laid ahead do not count.
 	 */
 	readonly ogre_seal_flop: {
 		new (...args: ConstructorParameters<typeof Ability>): ogre_seal_flop

@@ -30,6 +30,8 @@ declare class hoodwink_bushwhack extends Ability implements INuke {
 	 * const catches = bushwhack.TreesNear(enemy.Position, []).length !== 0
 	 */
 	public TreesNear(position: Vector3, out: Entity[], reach?: number): Entity[]
+	/** A tree beside the unit it is to hold (`TreesNear`). */
+	public get NeedsAnchor(): boolean
 	public IsNuke(): this is INuke
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number

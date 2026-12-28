@@ -1,5 +1,9 @@
 // AUTO-GENERATED - do not edit.
 declare class muerta_dead_shot extends Ability implements INuke {
+	/** The fear of the ricochet. */
+	public get MoreUnitState(): bigint
+	/** The shot flies on past a unit in its way, `Radius` wide. */
+	public PassesFor(hull: number): number
 	/** The shot is aimed off an enemy or a tree to ricochet through the most: see `DeadShotStrategy`. */
 	public get PredictionStrategy(): IPredictionStrategy
 	public get ProjectileAttachment(): string

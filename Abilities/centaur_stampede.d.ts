@@ -14,4 +14,6 @@ declare class centaur_stampede extends Ability implements IBuff {
 	public HasTrampled(unit: Unit, castAt: number): boolean
 	/** With Aghanim's Scepter the stampede lets its allies path through everything; without it the slow applies no state. */
 	public get AppliesUnitState(): bigint
+	/** He runs as fast as a unit may while it lasts: the data names no speed. */
+	public SpeedsUp(caster: Unit): number
 }

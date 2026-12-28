@@ -11,7 +11,6 @@ declare class disruptor_glimpse extends Ability {
 	 * Once cast, its damage, its silence and the way back land on a unit that went into a cyclone
 	 * meanwhile; a unit already invulnerable it is not cast at.
 	 */
-	public get HitsInvulnerable(): boolean
 	public get KeptOffBy(): bigint
 	/** The unit goes back where it stood `backtrack_time` before. */
 	public get MovesTarget(): boolean

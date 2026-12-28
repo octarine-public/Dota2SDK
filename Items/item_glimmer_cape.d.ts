@@ -8,6 +8,10 @@ declare class item_glimmer_cape extends Item {
 	public get IsInvisibility(): boolean
 	/** The unit it is cast at fades `initial_fade_delay` after the cast. */
 	public GetBaseActivationDelayForLevel(level: number): number
+	/** The unit is hidden a tick past the fade's end at the soonest. */
+	public get StateDelay(): number
+	/** Its fade goes on for one more look of the game at times, three ticks. */
+	public get FadeLag(): number
 	/**
 	 * Seconds from an order now to the end of its cast point (`CastDelay`), with no turn first,
 	 * whatever `unit` is.

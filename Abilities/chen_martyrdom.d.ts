@@ -11,7 +11,7 @@ declare class chen_martyrdom extends Ability implements INuke {
 	 * Magical: the data names no type, and the target's magic resistance cuts the damage the game
 	 * deals.
 	 */
-	public get DamageType(): DAMAGE_TYPES
+	public DamageTypeOf(): DAMAGE_TYPES
 	public GetRawDamage(target: Unit): number
 	/** The damage flies to its target as a projectile. */
 	public GetBaseSpeedForLevel(level: number): number

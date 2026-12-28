@@ -4,12 +4,16 @@
  * not in the data.
  */
 declare class kez_echo_slash extends Ability implements INuke {
+	/** Each slash is an attack of Kez's. */
+	public get StrikesAsAttack(): boolean
 	/** Echo Slash's `travel_distance` at its level. */
 	public get TravelDistance(): number
 	public IsNuke(): this is INuke
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseCastRangeForLevel(level: number): number
 	public GetBaseActivationDelayForLevel(_level: number): number
+	/** The server's own, not in the data. */
+	public get StartsAhead(): number
 	/** The first strike, of Kez's attack at the roll `context` asks for, the lowest with none named. */
 	public GetRawDamage(target: Unit, context?: IDamageContext): number
 	public GetDamage(target: Unit, context?: IDamageContext): number

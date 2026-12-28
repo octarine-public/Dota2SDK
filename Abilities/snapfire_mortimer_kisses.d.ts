@@ -16,6 +16,8 @@ declare class snapfire_mortimer_kisses extends Ability {
 	public GetBaseSpeedForLevel(level: number): number
 	/** A glob's flight (`LobTime`). */
 	public GetTravelTime(from: Vector3, to: Vector3): number
+	/** Its data times a glob's flight (`LobTime`). */
+	public get TimesFlight(): boolean
 	/** A glob lobbed at a point `distance` away lands with its flight (`LobTime`), whoever stands there. */
 	public FlightTo(distance: number, _hull: number): number
 	/**

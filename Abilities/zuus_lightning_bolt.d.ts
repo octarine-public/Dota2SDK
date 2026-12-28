@@ -13,4 +13,6 @@ declare class zuus_lightning_bolt extends Ability implements INuke {
 	public GetBaseDamageForLevel(level: number): number
 	public GetRawDamage(target: Unit, context?: IDamageContext): number
 	public get AppliesUnitState(): bigint
+	/** A strong dispel takes off its ministun, which the data does not mark. */
+	public DispellableOf(): SPELL_DISPELLABLE_TYPES
 }

@@ -24,4 +24,8 @@ declare class bex_howling_mass extends Ability {
 	 * lengthens the roll renews the buff and leaves the burns' times as they were.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
+	/** The mass takes `shield_base` damage of any type for Bex before his health does. */
+	public BarrierOn(_target: Unit): number
+	/** Its barrier stands as long as the mass does. */
+	public GuardDuration(_target: Unit): number
 }

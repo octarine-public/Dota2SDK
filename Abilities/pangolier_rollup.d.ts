@@ -16,6 +16,8 @@ declare class pangolier_rollup extends Ability {
 	public get HitUnitState(): bigint
 	/** The roll touches within `HitRadius`; `AOERadius` is the area it looks over. */
 	public get Radius(): number
+	/** He is over a unit in his way until he has rolled past it. */
+	public PassesFor(hull: number): number
 	/** Curled up he rests, touching nobody, but for the bounces. */
 	public get ChargeRests(): boolean
 	/** As far as he rolls in one bounce, `rollup_bounce_duration`. */

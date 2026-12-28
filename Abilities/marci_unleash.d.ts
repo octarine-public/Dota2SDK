@@ -7,4 +7,9 @@ declare class marci_unleash extends Ability implements IBuff {
 	/** Seconds Unleash lasts: `duration`. */
 	public get Duration(): number
 	public get AOERadius(): number
+	/**
+	 * With the Scepter (`dispel`) the cast lays a basic dispel on Marci; read off the class, before
+	 * any unit carries it, at its best.
+	 */
+	public get DispelsCaster(): SPELL_DISPELLABLE_TYPES
 }

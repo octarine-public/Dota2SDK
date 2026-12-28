@@ -4,4 +4,5 @@
  * over 4, as the base counts them (`tentacle_health` 60: 15 pips).
  */
 declare class modifier_bex_tendril_behavior extends AttackCountModifier {
+	public get IsPurgable(): boolean
 }

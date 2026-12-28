@@ -41,4 +41,6 @@ declare class life_stealer_infest extends Ability {
 	public TargetTeamOf(): DOTA_UNIT_TARGET_TEAM
 	/** A hero or a creep. */
 	public TargetTypeOf(): DOTA_UNIT_TARGET_TYPE
+	/** The game refuses it on its caster. */
+	public get MayAimAtCaster(): boolean
 }

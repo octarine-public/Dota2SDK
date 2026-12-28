@@ -11,7 +11,10 @@ declare class earthshaker_enchant_totem extends Ability implements INuke {
 	 * `scepter_cleave_distance`; 0 without the Scepter.
 	 */
 	public get ScepterRadius(): number
-	public get DamageType(): DAMAGE_TYPES.DAMAGE_TYPE_PHYSICAL | DAMAGE_TYPES.DAMAGE_TYPE_MAGICAL
+	/** Aftershock's magical blow, but for the empowered attack, once that is stored. */
+	public get DamageType(): DAMAGE_TYPES
+	/** Aftershock's, the blow of its cast: the data names no type. */
+	public DamageTypeOf(): DAMAGE_TYPES
 	public get AOERadius(): number
 	public IsNuke(): this is INuke
 	public GetBaseCastRangeForLevel(level: number): number
@@ -24,4 +27,12 @@ declare class earthshaker_enchant_totem extends Ability implements INuke {
 	public GetDamage(target: Unit, context?: IDamageContext): number
 	public get AppliesUnitState(): bigint
 	public get AbilityBehaviorMask(): DOTA_ABILITY_BEHAVIOR
+	/** With Aghanim's Scepter he leaps to the point; read off the class, before any unit carries it, at its best. */
+	public get MovesCaster(): boolean
+	/** None for the Scepter's leap, which goes at once; cast at himself it keeps its cast point. */
+	public CastPointAt(target: Unit | Vector3): number
+	/** The Scepter's leap strikes as he lands, its time in the air later. */
+	public ActivationDelayAt(target: Unit | Vector3): number
+	/** The leap toward `toward`, `distance_scepter` at most, as long in the air however far it goes. */
+	public MotionOn(target: Unit, from: Vector3, toward: Vector3, landsAt: number): Nullable<Motion>
 }

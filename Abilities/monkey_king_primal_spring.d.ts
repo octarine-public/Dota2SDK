@@ -28,6 +28,8 @@ declare class monkey_king_primal_spring extends Ability implements INuke {
 	 * then flies to the point, so the impact comes the channel and the flight after the cast.
 	 */
 	public GetBaseActivationDelayForLevel(level: number): number
+	/** He may spring at any moment of the channel. */
+	public get LetGoSooner(): number
 	/**
 	 * A circle, not a line: Monkey King springs to the point he channelled at and lands there,
 	 * striking around it. Read as a line, the spring would end a radius and the target's hull short

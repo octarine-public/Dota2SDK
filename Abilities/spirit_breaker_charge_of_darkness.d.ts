@@ -2,7 +2,7 @@
 declare class spirit_breaker_charge_of_darkness extends Ability {
 	public get ChargesTarget(): boolean
 	/** The Greater Bash it ends in deals magical damage; the data gives the charge no kind of its own. */
-	public get DamageType(): DAMAGE_TYPES
+	public DamageTypeOf(): DAMAGE_TYPES
 	/**
 	 * The Greater Bash the charge ends in, by the speed Spirit Breaker has gathered in it by then
 	 * (`context.Time`, now with none told); none before he learns the bash.
@@ -15,7 +15,7 @@ declare class spirit_breaker_charge_of_darkness extends Ability {
 	public SpeedGained(seconds: number): number
 	/**
 	 * Seconds the charge runs to a unit `distance` away with hull `hull`, to `ChargeContact` short of
-	 * it, gathering speed as it goes (`SpeedGained`).
+	 * it, gathering speed as it goes (`SpeedGained`), a tick after the cast.
 	 */
 	public FlightTo(distance: number, hull: number): number
 	public get AppliesUnitState(): bigint

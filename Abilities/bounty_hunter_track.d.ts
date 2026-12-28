@@ -6,7 +6,7 @@
 declare class bounty_hunter_track extends Ability implements IDebuff {
 	public readonly DebuffModifierName = "modifier_bounty_hunter_track"
 	public IsDebuff(): this is IDebuff
-	public get DamageType(): DAMAGE_TYPES
+	public DamageTypeOf(): DAMAGE_TYPES
 	/** Cast from Shadow Walk, it keeps Bounty Hunter hidden: the walk goes on. */
 	public get KeepsInvisibility(): boolean
 	public get IsAmplifier(): boolean

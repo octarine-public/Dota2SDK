@@ -1,6 +1,8 @@
 // AUTO-GENERATED - do not edit.
 declare class mars_gods_rebuke extends Ability implements INuke {
 	public IsNuke(): this is INuke
+	/** The bash is an attack of Mars's at each unit it hits. */
+	public get StrikesAsAttack(): boolean
 	public GetBaseAOERadiusForLevel(level: number): number
 	/** The game walks Mars to within `radius` of the point cast at before the cast. */
 	public GetBaseCastRangeForLevel(level: number): number

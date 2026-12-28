@@ -12,9 +12,20 @@ declare class shredder_reactive_armor extends Ability implements IShield {
 	/** The shield blows up whenever it ends, taken off before its time too. */
 	public BurstsOnRemoval(_modifier: Modifier): boolean
 	public GetRawDamage(_target: Unit): number
-	/**
-	 * With the Scepter it is cast at nothing and no passive: the data keeps `PASSIVE` on it, which
-	 * this takes off for `NO_TARGET`.
-	 */
+	/** As it is cast with the Scepter, at nothing with no cast point: the data names the passive alone. */
+	public BehaviorOf(_data: AbilityData): DOTA_ABILITY_BEHAVIOR
+	/** The cast with the Scepter (`BehaviorOf`); the data's passive without it. */
 	public get AbilityBehaviorMask(): DOTA_ABILITY_BEHAVIOR
+	/** Cast with the Scepter only; without it, the passive alone. */
+	public get CanBeUsable(): boolean
+	/** The shield keeps `initial_shield` damage of any type off Timbersaw as it comes up, and grows after. */
+	public BarrierOn(_target: Unit): number
+	/** The shield stands its `duration`. */
+	public GuardDuration(_target: Unit): number
+	/** Radius of the blast: `explosion_radius`. */
+	public get StrikeRadius(): number
+	/** The shield blows up on the enemy heroes round Timbersaw as it ends. */
+	public get StrikesEnemies(): boolean
+	/** The shield blows up as it ends: its `duration` after the cast. */
+	public ThreatLead(distance: number, hull?: number): number
 }

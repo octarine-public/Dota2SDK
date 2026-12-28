@@ -1,6 +1,6 @@
 // AUTO-GENERATED - do not edit.
 declare class item_essence_distiller extends Item {
-	public get DamageType(): DAMAGE_TYPES
+	public DamageTypeOf(): DAMAGE_TYPES
 	public CanBeCasted(bonusMana?: number): boolean
 	/**
 	 * At an enemy the soul deals its damage only as it ticks, the Urn's: `soul_damage_amount` each

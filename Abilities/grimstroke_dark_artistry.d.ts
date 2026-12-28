@@ -3,25 +3,22 @@
 interface IStrokeFlight {
 	/** Where the stroke is now, then where it will be on each of the next three ticks. */
 	readonly Points: readonly Vector3[]
-	/**
-	 * Its radius at each of `Points`, growing from the ability's start radius at the cast to its end
-	 * radius at the end of its range.
-	 */
+	/** Its radius at each of `Points`, from the ability's start radius at the cast to its end radius. */
 	readonly Radii: readonly number[]
 	/**
-	 * Where it ends going on straight from the last of `Points`, the rest of its range away; none
-	 * while its turn would carry it out of its own width by then.
+	 * Where it ends, when it goes there straight from the last of `Points`; none while a turn of it still
+	 * to come carries it out of its start radius off that line.
 	 */
 	readonly End?: Vector3
-	/** Its speed in units a second, from the last two positions seen. */
+	/** Its speed in units a second, by the step it takes next. */
 	readonly Speed: number
 	/** The game time the flight was read at. */
 	readonly Time: number
 }
 declare class grimstroke_dark_artistry extends Ability implements INuke {
 	/**
-	 * The next few ticks of a Stroke of Fate estimated from its observed motion. No flight is
-	 * returned until two distinct positions have arrived.
+	 * The next few ticks of a Stroke of Fate, told from its particle's places: a straight way from the second
+	 * on, the curve its player drew from the third. None before that, and none once it stands still.
 	 */
 	public ReadStrokeFlight(particle: NetworkedParticle): Nullable<IStrokeFlight>
 	public get EndRadius(): number

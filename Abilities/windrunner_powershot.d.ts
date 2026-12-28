@@ -20,4 +20,6 @@ declare class windrunner_powershot extends Ability implements INuke {
 	public GetBaseRangeForLevel(level: number): number
 	/** The arrow leaves when the channel ends; a full channel by default. */
 	public GetBaseActivationDelayForLevel(level: number): number
+	/** The arrow leaves as the channel is broken off too. */
+	public get LetGoSooner(): number
 }

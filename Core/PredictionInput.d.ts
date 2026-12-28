@@ -27,6 +27,12 @@ interface IPredictOptions {
 	 */
 	readonly Now?: boolean
 	/**
+	 * Time the cast as an escape's order (`ICastTimelineOptions.escape`): ahead of a script's orders
+	 * still waiting, with no pause or reaction of its caster's, over what the caster is casting
+	 * (`waitForCast` off); off by default.
+	 */
+	readonly Escape?: boolean
+	/**
 	 * Farthest a walk into range is looked for over the grid, in a straight line
 	 * (`ICastTimelineOptions.approachSearchRange`), and the farthest the caller takes a walk at
 	 * all: a placement cast from a spot farther away has no chance to hit (`EHitChance.Impossible`),
@@ -81,8 +87,11 @@ interface IPredictionHooks {
 	 * though its debuff does not take; read with `IPredictOptions.ThroughDebuffImmunity` only.
 	 */
 	ReachesThroughDebuffImmunityAt(target: IPredictionTarget, time: number): boolean
-	/** Seconds the effect needs from `from` to `to`; the projectile flight by default. */
-	GetTravelTime(from: Vector3, to: Vector3): number
+	/**
+	 * Seconds the effect needs from `from` to `to`, a unit of hull `hull` there; the projectile
+	 * flight by default, the way of a wave out of its caster to the unit's edge.
+	 */
+	GetTravelTime(from: Vector3, to: Vector3, hull?: number): number
 	/** The shape the placement in `output` covers over time. */
 	GetShapeTimeline(input: PredictionInput, output: PredictionOutput): IShapeTimeline
 	/** Where the effect really lands for the placement in `output`; the hit position itself by default. */
@@ -243,12 +252,14 @@ declare class PredictionInput {
 	/** The timeline of the cast at the target, filled by the core per placement. */
 	public readonly Timeline: CastTimeline
 	/**
-	 * How the timeline is reckoned: whether the cast's order goes now (`IPredictOptions.Now`) and
-	 * how far and how long the walk into range is searched for (`ApproachSearchRange`,
-	 * `SearchBudget`).
+	 * How the timeline is reckoned: whether the cast's order goes now (`IPredictOptions.Now`), as an
+	 * escape's (`Escape`), and how far and how long the walk into range is searched for
+	 * (`ApproachSearchRange`, `SearchBudget`).
 	 */
 	public readonly TimelineOptions: {
 		now: boolean
+		escape: boolean
+		waitForCast: boolean
 		approachSearchRange: number
 		searchBudget: number
 	}

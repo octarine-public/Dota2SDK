@@ -12,7 +12,11 @@
 declare class Escape {
 	/** The spot to walk to. */
 	public readonly Position: Vector3
-	/** Game time the earliest of the threats lands, or has to be walked out of by (`Threat.LeaveBy`). */
+	/**
+	 * Game time the earliest of the threats lands, or has to be walked out of by
+	 * (`Threat.LeaveBy`) - or, sooner, that a cast's way there closes: a push off the line of a
+	 * wave the unit faces takes it nearer that wave.
+	 */
 	public readonly Impact: number
 	/** Seconds the turn and the walk to the spot take, as the search that found the spot counts them, so the spot is still found when the walk is due. */
 	public readonly Travel: number
@@ -28,7 +32,11 @@ declare class Escape {
 	constructor(
 	/** The spot to walk to. */
 	Position: Vector3, 
-	/** Game time the earliest of the threats lands, or has to be walked out of by (`Threat.LeaveBy`). */
+	/**
+	 * Game time the earliest of the threats lands, or has to be walked out of by
+	 * (`Threat.LeaveBy`) - or, sooner, that a cast's way there closes: a push off the line of a
+	 * wave the unit faces takes it nearer that wave.
+	 */
 	Impact: number, 
 	/** Seconds the turn and the walk to the spot take, as the search that found the spot counts them, so the spot is still found when the walk is due. */
 	Travel: number, 

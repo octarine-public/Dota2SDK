@@ -6,6 +6,8 @@
  */
 declare class bex_tendril_strike extends Ability implements INuke {
 	public IsNuke(): this is INuke
+	/** Every blow of Tendril from Beyond is one of these. */
+	public get StrikesFor(): string
 	/** The whole line is struck at once, from the tentacle on. */
 	public get SkillShotType(): ESkillShotType
 	public GetBaseAOERadiusForLevel(level: number): number

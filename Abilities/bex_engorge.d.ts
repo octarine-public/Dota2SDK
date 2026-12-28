@@ -10,5 +10,7 @@ declare class bex_engorge extends Ability implements INuke {
 	public GetBaseDamageForLevel(level: number): number
 	/** The swallowed take `engorge_damage` as Bex spits them out, `engorge_duration` after. */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
+	/** Only the swallowed are out of harm's way, not Bex: a cast of it guards no one. */
+	public get GuardUnitState(): bigint
 	public get AppliesUnitState(): bigint
 }

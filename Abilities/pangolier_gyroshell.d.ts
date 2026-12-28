@@ -30,6 +30,8 @@ declare class pangolier_gyroshell extends Ability {
 	public StrikesAgainIn(target: Unit): number
 	/** The roll touches within `HitRadius`; `AOERadius` is the area it looks over. */
 	public get Radius(): number
+	/** He is over a unit in his way until he has rolled past it. */
+	public PassesFor(hull: number): number
 	/** As far as he rolls in `duration`. */
 	public get ChargeRange(): number
 	/** A unit struck is let be for `bounce_duration` and `stun_duration`. */
@@ -46,4 +48,6 @@ declare class pangolier_gyroshell extends Ability {
 	public get HitRadius(): number
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number
+	/** As the roll begins a basic dispel goes on Pangolier. */
+	public get DispelsCaster(): SPELL_DISPELLABLE_TYPES
 }

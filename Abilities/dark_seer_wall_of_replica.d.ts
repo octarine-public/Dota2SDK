@@ -13,7 +13,7 @@ declare class dark_seer_wall_of_replica extends Ability implements IDebuff {
 	/**
 	 * The wall strikes a hero it touches once, magical though the data names no type.
 	 */
-	public get DamageType(): DAMAGE_TYPES
+	public DamageTypeOf(): DAMAGE_TYPES
 	public GetBaseDamageForLevel(level: number): number
 	/**
 	 * How long the wall is, end to end: `width`, with Aghanim's Scepter too, its

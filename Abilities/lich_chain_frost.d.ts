@@ -4,6 +4,8 @@ declare class lich_chain_frost extends Ability implements INuke {
 	public Orb: Nullable<TrackingProjectile>
 	/** Jumps behind `Orb`: 0 for one still on its way from Lich. */
 	public OrbJumps: number
+	/** The game sends its projectile past any dodge. */
+	public get Disjointable(): boolean
 	public IsNuke(): this is INuke
 	public GetBaseDamageForLevel(level: number): number
 	/**

@@ -1,5 +1,7 @@
 // AUTO-GENERATED - do not edit.
 declare class riki_blink_strike extends Ability implements INuke {
+	/** Riki attacks the unit he comes out at. */
+	public get StrikesAsAttack(): boolean
 	/** Riki blinks to the unit cast at (`MovesOnto`). */
 	public get MovesCaster(): boolean
 	/** Where a strike at the unit at `toward` sets its owner down: by that unit. */

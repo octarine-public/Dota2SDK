@@ -15,4 +15,6 @@ declare class marci_grapple extends Ability implements INuke {
 	public TakesBeside(_centre: Unit, position: Vector3, hull: number): boolean
 	public GetBaseActivationDelayForLevel(level: number): number
 	public GetBaseDamageForLevel(level: number): number
+	/** The game refuses it on its caster. */
+	public get MayAimAtCaster(): boolean
 }

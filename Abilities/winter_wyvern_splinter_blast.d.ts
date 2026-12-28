@@ -30,4 +30,6 @@ declare class winter_wyvern_splinter_blast extends Ability implements INuke {
 	public OnwardBlows(threat: Threat, victim: Unit, horizon: number, out: IncomingDamageEntry[]): void
 	/** The stun is a splinter's, never the ball's: only on a unit one flies at. */
 	public StatesOnAt(target: Unit, time: number): bigint
+	/** The game refuses it on its caster. */
+	public get MayAimAtCaster(): boolean
 }

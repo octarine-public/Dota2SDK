@@ -14,7 +14,7 @@ declare class abyssal_underlord_dark_portal extends Ability {
 	 * Magical: the fire of its talent, the only damage it deals, takes the target's magic
 	 * resistance; the data gives it no type.
 	 */
-	public get DamageType(): DAMAGE_TYPES
+	public DamageTypeOf(): DAMAGE_TYPES
 	/**
 	 * With its talent the portals burn the enemies within `radius` of them while they stand
 	 * (`duration`): `dps` each second, the first as they open, and on for a twentieth of a second
@@ -22,6 +22,8 @@ declare class abyssal_underlord_dark_portal extends Ability {
 	 * is in the data. None without the talent.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
+	/** None: the fire of its talent burns whoever stands by a portal again at once. */
+	public DispellableOf(): SPELL_DISPELLABLE_TYPES
 	public get CastRange(): number
 	/** How far off Underlord the gate is cast at least. */
 	public get MinimumDistance(): number

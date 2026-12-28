@@ -7,13 +7,20 @@
 declare class nevermore_requiem extends Ability {
 	/** Its lines spreads out of the caster at its `Speed`. */
 	public get SpreadsFromCaster(): boolean
-	/** Its lines begin `WidthStart` out from him, that wide each: they reach twice that as they set out. */
+	/**
+	 * Its lines begin `WidthStart` out from him, that wide each, and take the first step of their way
+	 * as they set out.
+	 */
 	public get WaveLead(): number
+	/** Its lines widen from `WidthStart` to `WidthEnd` over `requiem_radius`, the edge that much faster than they are. */
+	public get WaveSpeed(): number
+	/** Its lines take what stands within their radius of where they run, before them or behind: `WidthEnd` at the widest. */
+	public get WaveDepth(): number
 	/** Longer by `requiem_duration_per_soul` for each line that strikes `target` after the first. */
 	public GetAppliedDuration(target: Unit): number
 	public get AppliesUnitState(): bigint
-	/** None from the lines his death lets out. */
-	public get HitUnitState(): bigint
+	/** None from the lines his death lets out, nor with no soul on him to make a line of. */
+	public StatesOnAt(target: Unit, time: number): bigint
 	/**
 	 * Radius of each Requiem line where it ends, `requiem_radius` on from where it begins:
 	 * `requiem_line_width_end`. `AOERadius` is `requiem_radius` with this added.

@@ -17,4 +17,6 @@ declare class spirit_breaker_bulldoze extends Ability implements IBuff {
 	public StatusResistanceOn(_target: Unit): number
 	/** Its buff and its barrier stand `duration`. */
 	public GuardDuration(_target: Unit): number
+	/** He runs `movement_speed` percent faster while it lasts. */
+	public SpeedsUp(caster: Unit): number
 }

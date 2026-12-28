@@ -13,4 +13,6 @@ declare class phantom_lancer_doppelwalk extends Ability {
 	/** The invulnerability is Phantom Lancer's own, not his target's. */
 	public get StatesOnCaster(): boolean
 	public GetBaseAOERadiusForLevel(level: number): number
+	/** Its cast lays a basic dispel on Phantom Lancer. */
+	public get DispelsCaster(): SPELL_DISPELLABLE_TYPES
 }

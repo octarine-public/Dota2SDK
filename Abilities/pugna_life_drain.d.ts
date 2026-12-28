@@ -18,4 +18,6 @@ declare class pugna_life_drain extends Ability implements INuke {
 	 * it ends.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
+	/** The game refuses it on its caster. */
+	public get MayAimAtCaster(): boolean
 }

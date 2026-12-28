@@ -4,11 +4,14 @@
  * on the map; released (`ancient_apparition_ice_blast_release`), it blows up where it is, at least
  * `radius_min` wide - the wider the longer it flew. Our own cast is placed as that blast; in flight,
  * `TracerReaches` says when to release it. The tracer itself harms nothing: a blast is told once
- * it is released, by the particle flying out to it.
+ * it is released, by the particle of the ball flying out to it, which lays the frostbite on those
+ * it passes over (`Ball`).
  */
 declare class ancient_apparition_ice_blast extends Ability {
 	/** Its frostbite lands on a unit in a cyclone too; its ticks hurt it only once it is out. */
 	public get HitsInvulnerable(): boolean
+	/** A cyclone keeps the blow of its blast off, leaving the game the frostbite too. */
+	public get KeptOffBy(): bigint
 	/** With the Shard the blast freezes the units it hits as Cold Feet does. */
 	public get AppliesUnitState(): bigint
 	/** The freeze is Cold Feet's own: none on a unit immune to debuffs, though the blast hits it. */
@@ -16,6 +19,8 @@ declare class ancient_apparition_ice_blast extends Ability {
 	/** Nothing heals a frostbitten unit, for `frostbite_duration`. */
 	public StopsHealingFor(target: Unit): number
 	public GetBaseAOERadiusForLevel(level: number): number
+	/** The blast its release sends out, not the tracer. */
+	public get StrikesEnemies(): boolean
 	/** The tracer lands nothing where it was sent. */
 	public CarriesLanding(_speed: number): boolean
 	/** The tracer hits nothing on its way. */

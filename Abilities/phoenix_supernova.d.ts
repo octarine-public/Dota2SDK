@@ -13,6 +13,8 @@ declare class phoenix_supernova extends Ability {
 	public get StatesOnCaster(): boolean
 	/** The burst stuns the enemies round the egg. */
 	public get HitUnitState(): bigint
+	/** It does as the egg ends, while the sun burns them from the first. */
+	public get HitStateLag(): number
 	public get AbilityBehaviorMask(): DOTA_ABILITY_BEHAVIOR
 	public GetBaseCastRangeForLevel(level: number): number
 	/**
@@ -21,4 +23,6 @@ declare class phoenix_supernova extends Ability {
 	 * first a tick after it; none after a unit walks out. The half second is not in the data.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
+	/** As the egg comes a strong dispel goes on Phoenix: stuns and hexes go too. */
+	public get DispelsCaster(): SPELL_DISPELLABLE_TYPES
 }

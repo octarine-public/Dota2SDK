@@ -15,6 +15,23 @@ declare class earth_spirit_geomagnetic_grip extends Ability {
 	 * ally pulled harms nobody.
 	 */
 	public ChargesOn(modifier: Modifier): boolean
+	/** The game refuses it on its caster. */
+	public get MayAimAtCaster(): boolean
+	/** Cast at an ally it pulls him to Earth Spirit (`MotionOn`); an enemy it only silences. */
+	public get MovesTarget(): boolean
+	/** It pulls its target toward its caster. */
+	public get PullsTarget(): boolean
+	/**
+	 * How far an ally may stand from Earth Spirit for a cast at him, short of a remnant's:
+	 * `cast_range_heroes` and the cast range Earth Spirit's items add.
+	 */
+	public get AllyCastRange(): number
+	/**
+	 * The pull a cast from `from` at an ally at `toward` gives him at `landsAt`: straight at Earth
+	 * Spirit, `pull_units_per_second_heroes` fast, till he is within the ability's radius of him.
+	 * None for an ally farther than `AllyCastRange`, for one that near already, and for an enemy.
+	 */
+	public MotionOn(target: Unit, from: Vector3, toward: Vector3, landsAt: number): Nullable<Motion>
 	/** Where the pull ends, short of where Earth Spirit stood as the grip went. */
 	public ChargeGoalOf(modifier: Modifier): Nullable<Vector3>
 	/**

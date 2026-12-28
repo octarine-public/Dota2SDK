@@ -1,6 +1,6 @@
 // AUTO-GENERATED - do not edit.
 declare class bristleback_hairball extends Ability {
-	public get DamageType(): DAMAGE_TYPES
+	public DamageTypeOf(): DAMAGE_TYPES
 	public GetRawDamage(target: Unit): number
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number

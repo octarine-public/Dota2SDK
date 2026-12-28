@@ -7,4 +7,6 @@ declare class alchemist_chemical_rage extends Ability implements IBuff {
 	public get IsCombatBuff(): boolean
 	/** Its cast lays a basic dispel on Alchemist. */
 	public get DispelsCaster(): SPELL_DISPELLABLE_TYPES
+	/** Its cast dodges the projectiles flying at its caster. */
+	public get Disjoints(): boolean
 }

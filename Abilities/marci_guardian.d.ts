@@ -3,5 +3,6 @@
 declare class marci_guardian extends Ability implements IBuff {
 	public readonly BuffModifierName = "modifier_marci_guardian_buff"
 	public IsBuff(): this is IBuff
-	public CanTarget(unit: Unit): boolean
+	/** The game refuses it on its caster. */
+	public get MayAimAtCaster(): boolean
 }

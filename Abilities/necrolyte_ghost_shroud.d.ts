@@ -11,4 +11,5 @@ declare class necrolyte_ghost_shroud extends Ability implements IShield {
 	/** Its ethereal form takes no physical damage. */
 	public GuardsDamageOf(type: DAMAGE_TYPES): boolean
 	public get AppliesUnitState(): bigint
+	public get StatesOnCaster(): boolean
 }

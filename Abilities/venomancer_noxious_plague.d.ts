@@ -8,6 +8,8 @@
  */
 declare class venomancer_noxious_plague extends Ability implements INuke, IDebuff {
 	public readonly DebuffModifierName = "modifier_venomancer_noxious_plague_primary"
+	/** The game sends its projectile past any dodge. */
+	public get Disjointable(): boolean
 	public IsNuke(): this is INuke
 	public IsDebuff(): this is IDebuff
 	/** With the Scepter the plague cuts the magic resistance of the units it infects (`mres_reduce`). */

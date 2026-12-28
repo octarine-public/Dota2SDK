@@ -18,4 +18,6 @@ declare class antimage_mana_void extends Ability implements INuke {
 	public GetBaseAOERadiusForLevel(level: number): number
 	/** By the mana of the unit it is cast at, for one beside that unit too. */
 	public GetRawDamage(target: Unit): number
+	/** A strong dispel takes off its ministun, which the data does not mark. */
+	public DispellableOf(): SPELL_DISPELLABLE_TYPES
 }

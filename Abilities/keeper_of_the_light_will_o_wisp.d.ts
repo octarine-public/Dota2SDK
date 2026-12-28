@@ -17,5 +17,9 @@ declare class keeper_of_the_light_will_o_wisp extends Ability {
 	 * `on_duration` and `off_duration` on; none after a unit walks out.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
+	/** It first lights up `off_duration_initial` after it lands. */
+	public get HitStateLag(): number
+	/** The wisp holds whoever is near it at each flash. */
+	public StandsFor(_states: bigint): number
 	public get AppliesUnitState(): bigint
 }

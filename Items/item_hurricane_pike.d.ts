@@ -37,6 +37,8 @@ declare class item_hurricane_pike extends Item {
 	public MotionAlong(target: Unit, from: Vector3, way: Vector3, landsAt: number): Nullable<Motion>
 	/** Cast at an enemy it pushes him and its owner apart (`MovesOnto`, `MotionOn`). */
 	public get PartsFromEnemy(): boolean
+	/** Its reach of an enemy to push the two apart (`EnemyCastRange`). */
+	public get PartsWithin(): number
 	/**
 	 * The enemies a cast of it at one of them pushes its owner back from: those it may be cast at
 	 * (`Unit.TargetsInReach`) within `EnemyCastRange` of their edge, no walk to them. Where it sets

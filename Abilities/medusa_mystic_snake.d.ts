@@ -6,6 +6,8 @@
 declare class medusa_mystic_snake extends Ability implements INuke {
 	/** The snake of this ability thrown last, or its last jump; it may have landed. */
 	public Snake: Nullable<TrackingProjectile>
+	/** The game sends its projectile past any dodge. */
+	public get Disjointable(): boolean
 	public get ProjectileAttachment(): string
 	public IsNuke(): this is INuke
 	public GetBaseAOERadiusForLevel(level: number): number

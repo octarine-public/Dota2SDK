@@ -19,6 +19,8 @@ declare class item_blink extends Item {
 	public get Disjoints(): boolean
 	public IsBlink(): boolean
 	public get IsCastRangeFake(): boolean
+	/** An enemy hero's damage puts it on a cooldown of `blink_damage_cooldown`. */
+	public get HurtCooldown(): number
 	/** How far a blink cast beyond its reach goes that way: shorter than the reach. */
 	public get RangeClamp(): number
 	public GetBaseCastRangeForLevel(level: number): number

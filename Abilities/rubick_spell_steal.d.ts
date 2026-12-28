@@ -1,5 +1,7 @@
 // AUTO-GENERATED - do not edit.
 declare class rubick_spell_steal extends Ability {
+	/** The game sends its projectile past any dodge. */
+	public get Disjointable(): boolean
 	/**
 	 * The spell a steal of `target` takes now: the last of its stealable spells that went off
 	 * (`Ability.WentOffAt`) - a toggle turned on is one, Rot after a Meat Hook takes Rot; a toggle

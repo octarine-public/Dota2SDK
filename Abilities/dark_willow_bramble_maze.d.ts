@@ -7,6 +7,8 @@
 declare class dark_willow_bramble_maze extends Ability {
 	public get ActivationDelay(): number
 	public GetBaseAOERadiusForLevel(level: number): number
+	/** A bramble roots the first to come to it, as long as it stands. */
+	public StandsFor(_states: bigint): number
 	public get AppliesUnitState(): bigint
 	public GetBaseActivationDelayForLevel(level: number): number
 	/** How many brambles the maze lays: `placement_count`, as far as the game's table goes. */

@@ -26,10 +26,22 @@ interface ICastTimelineOptions {
 	 */
 	readonly escape?: boolean
 	/**
+	 * Time the order as one sent the moment it is given: the input lag alone, not the orders that
+	 * wait nor the way the cursor and the camera have to the target. For a cast of some other moment
+	 * than now - a settings page weighing a fight to come. Off by default.
+	 */
+	readonly atOnce?: boolean
+	/**
 	 * Count what the ability must be made ready with before it can be ordered at all, such as
 	 * Invoker crafting the spell; off answers for a spell already in hand. On by default.
 	 */
 	readonly prepare?: boolean
+	/**
+	 * Time what comes after the cast too: off leaves `TravelTime`, `HitTime` and `BackswingEnd` at
+	 * zero, for a caller that asks only when the cast goes off (`CastTimeline.CastEnd`). On by
+	 * default.
+	 */
+	readonly flight?: boolean
 	/** Aim at where a unit target will be when the effect lands; off aims at its current position. On by default. */
 	readonly predictTarget?: boolean
 	/** Turn at the current turn rate rather than the base one; on by default. */

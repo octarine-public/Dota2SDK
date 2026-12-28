@@ -26,4 +26,8 @@ declare class viper_nose_dive extends Ability {
 	 * point, and the landing would be expected well before it comes.
 	 */
 	public get SkillShotType(): ESkillShotType
+	/** She dives to the point. */
+	public get MovesCaster(): boolean
+	/** The dive toward `toward` at `dive_speed`, starting at `landsAt`. */
+	public MotionOn(target: Unit, from: Vector3, toward: Vector3, landsAt: number): Nullable<Motion>
 }

@@ -468,6 +468,11 @@ declare class Modifier {
 	 */
 	public get IsDamageOverTime(): boolean
 	/**
+	 * Whether its damage comes as it ends however it ends, so that a dispel only brings it at once:
+	 * Astral Step's mark. A dispel spares the parent what any other burn has left.
+	 */
+	public get PopsAsItEnds(): boolean
+	/**
 	 * Whether the ticks it deals its parent are those of the field its parent stands in
 	 * (`DamageTicks.WhileInArea`): Rot's debuff, Radiance's burn. The field deals the unit none
 	 * beside them; a burn a field lays with ticks of its own beside the field's, as Firestorm's
@@ -553,6 +558,18 @@ declare class Modifier {
 	 * default.
 	 */
 	public TriggeredBlows(_victim: Unit, _horizon: number, _out: IncomingDamageEntry[]): void
+	/**
+	 * Game time what stands with it on next strikes round itself (`ThreatStrikes`): a mine that has
+	 * primed, a cloud once it has recharged. `Infinity`, as by default, while nothing shows it will.
+	 */
+	public get StrikesAt(): number
+	/**
+	 * Whether the strike at `StrikesAt` waits for whoever comes into its reach from then on, as a
+	 * cloud's does, rather than coming then whoever is there. False by default.
+	 */
+	public get StrikeWaits(): boolean
+	/** Whether the next strike (`StrikesAt`) takes `unit` in its reach, not another in its place. True by default. */
+	public MayStrike(_unit: Unit): boolean
 	/**
 	 * Seconds after its parent launches an attack at `target` that it launches another, a blow
 	 * the game names by the modifier's ability (`Unit.AttackRepeater`): Double Trouble's second

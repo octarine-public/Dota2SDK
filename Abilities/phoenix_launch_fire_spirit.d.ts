@@ -12,4 +12,6 @@ declare class phoenix_launch_fire_spirit extends Ability {
 	 * there.
 	 */
 	public get SkillShotType(): ESkillShotType
+	/** The Fire Spirits', whose burn it lays: the launch's data marks nothing. */
+	public DispellableOf(data: AbilityData): SPELL_DISPELLABLE_TYPES
 }

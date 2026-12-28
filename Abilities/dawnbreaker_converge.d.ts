@@ -20,4 +20,16 @@ declare class dawnbreaker_converge extends Ability {
 	 * const throwTo = (distance - fightRange) / converge.Share
 	 */
 	public get Share(): number
+	/** It takes her to where she and her hammer meet (`LandingAt`). */
+	public get MovesCaster(): boolean
+	/** Her part (`Share`) of the way to a hammer thrown as far as it goes. */
+	public get MoveLength(): number
+	/** It takes her toward her hammer, out already (`MovesTo`). */
+	public get NeedsAnchor(): boolean
+	/** That one spot; none while no hammer of hers is out. */
+	public MovesTo(caster: Unit): Nullable<readonly Vector3[]>
+	/** `travel_speed_pct` of her hammer's speed. */
+	public get RideSpeed(): number
+	/** Her flight there at `RideSpeed`, wherever it is aimed. */
+	public MotionOn(target: Unit, from: Vector3, _toward: Vector3, landsAt: number): Nullable<Motion>
 }

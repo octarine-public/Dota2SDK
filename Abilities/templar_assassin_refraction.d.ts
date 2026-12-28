@@ -14,4 +14,9 @@ declare class templar_assassin_refraction extends Ability implements IBuff, IShi
 	 * `instances` are left is not counted.
 	 */
 	public get GuardsDamage(): boolean
+	/**
+	 * With its talent (`dispels`) the cast lays a basic dispel on her; read off the class, before
+	 * any unit carries it, at its best.
+	 */
+	public get DispelsCaster(): SPELL_DISPELLABLE_TYPES
 }

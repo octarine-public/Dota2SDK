@@ -7,5 +7,7 @@
 declare class bex_tendril extends Ability {
 	/** How far from the tentacle it strikes: `attack_range`. */
 	public get WardReach(): number
+	/** Its blows go on for as long as it stands, each where the unit is then. */
+	public get StrikesOnFor(): number
 	public GetBaseDamageForLevel(level: number): number
 }

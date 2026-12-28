@@ -8,4 +8,8 @@ declare class weaver_shukuchi extends Ability implements INuke, IBuff {
 	public GetBaseDamageForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number
 	public GetBaseActivationDelayForLevel(level: number): number
+	/** He is over a unit in his way until he has run past it, `min_movespeed_override` fast at the least. */
+	public PassesFor(hull: number): number
+	/** Weaver runs at `min_movespeed_override` at least. */
+	public SpeedsUp(caster: Unit): number
 }

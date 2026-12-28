@@ -14,4 +14,8 @@ declare class juggernaut_blade_fury extends Ability implements INuke {
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 	public get AppliesUnitState(): bigint
+	/** As the spin begins a basic dispel goes on Juggernaut; one more as it ends. */
+	public get DispelsCaster(): SPELL_DISPELLABLE_TYPES
+	/** The immunity and the disarm are Juggernaut's own. */
+	public get StatesOnCaster(): boolean
 }

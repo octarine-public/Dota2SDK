@@ -1,5 +1,7 @@
 // AUTO-GENERATED - do not edit.
 declare class riki_tricks_of_the_trade extends Ability {
+	/** Each strike is an attack of Riki's. */
+	public get StrikesAsAttack(): boolean
 	/**
 	 * Seconds before the channel's end its last strike comes: the strikes spread over the channel
 	 * less this. The ability's data does not say.
@@ -7,6 +9,8 @@ declare class riki_tricks_of_the_trade extends Ability {
 	public static readonly LastStrikeBefore = 0.1
 	/** Its cast dodges the projectiles flying at its caster. */
 	public get Disjoints(): boolean
+	/** The dodge comes first, the state after it. */
+	public get DodgesFirst(): boolean
 	/** His strikes come all through the channel, round him where he is; the end of it brings nothing. */
 	public get ChannelLands(): boolean
 	public GetBaseAOERadiusForLevel(level: number): number

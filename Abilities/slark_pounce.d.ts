@@ -1,12 +1,16 @@
 // AUTO-GENERATED - do not edit.
 /**
  * Pounce: Slark leaps `pounce_distance` the way he faces and leashes the first enemy hero he
- * lands within `pounce_radius` of (`modifier_slark_pounce_leash`) - a debuff: a second leap, with
+ * comes within `pounce_radius` of (`modifier_slark_pounce_leash`) - a debuff: a second leap, with
  * Aghanim's Scepter's charges, would only renew it.
  */
 declare class slark_pounce extends Ability implements IDebuff {
 	public readonly DebuffModifierName = "modifier_slark_pounce_leash"
 	public IsDebuff(): this is IDebuff
+	/** None while the leap deals no damage (`pounce_damage`), whatever type the data names. */
+	public DamageTypeOf(data: AbilityData): DAMAGE_TYPES
+	/** The leap ends that far from where it began: `pounce_radius` lies beside it. */
+	public get ChargeRange(): number
 	public get MaxCharges(): number
 	public get MaxChargeRestoreTime(): number
 	public get UsesRotation(): boolean

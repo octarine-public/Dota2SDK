@@ -3,5 +3,6 @@
 declare class lycan_wolf_bite extends Ability implements IBuff {
 	public readonly BuffModifierName = "modifier_lycan_shapeshift"
 	public IsBuff(): this is IBuff
-	public CanTarget(unit: Unit): boolean
+	/** The game refuses it on its caster. */
+	public get MayAimAtCaster(): boolean
 }

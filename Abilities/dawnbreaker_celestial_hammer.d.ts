@@ -22,6 +22,8 @@ declare class dawnbreaker_celestial_hammer extends Ability {
 	 * `flare_debuff_duration`, and the second its debuff lingers after - the last as that ends.
 	 */
 	public BesideOverTime(out: DamageTicks, level: number): boolean
+	/** False: the trail burns a unit only while it stands in the fire, a dispel there takes off nothing. */
+	public get LaysTicks(): boolean
 	/** Not while she spins in Starbreaker: the game drops the cast. */
 	public get CanBeUsable(): boolean
 	/**

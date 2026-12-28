@@ -18,6 +18,8 @@ declare class grimstroke_spirit_walk extends Ability {
 	 * talent): Grimstroke under it closes on a target a fifth faster.
 	 */
 	public get SpeedBonus(): number
+	/** The stun of the swell. */
+	public get MoreUnitState(): bigint
 	public GetBaseAOERadiusForLevel(level: number): number
 	/**
 	 * The tendrils at the enemies within `radius` of the unit it is cast on while it lasts
@@ -26,4 +28,15 @@ declare class grimstroke_spirit_walk extends Ability {
 	 * `max_threshold_duration` - less for less, as the buff weighs. The Shard's `shard_bonus_damage_pct` adds to both.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
+	/**
+	 * With the Shard the cast lays a basic dispel on the unit it is cast at; read off the class,
+	 * before any unit carries it, at its best.
+	 */
+	public get DispelsCaster(): SPELL_DISPELLABLE_TYPES
+	/** The ink swells over the enemies round its bearer as it ends. */
+	public get StrikesEnemies(): boolean
+	/** Its tendrils hurt from their first tick, the ink swells as it ends. */
+	public get HurtsBefore(): number
+	/** The ink swells as it ends: its `buff_duration` after the cast. */
+	public ThreatLead(distance: number, hull?: number): number
 }

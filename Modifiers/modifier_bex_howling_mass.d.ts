@@ -8,4 +8,5 @@ declare class modifier_bex_howling_mass extends Modifier implements IBuff {
 	public readonly BuffModifierName: string
 	public get ForceVisible(): boolean
 	public IsBuff(): this is IBuff
+	public get IsPurgable(): boolean
 }

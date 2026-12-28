@@ -6,6 +6,8 @@
 declare class naga_siren_mirror_image extends Ability implements IBuff {
 	/** Its cast dodges the projectiles flying at its caster. */
 	public get Disjoints(): boolean
+	/** The dodge comes first, the state after it. */
+	public get DodgesFirst(): boolean
 	/** Hidden, she is invulnerable and out of the game: what lands then misses her. */
 	public get GuardUnitState(): bigint
 	/** The states are Naga Siren's own. */
@@ -19,4 +21,6 @@ declare class naga_siren_mirror_image extends Ability implements IBuff {
 	public get IsCombatBuff(): boolean
 	/** Its split lays a basic dispel on Naga Siren as the images come. */
 	public get DispelsCaster(): SPELL_DISPELLABLE_TYPES
+	/** The dispel comes as she does: `AppearanceDelay` after the cast. */
+	public DispelDelay(_target: Unit): number
 }

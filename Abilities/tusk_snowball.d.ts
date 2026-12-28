@@ -8,6 +8,8 @@
  * already.
  */
 declare class tusk_snowball extends Ability implements INuke {
+	/** The game sends the snowball past any dodge. */
+	public get Disjointable(): boolean
 	public get AppliesUnitState(): bigint
 	/** The stun is the target's, though the snowball's guard is Tusk's own (`StatesOnCaster`). */
 	public get HitUnitState(): bigint
@@ -31,15 +33,25 @@ declare class tusk_snowball extends Ability implements INuke {
 	public IsNuke(): this is INuke
 	public GetBaseSpeedForLevel(level: number): number
 	public GetBaseAOERadiusForLevel(level: number): number
-	/** The snowball rolls at its own `Speed`, the allies in it counted. */
+	/**
+	 * The snowball rolls at its own `Speed`, the allies in it counted, and grows `snowball_grow_rate`
+	 * a second toward its target the while.
+	 */
 	public ChargeSpeedOf(_caster: Unit): number
-	/** The snowball strikes as it rolls within its radius of the unit. */
+	/**
+	 * The snowball strikes as it rolls within its radius of the unit, grown since it set off; it runs
+	 * a tick of its way ahead of Tusk.
+	 */
 	public get ChargeContact(): number
+	/** It takes its target any tick from its edge getting to it till it is at its middle. */
+	public PassesFor(hull: number): number
 	/**
 	 * The snowball stands for `snowball_windup` before it rolls off by itself, 0 once it rolls;
 	 * `tusk_launch_snowball` may launch it any moment sooner.
 	 */
 	public get ChargeDelay(): number
+	/** The whole windup, `snowball_windup`. */
+	public get WindsUpFor(): number
 	/** It strikes the enemies about its target too as it rolls over it. */
 	public get SplashRadius(): number
 	public GetBaseDamageForLevel(level: number): number

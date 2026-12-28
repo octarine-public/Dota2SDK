@@ -15,6 +15,8 @@ declare class tinker_march_of_the_machines extends Ability {
 	 * `radius` at `speed` after the cast.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
+	/** Its robots come one after another till the last has walked its way. */
+	public get StrikesOnFor(): number
 	/**
 	 * Chance one of the robots of a tick runs into `target` in the march: the lanes that meet its hull
 	 * (`collision_radius` to either side of it) out of the march's width, twice `radius`.

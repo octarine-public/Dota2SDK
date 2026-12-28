@@ -556,8 +556,9 @@ declare class AbilityData {
 	public GetAbilityDamage(level: number, owner?: Unit): number
 	/**
 	 * Its cast point in seconds at `level` by the data's top-level `AbilityCastPoint`, one value
-	 * per level, carried on past the top as the game carries it; 0 for a level below 1 or no such
-	 * key. See `HasCastPointSpecial`.
+	 * per level, carried on past the top as the game carries it; 0 for a level below 1, no such key
+	 * or a spell the game casts at once whatever its key says (`IMMEDIATE`: Windrun). See
+	 * `HasCastPointSpecial`.
 	 * @param owner Whose modifiers' changes to count, a Dark Carnival affix's.
 	 */
 	public GetCastPoint(level: number, owner?: Unit): number

@@ -3,5 +3,6 @@
 declare class wisp_tether extends Ability {
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseDamageForLevel(level: number): number
-	public CanTarget(unit: Unit): boolean
+	/** The game refuses it on its caster. */
+	public get MayAimAtCaster(): boolean
 }

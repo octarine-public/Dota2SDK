@@ -109,6 +109,8 @@ declare class SampledShapeTimeline implements IShapeTimeline {
 	public readonly Times: readonly number[]
 	/** How far the shape reaches round its centre, in units. */
 	public readonly Radius: number
+	/** How far it reaches at each of `Points`, for one that widens on its way: `Radius` all along unless given. */
+	public readonly Radii?: readonly number[] | undefined
 	public readonly Passes = true
 	public readonly Start: number
 	public readonly End: number
@@ -119,7 +121,9 @@ declare class SampledShapeTimeline implements IShapeTimeline {
 	/** When the centre is at each of `Points`, ascending: the first `Start`, the last `End`. */
 	Times: readonly number[], 
 	/** How far the shape reaches round its centre, in units. */
-	Radius: number)
+	Radius: number, 
+	/** How far it reaches at each of `Points`, for one that widens on its way: `Radius` all along unless given. */
+	Radii?: readonly number[] | undefined)
 	public get Whole(): Nullable<IShape2D>
 	public ShapeAt(time: number): Nullable<IShape2D>
 	public ActiveAt(time: number): Nullable<IShape2D>
@@ -142,6 +146,11 @@ declare class SpreadingShapeTimeline implements IShapeTimeline {
 	/** Units per second the far edge runs at along the trapezoid's axis. */
 	public readonly Speed: number
 	public readonly Passes: boolean
+	/**
+	 * Units along the axis the far edge is ahead at `Start`: the radius each projectile of a
+	 * spread strikes ahead of itself with; zero for a front that is the edge itself.
+	 */
+	public readonly Lead: number
 	/** A far edge running along `Path` from `Start` at `Speed`, widening as the trapezoid does; `Passes` is on by default. */
 	constructor(
 	/**
@@ -150,7 +159,12 @@ declare class SpreadingShapeTimeline implements IShapeTimeline {
 	 */
 	Path: Trapezoid2D, Start: number, 
 	/** Units per second the far edge runs at along the trapezoid's axis. */
-	Speed: number, Passes?: boolean)
+	Speed: number, Passes?: boolean, 
+	/**
+	 * Units along the axis the far edge is ahead at `Start`: the radius each projectile of a
+	 * spread strikes ahead of itself with; zero for a front that is the edge itself.
+	 */
+	Lead?: number)
 	public get End(): number
 	public get Whole(): Nullable<IShape2D>
 	public ShapeAt(time: number): Nullable<IShape2D>
@@ -162,7 +176,8 @@ declare class SpreadingShapeTimeline implements IShapeTimeline {
  * caster - Ravage's spikes, Poison Nova, Shiva's blast. Its edge sets out `Lead` units out and
  * takes a unit as it gets to the unit's hull, once (`Passes`). `ShapeAt` returns the disc it has
  * covered, `ActiveAt` the whole initial disc `[0, Lead]` at `Start` and after that its edge alone,
- * one tick of travel thick, so a unit it has passed is out of its way.
+ * one tick of travel thick, so a unit it has passed is out of its way; `TakesAt` where it takes one
+ * its edge went by and could not take.
  */
 interface WaveShapeTimeline extends IShapeTimeline {
 	/** Where the wave spreads out of: its caster's spot as it went off. */
@@ -174,11 +189,18 @@ interface WaveShapeTimeline extends IShapeTimeline {
 	readonly Speed: number
 	/** How far out the edge is as the wave sets out. */
 	readonly Lead: number
+	/** How far behind its edge it still takes a unit it has not taken (`TakesAt`). */
+	readonly Depth: number
 	readonly Passes: true
 	get End(): number
 	get Whole(): Nullable<IShape2D>
 	ShapeAt(time: number): Nullable<IShape2D>
 	ActiveAt(time: number): Nullable<IShape2D>
+	/**
+	 * The area that takes, at `time`, a unit the wave has not taken yet: one invulnerable as its edge
+	 * went by. `Depth` behind the edge and up to it; `undefined` outside the window.
+	 */
+	TakesAt(time: number): Nullable<IShape2D>
 	ReachTime(position: Vector3, hull: number): number
 }
 /** The discs of every strike of a pulse together (`PulseShapeTimeline`). */

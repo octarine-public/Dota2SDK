@@ -6,7 +6,7 @@
 declare class item_shivas_guard extends Item implements INuke {
 	/** Its blast spreads out of the caster at its `Speed`. */
 	public get SpreadsFromCaster(): boolean
-	public get DamageType(): DAMAGE_TYPES
+	public DamageTypeOf(): DAMAGE_TYPES
 	/** Its blast deals magical damage to the enemies it passes. */
 	public IsNuke(): this is INuke
 	public GetBaseDamageForLevel(level: number): number

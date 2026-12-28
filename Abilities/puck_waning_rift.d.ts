@@ -20,4 +20,8 @@ declare class puck_waning_rift extends Ability implements INuke {
 	 * a target farther, as any cast at a point: a walk into range.
 	 */
 	public GetCastTimeline(target: Unit | Vector3, options?: ICastTimelineOptions, out?: CastTimeline): CastTimeline
+	/** Puck jumps to the point. */
+	public get MovesCaster(): boolean
+	/** The jump toward `toward`, `CastRange` at most, at once; none while Puck is rooted or tethered. */
+	public MotionOn(target: Unit, from: Vector3, toward: Vector3, landsAt: number): Nullable<Motion>
 }

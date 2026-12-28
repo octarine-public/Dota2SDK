@@ -17,4 +17,18 @@ declare class rattletrap_hookshot extends Ability implements INuke {
 	/** The hook stops at a unit, the ride at none. */
 	public get CollisionFlags(): CollisionFlag
 	public get AppliesUnitState(): bigint
+	/** The hook takes Clockwerk to what it catches (`MovesTo`, `MotionOn`). */
+	public get MovesCaster(): boolean
+	/** The hook must catch a unit to take him anywhere (`MovesTo`). */
+	public get NeedsAnchor(): boolean
+	/** Where the units its hook gets to stand, none nearer in its way: a cast at one takes him there. */
+	public MovesTo(caster: Unit): Nullable<readonly Vector3[]>
+	/**
+	 * Clockwerk's ride to the first unit a hook thrown from `from` toward `toward` meets: once the
+	 * hook has flown there, as fast as it flies, until the two all but touch (`RideGap`). None with
+	 * no one in its way.
+	 */
+	public MotionOn(target: Unit, from: Vector3, toward: Vector3, landsAt: number): Nullable<Motion>
+	/** Half the hook's `speed`: it flies to the unit and takes him there as fast. */
+	public get RideSpeed(): number
 }

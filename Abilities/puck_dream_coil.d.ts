@@ -1,10 +1,11 @@
 // AUTO-GENERATED - do not edit.
 /**
- * Dream Coil: it stuns the heroes it catches for `coil_initial_damage` as it is laid and tethers them; the
- * coil itself hurts none after, only one that breaks away from it.
+ * Dream Coil: it hurts the heroes it catches for `coil_initial_damage` as it is laid and tethers
+ * them, stunning none; the coil itself hurts none after, only one that breaks away from it
+ * (`modifier_puck_coiled`).
  */
 declare class puck_dream_coil extends Ability implements INuke {
-	/** The coil stuns the units it catches as it lands; one that breaks it is stunned again, for `coil_stun_duration`. */
+	/** It tethers the units it catches; one that breaks away is stunned for `coil_stun_duration`. */
 	public get AppliesUnitState(): bigint
 	public IsNuke(): this is INuke
 	/**

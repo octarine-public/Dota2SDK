@@ -22,4 +22,6 @@ declare class abaddon_death_coil extends Ability implements IHealthRestore<Unit>
 	public get SplashRadius(): number
 	/** With the Scepter, with the share of Abaddon's attack it strikes an enemy with. */
 	public GetDamage(target: Unit, context?: IDamageContext): number
+	/** The game refuses it on its caster. */
+	public get MayAimAtCaster(): boolean
 }

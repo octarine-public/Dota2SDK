@@ -1,5 +1,7 @@
 // AUTO-GENERATED - do not edit.
 declare class ember_spirit_sleight_of_fist extends Ability implements INuke {
+	/** Each strike is an attack of Ember Spirit's. */
+	public get StrikesAsAttack(): boolean
 	/**
 	 * Cast the way Ember Spirit stands while he bears `modifier_ember_spirit_fire_remnant`
 	 * (`Ability.RequiresFacing`).
@@ -11,6 +13,8 @@ declare class ember_spirit_sleight_of_fist extends Ability implements INuke {
 	public get AppliesUnitState(): bigint
 	/** The invulnerability is Ember Spirit's own. */
 	public get StatesOnCaster(): boolean
+	/** With nobody to strike where it is cast it leaves him as he is. */
+	public get NeedsAnchor(): boolean
 	/** He comes back where he cast it, wherever he is set down meanwhile. */
 	public get KeepsCourse(): boolean
 	/**

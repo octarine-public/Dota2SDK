@@ -24,4 +24,6 @@ declare class item_harpoon extends Item {
 	public get MovesTarget(): boolean
 	/** The pull lasts `pull_duration`. */
 	public MovesTargetFor(_target: Unit): number
+	/** It pulls its target toward its caster. */
+	public get PullsTarget(): boolean
 }

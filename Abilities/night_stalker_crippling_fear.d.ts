@@ -8,5 +8,7 @@ declare class night_stalker_crippling_fear extends Ability {
 	 * not in the data.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
+	/** It silences whoever is near him until it ends. */
+	public StandsFor(_states: bigint): number
 	public get AppliesUnitState(): bigint
 }

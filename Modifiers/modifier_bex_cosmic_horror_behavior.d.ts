@@ -5,4 +5,5 @@
  * resistance the game sends with the modifier.
  */
 interface modifier_bex_cosmic_horror_behavior extends Modifier {
+	get IsPurgable(): boolean
 }

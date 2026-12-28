@@ -39,4 +39,11 @@ declare class phoenix_icarus_dive extends Ability {
 	public ReachesAfter(target: Unit): number
 	/** Seconds until the outbound arc aimed through the target first touches its hull, or Infinity if out of reach. */
 	public TouchesAt(target: Unit): number
+	/** Phoenix dives out along the loop, and back unless stopped. */
+	public get MovesCaster(): boolean
+	/**
+	 * Its way out by a dive aimed at `toward`, starting at `landsAt`: along the loop to as far off as
+	 * `toward` is, its far end at most (`PointAt`). It dives on past there, and back.
+	 */
+	public MotionOn(target: Unit, from: Vector3, toward: Vector3, landsAt: number): Nullable<Motion>
 }

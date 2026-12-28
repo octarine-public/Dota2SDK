@@ -10,6 +10,13 @@ declare class jakiro_macropyre extends Ability {
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 	public GetBaseAOERadiusForLevel(level: number): number
+	/** How far the fire reaches to each side of its path: half the `path_width` its area is told by. */
+	public get Radius(): number
+	/**
+	 * The fire lies whole and stays from the moment it lands: circles in a row as far as its cast
+	 * range, the first a step from where it starts, no two farther apart than their radius.
+	 */
+	public GetShapeTimeline(input: PredictionInput, output: PredictionOutput): IShapeTimeline
 	/** The fire lies down its whole path at once: a line without a projectile. */
 	public get SkillShotType(): ESkillShotType
 }

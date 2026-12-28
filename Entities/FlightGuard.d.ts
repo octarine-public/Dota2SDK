@@ -1,8 +1,9 @@
 // AUTO-GENERATED - do not edit.
 /**
  * An ability that flies its caster to the unit it is cast at, its states on him for the way: a
- * guard of his own as long as the flight (`GuardDuration`) - Life Break, Death Seeker. The unit
- * walks on while the cast winds up, so the flight is the one to where he meets it.
+ * guard of his own as long as the flight (`GuardDuration`) - Life Break, Death Seeker, Storm Hammer
+ * ridden with the Scepter. The unit walks on while the cast winds up, so the flight is the one to
+ * where he meets it.
  */
 declare abstract class FlightGuard extends Ability {
 	/** Seconds of flight a cast for its states alone looks for first (`StatesTargetOf`). */

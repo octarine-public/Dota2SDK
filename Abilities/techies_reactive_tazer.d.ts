@@ -14,7 +14,17 @@ declare class techies_reactive_tazer extends Ability implements IBuff {
 	 * not wait for him to walk into attack range.
 	 */
 	public get IsCombatBuff(): boolean
+	/** The disarm of the blast. */
+	public get MoreUnitState(): bigint
 	public GetBaseDamageForLevel(level: number): number
 	/** An enemy landing an attack on the bearer is disarmed for `disarm_duration`. */
 	public get DisarmsAttackers(): boolean
+	/** Radius of the blast: `explosion_radius`. */
+	public get StrikeRadius(): number
+	/** The charge blows up on the enemies round its bearer as it ends (`damage`). */
+	public get StrikesEnemies(): boolean
+	/** The charge blows up as it ends: its `duration` after the cast. */
+	public ThreatLead(distance: number, hull?: number): number
+	/** Techies may end it at any moment. */
+	public get LetGoSooner(): number
 }

@@ -18,6 +18,8 @@ declare class primal_beast_rock_throw extends Ability implements INuke {
 	 * `min_travel_time` at `min_range` and `max_travel_time` at its cast range.
 	 */
 	public GetTravelTimeForDistance(distance: number, clampMinDistance?: number, rangeMax?: number, minTravelTime?: number, maxTravelTime?: number): number
+	/** Its data times the rock's flight. */
+	public get TimesFlight(): boolean
 	/** The rock's own flight time, longer the farther it goes (`GetTravelTimeForDistance`). */
 	public FlightTo(distance: number, _hull: number): number
 	/**
@@ -33,4 +35,6 @@ declare class primal_beast_rock_throw extends Ability implements INuke {
 	 * A circle, not a line: the rock flies to the point it was thrown at and stuns around it there.
 	 */
 	public get SkillShotType(): ESkillShotType
+	/** A strong dispel takes off its stun, which the data does not mark. */
+	public DispellableOf(): SPELL_DISPELLABLE_TYPES
 }

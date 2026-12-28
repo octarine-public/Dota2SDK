@@ -12,4 +12,6 @@ declare class batrider_firefly extends Ability implements IBuff {
 	 */
 	public get IsCombatBuff(): boolean
 	public GetBaseAOERadiusForLevel(level: number): number
+	/** He flies `movement_speed_pct_total` percent faster. */
+	public SpeedsUp(caster: Unit): number
 }

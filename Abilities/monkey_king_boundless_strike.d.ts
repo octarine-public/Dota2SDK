@@ -1,5 +1,7 @@
 // AUTO-GENERATED - do not edit.
 declare class monkey_king_boundless_strike extends Ability implements INuke {
+	/** The strike is an attack of Monkey King's at each unit it hits. */
+	public get StrikesAsAttack(): boolean
 	public IsNuke(): this is INuke
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseDamageForLevel(level: number): number
@@ -13,6 +15,8 @@ declare class monkey_king_boundless_strike extends Ability implements INuke {
 	 */
 	public get SpringDamage(): number
 	public get AppliesUnitState(): bigint
+	/** The server's own, not in the data. */
+	public get StartsAhead(): number
 	/** The staff lands along the whole line at once. */
 	public get SkillShotType(): ESkillShotType
 }

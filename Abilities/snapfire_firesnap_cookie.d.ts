@@ -16,6 +16,8 @@ declare class snapfire_firesnap_cookie extends Ability {
 	public GetBaseDamageForLevel(level: number): number
 	/** The ally fed takes none, only the enemies round where it lands. */
 	public GetRawDamage(target: Unit, context?: IDamageContext): number
+	/** Fed to Snapfire herself it takes `self_cast_delay` instead. */
+	public CastPointAt(target: Unit | Vector3): number
 	public GetCastDelay(unit?: Unit | Vector3, movement?: boolean, directionalMovement?: boolean, currentTurnRate?: boolean): number
 	public get AppliesUnitState(): bigint
 	/** The unit it is cast at hops and lands stunning the enemies round it. */

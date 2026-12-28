@@ -11,4 +11,6 @@ declare class warlock_imp_explode extends Ability {
 	/** `imp_explode` of the Warlock on the imp's side; 0 while none is seen. */
 	public GetBaseDamageForLevel(_level: number): number
 	public GetRawDamage(target: Unit): number
+	/** An imp bursts with no cast, as it dies or touches a hero. */
+	public get StrikesEnemies(): boolean
 }

@@ -15,4 +15,6 @@ declare class tinker_laser extends Ability implements INuke {
 	public GetDamage(target: Unit, context?: IDamageContext): number
 	public GetBaseAOERadiusForLevel(level: number): number
 	public GetBaseDamageForLevel(level: number): number
+	/** Its blind has every attack miss: the data's `miss_rate` is all of them. */
+	public get BlindsTarget(): boolean
 }

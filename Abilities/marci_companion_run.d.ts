@@ -25,10 +25,17 @@ declare class marci_companion_run extends Ability implements INuke {
 	 */
 	public get HomingTime(): number
 	public TargetTeamOf(data: AbilityData): DOTA_UNIT_TARGET_TEAM
-	public CanTarget(unit: Unit): boolean
+	/** The game refuses it on its caster. */
+	public get MayAimAtCaster(): boolean
 	public IsNuke(): this is INuke
 	public GetBaseDamageForLevel(level: number): number
 	public GetBaseSpeedForLevel(level: number): number
 	public GetBaseAOERadiusForLevel(level: number): number
 	public get AppliesUnitState(): bigint
+	/** The projectile it flies at the unit is her run: she strikes only where she lands after it. */
+	public get ThrowsForShow(): boolean
+	/** She lands past the unit she bounces off, the stun round her. */
+	public get StrikesEnemies(): boolean
+	/** She strikes as she lands: her arc (`HomingTime`) after she gets to the unit. */
+	public ThreatLead(distance: number, hull?: number): number
 }

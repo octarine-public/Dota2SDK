@@ -1,5 +1,7 @@
 // AUTO-GENERATED - do not edit.
 declare class void_spirit_astral_step extends Ability implements INuke {
+	/** Void Spirit attacks each unit he passes; the mark's blow comes later. */
+	public get StrikesAsAttack(): boolean
 	public get Speed(): number
 	public IsNuke(): this is INuke
 	public GetBaseAOERadiusForLevel(level: number): number

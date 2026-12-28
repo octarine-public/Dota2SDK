@@ -173,12 +173,19 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public get StatesOnCaster(): boolean
 	/**
-	 * Seconds from the end of its cast point to the states it puts on its caster
-	 * (`StatesOnCaster`): its `ActivationDelay` by default, 0 where the states come ahead of a
-	 * delayed effect (Blur's immunity), and the negative of its `CastPoint` where they come as the
-	 * cast point begins (Raptor Dance's invulnerability).
+	 * Seconds from the end of its cast point to the states it guards the unit it lands on with: its
+	 * `ActivationDelay` by default, 0 where they come ahead of a delayed effect (Blur's immunity) or
+	 * of the blow (`HoldsAtOnce`: Astral Imprisonment's prison), and the negative of its `CastPoint`
+	 * where they come as the cast point begins (Raptor Dance's invulnerability).
 	 */
 	public get StateDelay(): number
+	/**
+	 * Seconds from the end of its cast point to the dispel a cast of it lays on `target`
+	 * (`DispelsCaster`): as its states come (`StateDelay`) by default. A class whose dispel comes
+	 * apart from them says when: Phantasm's as its invulnerability ends, Pierce the Veil's ahead of
+	 * her spirit form, a thrown potion's as it gets to `target`.
+	 */
+	public DispelDelay(_target: Unit): number
 	/**
 	 * The states a cast of it puts on the unit it lands on that keep harm off it, such as an
 	 * invulnerability or an immunity: its `AppliesUnitState` by default. A class that lays them
@@ -186,11 +193,18 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public get GuardUnitState(): bigint
 	/**
-	 * The unit states that alone keep its effect off a unit as it lands, as a `modifierstate` mask,
-	 * for one that asks for them itself then: Glimpse sets an invulnerable unit back all the same,
-	 * one out of the game not. 0n for most: an invulnerability, an immunity it does not pierce.
+	 * The unit states that keep its effect off a unit as it lands, as a `modifierstate` mask, an
+	 * immunity it does not pierce aside: an invulnerability for most. An effect that goes through
+	 * that names the ones left, as Global Silence does leaving the game; 0n for one that lands on a
+	 * unit out of the game too, as Magnetize does.
 	 */
 	public get KeptOffBy(): bigint
+	/**
+	 * The dispel it lays on each enemy it strikes before the rest of it lands, on an invulnerable one too,
+	 * none on one out of the game or immune to debuffs: what that takes off (`DispelledBy`), a cyclone for
+	 * one, does not keep it off. `SPELL_DISPELLABLE_NONE` for most.
+	 */
+	public get DispelsFirst(): SPELL_DISPELLABLE_TYPES
 	/**
 	 * Whether its effect sets the unit it lands on down at once where it stood before: Glimpse. Its
 	 * way since is lost, unless a cast of its own keeps its course (`KeepsCourse`). None for most.
@@ -229,6 +243,12 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public get BarrierShare(): number
 	/**
+	 * Whether its barrier takes only what the attacks of enemy heroes deal, not what their spells
+	 * do: Frost Shield, Fire Shield. A spell that strikes as an attack is one (`StrikesAsAttack`).
+	 * Read off the class's prototype; none for most.
+	 */
+	public get BarrierOfAttacks(): boolean
+	/**
 	 * The share of status resistance a cast of it gives `target` for its `GuardDuration`: a hold
 	 * that lands while it stands is that much shorter (`IsAffectedByStatusResistance`), one already
 	 * on the unit is not - Enrage's `status_resistance`; none for most.
@@ -241,6 +261,20 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * a full evasion: Windrun; a true strike lands all the same. None for most.
 	 */
 	public get EvadesAttacks(): boolean
+	/**
+	 * Whether the attacks of `attacker` at `target` miss under what a cast of it lays
+	 * (`EvadesAttacks`): anyone's by default; a field's evasion, only of who stands outside it -
+	 * Magnetic Field.
+	 * @example
+	 * const missed = field.EvadesAttacksOf(sniper, hero)
+	 */
+	public EvadesAttacksOf(_attacker: Unit, _target: Unit): boolean
+	/**
+	 * Whether every attack of the unit it hits misses for its `GetAppliedDuration` - a full blind:
+	 * Laser; a true strike lands all the same. Not one that only may miss. Read off the class's
+	 * prototype; none for most.
+	 */
+	public get BlindsTarget(): boolean
 	/**
 	 * Whether a cast of it at a point has its caster parry the attacks of enemy heroes that come
 	 * from in front of where it is cast, for its `GuardDuration`: none of their damage is taken,
@@ -261,6 +295,12 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public get GuardsAllies(): boolean
 	/**
+	 * Whether the dispel a cast of it at nothing lays on its caster (`DispelsCaster`) goes on the
+	 * units of its side within its `AOERadius` too: Hand of God with its talent; not Guardian
+	 * Greaves. Read off the class's prototype; false for most.
+	 */
+	public get DispelsAllies(): boolean
+	/**
 	 * Whether a cast of it keeps all damage off the unit it lands on for its `GuardDuration`, apart
 	 * from any state - a stun lands all the same: Mischief's absolute no-damage. None for most.
 	 */
@@ -268,13 +308,13 @@ declare class Ability extends Entity implements IPredictionProfile {
 	/**
 	 * Whether a cast of it keeps all damage of `type` off the unit it lands on for its
 	 * `GuardDuration`, states landing all the same: every type when it keeps all (`GuardsDamage`),
-	 * physical for an ethereal form (Ghost Scepter, Decrepify). `pierces` is whether the spell
-	 * pierces debuff immunity: Black King Bar keeps off only the pure damage of one that does not.
-	 * False for most.
+	 * physical for an ethereal form (Ghost Scepter, Decrepify), pure for a debuff immunity
+	 * (`GuardUnitState`: Black King Bar, Rage) unless the spell pierces it (`pierces`): Whirling
+	 * Death's, not Brain Sap's. False for most.
 	 * @example
 	 * const kept = ghost.GuardsDamageOf(quills.DamageType)
 	 */
-	public GuardsDamageOf(_type: DAMAGE_TYPES, _pierces?: boolean): boolean
+	public GuardsDamageOf(type: DAMAGE_TYPES, pierces?: boolean): boolean
 	/**
 	 * Whether a cast of it turns the damage its caster takes back at whoever dealt it for its
 	 * `GuardDuration` (`DamageReturnedTo`, `ReturnsDamageAt`) - the blow and its states land all the
@@ -307,6 +347,14 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * Read off the class's prototype; none for most.
 	 */
 	public get StrikesAttackers(): boolean
+	/**
+	 * Whether an effect of it strikes its caster's enemies though the game's data does not say so: a
+	 * blow with no damage type (Urnaconda's ward coming down), a passive's, with no cast (the barrel
+	 * Techies leave where they die), or a later one: round a unit of its caster's side it is cast at
+	 * (the charge of Reactive Tazer), or as another cast calls it (Ice Blast). Read off the class's
+	 * prototype, at its best: with the Scepter or the Shard that brings it. None for most.
+	 */
+	public get StrikesEnemies(): boolean
 	/**
 	 * Whether a cast of it keeps the unit it lands on alive for its `GuardDuration`: a least health
 	 * of 1 its modifier declares (`MODIFIER_PROPERTY_MIN_HEALTH`) - Shallow Grave, Battle Trance;
@@ -376,6 +424,7 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * caster itself where it may be cast at it. For one cast only at others (Omnislash, Swift
 	 * Slash), the nearest unit in sight it may be cast at within its cast range, with no walk to
 	 * it - far enough for one that flies its caster there (`FlightGuard`); `undefined` with none.
+	 * One whose heal comes to its caster off another unit names that unit: Sunder, Brain Sap.
 	 */
 	public StatesTargetOf(caster: Unit): Nullable<Unit>
 	/**
@@ -392,6 +441,12 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public get PartsFromEnemy(): boolean
 	/**
+	 * The farthest its owner's middle may stand from an enemy's edge for a cast at that enemy to push
+	 * the two apart (`PartsFromEnemy`, `MovesOnto`), with no turn and no walk; 0 for a cast that
+	 * parts none by being aimed at him.
+	 */
+	public get PartsWithin(): number
+	/**
 	 * Whether a cast of it moves its caster - a blink, a dash, a leap, a push along its facing, a
 	 * throw back from what it is cast at: Blink, Waveform, Skewer, Pounce, Force Staff on itself,
 	 * Concussive Grenade. Where it sets it down is `MotionOn`, `MotionAlong` along its facing, or a
@@ -399,6 +454,27 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * it along its facing by default.
 	 */
 	public get MovesCaster(): boolean
+	/**
+	 * How far a cast of it moves its caster at most, in units (`MovesCaster`): its `Range` for one
+	 * moving it along its facing, its cast range for one aimed. A class whose range is its effect's,
+	 * not its hop's, names it: Heavenly Jump, Crystal Clone.
+	 */
+	public get MoveLength(): number
+	/**
+	 * Units a second a cast of it takes its caster to what it goes by (`NeedsAnchor`), the flight of
+	 * what it throws there first counted in: Timber Chain's chain flies out as fast as it pulls him
+	 * then. Infinity for one that sets him down there at once.
+	 */
+	public get RideSpeed(): number
+	/**
+	 * Whether it moves its caster (`MovesCaster`), lays its states on him (`StatesOnCaster`), holds what
+	 * it takes or goes at all only by something that stands out there already - a unit, a tree, a mark
+	 * or an image of his: Phantom Strike, Timber Chain, Reality, Bushwhack, Visage's Stone Form. False
+	 * for a cast he may aim anywhere or at nothing, and for one moving him along his facing.
+	 * @example
+	 * const always = move.MovesCaster && !move.NeedsAnchor
+	 */
+	public get NeedsAnchor(): boolean
 	/**
 	 * How far from an allied hero, its caster among them, a cast of it at a point comes down: the
 	 * game sets a point farther off this far from the nearest one, toward the point - Solar
@@ -413,11 +489,95 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public get Disjoints(): boolean
 	/**
+	 * Seconds from the end of its cast point to its dodge (`Disjoints`): none for most, whose cast
+	 * dodges as it goes off; Shadow Realm's comes as its fade ends.
+	 */
+	public get DisjointDelay(): number
+	/**
+	 * Whether its dodge (`Disjoints`) comes before the state it puts on its caster is up: a blow the
+	 * dodge sets off (`StrikesOnMiss`) finds him without it. False for one in its state by then:
+	 * Phase Shift.
+	 */
+	public get DodgesFirst(): boolean
+	/**
+	 * Whether a dodge (`Disjoints`) takes the projectile it sends at a unit off it, as the projectile
+	 * itself tells once it flies (`Threat.Disjointable`). False for one the game sends past any dodge
+	 * (Chain Frost, Arcane Bolt), for what comes as no projectile (a creature, its caster, a link),
+	 * for one a dodge only sets off (`StrikesOnMiss`) and for any other once a projectile of it was
+	 * seen to be one no dodge takes off (`Undodged`).
+	 */
+	public get Disjointable(): boolean
+	/**
+	 * Whether its class names the particle its projectile flies as (`@ProjectileParticle`): an attack of
+	 * its caster's carrying it, so named, is a threat in flight too - Frost Arrows, Impetus. Read off
+	 * the class's prototype.
+	 */
+	public get NamesProjectile(): boolean
+	/** Notes that a projectile of it came as one the game lets no dodge take off: `Disjointable` is false from then on. */
+	public Undodged(): void
+	/**
+	 * Whether a projectile of the ability `name` was seen to be one no dodge takes off (`Undodged`),
+	 * for a reader of its class with no ability of it at hand: `Disjointable` off a prototype tells
+	 * only what the class itself says.
+	 */
+	public static SeenUndodged(name: string): boolean
+	/**
+	 * Whether its projectile, once dodged (`Threat.Disjointable`), still takes the unit it flew at
+	 * where that stood: it lays its area there (Storm Hammer) or bounces off that spot at whoever is
+	 * near (Acorn Shot). False for most, whose effect is lost with their target, whatever area it
+	 * would have laid round it.
+	 */
+	public get LandsDodged(): boolean
+	/**
+	 * How far from where its projectile comes down, once dodged, it still takes a unit
+	 * (`LandsDodged`): its area, or how far it bounces from there. 0 for one lost with its target.
+	 */
+	public get DodgedReach(): number
+	/**
 	 * The unit states the effect puts on the units it hits, as a threat to them: `AppliesUnitState`,
 	 * none while those go on its caster (`StatesOnCaster`); a class whose hit lays other states
 	 * than its caster takes names them.
 	 */
 	public get HitUnitState(): bigint
+	/**
+	 * Seconds after its effect gets to a unit that the states it lays on it (`HitUnitState`, or
+	 * `MoreUnitState` of one whose hold comes later) come: Solar Guardian's pulses hurt from its
+	 * channel's start, its stun lands with her. 0 for most, below it for one that holds ahead of its
+	 * blow (`HoldsAtOnce`): Reaper's Scythe.
+	 */
+	public get HitStateLag(): number
+	/**
+	 * Seconds it hurts the unit it takes before the states it lays on it come (`HitStateLag`):
+	 * Supernova's sun, Cold Feet. What such damage puts on a cooldown (`HurtCooldown`) answers no
+	 * hold of its. 0 for one that hurts no sooner than it holds.
+	 */
+	public get HurtsBefore(): number
+	/**
+	 * Seconds a unit in its effect goes unhurt at the longest: till the first tick of the damage over
+	 * time it lays, or from one to the next for a unit that comes into its field as it lies
+	 * (`DamageOverTime`); as long as they last for ticks that may all miss it (`DamageTicks.Random`).
+	 * What such damage puts on a cooldown (`HurtCooldown`) leaves it only sooner. `Infinity` for one
+	 * that lays none.
+	 */
+	public get HurtGap(): number
+	/**
+	 * Seconds of cooldown an enemy hero's damage to its owner puts it on at the least: Blink Dagger.
+	 * 0 for most.
+	 */
+	public get HurtCooldown(): number
+	/**
+	 * The states it may lay on a unit besides those its cast lays on every one (`HitUnitState`): by a
+	 * part of it (`AbilityPart`: Ink Swell's stun as it ends, the silence of Last Word), or on some
+	 * only (Flux's silence on a lone unit). Weighing the whole spell before a fight counts both.
+	 * @example
+	 * const holds = CapabilitiesLost(spell.HitUnitState | spell.MoreUnitState)
+	 */
+	public get MoreUnitState(): bigint
+	/**
+	 * Whether what it lays besides its cast's states (`MoreUnitState`) comes a while after that has
+	 * landed, the unit free till then: a dispel cast between takes it off - Cold Feet, Last Word.
+	 */
+	public get MoreComesLater(): boolean
 	/** Whether the caster runs to a marked target until it hits or a push interrupts the charge. */
 	public get ChargesTarget(): boolean
 	/**
@@ -457,8 +617,9 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public ChargeTargetOf(modifier: Modifier): Nullable<Unit>
 	/**
-	 * Whether the projectile it throws at a unit is a sight alone: the ability has struck as its cast
-	 * went off, like Laser (`TrackingProjectile.IsForShow`).
+	 * Whether the projectile it throws at a unit is a sight alone (`TrackingProjectile.IsForShow`):
+	 * the ability has struck as its cast went off, like Laser, or strikes after it, like Rebound,
+	 * whose projectile is Marci's run.
 	 */
 	public get ThrowsForShow(): boolean
 	/**
@@ -472,10 +633,32 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public get ChargeDelay(): number
 	/**
+	 * Seconds its caster winds it up once cast before it sets out, as long as he lets it: Onslaught,
+	 * Snowball. He may let it go sooner, so an enemy's gives no more warning by it. 0 for most.
+	 * @example
+	 * const holdsIn = timeline.HitTime + stun.WindsUpFor + stun.HitStateLag
+	 */
+	public get WindsUpFor(): number
+	/**
 	 * Whether the unit `modifier` (`ThreatCharge`) is on rides along a line under it: its caster
 	 * alone by default; a class that kicks or pulls another unit through others says so.
 	 */
 	public ChargesOn(modifier: Modifier): boolean
+	/**
+	 * Whether the ride along a line (`ThreatCharge`) shown by `modifier` is over though the modifier
+	 * stays on: Swashbuckle's dash, once the slash has begun. False by default.
+	 */
+	public ChargeOver(_modifier: Modifier): boolean
+	/**
+	 * How far from its way a ride along a line (`ThreatCharge`) strikes, in units: its `Radius` by
+	 * default.
+	 */
+	public get ChargeRadius(): number
+	/**
+	 * How far ahead of its rider a ride along a line (`ThreatCharge`) strikes, in units: Skewer's
+	 * projectile goes a step before Magnus; 0, by default, for one that strikes where the rider is.
+	 */
+	public get ChargeLead(): number
 	/**
 	 * Where a ride along a line (`ThreatCharge`) shown by `modifier` ends, when it goes straight
 	 * there: the spot Geomagnetic Grip pulls a stone to; `undefined` for one read off its way.
@@ -576,6 +759,36 @@ declare class Ability extends Entity implements IPredictionProfile {
 	/** Units out of the caster the edge of a wave spreading out of him (`SpreadsFromCaster`) sets out at. */
 	public get WaveLead(): number
 	/**
+	 * Units per second the edge of a wave spreading out of its caster (`SpreadsFromCaster`) runs at:
+	 * its `Speed`, more for one whose lines widen on their way.
+	 */
+	public get WaveSpeed(): number
+	/**
+	 * Units behind the edge of a wave spreading out of its caster (`SpreadsFromCaster`) that it still
+	 * takes a unit it has not taken, one invulnerable as the edge went by: all it has covered by
+	 * default, as Poison Nova, Shiva's blast and a spray of quills do; none for one whose bolts each
+	 * seek a unit out (`SeeksUnits`).
+	 */
+	public get WaveDepth(): number
+	/**
+	 * Seconds what it sends out along a line or a cone goes on taking a unit of hull `hull` that
+	 * stands in its way, from the moment it gets to it: until its round head is past the unit, at
+	 * its widest (`ProjectileRadius`), or the front of a cone or a flat wave (`FlatFront`).
+	 * None for one that does not travel (`Travels`) or spreads out of its caster (`WaveDepth`).
+	 */
+	public PassesFor(hull: number): number
+	/**
+	 * Seconds what it sends at a unit of hull `hull` (`AimsAtUnit`) goes on taking it from when it
+	 * gets to it, as it goes over it (`PassesFor`): a state shorter than that does not see
+	 * Snowball or Hunter's Boomerang past.
+	 */
+	public TakesTargetFor(hull: number): number
+	/**
+	 * Whether, cast at nothing, it sends a projectile homing on a unit in reach or one on each -
+	 * Concussive Shot, Death Pulse: once it is cast no way on foot leads out of it.
+	 */
+	public get SeeksUnits(): boolean
+	/**
 	 * Whether its channel looses its effect all through from its start, one projectile after
 	 * another, rather than once as it ends: Bubble Cannon's bubbles. Its cast threat then goes off
 	 * as the channel starts and stands until it ends, a front setting out every moment and hitting
@@ -602,14 +815,25 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public get ThreatReach(): number
 	/**
+	 * How far off its effect takes the longest to come from: its whole reach for most, `Infinity`;
+	 * nearer for a dash quicker from afar (Activate Fire Remnant).
+	 */
+	public get SlowestFrom(): number
+	/**
 	 * Seconds its effect flies from the caster to a unit `distance` away with hull `hull` once the
-	 * cast goes off: to the unit's edge for a cast at it (`AimsAtUnit`), and for a wave spreading
-	 * out of the caster (`SpreadsFromCaster`) less the edge it sets out with (`WaveLead`); to the
-	 * point a circle lands at, the unit's middle when it is cast at the unit; for another shape,
-	 * until its front reaches the unit - its width ahead of it, or the unit's middle for a flat
-	 * front (`FlatFront`). None for one that lands at once.
+	 * cast goes off: to the unit's edge for a cast at it or a bolt that seeks it out (`SeeksUnits`),
+	 * and for a wave out of the caster (`SpreadsFromCaster`) less the edge it sets out with
+	 * (`WaveLead`); to the point a circle lands at; for another shape, until its front reaches the
+	 * unit: its `StrikeRadius` ahead of it, as wide as it has grown by then (`ProjectileEndRadius`),
+	 * or the unit's middle for a flat one (`FlatFront`). None for one that lands at once.
 	 */
 	public FlightTo(distance: number, hull: number): number
+	/**
+	 * Whether the game times its flight by the way it goes (`FlightTo`), not by a speed of its own:
+	 * Rock Throw, `min_travel_time` for a point near and `max_travel_time` for the farthest. A cast
+	 * of it lands by that time. False for most.
+	 */
+	public get TimesFlight(): boolean
 	/**
 	 * Seconds from the first sign of a cast of it (its cast point, or the effect for one with none)
 	 * to its landing on a unit `distance` from the caster with hull `hull`: cast point, activation
@@ -619,6 +843,13 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * const always = hero.ResponseTime(manta) - GameState.RawGameTime < laguna.ThreatLead(0)
 	 */
 	public ThreatLead(distance: number, hull?: number): number
+	/**
+	 * Seconds of its warning (`ThreatLead`) its caster may leave out, letting it go at any moment of
+	 * its wind-up: Powershot's channel, Illuminate's, the charge of Reactive Tazer. 0 for most.
+	 * @example
+	 * const least = powershot.ThreatLead(distance) - powershot.LetGoSooner
+	 */
+	public get LetGoSooner(): number
 	/**
 	 * Whether a modifier it puts on times its effect (its end, or the unit it marks) rather than its
 	 * cast point: the giant clown's Melee Smash lands as its thinker runs out. Such a cast reaches
@@ -637,6 +868,11 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * ahead of that point.
 	 */
 	public get FrontLead(): number
+	/**
+	 * How far ahead of its caster the line of a strike that lands along it at once starts: one right
+	 * behind him it takes only from close by - Boundless Strike, Echo Slash. 0 for most.
+	 */
+	public get StartsAhead(): number
 	/** Whether it flies as a line: a `Line` or `Vector` shape (`SkillShotType`) with a `Speed`. */
 	public get IsDodgeableProjectile(): boolean
 	/** Whether the target's status resistance shortens the ability's durations; off for the few the game exempts. */
@@ -703,6 +939,14 @@ declare class Ability extends Entity implements IPredictionProfile {
 	public get CastDelay(): number
 	/** Whether its effect makes a unit invisible: Shadow Blade, Glimmer Cape. False for most. */
 	public get IsInvisibility(): boolean
+	/**
+	 * The most seconds the invisibility it brings (`IsInvisibility`) may come past `StateDelay`: the
+	 * game looks whether a fade is over every third tick alone, so two ticks for one with a fade
+	 * time; none for one that hides at once, nor for one its class times to the tick (Shadow Walk).
+	 * @example
+	 * const hidden = hero.ResponseTime(blade) + blade.FadeLag < threat.GoesOffAt
+	 */
+	public get FadeLag(): number
 	/**
 	 * Whether the invisibility it brings (`IsInvisibility`) stays though the enemy sees through
 	 * invisibility - a Gem, a Sentry Ward, a mark that reveals: Shadow Dance's (TRUESIGHT_IMMUNE).
@@ -803,6 +1047,11 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * (`AbilityData.SubAbilityNames`): The Howling Mass for Engorge. `undefined` for most.
 	 */
 	public get ParentAbility(): Nullable<Ability>
+	/**
+	 * The spell of the hero its owner belongs to whose blows these are, by name: Bex's tentacle strikes
+	 * with a spell of its own for `bex_tendril`, which only sets it down. `undefined` for most.
+	 */
+	public get StrikesFor(): Nullable<string>
 	/** Whether its owner holds Aghanim's Shard; false with no owner. */
 	public get OwnerHasShard(): boolean
 	/** Whether its owner holds Aghanim's Scepter; false with no owner. */
@@ -842,6 +1091,12 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * Mana Drain allies too. Read off the class's prototype as `TargetTypeOf` is.
 	 */
 	public TargetTeamOf(data: AbilityData): DOTA_UNIT_TARGET_TEAM
+	/**
+	 * Whether one its caster may aim at allies may be aimed at the caster too: most may; not
+	 * Linken's Sphere, Death Coil, Nether Swap, whose cast at oneself the game refuses. Read off the
+	 * class's prototype as `TargetTeamOf` is.
+	 */
+	public get MayAimAtCaster(): boolean
 	/** Its target flags, as its data names them; a class may name its own. */
 	public get TargetFlagsMask(): DOTA_UNIT_TARGET_FLAGS
 	/**
@@ -851,8 +1106,9 @@ declare class Ability extends Entity implements IPredictionProfile {
 	public get SpellDispellableType(): SPELL_DISPELLABLE_TYPES
 	/**
 	 * How a dispel takes off what an ability of this class lays, `data` its game data: the data's,
-	 * but the class's own where the data does not say. Read off the class's prototype as
-	 * `TargetTypeOf` is.
+	 * or, where that marks nothing, that of the ability whose effect holds for it
+	 * (`HoldingAbility`); a class names its own where neither says. Read off the class's prototype
+	 * as `TargetTypeOf` is.
 	 */
 	public DispellableOf(data: AbilityData): SPELL_DISPELLABLE_TYPES
 	/**
@@ -888,14 +1144,20 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public get SectorAngle(): number
 	/**
+	 * Whether a cast at nothing takes only what its caster has before him, and turns him nowhere:
+	 * Horn Toss. False for one that takes what is all round him.
+	 */
+	public get TakesAhead(): boolean
+	/**
 	 * Seconds a unit its cast sets rolling takes to turn over once, its position circling the
 	 * centre it rolls on (`ThreatRoll`); 0 for one whose position is that centre.
 	 */
 	public get RollPeriod(): number
 	/**
-	 * The end radius one projectile of it widens to: its `EndRadius` by default. A cast whose width
-	 * is the spread of several projectiles keeps each to its own radius: Earth Spike's cone of
-	 * spikes, March of the Machines' robots.
+	 * The end radius one projectile of it widens to: its `EndRadius` for a cast that widens, its own
+	 * `ProjectileRadius` for any other, such as a cannonball of Ghostship. A cast whose width is the
+	 * spread of several projectiles keeps each to its own radius: Earth Spike's cone of spikes,
+	 * March of the Machines' robots.
 	 */
 	public get ProjectileEndRadius(): number
 	/**
@@ -930,6 +1192,18 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public get ActivationDelay(): number
 	/**
+	 * `CastPoint` of a cast at `target`: the same but for one the game times by what it is cast at -
+	 * Enchant Totem's leap goes at once, Firesnap Cookie takes longer fed to Snapfire herself.
+	 * @example
+	 * const goesOff = GameState.RawGameTime + totem.CastPointAt(spot)
+	 */
+	public CastPointAt(_target: Unit | Vector3): number
+	/**
+	 * `ActivationDelay` of a cast at `target`: the same but for one that acts later by what it is
+	 * cast at - Enchant Totem's leap strikes as it lands.
+	 */
+	public ActivationDelayAt(_target: Unit | Vector3): number
+	/**
 	 * Seconds what the effect sends out as it activates flies homing on the units it took then -
 	 * Starstorm's stars: those are judged where they stand as it activates and hit this much later
 	 * wherever they went. Part of the cast's `TravelTime`; zero for an effect that hits what it
@@ -949,8 +1223,18 @@ declare class Ability extends Entity implements IPredictionProfile {
 	public get MaxCharges(): number
 	/** Seconds a charge takes to come back at its level; 0 for one without charges. */
 	public get MaxChargeRestoreTime(): number
-	/** Damage type it deals: its data's by default, `DAMAGE_TYPE_NONE` where that names none. */
+	/**
+	 * Damage type it deals: its data's, or its class's own (`DamageTypeOf`); `DAMAGE_TYPE_NONE`
+	 * where neither names one.
+	 */
 	public get DamageType(): DAMAGE_TYPES
+	/**
+	 * What type of damage an ability of this class deals, `data` its game data: the data's, but
+	 * the class's own where the data names none - Dagon, Shiva's Guard. Read off the class's
+	 * prototype as `TargetTypeOf` is; a class that weighs its unit's state on top does so in
+	 * `DamageType`.
+	 */
+	public DamageTypeOf(data: AbilityData): DAMAGE_TYPES
 	/**
 	 * The kind of damage its projectile on its way to `target` deals: its own (`DamageType`) but for one
 	 * thrown beside its cast, such as the shard of a unit dead under Hypothermia.
@@ -1131,10 +1415,37 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public get LingersFor(): number
 	/**
+	 * Seconds from its first blow on a unit that it goes on hurting it anew, each later blow finding
+	 * the unit where it is then: while its field stands (`LingersFor`), or till the last of a series
+	 * of strikes, as Swashbuckle's. A state that keeps off a blow and ends within them spares only a
+	 * part of the damage. 0 for one that strikes once, whatever a debuff it lays deals after.
+	 */
+	public get StrikesOnFor(): number
+	/**
+	 * How far from its caster its blows may strike by chance past the area it is said to take
+	 * (`AOERadius`): Freezing Field's farthest explosions. A way out of it lands past them where one
+	 * goes that far (`Unit.BlinkEscape`). 0 for an ability that strikes nobody past its area.
+	 */
+	public get StrayReach(): number
+	/**
+	 * Seconds its effect, once it has landed, goes on taking a unit in its area that a state of
+	 * `states` kept it off as it landed: Chronosphere, a Sticky Snare that waits for whoever comes.
+	 * What it does to the unit then is its hold as ever (`GetAppliedDuration`), though never past its
+	 * own end. 0 for one that lands once, as most do.
+	 */
+	public StandsFor(_states: bigint): number
+	/**
 	 * Whether its effect is a field standing on the ground (`LingersFor`) - at its level, or at its
 	 * first while it is not learned: Macropyre, Rot, Nethertoxin. Read off a unit's ability.
 	 */
 	public get LaysField(): boolean
+	/**
+	 * Whether a cast of it leaves a damage over time on an enemy that goes on wherever it walks: its
+	 * own (`DamageOverTime`), or one beside its field's (`BesideOverTime`) - Liquid Frost only with a
+	 * talent, Flame Guard none. At its level, or at its first while it is not learned; read off a
+	 * unit's ability.
+	 */
+	public get LaysTicks(): boolean
 	/**
 	 * Whether the field it lays (`LaysField`) stands for as long as its caster keeps it, not for a
 	 * time of its own: Chakram spins until Timbersaw calls it back or his mana runs out, so its
@@ -1162,18 +1473,45 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public get AttacksHeld(): boolean
 	/**
+	 * Whether what it deals is an attack of its caster's to the game though its cast is none
+	 * (`IsAttack`): Omnislash's slashes, Stifling Dagger, Sleight of Fist - what takes only attacks
+	 * takes it too (`BarrierOfAttacks`). Not one that adds an attack to a blow of its own, by a
+	 * talent or so. Read off the class's prototype; none for most.
+	 */
+	public get StrikesAsAttack(): boolean
+	/**
+	 * Whether its blow lands though the attack that carries it fails: Lightning Hands and Liquid Fire
+	 * go off at a unit immune to attacks, past a miss, and at once as a dodge takes the projectile
+	 * off (`DodgesFirst`). Read off the class's prototype; none for most, lost with their attack.
+	 */
+	public get StrikesOnMiss(): boolean
+	/**
 	 * Whether the swing its caster begins now carries it, `gesture` being the gesture the swing
 	 * came with this tick. By default a cast as an attack (`IsAttack`) that is ready (`IsReady`),
-	 * with autocast on or the swing playing its data's `AbilityData.CastAnimation`, as Walrus
-	 * Punch's does. A class whose effect rides the swing another way (`RidesAttack`) says when.
+	 * with autocast on, toggled on as Lightning Hands is, or the swing playing its data's
+	 * `AbilityData.CastAnimation`, as Walrus Punch's does. A class whose effect rides the swing
+	 * another way (`RidesAttack`) says when.
 	 */
 	public RidesSwing(gesture: Nullable<GameActivity>): boolean
+	/**
+	 * Whether the swing that carries it may show nothing of it (`RidesSwing`), an enemy's then seen
+	 * as it flies, if at all: cast by hand with its autocast off, as Frost Arrows or Leech Seed, or
+	 * out of sight, as Meld. By default one that names its projectile (`NamesProjectile`). Read off
+	 * the class's prototype.
+	 */
+	public get SwingUnseen(): boolean
 	/**
 	 * Whether its effect carries the unit it lands on somewhere - a push, a pull, a swap, a return:
 	 * Force Staff and Hurricane Pike cast at an enemy, Harpoon, Nether Swap, X Marks the Spot,
 	 * Reality Rift. Where to is `MotionOn` for the classes that know it. None for most.
 	 */
 	public get MovesTarget(): boolean
+	/**
+	 * Whether what it carries (`MovesTarget`) comes toward its caster - a pull: Catchy Lick,
+	 * Harpoon. It takes an ally out of a spell on the ground, and no enemy out of his own reach of the
+	 * caster.
+	 */
+	public get PullsTarget(): boolean
 	/**
 	 * Seconds the unit `target` its effect lands on is carried off (`MovesTarget`): a push's or a
 	 * pull's travel, a mark's wait before it sets the unit back; none for an instant swap, and for
@@ -1204,6 +1542,17 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public get Beside(): Nullable<IThreatAbility>
 	/**
+	 * What a cast of it does to the units it strikes (`HurtOf`), when that is not what the ability is
+	 * counted for: Power Cogs is cast round an enemy to shut it in and throws back those outside.
+	 * The ability itself for the rest.
+	 */
+	public get CastHurt(): IThreatAbility
+	/**
+	 * Where a cast of it by `caster` strikes `start` seconds from now, when that is not the area it is
+	 * cast for (`GetShapeTimeline`); `undefined` for the rest.
+	 */
+	public GetCastShapeTimeline(_caster: Unit, _start: number): Nullable<IShapeTimeline>
+	/**
 	 * Whether its effect, cast at `centre`, lands on a unit of hull `hull` at `position` with it, an
 	 * enemy of its caster: within `SplashRadius` of `centre` by default; a class whose effect takes
 	 * others says so: those along the way to `centre`, those round a ward it is cast at.
@@ -1224,9 +1573,17 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public get SplashRadius(): number
 	/**
+	 * Radius round where its blow goes off within which it takes its caster's enemies: its `Radius`
+	 * by default. A class whose blow is a part of its own (`StrikesEnemies`) names that part's: the
+	 * blast of Reactive Tazer as its charge ends; one whose projectiles set out from round its
+	 * caster, how far from him they strike: The Swarm.
+	 */
+	public get StrikeRadius(): number
+	/**
 	 * Whether its effect lands on every enemy hero of its caster's wherever they stand, with its
-	 * radius the largest there is: Thundergod's Wrath, Global Silence - no walk, move or fade gets
-	 * out of it. Read off the class's prototype; none for most.
+	 * radius the largest there is (Thundergod's Wrath, Global Silence), or on every one that bears
+	 * its mark (Shadow Poison Release): no walk, move or fade gets out of it. Read off the class's
+	 * prototype; none for most.
 	 */
 	public get HitsEveryEnemy(): boolean
 	/** Whether it cannot be learned (`DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE`). */
@@ -1280,6 +1637,11 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * class names (`GetBaseSpeedForLevel`); 0 for most.
 	 */
 	public get Speed(): number
+	/**
+	 * Whether what it sends out takes time to get anywhere: it has a `Speed`, and none past any
+	 * travel (`Number.MAX_SAFE_INTEGER`: Astral Step, Global Silence).
+	 */
+	public get Travels(): boolean
 	/** How long its effect lasts: a Pit of Malice stands 12 s, whatever it roots a unit for. */
 	public get MaxDuration(): number
 	/**
@@ -1308,6 +1670,12 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * const stand = target.Position.Extend2D(hero.Position, reach)
 	 */
 	public ReachOf(target: Unit): number
+	/**
+	 * The farthest the caster's middle may stand from `target`'s for what the cast lays on a unit to
+	 * take it: as far as it reaches (`ReachOf`), less for one whose blow goes farther than its hold -
+	 * Echo Slam.
+	 */
+	public HoldReachOf(target: Unit): number
 	/**
 	 * Radius of its area at its level (`GetBaseAOERadiusForLevel`); 0 for one without, which has
 	 * no shape.
@@ -1485,7 +1853,8 @@ declare class Ability extends Entity implements IPredictionProfile {
 	public MovesTo(_caster: Unit): Nullable<readonly Vector3[]>
 	/**
 	 * The percent more move speed a cast of it gives `caster` - a buff to walk out on: Guardian
-	 * Sprint, Phase Boots, Scorched Earth (`Unit.MoveSpeedWith`, `Unit.Escape`); none for most.
+	 * Sprint, Phase Boots, Scorched Earth (`Unit.MoveSpeedWith`, `Unit.Escape`); none for most, nor
+	 * for one whose cast takes longer than its speed wins back: Surge, Shapeshift.
 	 * @example
 	 * const faster = hero.MoveSpeedWith(boots.SpeedsUp(hero))
 	 */
@@ -1621,22 +1990,23 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public TetherRangeOf(target: IPredictionTarget): number
 	/**
-	 * Whether the effect goes through invulnerability: a unit in a cyclone or a split still takes
-	 * it. By the data, its target flags (`DOTA_UNIT_TARGET_FLAG_INVULNERABLE`); a class whose area
-	 * the game lays on invulnerable units all the same says so.
+	 * Whether the effect goes through invulnerability, so that a unit in a cyclone still takes it:
+	 * one an invulnerability does not keep off (`KeptOffBy`), or one whose target flags in the data
+	 * take such a unit (`DOTA_UNIT_TARGET_FLAG_INVULNERABLE`).
 	 */
 	public get HitsInvulnerable(): boolean
 	/**
 	 * Whether its target team lets it be aimed at `target`: an enemy of its caster for one at
-	 * enemies, an ally or the caster for one at allies, the caster for one whose target types name
-	 * it (`DOTA_UNIT_TARGET_SELF`), any other unit for a custom team, and an enemy where the data
-	 * names no team. True with no owner.
+	 * enemies, an ally for one at allies, the caster too unless the game refuses it
+	 * (`MayAimAtCaster`) or where its target types name it (`DOTA_UNIT_TARGET_SELF`), any other unit
+	 * for a custom team, and an enemy where the data names no team. True with no owner.
 	 */
 	public MayAimAt(target: IPredictionTarget): boolean
 	/**
 	 * Whether the effect at the game time `time` may go at `target`, a spell block or not: alive,
-	 * not invulnerable then unless it goes through that (`HitsInvulnerable`), not spell immune for
-	 * one that does not pierce it, not an ancient creep for one that passes them.
+	 * not invulnerable then unless it goes through that (`HitsInvulnerable`), nor out of the game
+	 * where that keeps it off (`KeptOffBy`), not spell immune for one that does not pierce it, not
+	 * an ancient creep for one that passes them.
 	 */
 	public TargetsAt(target: Unit, time: number): boolean
 	/**
@@ -1647,18 +2017,23 @@ declare class Ability extends Entity implements IPredictionProfile {
 	public StatesOnAt(target: Unit, time: number): bigint
 	/** The prediction's timeline: `GetCastTimeline` at `target` into `out`. */
 	public Timeline(target: IPredictionTarget | Vector3, out: CastTimeline, options?: ICastTimelineOptions): CastTimeline
-	/** Seconds the effect needs from `from` to `to`: the projectile flight rounded up to a tick, zero without one. */
-	public GetTravelTime(from: Vector3, to: Vector3): number
+	/**
+	 * Seconds the effect needs from `from` to `to`, rounded up to a tick: the projectile's flight, or
+	 * a wave's out of its caster (`SpreadsFromCaster`) to the edge of a unit of hull `hull` there,
+	 * less what it sets out with (`WaveLead`). Zero without a speed.
+	 */
+	public GetTravelTime(from: Vector3, to: Vector3, hull?: number): number
 	/** Where the effect really lands for the placement in `output`; the target's predicted position by default. */
 	public GetHitPosition(output: PredictionOutput): Vector3
 	/** Whether a projectile with modeled round collision ignores unit centers behind its launch point. */
 	public get ProjectileForwardOnly(): boolean
 	/**
 	 * The shape the placement in `output` covers over time, from the profile: a line as a
-	 * capsule with a running front, a cone as a trapezoid that widens as its front runs, a
-	 * circle and an area as discs, a vector cast as a rectangle from the cast point along its
-	 * direction. A cone with no speed of its own appears whole. The front of a channel that streams
-	 * (`ChannelStreams`) does not pass a unit it hits: more come after it.
+	 * capsule with a running front, whole at once with nothing to travel (`Travels`), a cone as a
+	 * trapezoid that widens as its front runs, a circle and an area as discs, a vector cast as a
+	 * rectangle from the cast point along its direction. A cone with no speed of its own appears
+	 * whole. The front of a channel that streams (`ChannelStreams`) does not pass a unit it hits:
+	 * more come after it.
 	 */
 	public GetShapeTimeline(input: PredictionInput, output: PredictionOutput): IShapeTimeline
 	/** Changes the prediction's input before the core runs; nothing by default. */
@@ -1958,6 +2333,23 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * cursor, the humanizer sends it at once. Never for most.
 	 */
 	public IsDoubleTapAt(_point: Vector3): boolean
+	/**
+	 * Whether its caster pays for the way it takes him, each step of it: Ball Lightning, which goes as
+	 * far as his mana does. An escape by it goes no farther than it has to (`Unit.BlinkEscape`).
+	 * False for most.
+	 */
+	public get PaysForWay(): boolean
+	/**
+	 * Where a cast of it along a vector starts, sent from `from`, for its effect to take a unit
+	 * standing at `at`, the vector's end, as soon as it is forecast to (`FlightTo`): Aether Remnant
+	 * stands short of the unit and gazes at it. `undefined` for one cast at the point itself.
+	 * @example
+	 * const start = remnant.VectorStart(hero.Position, enemy.Position)
+	 * if (start !== undefined) {
+	 * 	hero.CastVectorTargetPosition(remnant, start, enemy.Position)
+	 * }
+	 */
+	public VectorStart(_from: Vector3, _at: Vector3): Nullable<Vector3>
 	/**
 	 * Whether the server takes a cast of it at `position`: a Proximity Mine goes nowhere near
 	 * another of its side's, nor off walkable ground (`techies_land_mines.CanPlaceAt`). The

@@ -20,6 +20,8 @@ declare class hoodwink_sharpshooter extends Ability implements INuke {
 	public GetRawDamage(_target: Unit): number
 	public get Range(): number
 	public GetBaseActivationDelayForLevel(level: number): number
+	/** The arrow alone warns of it: she lets it go when she likes, and nothing in her aim tells when. */
+	public ThreatLead(distance: number, hull?: number): number
 	/**
 	 * The bolt breaks the hero it hits before its damage lands. The data does not say so; the
 	 * tooltip does.

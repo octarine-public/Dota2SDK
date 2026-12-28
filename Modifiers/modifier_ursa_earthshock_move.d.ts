@@ -7,7 +7,5 @@ declare class modifier_ursa_earthshock_move extends Modifier {
 	 * can stand (`PathfinderSDK.Standable`).
 	 */
 	public CreateMotion(): Nullable<Motion>
-	/** The slam on `victim` within the ability's radius of where the hop sets Ursa down. */
-	public TriggeredBlows(victim: Unit, horizon: number, out: IncomingDamageEntry[]): void
 	public get IsPurgable(): boolean
 }

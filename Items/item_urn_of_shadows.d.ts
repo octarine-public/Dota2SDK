@@ -4,7 +4,7 @@ declare class item_urn_of_shadows extends Item implements IHealthRestore<Unit> {
 	public get RestoresSelf(): boolean
 	public get InstantRestore(): boolean
 	public HealthRestoreModifierName: string
-	public get DamageType(): DAMAGE_TYPES
+	public DamageTypeOf(): DAMAGE_TYPES
 	public CanBeCasted(bonusMana?: number): boolean
 	public GetHealthRestore(_target: Unit): number
 	/**

@@ -16,4 +16,6 @@ declare class item_psychic_headband extends Item {
 	public MotionOn(target: Unit, from: Vector3, _toward: Vector3, landsAt: number): Nullable<Motion>
 	/** The push lasts `push_duration`. */
 	public MovesTargetFor(_target: Unit): number
+	/** The game refuses it on its caster. */
+	public get MayAimAtCaster(): boolean
 }

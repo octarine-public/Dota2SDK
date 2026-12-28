@@ -1,5 +1,7 @@
 // AUTO-GENERATED - do not edit.
 declare class zuus_cloud extends Ability implements INuke {
+	/** The Lightning Bolt it strikes with. */
+	public get Bolt(): Nullable<Ability>
 	public IsNuke(): this is INuke
 	public GetBaseCastRangeForLevel(_level: number): number
 	public GetBaseAOERadiusForLevel(level: number): number
@@ -13,6 +15,8 @@ declare class zuus_cloud extends Ability implements INuke {
 	 * closer to it and attacks breaking it are not counted.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
+	/** Its bolts go on for as long as it stands, each where the unit is then. */
+	public get StrikesOnFor(): number
 	public get AppliesUnitState(): bigint
 	public get CastRange(): number
 	/**
@@ -22,4 +26,6 @@ declare class zuus_cloud extends Ability implements INuke {
 	 * const stays = enemy.MoveSpeed * nimbus.StrikeInterval < nimbus.AOERadius
 	 */
 	public get StrikeInterval(): number
+	/** A strong dispel takes off its bolts' ministun, which the data does not mark. */
+	public DispellableOf(): SPELL_DISPELLABLE_TYPES
 }

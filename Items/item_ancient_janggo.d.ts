@@ -6,4 +6,6 @@ declare class item_ancient_janggo extends Item {
 	public static readonly AuraModifierName: string
 	public CanBeCasted(bonusMana?: number): boolean
 	public GetBaseAOERadiusForLevel(level: number): number
+	/** Its active quickens its bearer and the allies round him by `bonus_movement_speed_pct` percent. */
+	public SpeedsUp(caster: Unit): number
 }

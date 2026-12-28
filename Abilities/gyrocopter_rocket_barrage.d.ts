@@ -1,6 +1,8 @@
 // AUTO-GENERATED - do not edit.
 declare class gyrocopter_rocket_barrage extends Ability {
 	public GetBaseAOERadiusForLevel(level: number): number
+	/** Nothing of it lies on an enemy but its rockets' damage: its data marks the buff that fires them. */
+	public DispellableOf(): SPELL_DISPELLABLE_TYPES
 	/**
 	 * The rockets while it lasts (`barrage_duration`): one each `rocket_interval`, the first a
 	 * rocket after the cast, the last as it ends, `rocket_damage` each at a unit it picks

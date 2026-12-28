@@ -21,4 +21,6 @@ declare class item_meteor_hammer extends Item implements INuke {
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
 	public TickBonus(target: Unit): number
+	/** A strong dispel takes off its stun, which the data does not mark. */
+	public DispellableOf(): SPELL_DISPELLABLE_TYPES
 }

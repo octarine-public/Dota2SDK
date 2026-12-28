@@ -5,6 +5,8 @@ declare class naga_siren_ensnare extends Ability {
 	 * invulnerable flag lets it target.
 	 */
 	public get HitsInvulnerable(): boolean
+	/** A net on its way lands on a unit in a cyclone all the same, not on one out of the game. */
+	public get KeptOffBy(): bigint
 	public get ProjectileAttachment(): string
 	public get CanHitSpellImmuneEnemy(): boolean
 	public GetBaseSpeedForLevel(level: number): number

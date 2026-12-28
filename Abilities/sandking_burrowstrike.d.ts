@@ -16,6 +16,10 @@ declare class sandking_burrowstrike extends Ability implements INuke {
 	public StatesSpotOf(caster: Unit): Nullable<Vector3>
 	/** He keeps it till he comes up: the longest burrow at `burrow_speed` (`StatesSpotOf`). */
 	public GuardDuration(_target: Unit): number
-	/** The rush cast from `from` at `toward`, starting at `landsAt`: `burrow_speed` fast toward the point, its cast range that way at most. */
+	/**
+	 * The burrow cast from `from` at `toward`, starting at `landsAt`: Sand King stands where he cast it
+	 * till he comes up at the point, its cast range that way at most, on the tick `burrow_speed` takes
+	 * him there by.
+	 */
 	public MotionOn(target: Unit, from: Vector3, toward: Vector3, landsAt: number): Nullable<Motion>
 }

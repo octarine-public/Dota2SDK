@@ -17,12 +17,12 @@ declare class techies_suicide extends Ability implements INuke {
 	public GetBaseActivationDelayForLevel(level: number): number
 	public GetRawDamage(target: Unit): number
 	public get AppliesUnitState(): bigint
-	/** Its cast moves its caster: Techies leaps to the point. */
+	/** Its cast moves its caster: Techies leaps to the point and lands with the blast. */
 	public get MovesCaster(): boolean
 	/**
-	 * The leap cast from `from` at `toward`, going at `landsAt`: Techies comes down `duration` later
-	 * at the point, or at the cast range that way when the point lies further, set down where he can
-	 * stand (`PathfinderSDK.Standable`).
+	 * The leap cast from `from` at `toward`, landing with the blast at `landsAt` after `duration` in
+	 * the air, however far: at the point, or at the cast range that way when the point lies further,
+	 * set down where he can stand (`PathfinderSDK.Standable`).
 	 */
 	public MotionOn(target: Unit, from: Vector3, toward: Vector3, landsAt: number): Nullable<Motion>
 }

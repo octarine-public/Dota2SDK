@@ -23,6 +23,8 @@ declare class techies_land_mines extends Ability {
 	 */
 	public DamageShareAt(distance: number): number
 	public GetBaseActivationDelayForLevel(level: number): number
+	/** A mine that loses the unit it primed for starts over as it feels it again: it has no end of its own. */
+	public StandsFor(states: bigint): number
 	public GetBaseCastRangeForLevel(level: number): number
 	/** How near another mine of its side a mine may not go. */
 	public get PlacementRadius(): number

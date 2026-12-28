@@ -5,5 +5,5 @@
  */
 declare class item_dc_havoc_hammer extends item_havoc_hammer implements INuke {
 	public IsNuke(): this is INuke
-	public get DamageType(): DAMAGE_TYPES
+	public DamageTypeOf(): DAMAGE_TYPES
 }

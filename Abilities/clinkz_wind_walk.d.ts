@@ -18,4 +18,6 @@ declare class clinkz_wind_walk extends Ability implements IBuff {
 	public get IsCombatBuff(): boolean
 	public get RevealSummonRadius(): number
 	public GetBaseActivationDelayForLevel(level: number): number
+	/** Hidden, he walks `move_speed_bonus_pct` percent faster. */
+	public SpeedsUp(caster: Unit): number
 }

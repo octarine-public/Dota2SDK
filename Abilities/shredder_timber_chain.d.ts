@@ -36,6 +36,8 @@ declare class shredder_timber_chain extends Ability implements INuke {
 	 * is set down where the tree stood or right beside it. None with no tree on its line.
 	 */
 	public MotionOn(target: Unit, from: Vector3, toward: Vector3, landsAt: number): Nullable<Motion>
+	/** Half the chain's `speed`: it flies to the tree and pulls him there as fast. */
+	public get RideSpeed(): number
 	/**
 	 * The chain is cast at the tree whose pull takes Timbersaw past the target (`ChainTree`); with
 	 * none, it comes back having hit no one, so such a cast cannot hit.

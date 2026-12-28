@@ -12,4 +12,10 @@ declare class muerta_pierce_the_veil extends Ability implements IBuff {
 	public get StateDelay(): number
 	/** Her spirit form's magical attacks serve a fight she starts. */
 	public get IsCombatBuff(): boolean
+	/** Its cast lays a basic dispel on Muerta. */
+	public get DispelsCaster(): SPELL_DISPELLABLE_TYPES
+	/** The dispel comes as the cast goes off, ahead of her spirit form (`StateDelay`). */
+	public DispelDelay(_target: Unit): number
+	/** Its cast dodges the projectiles flying at its caster. */
+	public get Disjoints(): boolean
 }

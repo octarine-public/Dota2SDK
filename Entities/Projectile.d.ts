@@ -199,10 +199,19 @@ declare class TrackingProjectile extends Projectile {
 	 * Game time it reaches `target`, thrown by `source`: the game carries it on from `Position` a
 	 * step each tick after the one whose step it has taken, homing on where the target walks to
 	 * (`Unit.ProjectileArrivalTime`) - until the game time `stands`, where it stands from then on:
-	 * dodged there (`Ability.Disjoints`), it flies on to that spot. A shot launched from the same
-	 * spot now lands a tick sooner: its launch tick takes a step too.
+	 * dodged there (`Ability.Disjoints`), it flies on to that spot, as one dodged already
+	 * (`IsDodged`) does to `TargetLoc`. A shot launched from the same spot now lands a tick sooner:
+	 * its launch tick takes a step too.
 	 * @example
 	 * const lands = projectile.LandsAt(source, target)
 	 */
 	public LandsAt(source: Unit, target: Unit, stands?: number): number
+	/**
+	 * Game time it reaches `target` carried along `motion`, by the game time `until` (`Infinity`
+	 * past it): homing on it all the way, it meets a dash toward it early and follows one away
+	 * past its end.
+	 * @example
+	 * const meets = projectile.CatchesAt(hero, dash, now + 3) <= dash.EndTime
+	 */
+	public CatchesAt(target: Unit, motion: Motion, until: number): number
 }

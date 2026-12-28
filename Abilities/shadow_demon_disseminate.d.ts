@@ -8,4 +8,6 @@ declare class shadow_demon_disseminate extends Ability implements IDebuff {
 	public readonly DebuffModifierName = "modifier_shadow_demon_disseminate"
 	public IsDebuff(): this is IDebuff
 	public GetBaseAOERadiusForLevel(level: number): number
+	/** Any dispel takes it off, though the data does not mark it. */
+	public DispellableOf(): SPELL_DISPELLABLE_TYPES
 }

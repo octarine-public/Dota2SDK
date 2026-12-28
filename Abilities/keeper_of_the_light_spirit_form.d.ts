@@ -7,4 +7,6 @@ declare class keeper_of_the_light_spirit_form extends Ability implements IBuff {
 	public readonly BuffModifierName = "modifier_keeper_of_the_light_spirit_form"
 	public IsBuff(): this is IBuff
 	public get IsCombatBuff(): boolean
+	/** In the form he moves `movement_speed` percent faster. */
+	public SpeedsUp(caster: Unit): number
 }

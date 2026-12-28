@@ -10,7 +10,7 @@ declare class bex_cosmic_horrors extends Ability implements INuke {
 	/** How near Bex the glob lands at least (`min_range`). */
 	public get MinRange(): number
 	public GetBaseAOERadiusForLevel(level: number): number
-	/** The glob's flight: `projectile_travel_time`, the same from any distance. */
+	/** The glob's flight in whole ticks: `projectile_travel_time`, the same from any distance. */
 	public GetBaseActivationDelayForLevel(level: number): number
 	public GetBaseDamageForLevel(level: number): number
 	public get AppliesUnitState(): bigint

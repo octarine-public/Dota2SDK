@@ -3,4 +3,5 @@ declare class modifier_void_spirit_astral_step_debuff extends Modifier implement
 	public readonly IsHidden = false
 	public readonly DebuffModifierName: string
 	public IsDebuff(): this is IDebuff
+	public get PopsAsItEnds(): boolean
 }

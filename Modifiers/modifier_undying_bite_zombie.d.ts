@@ -7,4 +7,6 @@ declare class modifier_undying_bite_zombie extends Modifier implements IDebuff {
 	public readonly IsHidden = false
 	public readonly DebuffModifierName: string
 	public IsDebuff(): this is IDebuff
+	public get IsPurgable(): boolean
+	public get IsPurgeException(): boolean
 }

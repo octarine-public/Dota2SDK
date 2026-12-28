@@ -19,4 +19,6 @@ declare class sven_warcry extends Ability implements IBuff {
 	public GuardDuration(_target: Unit): number
 	/** It rallies the heroes of Sven's side within its radius, its barrier on each. */
 	public get GuardsAllies(): boolean
+	/** Sven and the allies round him run `movespeed` percent faster while it lasts. */
+	public SpeedsUp(caster: Unit): number
 }

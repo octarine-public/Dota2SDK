@@ -23,5 +23,7 @@ declare class keeper_of_the_light_illuminate extends Ability implements INuke {
 	public GetBaseDamageForLevel(level: number): number
 	/** The wave leaves when the channel ends; a whole channel by default. */
 	public GetBaseActivationDelayForLevel(level: number): number
+	/** He may release the wave at any moment of the channel. */
+	public get LetGoSooner(): number
 	public get Range(): number
 }

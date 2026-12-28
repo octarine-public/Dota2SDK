@@ -15,8 +15,6 @@ declare class bex_eldritch_grasp extends Ability {
 	public get LatchDuration(): number
 	/** How near the grasper the pull leaves an enemy: `tentacle_pull_to_range`. */
 	public get PullToRange(): number
-	/** Speed of the pull: `pull_speed`. */
-	public GetBaseSpeedForLevel(level: number): number
 	/**
 	 * The latch burns an enemy `latch_tick_count` times over `duration`, `damage_per_second` in
 	 * all, the first `latch_first_tick_delay` after it lands. One more tick as the grasp ends is
@@ -28,4 +26,13 @@ declare class bex_eldritch_grasp extends Ability {
 	public PullTime(distance: number): number
 	/** Whether `unit` grasps now - the grasp of this ability's owner on it, till the pull. */
 	public Grasps(unit: Unit): boolean
+	/** The tentacles burn the enemies round the unit it is cast at. */
+	public get StrikesEnemies(): boolean
+	/** The grasp ends in a pull of the enemies it latched toward the grasper. */
+	public get MovesTarget(): boolean
+	public get PullsTarget(): boolean
+	/** The pull's travel (`PullTime`), Bex himself the grasper. */
+	public MovesTargetFor(target: Unit): number
+	/** The pull comes as the grasp ends, `LatchDuration` after the cast. */
+	public ThreatLead(_distance: number, _hull?: number): number
 }

@@ -5,5 +5,4 @@ declare class modifier_invoker_deafening_blast_disarm extends Modifier implement
 	public IsDebuff(): this is IDebuff
 	/** The disarm: it brings that alone, the push comes with a modifier of its own. */
 	public get States(): Nullable<bigint>
-	public get IsPurgable(): boolean
 }

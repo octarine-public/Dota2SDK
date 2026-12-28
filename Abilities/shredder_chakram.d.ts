@@ -7,12 +7,15 @@ declare class shredder_chakram extends Ability implements INuke {
 	/**
 	 * The blade's spin where it stops: `damage_per_second` a second over each `damage_interval`,
 	 * the first 0.73 s after it cuts a unit it flies at (not in the data), while Timbersaw's mana pays
-	 * `mana_per_second` for it (`ChakramOverTime`); none after a unit walks out of `radius`. Its pass
-	 * back is not counted: when it is called back is not known; once it is, `SawReturn` tells of it.
+	 * `mana_per_second` for it (`ChakramOverTime`); none after a unit walks out of `radius`, nor for
+	 * one the saw in flight only passes. Its pass back is not counted: when it is called back is not
+	 * known; once it is, `SawReturn` tells of it.
 	 */
-	public DamageOverTime(out: DamageTicks, level: number): boolean
-	/** The saw harms as it flies, before it gets where it stops (`GetProjectileShapeTimeline`). */
+	public DamageOverTime(out: DamageTicks, level: number, target?: Unit): boolean
+	/** The saw cuts whom it passes, the units where it stops as its edge gets to them. */
 	public CarriesLanding(_speed: number): boolean
+	/** Till the saw's edge gets to the unit: it harms before it is where it stops. */
+	public FlightTo(distance: number, hull: number): number
 	/** The spin as `DamageOverTime` has it, for as long as `mana` pays for it. */
 	public ChakramOverTime(out: DamageTicks, level: number, mana: number): boolean
 	/**

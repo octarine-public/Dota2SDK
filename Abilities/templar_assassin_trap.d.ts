@@ -4,12 +4,14 @@
  * nearest and then the next nearest, however far.
  */
 declare class templar_assassin_trap extends Ability {
+	/** Psionic Trap's, whose trap it springs: its own data names no type. */
+	public DamageTypeOf(data: AbilityData): DAMAGE_TYPES
 	/**
 	 * The burn of the trap it springs, Templar Assassin's nearest, on the units within
-	 * `trap_radius` of it for `trap_duration`: `trap_bonus_damage` split over each
-	 * `damage_tick_rate`, the first a tick after it springs, the last as it ends. It burns only
-	 * once the trap has charged `trap_max_charge_duration` since it was placed (`TickChance`); none
-	 * after a unit walks out.
+	 * `trap_radius` of it as it springs, for `trap_duration` wherever they walk then:
+	 * `trap_bonus_damage` split over each `damage_tick_rate`, the first a tick after it springs, the
+	 * last as it ends. It burns only once the trap has charged `trap_max_charge_duration` since it
+	 * was placed (`TickChance`).
 	 */
 	public DamageOverTime(out: DamageTicks, _level: number): boolean
 	/** Whether the trap it springs is charged and `target` stands within its radius and hull. */

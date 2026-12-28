@@ -6,4 +6,6 @@ declare class abaddon_aphotic_shield extends Ability {
 	/** Its shield stands `duration`. */
 	public GuardDuration(_target: Unit): number
 	public GetBaseAOERadiusForLevel(level: number): number
+	/** Its shield lays a strong dispel on the unit it is cast at: stuns and hexes go too. */
+	public get DispelsCaster(): SPELL_DISPELLABLE_TYPES
 }

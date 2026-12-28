@@ -14,4 +14,9 @@ declare class dark_seer_ion_shell extends Ability implements IBuff {
 	 * unit walks out. A cast on a unit that has one renews it without moving its ticks.
 	 */
 	public DamageOverTime(out: DamageTicks, level: number): boolean
+	/** Cast at a unit it burns those round it, its caster's enemies. */
+	public get HitsAroundTarget(): boolean
+	public get CastHurt(): IThreatAbility
+	/** The shell spares the unit that bears it, on either side. */
+	public TargetsAt(target: Unit, time: number): boolean
 }

@@ -24,6 +24,8 @@ declare class puck_ethereal_jaunt extends Ability {
 	 * the game keeps showing the jaunt for 0.6 s and more.
 	 */
 	public TookSince(orderedAt: number): boolean
+	/** It takes Puck to his orb in flight (`Orb`). */
+	public get NeedsAnchor(): boolean
 	/** Where a jaunt at `landsAt` sets Puck down: at his orb, where it flies now; none without one. */
 	public MotionOn(target: Unit, from: Vector3, _toward: Vector3, landsAt: number): Nullable<Motion>
 }

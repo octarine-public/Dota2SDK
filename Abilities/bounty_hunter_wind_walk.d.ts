@@ -17,4 +17,14 @@ declare class bounty_hunter_wind_walk extends Ability implements IBuff {
 	public get IsCombatBuff(): boolean
 	public get RevealStunDuration(): number
 	public GetBaseActivationDelayForLevel(level: number): number
+	/** Shadow Walk's own effect ends the fade, to the tick. */
+	public get FadeLag(): number
+	/**
+	 * With its talent he takes `damage_reduction_pct` percent less of every blow while hidden: a
+	 * barrier with no end taking that share (`BarrierShare`); none without it.
+	 */
+	public BarrierOn(_target: Unit): number
+	public get BarrierShare(): number
+	/** Hidden, he walks `bonus_move_speed_pct` percent faster. */
+	public SpeedsUp(caster: Unit): number
 }
