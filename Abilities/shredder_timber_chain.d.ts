@@ -21,6 +21,21 @@ declare class shredder_timber_chain extends Ability implements INuke {
 	 * none before him; one that has gone off, no one but while it flies to a tree or he rides.
 	 */
 	public TargetsAt(target: Unit, time: number): boolean
+	/** It pulls Timbersaw to the tree it latches: cast at a point, it goes at one of `MovesTo`. */
+	public get MovesCaster(): boolean
+	/** The tree he is pulled onto falls as he gets to it, and he stands where it stood. */
+	public get MovesOntoTrees(): boolean
+	/**
+	 * The trees in range that a chain cast at them latches, no other before them on its line, each
+	 * by open ground: from one in the thick of a grove he would have no way out.
+	 */
+	public MovesTo(caster: Unit): Nullable<readonly Vector3[]>
+	/**
+	 * Timbersaw's pull from `from` onto the tree a chain cast toward `toward` latches: once the
+	 * chain has flown to within `LatchRadius` of it he goes there at the chain's own `speed`, and
+	 * is set down where the tree stood or right beside it. None with no tree on its line.
+	 */
+	public MotionOn(target: Unit, from: Vector3, toward: Vector3, landsAt: number): Nullable<Motion>
 	/**
 	 * The chain is cast at the tree whose pull takes Timbersaw past the target (`ChainTree`); with
 	 * none, it comes back having hit no one, so such a cast cannot hit.

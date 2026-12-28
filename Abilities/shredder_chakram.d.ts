@@ -21,6 +21,8 @@ declare class shredder_chakram extends Ability implements INuke {
 	 * cast's own.
 	 */
 	public get KeepsField(): boolean
+	/** Mana a second its spin takes: the data's `mana_per_second`. */
+	public get FieldUpkeep(): number
 	/**
 	 * The saw flies to the point it was cast at and spins there, harming around it: a circle, not
 	 * a line.

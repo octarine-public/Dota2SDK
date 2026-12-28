@@ -170,6 +170,11 @@ interface IModifier {
 	 */
 	get Effectiveness(): number
 	/**
+	 * The numbers the modifier sends of its own, whose meaning its class knows: how many times over
+	 * a Dark Carnival blessing gives its bonus. `undefined` when the entry holds none.
+	 */
+	get CustomFloatValues(): Nullable<readonly number[]>
+	/**
 	 * Field `name` of the entry by the game's name for it (`stack_count`), cast to `T` unchecked;
 	 * `undefined` when the entry holds no value for it, or holds 16777215, the handle of no entity.
 	 */

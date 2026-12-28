@@ -1137,6 +1137,13 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public get KeepsField(): boolean
 	/**
+	 * Mana a second the field its caster keeps (`KeepsField`) takes of him while it stands: Chakram's
+	 * spin; 0 for one that takes none.
+	 * @example
+	 * const seconds = hero.Mana / chakram.FieldUpkeep
+	 */
+	public get FieldUpkeep(): number
+	/**
 	 * Whether its effect comes with its caster's attack other than as a cast as an attack
 	 * (`IsAttack`): the swing out of a buff of his - Meld. Read off the class's prototype; none for
 	 * most.
@@ -1478,8 +1485,8 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 */
 	public SpeedsUp(_caster: Unit): number
 	/**
-	 * Whether a cast of it takes its caster onto a tree, perched on it, not on the ground - Tree
-	 * Dance (`TreeToward`). None for most.
+	 * Whether a cast of it takes its caster onto a tree, not onto open ground: Tree Dance perches on
+	 * it (`TreeToward`), Timber Chain fells it where he comes down. None for most.
 	 */
 	public get MovesOntoTrees(): boolean
 	/**
@@ -1894,8 +1901,8 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * The special value `specialName` of its data at `level`, its own by default, with what its
 	 * owner holds that the data ties to it: talents, Aghanim's Shard and Scepter unless
 	 * `checkShard` or `checkScepter` is off, and a facet's bonus while `optional.useFacet` is on,
-	 * as it is unless the spell is stolen. 0 at level 0 and for a name the data lacks; with no
-	 * owner, the data's bare value.
+	 * as it is unless the spell is stolen; the Dark Carnival's affixes too. 0 at level 0 and for a
+	 * name the data lacks; with no owner, the data's bare value.
 	 */
 	public GetSpecialValue(specialName: string, level?: number, optional?: ISpecialValueOptions, checkShard?: boolean, checkScepter?: boolean): number
 	/**

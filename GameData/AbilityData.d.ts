@@ -484,20 +484,23 @@ declare class AbilityData {
 	 * The cast range at `level` by the data's top-level `AbilityCastRange`, one value per level,
 	 * carried on past the top as the game carries it; 0 for a level below 1 or no such key. See
 	 * `HasCastRangeSpecial`.
+	 * @param owner Whose modifiers' changes to count, a Dark Carnival affix's.
 	 */
-	public GetCastRange(level: number): number
+	public GetCastRange(level: number, owner?: Unit): number
 	/**
 	 * The health cost at `level` by the data's top-level `AbilityHealthCost`, one value per level,
 	 * carried on past the top as the game carries it; 0 for a level below 1 or no such key. See
 	 * `HasHealthCostSpecial`.
+	 * @param owner Whose modifiers' changes to count, a Dark Carnival affix's.
 	 */
-	public GetHealthCost(level: number): number
+	public GetHealthCost(level: number, owner?: Unit): number
 	/**
 	 * The mana cost at `level` by the data's top-level `AbilityManaCost`, one value per level,
 	 * carried on past the top as the game carries it; 0 for a level below 1 or no such key. See
 	 * `HasManaCostSpecial`.
+	 * @param owner Whose modifiers' changes to count, a Dark Carnival affix's.
 	 */
-	public GetManaCost(level: number): number
+	public GetManaCost(level: number, owner?: Unit): number
 	/**
 	 * Seconds its effect lasts at `level` by the data's top-level `AbilityDuration`, one value per
 	 * level, carried on past the top as the game carries it; 0 for a level below 1 or no such key.
@@ -508,8 +511,9 @@ declare class AbilityData {
 	 * Its cooldown in seconds at `level` by the data's top-level `AbilityCooldown`, one value per
 	 * level, carried on past the top as the game carries it; 0 for a level below 1 or no such key.
 	 * See `HasMaxCooldownSpecial`.
+	 * @param owner Whose modifiers' changes to count, a Dark Carnival affix's.
 	 */
-	public GetMaxCooldownForLevel(level: number): number
+	public GetMaxCooldownForLevel(level: number, owner?: Unit): number
 	/**
 	 * Seconds it channels at `level` by the data's top-level `AbilityChannelTime`, one value per
 	 * level, carried on past the top as the game carries it; 0 for a level below 1 or no such key.
@@ -520,23 +524,27 @@ declare class AbilityData {
 	 * Its damage at `level` by the data's top-level `AbilityDamage`, one value per level, carried
 	 * on past the top as the game carries it; 0 for a level below 1 or no such key. See
 	 * `HasAbilityDamageSpecial`.
+	 * @param owner Whose modifiers' changes to count, a Dark Carnival affix's.
 	 */
-	public GetAbilityDamage(level: number): number
+	public GetAbilityDamage(level: number, owner?: Unit): number
 	/**
 	 * Its cast point in seconds at `level` by the data's top-level `AbilityCastPoint`, one value
 	 * per level, carried on past the top as the game carries it; 0 for a level below 1 or no such
 	 * key. See `HasCastPointSpecial`.
+	 * @param owner Whose modifiers' changes to count, a Dark Carnival affix's.
 	 */
-	public GetCastPoint(level: number): number
+	public GetCastPoint(level: number, owner?: Unit): number
 	/**
 	 * Its charges at `level` by the data's top-level `AbilityCharges`, one value per level, the
 	 * last past the top; 0 for a level below 1 or no such key. See `HasMaxChargesSpecial`.
+	 * @param owner Whose modifiers' changes to count, a Dark Carnival affix's.
 	 */
-	public GetMaxCharges(level: number): number
+	public GetMaxCharges(level: number, owner?: Unit): number
 	/**
 	 * Seconds one charge takes to restore at `level` by the data's top-level
 	 * `AbilityChargeRestoreTime`, one value per level, carried on past the top as the game carries
 	 * it; 0 for a level below 1 or no such key. See `HasChargeRestoreTimeSpecial`.
+	 * @param owner Whose modifiers' changes to count, a Dark Carnival affix's.
 	 */
-	public GetChargeRestoreTime(level: number): number
+	public GetChargeRestoreTime(level: number, owner?: Unit): number
 }

@@ -482,6 +482,16 @@ interface UnitModifierManager {
 	 */
 	Declaring(key: EModifierfunction): readonly Modifier[]
 	/**
+	 * `value`, the special value `valueName` of its ability or item `abilityName`, as the modifiers
+	 * on the unit change it: the Dark Carnival's affixes; `value` itself where none does.
+	 * `Ability.GetSpecialValue` counts it already.
+	 * @param past The part of `value` that levels above the data's last one add, which the game
+	 * leaves uncut by a percent.
+	 * @example
+	 * const radius = hero.ModifierManager.ChangedValue("shredder_chakram", "radius", 200)
+	 */
+	ChangedValue(abilityName: string, valueName: string, value: number, past?: number): number
+	/**
 	 * Pushes into `out` the game times after `from` and before `to` at which a modifier giving a
 	 * property `GetMoveSpeed` reads runs out (`Modifier.DieTime`), a time possibly more than once.
 	 * Returns whether any such modifier is still on after `from`, where its value may also fade
