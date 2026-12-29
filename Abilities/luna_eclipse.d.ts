@@ -18,8 +18,8 @@ declare class luna_eclipse extends Ability implements INuke {
 	public TickBonus(target: Unit): number
 	/**
 	 * Chance the beam `tick` strikes `target` where it stands: each picks one of the enemy heroes
-	 * and creeps within `radius` of Luna at random, none more than `hit_count` times - the one
-	 * alone there surely by its `hit_count`, then none.
+	 * and creeps within `radius` of the unit Eclipse is on (`CentreFor`) at random, none more than
+	 * `hit_count` times - the one alone there surely by its `hit_count`, then none.
 	 */
 	public TickChance(target: Unit, tick: number): number
 	/**

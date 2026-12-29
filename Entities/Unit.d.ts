@@ -2192,8 +2192,9 @@ declare class Unit extends Entity {
 	/**
 	 * The blows on this unit within `horizon` seconds that something sets off, into `out`, cleared
 	 * first: those of the enemies around it (`Modifier.TriggeredBlows`: Counter Helix's spins as the
-	 * hits on Axe count down), of the modifiers on it (`Modifier.BlowsOnBearer`) and of the
-	 * projectiles that go on to it from the unit they fly at (`Ability.OnwardBlows`: Chain Frost).
+	 * hits on Axe count down), of the modifiers on it (`Modifier.BlowsOnBearer`), of the
+	 * projectiles that go on to it from the unit they fly at (`Ability.OnwardBlows`: Splinter Blast)
+	 * and of the effects that jump between units (`Ability.JumpBlows`: Chain Frost).
 	 * @example
 	 * const spins = hero.TriggeredBlows(1).reduce((sum, blow) => sum + blow.MaxDamage, 0)
 	 */

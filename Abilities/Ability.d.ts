@@ -6,6 +6,11 @@
  * mechanic.
  */
 declare class Ability extends Entity implements IPredictionProfile {
+	/**
+	 * The abilities whose effect goes from unit to unit and may come back to one it struck
+	 * (`JumpBlows`), each from its first throw until the ability is gone: Chain Frost.
+	 */
+	public static readonly Jumping: Ability[]
 	/** Its game data, found by its name; `AbilityData.empty` for a name the data does not have. */
 	public readonly AbilityData: AbilityData
 	/**
@@ -702,11 +707,19 @@ declare class Ability extends Entity implements IPredictionProfile {
 	public JumpFlight(_distance: number): number
 	/**
 	 * Adds to `out` the blows on `victim` within `horizon` seconds that its projectile `threat`,
-	 * still on its way to another unit, deals once it is there: Chain Frost's next jump, the
+	 * still on its way to another unit, deals once it is there: Mystic Snake's next jump, the
 	 * splinters of Splinter Blast (`HopOnTo`). None by default. A jump that may go at others counts
 	 * at the highest roll alone. `Unit.TriggeredBlows` adds them up.
 	 */
 	public OnwardBlows(_threat: Threat, _victim: Unit, _horizon: number, _out: IncomingDamageEntry[]): void
+	/**
+	 * Adds to `out` the blows on `victim` within `horizon` seconds that its effect, going from unit
+	 * to unit, may still deal it: the next jump at it and the way back to it by a unit beside it,
+	 * the effect in flight or resting between two jumps. The blow of a projectile flying at
+	 * `victim` itself is that projectile's (`Threat`), not among them. None by default; asked of the
+	 * abilities in `Jumping` alone, by `Unit.TriggeredBlows`.
+	 */
+	public JumpBlows(_victim: Unit, _horizon: number, _out: IncomingDamageEntry[]): void
 	/** How far from the unit it struck last its effect jumps on to another (`JumpCount`), in units. */
 	public get JumpRadius(): number
 	/** Hops its effect makes at the most after the unit it is cast at; 0 for one that does not jump. */
