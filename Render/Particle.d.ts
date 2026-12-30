@@ -54,6 +54,11 @@ declare class Particle {
 	 */
 	public readonly ControlPoints: Map<number, Vector3>
 	/**
+	 * The angles control points were last turned to, by id; one never turned is not among them.
+	 * Emptied along with {@link ControlPoints}.
+	 */
+	public readonly ControlPointAngles: Map<number, QAngle>
+	/**
 	 * Asks the game to make the effect on {@link AttachedTo} with `controlPoints` and enters the
 	 * particle in {@link Parent}'s `AllParticles` under {@link Key}. {@link IsValid} turns true
 	 * once the game has made it. `ParticlesSDK.AddOrUpdate` and its `Draw…` methods build
@@ -76,11 +81,21 @@ declare class Particle {
 	/**
 	 * Sets control point `id` to `param` as a vector: an array's first three numbers, 0 for any
 	 * it lacks; an entity's `Position`; a `Vector2` with z 0; a `Color`'s `r`, `g` and `b`; a
-	 * number `n` as (n, 0, 0); a boolean as 1 or 0. A value equal to the one held is not sent
-	 * again. Does nothing once the particle is destroyed or failed to be made, unless
-	 * {@link IsHidden}.
+	 * number `n` as (n, 0, 0); a boolean as 1 or 0. Its orientation stays as it was. A value equal
+	 * to the one held is not sent again. Does nothing once the particle is destroyed or failed to
+	 * be made, unless {@link IsHidden}.
 	 */
 	public SetControlPoint(id: number, param: ControlPoint): void
+	/**
+	 * Turns control point `id` to `angles`, in degrees: the axes an effect's local offsets and
+	 * directions are laid along. Its position stays as it was; a point that has none of its own is
+	 * put where {@link AttachedTo} stands now. `false` when the particle is destroyed or failed to
+	 * be made, unless {@link IsHidden}, or the client cannot turn a control point.
+	 * @example
+	 * rain.SetControlPoint(0, above)
+	 * rain.SetControlPointOrientation(0, new QAngle(60, yaw, 0))
+	 */
+	public SetControlPointOrientation(id: number, angles: QAngle): boolean
 	/**
 	 * Sets each `[id, value]` pair as {@link SetControlPoint} does. Does nothing once the
 	 * particle is destroyed or failed to be made, unless {@link IsHidden}.
@@ -96,8 +111,8 @@ declare class Particle {
 	public SetInFogVisible(state?: boolean): this
 	/**
 	 * Destroys the effect at once and makes it again on the same entity with the control points
-	 * the particle holds. Does nothing once the particle is destroyed or failed to be made,
-	 * unless {@link IsHidden}.
+	 * the particle holds, turned as they were. Does nothing once the particle is destroyed or
+	 * failed to be made, unless {@link IsHidden}.
 	 */
 	public Restart(): void
 	/**
