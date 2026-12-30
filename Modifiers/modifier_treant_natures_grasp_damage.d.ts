@@ -6,4 +6,6 @@ declare class modifier_treant_natures_grasp_damage extends Modifier implements I
 	public readonly DebuffModifierName: string
 	public IsDebuff(): this is IDebuff
 	public IsBuff(): this is IBuff
+	/** Its ability's ticks, which the vines renewing it do not move (`DamageTicks.PhaseKept`). */
+	public DamageOverTime(out: DamageTicks, level: number): boolean
 }

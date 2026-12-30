@@ -3,4 +3,6 @@ declare class modifier_enigma_midnight_pulse_damage extends Modifier implements 
 	public readonly IsHidden = false
 	public readonly DebuffModifierName: string
 	public IsDebuff(): this is IDebuff
+	/** Its ability's ticks, which the pulse renewing it does not move (`DamageTicks.PhaseKept`). */
+	public DamageOverTime(out: DamageTicks, level: number): boolean
 }

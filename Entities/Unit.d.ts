@@ -786,6 +786,25 @@ declare class Unit extends Entity {
 	 */
 	public get HealingDisabledUntil(): number
 	/**
+	 * What the unit's modifiers leave of any health restored to it, a share: 0.5 under Eye of
+	 * Skadi's cold, over 1 with a Sange. `HPRegen` has it in already; lifesteal takes it.
+	 * @example
+	 * const bonusRegen = 20 * hero.RestorationAmplification
+	 */
+	public get RestorationAmplification(): number
+	/**
+	 * What the unit gets of a heal, a share: `RestorationAmplification` with what its modifiers add
+	 * to heals alone (Shallow Grave); 2 at most. The healer's `HealingGiven` multiplies it.
+	 * @example
+	 * const healed = 250 * hero.HealAmplification * healer.HealingGiven
+	 */
+	public get HealAmplification(): number
+	/**
+	 * What the unit's modifiers make of a heal it gives, to itself too, a share: 1.1 with a Holy
+	 * Locket. Lifesteal and regeneration take none of it.
+	 */
+	public get HealingGiven(): number
+	/**
 	 * Whether a modifier on the unit suppresses its critical strikes
 	 * (`MODIFIER_PROPERTY_SUPPRESS_CRIT`).
 	 */
@@ -2152,10 +2171,10 @@ declare class Unit extends Entity {
 	/**
 	 * Health `healed` (the unit itself by default) gets back for `damage` the unit has dealt
 	 * `target`, by an attack or, given `ability`, by that: the lifesteal of all the unit's modifiers
-	 * together (`MODIFIER_PROPERTY_PHYSICAL_LIFESTEAL`, `MODIFIER_PROPERTY_MAGICAL_LIFESTEAL`), less
-	 * off a creep, for itself alone, and what the modifiers on it and on the target
-	 * (`Modifier.HealFromBlow`) and the ability (`Ability.HealFromBlow`) give; none off a building
-	 * or an ally. Heal amplification and an ability that steals no health are not counted.
+	 * together, less off a creep, for itself alone, and what the modifiers on it and on the target
+	 * (`Modifier.HealFromBlow`) and the ability (`Ability.HealFromBlow`) give, all at the
+	 * `RestorationAmplification` of `healed`; none off a building or an ally. An ability that steals
+	 * no health is not told apart.
 	 * @example
 	 * const back = hero.HealthStolen(enemy, hero.GetAttackDamage(enemy))
 	 */
@@ -2342,7 +2361,7 @@ declare class Unit extends Entity {
 	 * @example
 	 * const dies = hero.DiesAt(3)
 	 * const up = hero.ResponseTime(greaves)
-	 * const heal = greaves.GetHealthRestore(hero)
+	 * const heal = greaves.HealthGiven(hero)
 	 * const saved = hero.DiesAt(3, { Heal: heal, HealAt: up }) === Infinity
 	 */
 	public DiesAt(horizon: number, rescue?: IRescue): number
@@ -2368,14 +2387,16 @@ declare class Unit extends Entity {
 	 * `HPRegen`, which leaves them out: of each modifier on it while it lasts
 	 * (`Modifier.HealPerSecond`: Cold Embrace, Living Armor) and of those that heal the units
 	 * around their parents (`Modifier.HealersAround`: Nature's Attendants) - none of it while the
-	 * unit's healing is off (`HealingDisabledUntil`). Heal amplification is not counted.
+	 * unit's healing is off (`HealingDisabledUntil`), at its `HealAmplification` and the casters'
+	 * `HealingGiven` now.
 	 */
 	public HealOverTimeUntil(time: number): number
 	/**
 	 * Health regeneration a second the unit would have with `health` of `maxHealth` and `strength` -
 	 * as it stands by default: the game's now (`HPRegen`) with what its strength gives
 	 * (`HealthRegenPerStrength`) and what its modifiers give by its health and strength
-	 * (`Modifier.HealthRegenWith`: Berserker's Blood) moved there.
+	 * (`Modifier.HealthRegenWith`: Berserker's Blood) moved there, at its
+	 * `RestorationAmplification` now.
 	 * @example
 	 * const atLow = huskar.HealthRegenAt(100) // Berserker's Blood near its full
 	 */

@@ -1618,7 +1618,9 @@ declare class Ability extends Entity implements IPredictionProfile {
 	/**
 	 * Seconds until the server takes a cast of it. The server counts a cooldown down in steps
 	 * (`CooldownStep`) and takes a cast only once a count reads 0: a count it showed above 0, however
-	 * little, holds until its next one, a step later.
+	 * little, holds until its next one, a step later. It counts at times of its own, the first count
+	 * as soon as a tick after the start, so a count may read 0 up to a step before the cooldown is
+	 * over by its length: a cast that comes before that is refused, so it holds till then.
 	 */
 	public get Cooldown(): number
 	/**
@@ -2600,6 +2602,19 @@ declare class Ability extends Entity implements IPredictionProfile {
 	 * const gives = wave.HealthRestoredBy(ally)
 	 */
 	public HealthRestoredBy(target: Unit): number
+	/**
+	 * Whether the health it restores is a heal, cut and amplified on the unit it goes to
+	 * (`Unit.HealAmplification`); not one that sets the health or gives strength: Sunder, Time Lapse.
+	 */
+	public get HealIsAmplified(): boolean
+	/**
+	 * The health one use gives `target` as its modifiers stand: `IHealthRestore.GetHealthRestore`
+	 * at the target's `HealAmplification`, half of it under Eye of Skadi's cold, and its owner's
+	 * `HealingGiven`; 0 for an ability that restores none.
+	 * @example
+	 * const saves = hero.HP + mekansm.HealthGiven(hero) > damage
+	 */
+	public HealthGiven(target: Unit): number
 	/**
 	 * `baseManaCost` as its owner pays it: for an owner that pays mana costs in health, times what
 	 * its modifier multiplies them by (`Unit.ManaCostToHPFactor`) and cut by its magic resistance;

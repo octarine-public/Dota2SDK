@@ -4,6 +4,8 @@ declare class modifier_wind_waker extends Modifier implements IBuff, IShield, ID
 	public readonly BuffModifierName: string
 	public readonly DebuffModifierName: string
 	public readonly ShieldModifierName: string
+	/** Held in the air while it lasts. */
+	public get States(): Nullable<bigint>
 	public IsDebuff(): this is IDebuff
 	public IsBuff(): this is IBuff
 	public IsShield(): this is IShield

@@ -406,7 +406,26 @@ interface UnitModifierManager {
 	 * (`ABSOLUTE_NO_DAMAGE_PHYSICAL`, `_MAGICAL`, `_PURE`); true for any other damage type.
 	 */
 	GetAbsoluteNoDamage(damageType: DAMAGE_TYPES, target: Unit): boolean
-	/** `baseRegen` plus what the unit's modifiers add to it (`HEALTH_REGEN_CONSTANT`). */
+	/**
+	 * What the unit's modifiers leave of any health restored to it, lifesteal too: 1 with nothing on
+	 * it, 0.5 under Eye of Skadi's cold. The cuts (`RESTORATION_AMPLIFICATION` below 0) each take
+	 * their share of what the others leave, the bonuses with the highest unique one (Sange) likewise
+	 * add up to one, and the cut comes off the bonus; never below 0. A debuff-immune unit's debuffs
+	 * cut nothing.
+	 */
+	get RestorationAmplification(): number
+	/**
+	 * What the unit gets of a heal, a share: `RestorationAmplification` with what its modifiers add
+	 * to heals alone (`HEAL_AMPLIFY_PERCENTAGE_TARGET`: Shallow Grave); 2 at most. The healer's
+	 * `HealingGiven` multiplies it.
+	 */
+	get HealAmplification(): number
+	/**
+	 * What the unit's modifiers make of a heal it gives, to itself too, a share: 1 with none, 1.1
+	 * with a Holy Locket (`HEAL_AMPLIFY_PERCENTAGE_SOURCE`); they add up, never below 0.
+	 */
+	get HealingGiven(): number
+	/** `baseRegen` plus what the unit's modifiers add to it (`HEALTH_REGEN_CONSTANT`), amplified. */
 	GetHealthRegen(baseRegen: number): number
 	/**
 	 * The highest value the handlers of `eModifierfunction` on the unit give, negative ones

@@ -760,7 +760,8 @@ declare class Modifier {
 	/**
 	 * Health regeneration a second it would give its parent with `health` of `maxHealth` and
 	 * `strength` - one whose regeneration its parent's health or strength sets: Berserker's
-	 * Blood's; 0 for one whose regeneration neither sets (`Unit.HealthRegenAt`).
+	 * Blood's; before the parent's `RestorationAmplification`; 0 for one whose regeneration neither
+	 * sets (`Unit.HealthRegenAt`).
 	 */
 	public HealthRegenWith(_health: number, _maxHealth: number, _strength: number): number
 	/**

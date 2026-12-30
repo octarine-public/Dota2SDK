@@ -3,6 +3,8 @@ declare class terrorblade_sunder extends Ability implements IHealthRestore<Unit>
 	public get RestoresAlly(): boolean
 	public get RestoresSelf(): boolean
 	public get InstantRestore(): boolean
+	/** Sunder sets his health to the other's share: nothing cuts or amplifies it. */
+	public get HealIsAmplified(): boolean
 	/**
 	 * The health it gives `target`, him or an ally it is cast at, up to the share of the one it trades
 	 * with: the hero he takes it from (`StatesTargetOf`), or himself for an ally. At least

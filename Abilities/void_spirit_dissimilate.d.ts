@@ -15,6 +15,8 @@ declare class void_spirit_dissimilate extends Ability implements INuke {
 	public get HitUnitState(): bigint
 	/** His own guard lasts the phase, whatever the root does. */
 	public GuardDuration(_target: Unit): number
+	/** His guard is up as the cast ends, the phase begun: it does not wait for the blow at its end. */
+	public get StateDelay(): number
 	/** While Void Spirit is dissimilated he is invulnerable and attacks miss him. */
 	public get AppliesUnitState(): bigint
 	/** He is out of the game with it: what asks for that alone, Glimpse, misses him too. */

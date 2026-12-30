@@ -1,4 +1,5 @@
 // AUTO-GENERATED - do not edit.
+/** Rain of Destiny on a unit in it: `heal_amp` percent more of any heal for Oracle's side, less for his enemies. */
 declare class modifier_oracle_rain_of_destiny extends Modifier implements IBuff, IDebuff {
 	public readonly IsHidden = false
 	public readonly BuffModifierName: string

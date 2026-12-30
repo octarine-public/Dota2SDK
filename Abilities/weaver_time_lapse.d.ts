@@ -4,6 +4,8 @@ declare class weaver_time_lapse extends Ability implements IHealthRestore<Unit> 
 	public get RestoresSelf(): boolean
 	public get InstantRestore(): boolean
 	public IsHealthRestore(): this is IHealthRestore<Unit>
+	/** Time Lapse sets the health he had: nothing cuts or amplifies it. */
+	public get HealIsAmplified(): boolean
 	/** What Weaver had some five seconds before over what he has now; 0 for less. */
 	public GetHealthRestore(target: Unit): number
 	/** Its cast dodges the projectiles flying at its caster. */

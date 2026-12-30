@@ -4,6 +4,8 @@ declare class ringmaster_strongman_tonic extends Ability implements IHealthResto
 	public get RestoresSelf(): boolean
 	public get InstantRestore(): boolean
 	public readonly HealthRestoreModifierName = "modifier_ringmaster_strongman_tonic_buff"
+	/** The health comes with strength: nothing cuts or amplifies it. */
+	public get HealIsAmplified(): boolean
 	public GetHealthRestore(_target: Unit): number
 	public GetBaseSpeedForLevel(level: number): number
 	public IsHealthRestore(): this is IHealthRestore<Unit>

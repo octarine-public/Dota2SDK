@@ -53,7 +53,10 @@ declare class hoodwink_bushwhack extends Ability implements INuke {
 	 * the catch would be expected too early.
 	 */
 	public get SkillShotType(): ESkillShotType
-	/** A net landing with no tree within its trap radius catches no one, so such a cast cannot hit. */
+	/**
+	 * A net landing with no tree within its trap radius catches no one, so such a cast cannot hit -
+	 * unless an Acorn Shot of its owner's plants one there (`PlantedNear`).
+	 */
 	public ModifyOutput(output: PredictionOutput): void
 	public get AppliesUnitState(): bigint
 }

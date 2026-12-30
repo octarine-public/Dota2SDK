@@ -2,6 +2,11 @@
 declare class obsidian_destroyer_astral_imprisonment extends Ability implements INuke {
 	/** The prison takes the unit out of the game: out of reach, doing nothing. */
 	public get AppliesUnitState(): bigint
+	/**
+	 * An ally's prison, his own too, lets the unit walk: invulnerable, but in the game, so a Glimpse
+	 * still takes it back.
+	 */
+	public get GuardUnitState(): bigint
 	/** The prison takes the unit as the cast goes off, the implosion comes as it ends. */
 	public get HoldsAtOnce(): boolean
 	/** With Aghanim's Shard it implodes round the unit too: `damage_radius`, 0 without. */

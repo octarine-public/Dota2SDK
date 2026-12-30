@@ -4,6 +4,8 @@ declare class modifier_eul_cyclone extends Modifier implements IBuff, IShield, I
 	public readonly BuffModifierName: string
 	public readonly DebuffModifierName: string
 	public readonly ShieldModifierName: string
+	/** Held in the air while it lasts. */
+	public get States(): Nullable<bigint>
 	public IsDebuff(): this is IDebuff
 	public IsBuff(): this is IBuff
 	public IsShield(): this is IShield

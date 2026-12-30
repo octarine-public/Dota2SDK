@@ -2,6 +2,8 @@
 declare class modifier_invoker_tornado extends Modifier implements IDebuff, IDisable {
 	public readonly IsHidden = false
 	public readonly DebuffModifierName: string
+	/** Held in the air while it lasts. */
+	public get States(): Nullable<bigint>
 	public IsDebuff(): this is IDebuff
 	public IsDisable(): this is IDisable
 	/**

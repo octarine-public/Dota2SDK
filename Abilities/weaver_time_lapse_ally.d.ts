@@ -10,6 +10,8 @@ declare class weaver_time_lapse_ally extends Ability implements IHealthRestore<U
 	public IsHealthRestore(): this is IHealthRestore<Unit>
 	/** Time Lapse's own: its data names none. */
 	public GetBaseCastPointForLevel(level: number): number
+	/** Time Lapse sets the health the ally had: nothing cuts or amplifies it. */
+	public get HealIsAmplified(): boolean
 	/** What the ally had some five seconds before over what `target` has now; 0 for less. */
 	public GetHealthRestore(target: Unit): number
 	/** Its cast lays a strong dispel on the ally: stuns and hexes go too. */

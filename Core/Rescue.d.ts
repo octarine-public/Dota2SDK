@@ -7,7 +7,7 @@
  * const up = hero.ResponseTime(greaves)
  * const saved =
  * 	hero.DiesAt(3, {
- * 		Heal: greaves.GetHealthRestore(hero),
+ * 		Heal: greaves.HealthGiven(hero),
  * 		HealAt: up,
  * 		Dispel: greaves.DispelsCaster,
  * 		DispelAt: up
