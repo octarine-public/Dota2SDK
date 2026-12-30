@@ -109,6 +109,15 @@ declare const Dota2SDK: {
 		new (): CDarkCarnival
 		readonly prototype: CDarkCarnival
 	}
+	/**
+	 * The messages between the client and the Game Coordinator: any of them, by its number in
+	 * `EDOTAGCMsg` and its protobuf type, and calls for some. Use the `GCMessages` instance.
+	 */
+	readonly CDotaGCMessages: {
+		/** Hears the answers its own calls get, so one instance serves every script. */
+		new (): CDotaGCMessages
+		readonly prototype: CDotaGCMessages
+	}
 	readonly CDotaSafeMode: typeof CDotaSafeMode
 	readonly CFileSystem: typeof CFileSystem
 	readonly CGameManager: typeof CGameManager
@@ -369,6 +378,7 @@ declare const Dota2SDK: {
 	readonly EBlinkType: typeof EBlinkType
 	readonly EBlockAction: typeof EBlockAction
 	readonly EChamsOverride: typeof EChamsOverride
+	readonly EClaimEventActionResult: typeof EClaimEventActionResult
 	readonly EDOTASpecialBonusOperation: typeof EDOTASpecialBonusOperation
 	readonly EDOTASpecialBonusStats: typeof EDOTASpecialBonusStats
 	readonly EDarkCarnivalBlessingsSave: typeof EDarkCarnivalBlessingsSave
@@ -430,6 +440,7 @@ declare const Dota2SDK: {
 	readonly FogController: typeof FogController
 	readonly Fort: typeof Fort
 	readonly Fountain: typeof Fountain
+	readonly GCMessages: typeof GCMessages
 	readonly GUIInfo: typeof GUIInfo
 	readonly GameActivity: typeof GameActivity
 	readonly GameData: typeof GameData
@@ -502,6 +513,7 @@ declare const Dota2SDK: {
 	readonly MoveType: typeof MoveType
 	readonly MovementPrediction: typeof MovementPrediction
 	readonly NavGrid: typeof NavGrid
+	readonly NetMessages: typeof NetMessages
 	readonly NeutralItemStash: typeof NeutralItemStash
 	readonly NeutralSpawnBox: typeof NeutralSpawnBox
 	readonly NeutralSpawner: typeof NeutralSpawner

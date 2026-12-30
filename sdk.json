@@ -3,11 +3,11 @@
 	"game": "dota2",
 	"dir": "Dota2SDK",
 	"layers": {
-		"shared-sdk": "adc9b24",
-		"source2-sdk": "66a9f31",
-		"menu-sdk": "3889108",
-		"dota2-sdk": "fae74e7"
+		"shared-sdk": "cace783",
+		"source2-sdk": "514ba5d",
+		"menu-sdk": "1d0688f",
+		"dota2-sdk": "cab372c"
 	},
-	"files": 7501,
-	"treeHash": "sha256:09c2e97520567ff5613b3375a93a68d3aa3b39a3ec9e18f346ca9acb3a45a5a2"
+	"files": 7505,
+	"treeHash": "sha256:e3cd51d2f2c64cbac597db8839f8effcc17f2f805f5053a3681b9b4d24b7f966"
 }

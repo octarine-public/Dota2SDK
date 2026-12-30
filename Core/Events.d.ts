@@ -254,10 +254,15 @@ interface NativeEventsMap {
 	]
 	/**
 	 * The client is about to answer the Game Coordinator's ping. An `on` listener returning
-	 * `false` keeps the answer from being sent. In Dota 2 it also fires before two natives of the
-	 * host send the Game Coordinator a message, and `false` stops those as well.
+	 * `false` keeps the answer from being sent.
 	 */
 	GCPingResponse: []
+	/**
+	 * The Game Coordinator sent the client a protobuf message: `msgType` is its number in the
+	 * game's message enum, `body` its protobuf bytes without the header. `GCMessages.on` hears one
+	 * decoded.
+	 */
+	GCMessageReceived: [msgType: number, body: ArrayBuffer]
 	/**
 	 * A game event from the server: `eventName` names it, and `obj` holds its fields by name plus
 	 * `server_tick`. `GameEvent` of `Events` follows with the same arguments on the next run of
@@ -269,6 +274,11 @@ interface NativeEventsMap {
 	 * than one can hold it at once.
 	 */
 	InputCaptured: [isCaptured: boolean]
+	/**
+	 * A message from the server that `NetMessages.on` asked for: `msgID` is its id, `body` its
+	 * protobuf bytes as the server sent them.
+	 */
+	NetMessageReceived: [msgID: number, body: ArrayBuffer]
 	/**
 	 * A connection to a game server began, or the scripts started. The SDK destroys every entity
 	 * first, and `NewConnection` of `Events` follows every listener here.
@@ -654,6 +664,12 @@ interface EventsMap {
 	 * the game's. On success the new progress comes with it as `DarkCarnivalProgressChanged`.
 	 */
 	DarkCarnivalBlessingsSaved: [result: EDarkCarnivalBlessingsSave]
+	/**
+	 * The Game Coordinator answered a claim of an event's action, the script's
+	 * (`GCMessages.ClaimEventAction`) or the game's. `actionID` is 0 when the answer names none, as
+	 * a refusal does not: the answers to several claims come in the order of the claims.
+	 */
+	EventActionClaimed: [result: EClaimEventActionResult, actionID: number]
 	/** The Game Coordinator answered a purchase of a Dark Carnival hero, the script's or the game's. */
 	DarkCarnivalHeroUnlocked: [result: EDarkCarnivalHeroUnlock]
 	/**
@@ -786,11 +802,6 @@ interface NativeEventsMap {
 	 * SDK's listener raises `MatchmakingStatsUpdated` of `EventsSDK` with them parsed.
 	 */
 	MatchmakingStatsUpdated: [msg: ArrayBuffer]
-	/**
-	 * The Game Coordinator sent the client a protobuf message: `msgType` is its `EDOTAGCMsg` id,
-	 * `body` its protobuf bytes without the header.
-	 */
-	GCMessageReceived: [msgType: number, body: ArrayBuffer]
 	/**
 	 * The Game Coordinator sent the account's rank of `rankType`, and it differs from the last one:
 	 * `rankValue` and `rankData1` to `rankData3` as sent. Every rank held that is not all zeros
