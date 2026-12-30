@@ -39,9 +39,6 @@ interface CDotaGCMessages extends CGCMessages {
 	 * Claims `quantity` of an event's action, a tutorial reward for one; `eventID` is an `EEvent`.
 	 * The answer comes as `EventActionClaimed`. False, and nothing sent, on a host that cannot
 	 * send.
-	 * @example
-	 * EventsSDK.on("EventActionClaimed", result => console.log(result))
-	 * GCMessages.ClaimEventAction(19, 40010)
 	 */
 	ClaimEventAction(eventID: number, actionID: number, quantity?: number): boolean
 	/**
