@@ -174,9 +174,14 @@ interface IPredictionTarget extends IMovingBody {
 	 * while no end of it is known.
 	 */
 	readonly InvulnerableUntil: number
-	/** The displacement the unit is in right now, not walked: a teleport, a knockback, a dash or a lift. */
+	/**
+	 * The displacement the unit is in right now, not walked: a teleport, a knockback, a dash or a lift;
+	 * and the game time the last push, pull or lift on it ends, those of our casts on their way
+	 * counted, `now` for none.
+	 */
 	readonly Prediction: {
 		readonly Motion: Nullable<Motion>
+		readonly ForcedMotionUntil: number
 	}
 	/** Changes of course per second the unit is expected to make, as it was seen to of late. */
 	readonly CourseChangeRate: number

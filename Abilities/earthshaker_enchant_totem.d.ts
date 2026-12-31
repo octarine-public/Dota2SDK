@@ -16,6 +16,8 @@ declare class earthshaker_enchant_totem extends Ability implements INuke {
 	/** Aftershock's, the blow of its cast: the data names no type. */
 	public DamageTypeOf(): DAMAGE_TYPES
 	public get AOERadius(): number
+	/** The attack range the totem adds to the strike it is on (`bonus_attack_range`, 100). */
+	public get AttackRangeBonus(): number
 	public IsNuke(): this is INuke
 	public GetBaseCastRangeForLevel(level: number): number
 	public GetBaseAOERadiusForLevel(level: number): number

@@ -33,6 +33,15 @@ interface IPredictOptions {
 	 */
 	readonly Escape?: boolean
 	/**
+	 * Walk into cast range when the target is out of it (`ICastTimelineOptions.approach`); on by
+	 * default. Off times the cast as one that goes from where the caster stands: a circle pulled into
+	 * range takes a target past it with no walk, and lands that much sooner.
+	 * @example
+	 * // The point is in range already: when does a cast at it land?
+	 * const lands = ability.Predict(enemy, { Approach: false }).HitTime
+	 */
+	readonly Approach?: boolean
+	/**
 	 * Farthest a walk into range is looked for over the grid, in a straight line
 	 * (`ICastTimelineOptions.approachSearchRange`), and the farthest the caller takes a walk at
 	 * all: a placement cast from a spot farther away has no chance to hit (`EHitChance.Impossible`),
@@ -72,6 +81,15 @@ interface IPredictOptions {
 	 * const output = ability.Predict(enemy, { ThroughDebuffImmunity: true })
 	 */
 	readonly ThroughDebuffImmunity?: boolean
+	/**
+	 * Units a later cast of the caller's pushes the target on, straight away from the caster: a wall
+	 * raised by the caster's facing is laid along that way, to hold the target through the push. 0 by
+	 * default.
+	 * @example
+	 * // The blast after the wall rolls the enemy along it
+	 * const output = iceWall.Predict(enemy, { PushedOn: blast.KnockbackDistance })
+	 */
+	readonly PushedOn?: number
 }
 /**
  * The hooks the core calls back on the ability while it predicts; `Ability` implements them
@@ -192,6 +210,8 @@ declare class PredictionInput {
 	 * (`IPredictOptions.ThroughDebuffImmunity`). Off by default.
 	 */
 	public ThroughDebuffImmunity: boolean
+	/** Units a later cast pushes the target on, away from the caster (`IPredictOptions.PushedOn`). */
+	public PushedOn: number
 	/**
 	 * Where the cast starts when not from the caster (`IPredictOptions.SourcePosition`); invalid
 	 * when not given, and `Source` then reads the caster's position.
@@ -253,13 +273,14 @@ declare class PredictionInput {
 	public readonly Timeline: CastTimeline
 	/**
 	 * How the timeline is reckoned: whether the cast's order goes now (`IPredictOptions.Now`), as an
-	 * escape's (`Escape`), and how far and how long the walk into range is searched for
-	 * (`ApproachSearchRange`, `SearchBudget`).
+	 * escape's (`Escape`), whether the caster walks into range (`Approach`), and how far and how long
+	 * that walk is searched for (`ApproachSearchRange`, `SearchBudget`).
 	 */
 	public readonly TimelineOptions: {
 		now: boolean
 		escape: boolean
 		waitForCast: boolean
+		approach: boolean
 		approachSearchRange: number
 		searchBudget: number
 	}

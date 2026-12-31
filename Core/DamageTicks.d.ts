@@ -120,6 +120,11 @@ interface DamageTicks {
 	 * Status resistance does not shorten it.
 	 */
 	After: number
+	/**
+	 * Game time the ticks reach the unit from, those due sooner dealt to nobody: when a bearer on its
+	 * way has the unit in reach (`Modifier.DamageAround`). `-Infinity` when they reach it already.
+	 */
+	ReachFrom: number
 	/** Fraction of its own raw damage a tick gains for each second since the ticks were laid. */
 	Growth: number
 	/**

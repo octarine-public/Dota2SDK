@@ -9,6 +9,8 @@ declare class primal_beast_rock_throw extends Ability implements INuke {
 	public GetBaseDamageForLevel(level: number): number
 	/** Its `base_damage` plus `damage_str_pct` percent of its owner's `TotalStrength`. */
 	public GetRawDamage(target: Unit): number
+	/** How near Primal Beast the rock lands at least (`min_range`): thrown nearer, it flies this far. */
+	public get MinRange(): number
 	public GetBaseAOERadiusForLevel(level: number): number
 	/** Radius each fragment of the rock strikes with at `level`: `fragment_impact_radius`. */
 	public GetFragmentAOERadiusForLevel(level?: number): number

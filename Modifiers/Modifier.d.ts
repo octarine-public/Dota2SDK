@@ -723,7 +723,8 @@ declare class Modifier {
 	 * The damage its parent deals `unit` around it from now until game time `time`, as one of
 	 * `DamagersAround`: the ticks set off from now on, each through the unit's shields as the ones
 	 * before left them. A shot already flying at the unit is not counted. 0 for a modifier whose
-	 * parent damages nothing around it.
+	 * parent damages nothing around it. A bearer on its way to the unit counts from when it has the
+	 * unit in reach, at any roll but the lowest (`AroundTicks`).
 	 * @param strength the roll, the lowest by default; at the lowest only the ticks set off while
 	 * `unit` cannot walk out of their reach count (`Unit.ImmobileUntil`)
 	 * @param shields the unit's shields; as they stand when not given (`ShieldLedger`)

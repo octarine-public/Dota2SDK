@@ -39,6 +39,21 @@ declare class DotaNetworkedParticle extends NetworkedParticle {
 	public get Ability(): Nullable<Ability>
 	/** The unit that cast this particle. */
 	public get Source(): Nullable<Unit>
+	/**
+	 * The unit that cast this particle: {@link Source}, or the fake unit standing in for a caster
+	 * this client has no entity for, such as a hero it has not seen yet.
+	 */
+	public get SourceUnit(): Nullable<Unit | FakeUnit>
+	/**
+	 * Where the caster stood as the effect began, for an effect that has that place as a control
+	 * point of its own, tied to no unit; `undefined` for any other.
+	 */
+	public get SourcePlace(): Nullable<Vector3>
+	/**
+	 * Name of the ability this particle belongs to, known also when its caster is a fake unit and
+	 * {@link Ability} is `undefined`; "" when it could not be resolved.
+	 */
+	public get AbilityName(): string
 	/** The unit this particle targets. */
 	public get Target(): Nullable<Unit>
 	/** The second unit this particle targets, for particles that link two. */
@@ -87,6 +102,21 @@ interface NetworkedParticle {
 	readonly Ability: Nullable<Ability>
 	/** The unit that cast this particle. */
 	readonly Source: Nullable<Unit>
+	/**
+	 * The unit that cast this particle: {@link Source}, or the fake unit standing in for a
+	 * caster this client has no entity for, such as a hero it has not seen yet.
+	 */
+	readonly SourceUnit: Nullable<Unit | FakeUnit>
+	/**
+	 * Where the caster stood as the effect began, for an effect that has that place as a
+	 * control point of its own, tied to no unit; `undefined` for any other.
+	 */
+	readonly SourcePlace: Nullable<Vector3>
+	/**
+	 * Name of the ability this particle belongs to, known also when its caster is a fake unit
+	 * and {@link Ability} is `undefined`; "" when it could not be resolved.
+	 */
+	readonly AbilityName: string
 	/** The unit this particle targets. */
 	readonly Target: Nullable<Unit>
 	/** The second unit this particle targets, for particles that link two. */

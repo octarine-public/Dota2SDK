@@ -13,6 +13,8 @@ declare class invoker_deafening_blast extends invoker_spell_extends implements I
 	public get RadialCount(): number
 	/** Seconds the knockback lasts, by Quas. */
 	public get KnockbackDuration(): number
+	/** Units the knockback carries a unit in all, over its whole duration. */
+	public get KnockbackDistance(): number
 	/** Seconds the disarm lasts, by Wex: the hold of a hit (`AppliedDuration`). */
 	public get DisarmDuration(): number
 	/** The disarm: the push brings no state, it only carries. */
