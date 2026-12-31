@@ -4,7 +4,7 @@
 	"dir": "Dota2SDK",
 	"layers": {
 		"shared-sdk": "bc6797a",
-		"source2-sdk": "514ba5d",
+		"source2-sdk": "a6487ec",
 		"menu-sdk": "b9ac590",
 		"dota2-sdk": "8b0276f"
 	},
