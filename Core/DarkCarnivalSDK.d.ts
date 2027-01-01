@@ -241,6 +241,23 @@ interface CDarkCarnival {
 	 */
 	get Souvenirs(): ReadonlySet<string>
 	/**
+	 * The icon of the event's item `name`, such as one of {@link Souvenirs}, looked up in the
+	 * game's files at every call. Known in the dashboard too, where `AbilityData` holds none of the
+	 * event's items.
+	 */
+	ItemTexture(name: string): string
+	/**
+	 * Gives the menu the English and Russian names of {@link Heroes}, {@link Antiques},
+	 * {@link Souvenirs} and the paths of {@link Blessings}, a while after the call: the files are
+	 * read off the script thread. A match gives them as it loads, so only a menu that lists them in
+	 * the dashboard asks for them.
+	 * @example
+	 * if (!GameState.IsConnected) {
+	 * 	DarkCarnivalSDK.LoadNames()
+	 * }
+	 */
+	LoadNames(): void
+	/**
 	 * Whether the event's quests already count the antique or souvenir named `itemName` as the
 	 * account's. False for every one until the collections came ({@link RefreshCollections}).
 	 * @example
