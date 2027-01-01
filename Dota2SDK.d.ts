@@ -119,7 +119,6 @@ declare const Dota2SDK: {
 		readonly prototype: CDotaGCMessages
 	}
 	readonly CDotaSafeMode: typeof CDotaSafeMode
-	readonly CFileSystem: typeof CFileSystem
 	readonly CGameManager: typeof CGameManager
 	readonly CGameRules: typeof CGameRules
 	/**
@@ -433,7 +432,6 @@ declare const Dota2SDK: {
 	readonly ExecuteOrder: typeof ExecuteOrder
 	readonly FakeUnit: typeof FakeUnit
 	readonly FakeUnits: typeof FakeUnits
-	readonly FileSystemSDK: typeof FileSystemSDK
 	readonly Filler: typeof Filler
 	readonly FlightGuard: typeof FlightGuard
 	readonly Flow: typeof Flow

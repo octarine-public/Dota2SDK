@@ -1,17 +1,19 @@
 // AUTO-GENERATED - do not edit.
 /**
- * Redirects the game's reads of its own files to files on disk while redirects are on: each list
- * maps the game's paths to the files that stand in for them.
+ * Has the game read other files in place of its own while redirects are on: each list maps the
+ * game's paths to the files that stand in for them, files of a script or others of the game.
  * @example
  * const handle = FileSystemSDK.AddRedirectList("my-mod", {
- * 	"materials/blends/mod_dire_000.vmat_c": file
+ * 	"materials/dev/reflectivity_50.vmat_c": file
  * })
  * FileSystemSDK.EnableRedirects(true)
  */
 declare class CFileSystem {
+	/** Whether the host redirects reads; on one that does not, the calls that change lists throw. */
+	public get IsAvailable(): boolean
 	/**
 	 * Adds `redirects`, game path to file on disk, as a list called `name`; answers the handle
-	 * `RemoveRedirectList` takes.
+	 * {@link RemoveRedirectList} takes. A path stays with the first list that names it.
 	 */
 	public AddRedirectList(name: string, redirects: {
 		readonly [path: string]: string
@@ -20,6 +22,14 @@ declare class CFileSystem {
 	public RemoveRedirectList(handle: number): void
 	/** Turns the redirects of every list on or off. */
 	public EnableRedirects(enable: boolean): void
+	/**
+	 * Whether the game takes a change of `file`'s redirect while a map is on, by the file's ending:
+	 * a material, a texture or an interface image at once, a sound or a particle the next time one
+	 * starts. False for a kind this game takes at its next load, and on a host that cannot tell.
+	 * @example
+	 * FileSystemSDK.AppliesLive("particles/ui/ping_world.vpcf_c")
+	 */
+	public AppliesLive(file: string): boolean
 	/**
 	 * Mounts the VPK at `path`, a file of a script's resources, in front of the game's files: a
 	 * redirect can then name a file inside it by its path there. It stays mounted until the game
