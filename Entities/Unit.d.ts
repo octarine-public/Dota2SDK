@@ -944,6 +944,12 @@ declare class Unit extends Entity {
 	 * half (`InvisibilityLevel` above 0.5). `IsTrueSightedForEnemies` tells whether it is revealed.
 	 */
 	public get IsInvisible(): boolean
+	/**
+	 * Whether the unit's enemies do not see it for its invisibility: `IsInvisible` with no true
+	 * sight on it (`IsTrueSightedForEnemies`), or with one it is immune to (`IsTrueSightImmune`), as
+	 * under Smoke of Deceit or Shadow Dance.
+	 */
+	public get IsInvisibleForEnemies(): boolean
 	/** Whether the unit is in `MODIFIER_STATE_NO_TEAM_MOVE_TO` (`UnitStateMask`). */
 	public get IsNoTeamMoveTo(): boolean
 	/**

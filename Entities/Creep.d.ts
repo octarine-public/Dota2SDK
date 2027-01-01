@@ -19,6 +19,15 @@ declare class Creep extends Unit {
 	 */
 	public PredictedIsWaitingToSpawn: boolean
 	/**
+	 * The neutral camp a lane creep is fighting the creeps of, pulled off its lane; `undefined`
+	 * otherwise. Told by the blows, so a creep out of sight has it too, and with it the rest of its
+	 * wave out of sight: `Position` then is where the fight stands, and the walk down the lane goes
+	 * on once the blows stop.
+	 * @example
+	 * const pulled = EntityManager.GetEntitiesByClass(Creep).filter(x => x.PulledTo !== undefined)
+	 */
+	public PulledTo: Nullable<NeutralSpawner>
+	/**
 	 * Health the creep regenerates a second, as the server sends it: for a lane or siege creep, the
 	 * rate before its modifiers. Any other creep gets two rates here, this one and the one any
 	 * other unit's `BaseHPRegen` holds, and keeps whichever of them changed last.
