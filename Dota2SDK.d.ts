@@ -512,6 +512,7 @@ declare const Dota2SDK: {
 	readonly MovementPrediction: typeof MovementPrediction
 	readonly NavGrid: typeof NavGrid
 	readonly NetMessages: typeof NetMessages
+	readonly NeutralCampStacks: typeof NeutralCampStacks
 	readonly NeutralItemStash: typeof NeutralItemStash
 	readonly NeutralSpawnBox: typeof NeutralSpawnBox
 	readonly NeutralSpawner: typeof NeutralSpawner

@@ -87,6 +87,14 @@ declare class NeutralSpawnerBox {
 	/** The creeps of {@link Creeps} that are alive and spawned; a new array on each read. */
 	public get ValidCreeps(): Creep[]
 	/**
+	 * The waves the local player's team knows to stand in the camp over its first one, by the
+	 * server's own count (`TeamData.KnownCampStacks`): it grows the moment an ally stacks the camp,
+	 * seen or not. 0 for a camp not stacked, or not known to be.
+	 * @example
+	 * const stacked = NeutralSpawners.filter(x => x.KnownStacks > 0)
+	 */
+	public get KnownStacks(): number
+	/**
 	 * Whether `position` is at the camp: inside its spawn box, or within the camp's reach of its
 	 * spawner. The height is ignored.
 	 * @example

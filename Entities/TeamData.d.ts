@@ -15,6 +15,12 @@ declare class TeamData extends Entity {
 	 * A new array on each update.
 	 */
 	public WorldTreeModelReplacements: TreeModelReplacement[]
+	/**
+	 * The stacked camps the team knows of. The server adds to a camp's count the moment one of the
+	 * team stacks it, seen or not, and otherwise brings it up to date while the team sees the camp.
+	 * A new array on each update.
+	 */
+	public KnownCampStacks: NeutralCampStacks[]
 	/** The kind of the next power rune; `DOTA_RUNE_INVALID` until the server sends it. */
 	public readonly NextPowerRuneType: DOTA_RUNES
 	/** Index of the spot the next power rune spawns at; -1 until the server sends it. */
