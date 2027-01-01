@@ -6,7 +6,8 @@ interface IPredictOptions {
 	/**
 	 * What the placement aims for; `Target` by default. `MostTargets` moves a circle to enclose the
 	 * target and the visible candidates, dropping the one farthest from the target until its radius
-	 * holds the rest; other shapes ignore it.
+	 * holds the rest; other shapes ignore it. A cast under way is taken back only when it catches
+	 * fewer than `MinTargets` of `Candidates` (`Ability.StillCatches`).
 	 */
 	readonly Goal?: EPredictionGoal
 	/** Least units the shape must cover for `CastPredicted` to cast; 1 by default. */

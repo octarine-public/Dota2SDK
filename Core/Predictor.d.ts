@@ -43,7 +43,8 @@ declare class CastPredictor {
 	public Covers(out: PredictionOutput, position: Vector3, hull: number): boolean
 	/**
 	 * Whether `placed`, a cast already on its way, still flies clear to its target as `input` sees
-	 * the world now: nothing it stops at comes first along its own line.
+	 * the world now: nothing it stops at comes first along its own line but units of `takes`, as good
+	 * as the target to the caller.
 	 */
-	public Clear(input: PredictionInput, placed: PredictionOutput): boolean
+	public Clear(input: PredictionInput, placed: PredictionOutput, takes?: readonly IPredictionTarget[]): boolean
 }

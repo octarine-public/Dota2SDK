@@ -2096,10 +2096,11 @@ declare class Ability extends Entity implements IPredictionProfile {
 	public CastPredicted(target?: Unit | Vector3, options?: IPredictOptions): Nullable<PredictionOutput>
 	/**
 	 * Whether `placed`, its own prediction at `target`, still catches the target with the effect
-	 * landing at game time `hitAt`: the effect can hit it then, its predicted spot is inside what
-	 * the cast covers (as the effect activates, for one that homes on what it took: `HomingTime`),
-	 * and nothing the cast stops at comes first along its line. Asked each tick of the cast point,
-	 * it tells a cast to take back, as `CastPredicted` does. `out` takes a fresh prediction.
+	 * landing at game time `hitAt`: it can hit it then, covers its predicted spot (as the effect
+	 * activates, for one that homes on what it took: `HomingTime`), and stops at nothing before it.
+	 * A cast for a group (`EPredictionGoal.MostTargets`) may catch any `MinTargets` of its
+	 * `Candidates`, or stop at one of them, instead. False tells a cast in its cast point to take
+	 * back, as `CastPredicted` does. `out` takes a fresh prediction.
 	 * @example
 	 * if (hook.IsInAbilityPhase && !hook.StillCatches(enemy, placed, hitAt)) {
 	 * 	owner.OrderStop()

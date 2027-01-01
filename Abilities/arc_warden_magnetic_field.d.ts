@@ -7,8 +7,8 @@
  * in two fields more than two radii apart is hit by no attack. Two fields give one attack speed.
  */
 declare class arc_warden_magnetic_field extends Ability implements IBuff, IShield {
-	public readonly BuffModifierName = "modifier_arc_warden_magnetic_field_evasion"
-	public readonly ShieldModifierName = "modifier_arc_warden_magnetic_field_evasion"
+	public readonly BuffModifierName: string
+	public readonly ShieldModifierName: string
 	public IsBuff(): this is IBuff
 	public IsShield(): this is IShield
 	/**
@@ -32,6 +32,13 @@ declare class arc_warden_magnetic_field extends Ability implements IBuff, IShiel
 	 * const centre = field.Field?.Parent?.Position
 	 */
 	public get Field(): Nullable<modifier_arc_warden_magnetic_field_thinker_evasion>
+	/**
+	 * What shelters `unit` now: its thinker's modifier, as {@link Field} has it, of a field of the
+	 * unit's side it stands in - of several the one that lasts longest; none outside them all.
+	 * @example
+	 * const left = (arc_warden_magnetic_field.Around(hero)?.DieTime ?? 0) - GameState.RawGameTime
+	 */
+	public static Around(unit: Unit): Nullable<modifier_arc_warden_magnetic_field_thinker_evasion>
 	/**
 	 * How far from its centre the field takes `unit` in: its radius plus the unit's hull.
 	 * @example
