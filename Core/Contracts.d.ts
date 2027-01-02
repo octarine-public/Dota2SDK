@@ -28,6 +28,8 @@ interface ISpeedModifiers {
 	 * whether any is still on at `from` (`UnitModifierManager.MoveSpeedChanges`).
 	 */
 	MoveSpeedChanges(from: number, to: number, out: number[]): boolean
+	/** The game time the values are read for (`UnitModifierManager.ReadAt`); -Infinity as they stand. */
+	readonly ReadsAt: number
 }
 /**
  * What movement prediction reads from a unit. `Unit` satisfies it structurally, so the prediction

@@ -511,6 +511,8 @@ interface UnitModifierManager {
 	 * const varies = enemy.ModifierManager.MoveSpeedChanges(now, now + 2, ends)
 	 */
 	MoveSpeedChanges(from: number, to: number, out: number[]): boolean
+	/** The game time this unit's values are read for: `ReadingAt`, the same for every unit. */
+	get ReadsAt(): number
 	/**
 	 * Adds `modifier` to `Declaring` under each property of `functions` and each of `events` when
 	 * `isCreate`, removes it otherwise; one that fades the unit (`Modifier.FadesParent`) declares
